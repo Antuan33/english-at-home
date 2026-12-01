@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English at Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, warm, grown-up; a patient teacher, never childish.
+   IDEA: a real home you walk through; the pictures are the lesson.
+   PICTURE: the house cutaway and the kitchen photo fill the stage.
+   COLOUR and TYPE: deep evergreen bar, warm white, honey accent; Lexend for easy reading.
+   LAYOUT: slim top bar, big picture stage, one card for each task. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f4ef,#141a17);--card:light-dark(#ffffff,#1f2723);--ink:light-dark(#1b221f,#eef1ec);--muted:light-dark(#5c6661,#a9b3ad);--bar:#1f3d33;--accent:#e2a13b;--ok:#2f8f5b;--bad:#c0473a;--line:light-dark(#dcd8cf,#34403a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:10px 18px}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{background:var(--bar);color:#fff;display:flex;align-items:center;gap:12px;padding:8px max(3vw,12px);position:sticky;top:0;z-index:20}
+header h1{font-size:20px;margin:0;flex:1;font-weight:700}
+header .where{font-size:15px;opacity:.85}
+.exit{background:#fff;color:var(--bar);font-weight:600}
+main{max-width:1280px;margin:0 auto;padding:16px max(3vw,12px) 40px}
+.hint{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px;font-size:18px}
+.hint b{font-weight:700}
+.pill{background:var(--accent);color:#1b1b1b;border-radius:999px;padding:4px 14px;font-weight:700;white-space:nowrap}
+.stage{position:relative;margin:0 auto;border-radius:14px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.18);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.stage img{display:block;width:100%;height:auto}
+.hs{position:absolute;background:transparent;border:0;border-radius:8px;padding:0;min-height:0;cursor:pointer}
+.hs:hover,.hs:focus-visible{outline:3px solid rgba(255,255,255,.9);box-shadow:inset 0 0 0 2000px rgba(255,255,255,.12)}
+.hs.locked{background:rgba(70,70,70,.55);backdrop-filter:grayscale(1);-webkit-backdrop-filter:grayscale(1)}
+.hs.locked::after{content:"";position:absolute;left:50%;top:50%;width:22px;height:18px;margin:-4px 0 0 -11px;background:#fff;border-radius:3px;opacity:.85}
+.hs.locked::before{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-15px 0 0 -7px;border:3px solid #fff;border-bottom:0;border-radius:8px 8px 0 0;opacity:.85}
+.hs.found::after{content:"";position:absolute;right:4px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--ok);border:2px solid #fff}
+.tag{position:absolute;transform:translate(-50%,-100%);background:#fff;color:#1b221f;font-weight:700;font-size:clamp(16px,2.2vw,24px);padding:6px 14px;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.3);pointer-events:none;white-space:nowrap;z-index:5;animation:pop .25s ease-out}
+@keyframes pop{from{transform:translate(-50%,-80%);opacity:0}}
+@media (prefers-reduced-motion:reduce){.tag{animation:none}}
+.caption{min-height:64px;margin:14px auto 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.caption .w{font-size:24px;font-weight:700}
+.caption .s{color:var(--muted);flex:1 1 260px}
+.btn{background:var(--bar);color:#fff;font-weight:600}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn.honey{background:var(--accent);color:#1b1b1b}
+.btn:disabled{opacity:.45;cursor:default}
+.spk{background:var(--accent);color:#1b1b1b;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.spk svg{width:20px;height:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,28px);max-width:860px;margin:0 auto;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+.card h2{font-size:clamp(24px,3.4vw,34px);line-height:1.1;margin:0 0 8px}
+.big{font-size:clamp(22px,3vw,30px);font-weight:600;line-height:1.3;margin:10px 0 16px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.thumbs{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 4px}
+.th{border-radius:12px;background-repeat:no-repeat;background-color:#ddd;flex:none;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.opts{display:grid;gap:12px;margin-top:14px}
+.opt{background:var(--bg);color:var(--ink);border:2px solid var(--line);text-align:left;display:flex;align-items:center;gap:14px;padding:12px 14px;font-size:18px}
+.opt:hover{border-color:var(--accent)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opt.no{border-color:var(--bad)}
+.fb{min-height:30px;margin-top:14px;font-weight:600;font-size:19px}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.prog{color:var(--muted);font-size:15px;margin-bottom:6px}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:16px}
+.lv{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.lv h3{margin:0;font-size:21px}
+.lv p{margin:0;color:var(--muted);flex:1}
+.lv .st{font-size:14px;font-weight:700;color:var(--muted)}
+.lv.done .st{color:var(--ok)}
+.lv.off{opacity:.55}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:center}
+.hero img{width:100%;border-radius:14px;display:block}
+@media(max-width:700px){.hero{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:10px;min-height:54px;padding:10px;border:2px dashed var(--line);border-radius:12px;margin:8px 0}
+.chip{background:var(--card);border:2px solid var(--line);color:var(--ink);font-weight:600}
+.chip.used{visibility:hidden}
+input.type{font:inherit;font-size:22px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:min(100%,360px)}
+.overlay{position:fixed;inset:0;background:rgba(15,25,20,.72);display:grid;place-items:center;z-index:50;padding:16px}
+.overlay .card{max-width:520px;text-align:center}
+.mic{background:var(--bad);color:#fff;font-weight:700}
+.mic.on{animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(192,71,58,.25)}}
+.heard{color:var(--muted);margin-top:8px}
+.chat{display:flex;flex-direction:column;gap:8px;max-height:300px;overflow-y:auto;padding:4px 2px;margin:8px 0}
+.bub{max-width:85%;padding:10px 14px;border-radius:16px;display:flex;flex-direction:column;font-size:18px;line-height:1.35}
+.bub .who{font-size:13px;font-weight:700;opacity:.75}
+.bub.sam{background:color-mix(in srgb,var(--bar) 12%,var(--card));border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
+.bub.you{background:color-mix(in srgb,var(--accent) 28%,var(--card));border-bottom-right-radius:4px;align-self:flex-end}
+#ans .bub{max-width:100%;align-self:stretch;flex-direction:row;gap:10px;align-items:baseline}
+.wsw{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:760px){.wsw{grid-template-columns:1fr}}
+.wsg{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;touch-action:none;user-select:none;-webkit-user-select:none}
+.wc{aspect-ratio:1;display:grid;place-items:center;font-weight:700;font-size:clamp(14px,3.4vw,24px);border-radius:8px;cursor:pointer}
+.wc.hit{background:color-mix(in srgb,var(--ok) 30%,var(--card))}
+.wc.sel{background:var(--accent);color:#1b1b1b}
+.wc.miss{background:color-mix(in srgb,var(--bad) 35%,var(--card))}
+.wsl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.wli{display:flex;align-items:center;gap:10px;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:6px 10px;text-align:left;font-weight:600}
+.wli .th{border-radius:8px}
+.wli.got span{text-decoration:line-through;color:var(--ok)}
+.note{display:flex;flex-direction:column;gap:2px;border:2px solid var(--ink);border-radius:10px;padding:12px 16px;margin:10px 0;max-width:420px;background:var(--bg);font-size:17px}
+.note b{font-size:20px;letter-spacing:.02em}
+.mini{display:block;width:min(100%,520px);border-radius:12px;margin:10px 0}
+.say{margin-top:16px;padding:14px;border-radius:14px;background:color-mix(in srgb,var(--accent) 14%,var(--card));border:1px solid var(--line)}
+.wok{color:var(--ok)}.wno{color:var(--bad);text-decoration:underline}
+.diag{margin-top:18px;text-align:left;font-size:13px;color:var(--muted)}.diag pre{white-space:pre-wrap;font-size:12px}
+.rec{margin-top:6px}.rec .row{gap:10px}.rec .btn{display:inline-flex;align-items:center;gap:8px}.rec svg{width:20px;height:20px}
+.filebtn{display:inline-flex;align-items:center;margin-top:8px;cursor:pointer}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><h1>English at Home</h1><span class="where" id="where"></span><button class="exit" id="exit" hidden>Exit</button></header>
+<main id="app"></main>
+<div class="overlay" id="start"><div class="card"><h2>Welcome!</h2><p class="big" style="font-size:22px">Look, listen and learn English in a home.</p><button class="btn honey" id="go" style="font-size:20px;padding:12px 30px">Start</button></div></div>
+<script>
+{
+const KW=1448,KH=1086,HW=1672,HH=941;
+const K=[
+["refrigerator","a refrigerator",[1300,20,148,710]],["stove","a stove",[935,410,370,85]],["oven","an oven",[935,490,345,215]],["microwave","a microwave",[803,100,170,105]],
+["toaster","a toaster",[733,320,125,90]],["coffee maker","a coffee maker",[627,263,100,140]],["blender","a blender",[532,233,85,168]],["kettle","a kettle",[1208,295,102,122]],
+["frying pan","a frying pan",[1108,383,142,48]],["pot","a pot",[985,340,140,80]],["sink","a sink",[172,440,138,150]],["sponge","a sponge",[36,460,104,42]],
+["spatula","a spatula",[1193,185,45,135]],["whisk","a whisk",[135,805,250,135]],["knife","a knife",[958,782,250,108]],["cutting board","a cutting board",[885,780,360,128]],
+["plates","plates",[172,610,192,112]],["bowl","a bowl",[360,628,158,112]],["mug","a mug",[237,715,220,120]],["milk","milk",[740,483,90,182]],
+["eggs","eggs",[502,690,172,100]],["bread","bread",[742,628,182,115]],["cheese","cheese",[820,720,96,62]],["salt","salt",[1075,617,60,165]],
+["pepper","pepper",[1020,645,60,135]],["bananas","bananas",[478,510,108,140]],["apples","apples",[535,540,152,92]],["carrots","carrots",[1128,780,232,180]],
+["tomato","a tomato",[1310,860,116,100]],["cookies","cookies",[1160,557,176,228]]];
+const SING={eggs:"an egg",plates:"a plate",bananas:"a banana",apples:"an apple",carrots:"a carrot",cookies:"a cookie"};
+const OBJ={};K.forEach(([n,a,b])=>OBJ[n]={n,a,b});
+const HOUSE=[
+["master bedroom","The master bedroom is upstairs.",[80,100,470,200],"room"],["bathroom","The bathroom is next to the master bedroom.",[560,100,325,200],"room"],
+["home gym","The home gym is between the bathroom and the guest bedroom.",[893,100,350,200],"room"],["guest bedroom","The guest bedroom is upstairs, above the kitchen.",[1250,100,340,200],"room"],
+["home office","The home office is next to the living room.",[80,318,310,220],"room"],["living room","The living room is between the home office and the dining room.",[398,318,487,220],"room"],
+["dining room","The dining room is between the living room and the kitchen.",[885,318,262,220],"room"],["kitchen","The kitchen is next to the dining room.",[1147,318,443,220],"room","kitchen"],
+["garage","The garage is downstairs, next to the entrance hall.",[95,598,465,235],"room"],["entrance hall","The entrance hall is between the garage and the pantry.",[600,565,375,255],"room"],
+["pantry","The pantry is next to the laundry room.",[1030,580,130,232],"room"],["laundry room","The laundry room is between the pantry and the half bathroom.",[1182,575,218,237],"room"],
+["half bathroom","The half bathroom is next to the laundry room.",[1418,575,170,237],"room"],
+["roof","The roof is on top of the house.",[20,0,1630,92],"part"],["car","The car is in the garage.",[195,645,240,165],"part"],["front door","The front door is in the entrance hall.",[690,595,62,195],"part"],
+["stairs","The stairs are in the entrance hall.",[845,570,92,195],"part"],["window","The window is in the home gym.",[960,165,95,75],"part"],
+["garden","The garden is in front of the house.",[890,845,782,96],"part"],["driveway","The driveway is in front of the garage.",[0,835,560,106],"part"]];
+
+/* Level 2: learn cards, questions and a few other exercises */
+const L2=[
+{t:"learn",o:["frying pan","eggs"],s:"Use the frying pan to fry the eggs."},
+{t:"mc",q:"What do you use to fry eggs?",a:"frying pan",x:["kettle","bowl"]},
+{t:"learn",o:["refrigerator","milk"],s:"The refrigerator keeps the milk cold."},
+{t:"mc",q:"What keeps the milk cold?",a:"refrigerator",x:["oven","toaster"]},
+{t:"learn",o:["oven","cookies"],s:"Bake the cookies in the oven."},
+{t:"mc",q:"Where do you bake cookies?",a:"oven",x:["sink","mug"]},
+{t:"tap",q:"Tap the oven.",a:"oven"},
+{t:"learn",o:["toaster","bread"],s:"Put the bread in the toaster."},
+{t:"mc",q:"What do you put in the toaster?",a:"bread",x:["eggs","milk"]},
+{t:"learn",o:["kettle"],s:"Boil water in the kettle."},
+{t:"mc",q:"What do you use to boil water?",a:"kettle",x:["cutting board","plates"]},
+{t:"learn",o:["knife","cutting board","tomato"],s:"Cut the tomato with the knife on the cutting board."},
+{t:"mc",q:"What do you use to cut the tomato?",a:"knife",x:["whisk","mug"]},
+{t:"order",s:"Cut the tomato with the knife"},
+{t:"learn",o:["whisk","bowl","eggs"],s:"Mix the eggs in the bowl with the whisk."},
+{t:"mc",q:"What do you use to mix the eggs?",a:"whisk",x:["knife","toaster"]},
+{t:"learn",o:["coffee maker","mug"],s:"Make coffee in the coffee maker. Pour it in the mug."},
+{t:"mc",q:"Where do you pour the coffee?",a:"mug",x:["plates","sink"]},
+{t:"tap",q:"Tap the coffee maker.",a:"coffee maker"},
+{t:"learn",o:["sink","sponge","plates"],s:"Wash the plates in the sink with the sponge."},
+{t:"mc",q:"What do you use to wash the plates?",a:"sponge",x:["cheese","bread"]},
+{t:"type",a:"sponge"},
+{t:"learn",o:["blender","bananas"],s:"Make a banana smoothie in the blender."},
+{t:"mc",q:"What do you use to make a smoothie?",a:"blender",x:["pot","oven"]},
+{t:"learn",o:["pot","stove","carrots"],s:"Cook the carrots in the pot on the stove."},
+{t:"mc",q:"Where do you put the pot?",a:"stove",x:["refrigerator","sink"],lab:{stove:"on the stove",refrigerator:"in the refrigerator",sink:"in the sink"}},
+{t:"learn",o:["microwave","milk"],s:"Heat the milk in the microwave."},
+{t:"mc",q:"What do you use to heat the milk?",a:"microwave",x:["refrigerator","cutting board"]},
+{t:"order",s:"Heat the milk in the microwave"},
+{t:"type",a:"toaster"}];
+
+/* ---------- storage ---------- */
+const KEY="englishAtHome.v1";
+let P;try{P=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){P={}}
+P.kitchen=P.kitchen||{l1:{found:[]},l2:{i:0},l3:{i:0},quiz:{i:0}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const S=P.kitchen;
+S.ws=S.ws||{p:0,puz:null,found:[]};
+S.lq=S.lq||{i:0};
+if(!S.quiz.v){S.quiz={v:2,i:0,done:!!S.quiz.done}}
+if(!S.l3||S.l3.v!==2){S.l3={v:2,m:0,i:0,seen:false,done:!!(S.l3&&S.l3.done)};save()}
+
+/* ---------- voice ---------- */
+let voice=null;
+function pickVoice(){const v=speechSynthesis.getVoices().filter(v=>/en[-_]US/i.test(v.lang));
+  const pref=["Google US English","Samantha","Microsoft Aria","Microsoft Jenny","Microsoft Guy","Alex"];
+  voice=pref.map(p=>v.find(x=>x.name.includes(p))).find(Boolean)||v[0]||null;}
+if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+let curU=null;
+function say(t){return new Promise(res=>{let done=false;const end=()=>{if(!done){done=true;res()}};
+  try{if(!("speechSynthesis" in window))return setTimeout(end,1200);speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);curU=u;u.lang="en-US";if(voice)u.voice=voice;u.rate=1;
+    u.onend=end;u.onerror=end;setTimeout(end,2500+t.length*110);speechSynthesis.speak(u)}catch(e){setTimeout(end,1200)}})}
+const sayThen=(t,f)=>say(t).then(()=>setTimeout(f,500));
+const SPK='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const spkBtn=(t,label="Listen")=>`<button class="spk" data-say="${esc(t)}">${SPK}${label}</button>`;
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const app=$("#app");
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const TB={refrigerator:[1310,180,138,180],whisk:[135,780,250,190],"cutting board":[885,700,360,250],carrots:[1128,740,250,250],"frying pan":[1108,330,142,142],spatula:[1160,180,110,150],salt:[1040,610,120,170],pepper:[995,630,110,150]};
+function thumb(name,size=96){const[x,y,w,h]=TB[name]||OBJ[name].b;const sc=size/Math.max(w,h),win=size/sc;
+  const x0=Math.min(Math.max(x+w/2-win/2,0),KW-win),y0=Math.min(Math.max(y+h/2-win/2,0),KH-win);const ox=-x0*sc,oy=-y0*sc;
+  return `<div class="th" role="img" aria-label="${esc(name)}" style="width:${size}px;height:${size}px;background-image:url(kitchen.jpg);background-size:${KW*sc}px ${KH*sc}px;background-position:${ox}px ${oy}px"></div>`}
+function stage(img,W,H,items,cls=""){ /* items: [{id,b,extra}] */
+  const sorted=items.slice().sort((a,b)=>b.b[2]*b.b[3]-a.b[2]*a.b[3]);
+  return `<div class="stage ${cls}" id="stage" style="max-width:min(100%,calc((100vh - 250px) * ${W/H}))"><img src="${img}" alt="" draggable="false">`+
+  sorted.map(o=>`<button class="hs ${o.cls||""}" data-id="${esc(o.id)}" aria-label="${esc(o.label||"")}" style="left:${o.b[0]/W*100}%;top:${o.b[1]/H*100}%;width:${o.b[2]/W*100}%;height:${o.b[3]/H*100}%"></button>`).join("")+`</div>`}
+function showTag(text,b,W,H){const st=$("#stage");st.querySelectorAll(".tag").forEach(t=>t.remove());
+  const t=document.createElement("div");t.className="tag";t.textContent=text;
+  const cx=(b[0]+b[2]/2)/W*100;let ty=b[1]/H*100;if(ty<9)ty=(b[1]+b[3])/H*100+9;
+  t.style.left=Math.min(88,Math.max(12,cx))+"%";t.style.top=ty+"%";st.appendChild(t);}
+let screen="house";
+function setWhere(t,exitTo){$("#where").textContent=t;const e=$("#exit");e.hidden=!exitTo;e.onclick=()=>{try{speechSynthesis.cancel()}catch(x){}go(exitTo)}}
+function go(s){screen=s;dropRec();window.scrollTo(0,0);({house,kitchen,l1,l2,l3,lq,quiz,ws})[s]();}
+app.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b)say(b.dataset.say)});
+
+/* ---------- house ---------- */
+function house(){setWhere("",null);
+  app.innerHTML=`<p class="hint">Tap a room. Listen to its name. <b>Tap the kitchen to start.</b></p>`+
+   stage("house.jpg",HW,HH,HOUSE.map(([n,s,b,k,open])=>({id:n,b,label:n,cls:k==="room"&&!open?"locked":""})))+
+   `<div class="caption" id="cap"><span class="s">Tap the roof, the door, the windows, the stairs, the garden and the rooms.</span></div>`;
+  app.querySelectorAll(".hs").forEach(h=>h.onclick=()=>{const r=HOUSE.find(x=>x[0]===h.dataset.id);
+    showTag(cap(r[0]),r[2],HW,HH);say(cap(r[0])+". "+r[1]);
+    $("#cap").innerHTML=`<span class="w">${esc(cap(r[0]))}</span><span class="s">${esc(r[1])}${r[3]==="room"&&!r[4]?" This room is closed for now.":""}</span>`+
+      (r[4]?`<button class="btn honey" id="enter">Go to the ${esc(r[0])}</button>`:"")+spkBtn(cap(r[0])+". "+r[1]);
+    const en=$("#enter");if(en)en.onclick=()=>go(r[4]);});
+}
+
+/* ---------- kitchen menu ---------- */
+function status(k){const d=S[k].done;if(d)return"Done";
+  const started=k==="l1"?S.l1.found.length>0:k==="ws"?S.ws.found.length>0:(S[k].i>0||!!S[k].seen||S[k].m>0);return started?"Continue":"Start";}
+function unlocked(k){return k==="l1"||(k==="l2"&&S.l1.done)||(k==="l3"&&S.l2.done)||(k==="lq"&&S.l3.done)||(k==="quiz"&&(S.lq.done||S.quiz.done))||(k==="ws"&&S.quiz.done)}
+function kitchen(){setWhere("Kitchen","house");say("Kitchen.");
+  const L=[["l1","Level 1: Find the objects","Find 30 objects in the kitchen. Listen to their names."],
+   ["l2","Level 2: Use the objects","Learn what we do with each object."],
+   ["l3","Level 3: Cook with Sam","Talk with your friend Sam. Choose the right sentences and cook together."],
+   ["lq","Quiz 1: Listen","Listen to sentences. Choose the right answer."],
+   ["quiz","Quiz 2: Speak","Record your voice. Compare it with the English voice."],
+   ["ws","Level 5: Word search","Find 15 kitchen words in a word search."]];
+  app.innerHTML=`<div class="hero"><img src="kitchen.jpg" alt=""><div><h2 style="font-size:clamp(30px,4vw,46px);margin:0 0 6px;line-height:1.05">Kitchen</h2><p class="big" style="margin:0 0 12px">Choose a level.</p>${spkBtn("Kitchen. Choose a level.")}${missed().length?`<p style="margin:14px 0 0"><b>Words to practice:</b> ${missed().slice(0,6).map(esc).join(", ")}</p>`:""}</div></div>
+   <div class="levels">${L.map(([k,t,d])=>{const u=unlocked(k),st=u?status(k):"Locked";
+   return `<div class="lv ${S[k].done?"done":""} ${u?"":"off"}"><span class="st">${st}</span><h3>${t}</h3><p>${d}</p><button class="btn ${u?"honey":""}" data-lv="${k}" ${u?"":"disabled"}>${u?(st==="Done"?"Play again":st):"Locked"}</button></div>`}).join("")}</div>`;
+  app.querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>{const k=b.dataset.lv;
+    if(S[k].done){if(k==="l1")S.l1.found=[];else if(k==="ws"){S.ws.p=0;S.ws.puz=null;S.ws.found=[]}else{S[k].i=0;S[k].m=0;S[k].seen=false;S[k].list=null}save()}go(k)});
+}
+function finish(k,msg,next){S[k].done=true;save();
+  app.innerHTML=`<div class="card" style="text-align:center"><h2>${msg}</h2><p class="big">${next?"The next level is open.":"You finished the kitchen!"}</p><div class="row" style="justify-content:center">${next?`<button class="btn honey" id="nx">Next level</button>`:""}<button class="btn alt" id="bk">Back to the kitchen</button></div></div>`;
+  say(msg+(next?" The next level is open.":""));
+  if(next)$("#nx").onclick=()=>go(next);$("#bk").onclick=()=>go("kitchen");}
+
+/* ---------- level 1 ---------- */
+function l1(){setWhere("Kitchen · Level 1","kitchen");const f=new Set(S.l1.found);
+  const left=()=>30-f.size;
+  app.innerHTML=`<p class="hint">Find the objects. Tap an object to hear its name. <span class="pill" id="cnt">Objects left: ${left()}</span></p>`+
+   stage("kitchen.jpg",KW,KH,K.map(([n,a,b])=>({id:n,b,label:"object",cls:f.has(n)?"found":""})))+
+   `<div class="caption" id="cap"><span class="s">Some objects are small. Look carefully.</span></div>`;
+  app.querySelectorAll(".hs").forEach(h=>h.onclick=()=>{const o=OBJ[h.dataset.id];
+    const lab=cap(o.a)+(SING[o.n]?" · "+SING[o.n]:""),spk=cap(o.a)+"."+(SING[o.n]?" "+cap(SING[o.n])+".":"");
+    showTag(lab,o.b,KW,KH);say(spk);
+    $("#cap").innerHTML=`<span class="w">${esc(lab)}</span><span class="s">${SING[o.n]?"One: "+esc(SING[o.n])+". Many: "+esc(o.n)+".":""}</span>`+spkBtn(spk);
+    if(!f.has(o.n)){f.add(o.n);h.classList.add("found");S.l1.found=[...f];save();$("#cnt").textContent="Objects left: "+left();
+      if(left()===0)setTimeout(()=>finish("l1","Great job! You found all 30 objects.","l2"),1400);}});
+}
+
+/* ---------- level 2 ---------- */
+function l2(){setWhere("Kitchen · Level 2","kitchen");const i=S.l2.i;
+  if(i>=L2.length){S.l2.i=0;save();return finish("l2","Great job! You know how to use the objects.","l3")}
+  const st=L2[i],next=()=>{S.l2.i=i+1;save();l2()};
+  const head=`<div class="prog">Step ${i+1} of ${L2.length}</div>`;
+  if(st.t==="learn"){app.innerHTML=`<div class="card">${head}<div class="thumbs">${st.o.map(o=>`<div>${thumb(o,120)}<div style="text-align:center;font-weight:600;margin-top:4px">${esc(o)}</div></div>`).join("")}</div><p class="big">${esc(st.s)}</p><div class="row">${spkBtn(st.s)}<button class="btn" id="nx">Next</button></div></div>`;
+    say(st.s);$("#nx").onclick=next;return}
+  if(st.t==="mc"){const opts=shuffle([st.a,...st.x]);
+    app.innerHTML=`<div class="card">${head}<p class="big">${esc(st.q)}</p>${spkBtn(st.q)}<div class="opts">${opts.map(o=>`<button class="opt" data-o="${esc(o)}">${thumb(o,64)}<span>${esc(st.lab?st.lab[o]:"The "+o)}</span></button>`).join("")}</div><div class="fb" id="fb"></div></div>`;
+    say(st.q);mcWire(st.a,o=>`No. That is ${OBJ[o].a}. Try again.`,next);return}
+  if(st.t==="tap"){app.innerHTML=`${head}<p class="hint"><b>${esc(st.q)}</b> ${spkBtn(st.q)}</p>`+stage("kitchen.jpg",KW,KH,K.map(([n,a,b])=>({id:n,b,label:"object"})))+`<div class="caption"><span class="fb" id="fb"></span></div>`;
+    say(st.q);app.querySelectorAll(".hs").forEach(h=>h.onclick=()=>{const o=OBJ[h.dataset.id];showTag(cap(o.n),o.b,KW,KH);const fb=$("#fb");
+      if(o.n===st.a){fb.className="fb ok";fb.textContent="Correct! That is the "+o.n+".";sayThen("Correct!",next)}
+      else{addMiss(st.a);fb.className="fb no";fb.textContent="No. That is "+o.a+". Try again.";say("No. That is "+o.a+". Try again.")}});return}
+  if(st.t==="order"){const w=st.s.split(" "),mix=shuffle(w.map((x,k)=>({x,k})));let built=[];
+    app.innerHTML=`<div class="card">${head}<p class="big">Listen. Put the words in order.</p>${spkBtn(st.s)}<div class="chips" id="ans"></div><div class="chips" style="border-style:solid">${mix.map((m,k)=>`<button class="chip" data-k="${k}">${esc(m.x)}</button>`).join("")}</div><div class="row"><button class="btn alt" id="clr">Clear</button><button class="btn" id="chk">Check</button></div><div class="fb" id="fb"></div></div>`;
+    say(st.s);const ans=$("#ans");
+    app.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{if(c.classList.contains("used"))return;c.classList.add("used");built.push(mix[+c.dataset.k].x);ans.innerHTML=built.map(x=>`<span class="pill" style="background:var(--card);color:var(--ink);border:2px solid var(--line)">${esc(x)}</span>`).join("")});
+    $("#clr").onclick=()=>{built=[];ans.innerHTML="";app.querySelectorAll(".chip").forEach(c=>c.classList.remove("used"))};
+    $("#chk").onclick=()=>{const fb=$("#fb");if(built.join(" ")===st.s){fb.className="fb ok";fb.textContent="Correct! "+st.s+".";sayThen("Correct! "+st.s,next)}else{fb.className="fb no";fb.textContent="Not yet. Listen again and try again.";say("Not yet. Try again.");$("#clr").onclick()}};return}
+  if(st.t==="type"){app.innerHTML=`<div class="card">${head}<p class="big">Listen. Type the word.</p><div class="row">${spkBtn(cap(st.a),"Listen")}</div><form id="tf" class="row" style="margin-top:14px"><input class="type" id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type the word"><button class="btn">Check</button></form><div class="fb" id="fb"></div><button class="btn alt" id="hint" style="margin-top:6px">Show a picture</button><div id="pic" style="margin-top:10px"></div></div>`;
+    say(cap(st.a));$("#hint").onclick=()=>{$("#pic").innerHTML=thumb(st.a,120)};
+    $("#tf").onsubmit=e=>{e.preventDefault();const v=$("#ti").value.trim().toLowerCase(),fb=$("#fb");
+      if(v===st.a){fb.className="fb ok";fb.textContent="Correct! "+cap(st.a)+".";sayThen("Correct!",next)}
+      else{addMiss(st.a);fb.className="fb no";fb.textContent="Not yet. Listen and try again.";say(cap(st.a))}};return}
+}
+function mcWire(a,wrongMsg,next){app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const o=b.dataset.o,fb=$("#fb");
+  if(o===a){b.classList.add("ok");fb.className="fb ok";fb.textContent="Correct!";app.querySelectorAll(".opt").forEach(x=>x.disabled=true);sayThen("Correct!",next)}
+  else{b.classList.add("no");addMiss(a);const m=wrongMsg(o);fb.className="fb no";fb.textContent=m;say(m)}})}
+
+/* ---------- level 3 ---------- */
+/* Level 3: stories with Sam and Pat. Dialogue, full sentences, real-life reading, actions */
+const C=(o,f)=>[o,f||""];
+const MILK_LABEL={title:"WHOLE MILK",lines:["1 gallon","Keep refrigerated","Best before: December 10"]};
+const RECIPE={title:"BANANA SMOOTHIE (2 glasses)",lines:["2 bananas","1 apple","1 cup of milk","1. Cut the bananas and the apple.","2. Put the fruit and the milk in the blender.","3. Blend for one minute."]};
+const L3=[
+{title:"Make an omelet",intro:"Good morning! I'm hungry. Can you make an omelet for breakfast?",end:"Thank you! This omelet is delicious.",steps:[
+ {t:"choose",q:"You want to make an omelet. What should you do?",o:[
+  C("Take the eggs and the frying pan, and fry the eggs."),
+  C("Put the bread and the cheese in the oven.","No. That makes cheese toast, not an omelet. An omelet needs eggs and a frying pan."),
+  C("Put the eggs in the refrigerator.","No. The refrigerator keeps food cold. It doesn't cook the eggs."),
+  C("Boil the milk in the kettle.","No. We use the kettle to boil water. And an omelet needs eggs.")]},
+ {t:"fill",q:"First, I break the eggs into the ___.",a:"bowl",x:{mug:"No. We drink coffee from a mug. Break the eggs into the bowl.",sink:"No! The eggs go down the sink. Break them into the bowl."}},
+ {t:"tap",q:"Now take the whisk and mix the eggs in the bowl.",a:["whisk","bowl"]},
+ {t:"choose",sam:"Can I put cheese in the omelet?",q:"What do you answer?",o:[
+  C("Yes, sure. The cheese is on the table, next to the bread."),
+  C("Yes. The cheese is in the oven.","No. Look at the kitchen. The cheese is on the table, next to the bread, not in the oven."),
+  C("No. Cheese is a drink.","No. Cheese is food. Milk is a drink.")]},
+ {t:"fill",q:"Put the frying pan on the ___ and turn it on.",a:"stove",x:{refrigerator:"No. The refrigerator is cold. We cook on the stove.",sink:"No. The sink is for washing. We cook on the stove."}},
+ {t:"order",q:"Put the steps in order.",lines:["Break the eggs into the bowl.","Mix the eggs with the whisk.","Fry the eggs in the frying pan.","Put the omelet on a plate."]},
+ {t:"choose",sam:"The omelet is ready! What do we need to eat it?",q:"What do you answer?",o:[
+  C("We need two plates."),
+  C("We need a kettle and a toaster.","No. We don't eat with a kettle or a toaster. We need plates."),
+  C("We need a sponge.","No. A sponge is for washing. We need plates.")]}]},
+{title:"Coffee and toast",intro:"Can you make coffee and toast for me, please?",end:"Mmm, this coffee is perfect. Thank you!",steps:[
+ {t:"choose",q:"How do you make coffee?",o:[
+  C("Put water and coffee in the coffee maker, and turn it on."),
+  C("Put the coffee in the toaster.","No. The toaster is for bread. We make coffee in the coffee maker."),
+  C("Put the coffee in the blender with bananas.","No. That makes a smoothie, not coffee. Use the coffee maker.")]},
+ {t:"choose",you:"How do you like your coffee?",sam:"With milk, please. No sugar.",q:"What does Sam want in the coffee?",o:[
+  C("Sam wants milk in the coffee."),
+  C("Sam wants salt in the coffee.","No. Listen again. Sam said: with milk, please."),
+  C("Sam wants sugar in the coffee.","No. Sam said: no sugar. Sam wants milk.")]},
+ {t:"tap",q:"Take the mug and the milk.",a:["mug","milk"]},
+ {t:"fill",q:"Put two slices of bread in the ___.",a:"toaster",x:{refrigerator:"No. The refrigerator keeps bread cold. The toaster makes toast.",sink:"No. Bread in the sink is wet bread! Use the toaster."}},
+ {t:"choose",sam:"Can I have cheese on my toast?",q:"What do you answer?",o:[
+  C("Sure. I'll cut the cheese with the knife."),
+  C("Sure. I'll cut the cheese with the spatula.","Not quite. We cut with a knife, not with a spatula."),
+  C("Sure. I'll wash the cheese in the sink.","No. We don't wash cheese. We cut it with a knife.")]},
+ {t:"choose",sam:"Oh no, the milk is cold. Can you heat it?",q:"What do you answer?",o:[
+  C("Yes. I'll heat the milk in the microwave."),
+  C("Yes. I'll put the milk in the refrigerator.","No. The refrigerator keeps milk cold. It doesn't heat it."),
+  C("Yes. I'll heat the milk in the toaster.","No. The toaster is for bread. Heat the milk in the microwave.")]},
+ {t:"choose",sam:"Thank you! What did you make for me?",q:"What do you answer?",o:[
+  C("I made coffee with milk and toast with cheese."),
+  C("I made an omelet with bananas.","No. Today you made coffee and toast."),
+  C("I baked a cake in the toaster.","No. You made coffee and toast. And we bake cakes in the oven!")]}]},
+{title:"Clean the kitchen",intro:"Breakfast was great. But now the kitchen is dirty. Let's clean up!",end:"The kitchen is clean. You are a great cook!",steps:[
+ {t:"choose",q:"The plates are dirty. What should you do?",o:[
+  C("Wash the plates in the sink with the sponge."),
+  C("Put the dirty plates in the oven.","No. The oven is for baking. We wash plates in the sink."),
+  C("Put the dirty plates in the refrigerator.","No. The refrigerator is for food. Wash the plates in the sink.")]},
+ {t:"tap",q:"Put the frying pan in the sink. Tap the frying pan, then tap the sink.",a:["frying pan","sink"]},
+ {t:"choose",sam:"Where do I put the milk?",q:"What do you answer?",o:[
+  C("Put it in the refrigerator, please. Milk must stay cold."),
+  C("Put it on the stove.","No. The stove is hot. Milk goes in the refrigerator."),
+  C("Put it in the sink.","No. The milk goes down the sink! Keep it in the refrigerator.")]},
+ {t:"fill",q:"Put the eggs, the cheese and the milk in the ___.",a:"refrigerator",x:{microwave:"No. The microwave heats food. The refrigerator keeps food cold.",blender:"No. The blender mixes food. Food stays fresh in the refrigerator."}},
+ {t:"order",q:"Put the steps in order.",lines:["Put the food in the refrigerator.","Wash the plates with the sponge.","Wash the frying pan and the pot.","Put the clean plates on the shelf."]},
+ {t:"choose",sam:"Thank you for your help! What did we do today?",q:"What do you answer?",o:[
+  C("We washed the plates and we cleaned the kitchen."),
+  C("We baked cookies in the toaster.","No. Today we washed the plates and cleaned the kitchen."),
+  C("We fried the apples in the kettle.","No. A kettle boils water. Today we cleaned the kitchen.")]}]},
+{title:"Read the label",intro:"I bought milk at the store. Can you read the label for me? I can't find my glasses.",end:"Thank you! Now I know where everything is.",steps:[
+ {t:"choose",card:MILK_LABEL,q:"Read the label. Where do you keep this milk?",o:[
+  C("Keep it in the refrigerator. The label says: keep refrigerated."),
+  C("Keep it on the stove.","No. Read the label again: keep refrigerated. That means: in the refrigerator."),
+  C("Keep it in the oven.","No. The oven is hot. The label says: keep refrigerated.")]},
+ {t:"choose",card:MILK_LABEL,sam:"Today is December 12. Can I drink this milk?",q:"What do you answer?",o:[
+  C("No. The date on the label is December 10. The milk is old."),
+  C("Yes. The milk is new.","No. Read the date: December 10. Today is December 12. The milk is old."),
+  C("Yes. Milk is always good.","No. Milk gets old. Look at the date on the label.")]},
+ {t:"choose",img:true,sam:"OK. Where is the other milk?",q:"Look at the kitchen. Where is the milk?",o:[
+  C("The milk is on the table, behind the bread."),
+  C("The milk is in the sink.","No. Look again. The milk is on the table, behind the bread."),
+  C("The milk is under the table.","No. The milk is on the table, not under it.")]},
+ {t:"choose",img:true,q:"Where are the eggs?",o:[
+  C("The eggs are on the table, next to the bowl."),
+  C("The eggs are in the refrigerator.","No. Look at the picture. The eggs are on the table, next to the bowl."),
+  C("The eggs are in the microwave.","No. Look again. The eggs are next to the bowl.")]},
+ {t:"choose",img:true,q:"Where is the kettle?",o:[
+  C("The kettle is on the stove."),
+  C("The kettle is in the oven.","No. The kettle is on the stove, not in the oven."),
+  C("The kettle is under the sink.","No. Look again. The kettle is on the stove.")]},
+ {t:"choose",img:true,q:"Where is the knife?",o:[
+  C("The knife is on the cutting board."),
+  C("The knife is in the bowl.","No. Look again. The knife is on the cutting board."),
+  C("The knife is next to the kettle.","No. The kettle is on the stove. The knife is on the cutting board.")]}]},
+{title:"Follow a recipe",intro:"Let's make a banana smoothie. Here is the recipe.",end:"It's delicious! You followed the recipe very well.",steps:[
+ {t:"choose",card:RECIPE,q:"Read the recipe. How many bananas do you need?",o:[
+  C("I need two bananas."),
+  C("I need one banana.","No. Read the recipe again: two bananas."),
+  C("I need three bananas.","No. The recipe says two bananas.")]},
+ {t:"choose",card:RECIPE,q:"What do you do first?",o:[
+  C("First, I cut the bananas and the apple."),
+  C("First, I turn on the blender.","Not yet. The blender is empty! First, cut the fruit."),
+  C("First, I put the milk in the oven.","No. Milk doesn't go in the oven. First, cut the fruit.")]},
+ {t:"tap",q:"Take the knife and the bananas.",a:["knife","bananas"]},
+ {t:"order",q:"Put the recipe steps in order.",lines:["Cut the bananas and the apple.","Put the fruit in the blender.","Add one cup of milk.","Blend for one minute."]},
+ {t:"choose",card:RECIPE,q:"How long do you blend the smoothie?",o:[
+  C("For one minute."),
+  C("For one hour.","No. One hour is too long! The recipe says one minute."),
+  C("For ten minutes.","No. Read the recipe: one minute.")]},
+ {t:"choose",sam:"Mmm! What did you put in the smoothie?",q:"What do you answer?",o:[
+  C("I put two bananas, an apple and milk."),
+  C("I put two eggs and cheese.","No. Eggs and cheese aren't in the recipe. You put bananas, an apple and milk."),
+  C("I put salt and pepper.","No! There is no salt or pepper in this smoothie.")]}]},
+{title:"Help your neighbor",who:"Pat",intro:"Hi! I'm Pat, your neighbor. I'm making cookies, but I don't have eggs. Can I borrow two eggs, please?",end:"You're welcome! See you soon, neighbor!",steps:[
+ {t:"choose",q:"What do you answer?",o:[
+  C("Sure! Here are two eggs."),
+  C("Sure! Here is a tomato.","No. Pat needs eggs, not a tomato."),
+  C("No. The eggs are in the oven.","No. Look: the eggs are on the table. You can give Pat two eggs.")]},
+ {t:"choose",sam:"Thank you! Can I borrow a bowl too? My bowl is broken.",q:"What do you answer?",o:[
+  C("Of course. Here is a bowl."),
+  C("Of course. Here is a mug.","No. Pat needs a bowl, not a mug."),
+  C("Of course. Here is a sponge.","No. A sponge is for washing. Pat needs a bowl.")]},
+ {t:"choose",you:"How long do you bake the cookies?",sam:"I bake them in the oven for twelve minutes.",q:"How long does Pat bake the cookies?",o:[
+  C("For twelve minutes."),
+  C("For two minutes.","No. Listen again: twelve minutes."),
+  C("For twenty minutes.","No. Pat said twelve, not twenty.")]},
+ {t:"choose",sam:"Hi again! Yesterday I baked cookies with your eggs. These cookies are for you!",q:"What did Pat do yesterday?",o:[
+  C("Pat baked cookies."),
+  C("Pat fried eggs.","No. Pat used the eggs to bake cookies."),
+  C("Pat washed the plates.","No. Listen again: yesterday Pat baked cookies.")]},
+ {t:"choose",q:"What do you say to Pat?",o:[
+  C("Thank you, Pat! They look delicious."),
+  C("No, thank you. I don't eat bread.","These are cookies, not bread. Say thank you!"),
+  C("Put them in the sink, please.","No! Don't put cookies in the sink. Say thank you.")]}]}];
+
+function l3Log(m,i){const M=L3[m],log=[["sam",M.intro]];
+  for(let k=0;k<i;k++){const s=M.steps[k];if(s.you)log.push(["you",s.you]);if(s.sam)log.push(["sam",s.sam]);
+    if(s.t==="choose"&&(s.sam||s.you||k===0))log.push(["you",s.o[0][0]]);}
+  return log}
+const noteCard=c=>`<div class="note"><b>${esc(c.title)}</b>${c.lines.map(l=>`<span>${esc(l)}</span>`).join("")}</div>`;
+function l3(){l3.busy=false;setWhere("Kitchen · Level 3","kitchen");const L=S.l3;
+  if(L.m>=L3.length){L.m=0;L.i=0;L.seen=false;save();return finish("l3","Great job! You finished all the kitchen stories.","lq")}
+  const M=L3[L.m],who=M.who||"Sam";
+  const bubble=([w,t])=>`<div class="bub ${w}"><span class="who">${w==="sam"?esc(who):"You"}</span><span>${esc(t)}</span></div>`;
+  const head=`<div class="prog">Story ${L.m+1} of ${L3.length}: ${esc(M.title)}</div>`;
+  if(!L.seen){app.innerHTML=`<div class="card">${head}<h2>${esc(M.title)}</h2><div class="chat">${bubble(["sam",M.intro])}</div><p style="color:var(--muted)">${who==="Sam"?"Sam is your friend. Sam lives with you. Talk with Sam and cook together.":"Pat is your neighbor. Pat lives next door."}</p><div class="row">${spkBtn(who+" says: "+M.intro)}<button class="btn honey" id="nx">Let's start</button></div></div>`;
+    say(M.intro);$("#nx").onclick=()=>{L.seen=true;save();l3()};return}
+  if(L.i>=M.steps.length){app.innerHTML=`<div class="card">${head}<div class="chat">${l3Log(L.m,L.i).map(bubble).join("")}${bubble(["sam",M.end])}</div><div class="row">${spkBtn(M.end)}<button class="btn honey" id="nx">${L.m+1<L3.length?"Next story":"Finish"}</button></div></div>`;
+    say(M.end);$("#nx").onclick=()=>{L.m++;L.i=0;L.seen=false;save();l3()};const c=app.querySelector(".chat");c.scrollTop=c.scrollHeight;return}
+  const st=M.steps[L.i],log=l3Log(L.m,L.i);
+  if(st.you)log.push(["you",st.you]);if(st.sam)log.push(["sam",st.sam]);
+  const spoken=(st.you?"You ask: "+st.you+" ":"")+(st.sam?who+" says: "+st.sam+" ":"")+st.q.replace("___","blank");
+  const next=()=>{L.i++;save();l3()};
+  const lock=()=>app.querySelectorAll(".opt,.chip2,#chk,#clr").forEach(x=>x.disabled=true);
+  const ok=(m)=>{if(l3.busy)return;l3.busy=true;const fb=$("#fb");fb.className="fb ok";fb.textContent=m;lock();sayThen(m,next)};
+  const no=(m)=>{if(l3.busy)return;const fb=$("#fb");fb.className="fb no";fb.textContent=m;say(m)};
+  let task="";
+  if(st.t==="choose"){const opts=shuffle(st.o);
+    task=`<div class="opts" id="task">${opts.map((o,k)=>`<button class="opt" data-k="${k}"><span>${esc(o[0])}</span></button>`).join("")}</div>`;
+    render();app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(l3.busy)return;const o=opts[+b.dataset.k];
+      if(!o[1]){l3.busy=true;b.classList.add("ok");lock();const fb=$("#fb");fb.className="fb ok";fb.textContent="Correct!";
+        say("Correct!").then(()=>repeatAloud(o[0],next))}
+      else{b.classList.add("no");no(o[1]+" Try again.")}});}
+  else if(st.t==="fill"){const opts=shuffle([st.a,...Object.keys(st.x)]);
+    task=`<div class="opts">${opts.map(o=>`<button class="opt" data-o="${esc(o)}">${thumb(o,56)}<span>${esc(st.q.replace("___",o))}</span></button>`).join("")}</div>`;
+    render();app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const o=b.dataset.o;
+      if(o===st.a){b.classList.add("ok");ok("Correct! "+st.q.replace("___",o))}else{b.classList.add("no");addMiss(st.a);no(st.x[o]+" Try again.")}});}
+  else if(st.t==="tap"){let got=0;
+    task=`<div class="pill" id="tp" style="display:inline-block;margin:6px 0 10px">Tap: ${st.a.map(esc).join(", then ")}</div>`+stage("kitchen.jpg",KW,KH,K.map(([n,a,b])=>({id:n,b,label:"object"})));
+    render();app.querySelectorAll(".hs").forEach(h=>h.onclick=()=>{if(l3.busy)return;const o=OBJ[h.dataset.id];showTag(cap(o.n),o.b,KW,KH);
+      const want=OBJ[st.a[got]];
+      if(o.n===want.n){h.classList.add("found");got++;if(got===st.a.length)ok("Well done!");else{const fb=$("#fb");fb.className="fb ok";fb.textContent="Yes, that's "+want.a+". Now tap "+OBJ[st.a[got]].a+".";say("Yes. Now the "+st.a[got]+".")}}
+      else{addMiss(want.n);no(`That's not ${want.a}, it's ${o.a}. Try again.`)}});}
+  else if(st.t==="order"){const mix=shuffle(st.lines.map((x,k)=>({x,k})));let built=[];
+    task=`<div class="chips" id="ans" style="flex-direction:column;align-items:stretch"></div><div class="opts" id="pool">${mix.map((m,k)=>`<button class="opt chip2" data-k="${k}"><span>${esc(m.x)}</span></button>`).join("")}</div><div class="row" style="margin-top:12px"><button class="btn alt" id="clr">Clear</button><button class="btn" id="chk">Check</button></div>`;
+    render();const ans=$("#ans");
+    const draw=()=>{ans.innerHTML=built.map((x,n)=>`<div class="bub you" style="margin:0"><span class="who">${n+1}</span><span>${esc(x)}</span></div>`).join("")};
+    app.querySelectorAll(".chip2").forEach(c=>c.onclick=()=>{c.hidden=true;built.push(mix[+c.dataset.k].x);draw();say(mix[+c.dataset.k].x)});
+    $("#clr").onclick=()=>{built=[];draw();app.querySelectorAll(".chip2").forEach(c=>c.hidden=false)};
+    $("#chk").onclick=()=>{if(built.length<st.lines.length)return no("Choose all the steps first.");
+      if(built.join("|")===st.lines.join("|"))ok("Correct! "+st.lines.join(" "));else{no("Not yet. Think: what do you do first? Try again.");$("#clr").onclick()}};}
+  function render(){app.innerHTML=`<div class="card">${head}<div class="chat">${log.map(bubble).join("")}</div>${st.card?noteCard(st.card):""}${st.img?`<img src="kitchen.jpg" alt="" class="mini">`:""}<p class="big" style="margin:12px 0 8px">${esc(st.q)}</p>${spkBtn(spoken)}${task}<div class="fb" id="fb"></div><div id="rep"></div></div>`;
+    const c=app.querySelector(".chat");c.scrollTop=c.scrollHeight;say(spoken);}
+}
+/* after a correct sentence: the player says it out loud, records it and compares. Never blocks: Next is always there. */
+function repeatAloud(text,next){const box=$("#rep");if(!box)return next();
+  box.innerHTML=`<div class="say"><p style="margin:0;color:var(--muted)">Now say it out loud:</p><p class="big" style="margin:6px 0 12px">${esc(text)}</p>${recorderBox(text)}<div class="row" style="justify-content:center;margin-top:10px"><button class="btn honey" id="rnx">Next</button></div></div>`;
+  wireRecorder(text);box.scrollIntoView({block:"nearest",behavior:"smooth"});
+  say(text);$("#rnx").onclick=()=>{try{speechSynthesis.cancel()}catch(e){}dropRec();next()};
+}
+/* ---------- record and compare (no speech recognition) ---------- */
+let recUrl=null,recBlocked=null;
+function dropRec(){if(recUrl){URL.revokeObjectURL(recUrl);recUrl=null}}
+function recorderBox(text){return `<div class="rec">
+  <div class="row" style="justify-content:center">${spkBtn(text,"English")}<button class="mic" id="rbtn">Record</button><button class="btn alt" id="rplay" disabled>${SPK} My voice</button><button class="btn alt" id="rcmp" disabled>Compare</button></div>
+  <p class="heard" id="rmsg">${recBlocked?esc(recBlocked):"Press Record and say the sentence. Then listen to your voice."}</p>
+  <audio id="raud" hidden></audio></div>`}
+function wireRecorder(text){dropRec();
+  const btn=$("#rbtn"),play=$("#rplay"),cmp=$("#rcmp"),msg=$("#rmsg"),aud=$("#raud");if(recBlocked)btn.disabled=true;
+  let mr=null,stream=null,chunks=[],timer=null;
+  const ready=url=>{dropRec();recUrl=url;aud.src=url;play.disabled=false;cmp.disabled=false;btn.textContent="Record again";msg.textContent="Listen to your voice. Compare it with the English voice. Record again if you want."};
+  const playMine=()=>new Promise(res=>{try{speechSynthesis.cancel()}catch(e){}aud.onended=res;aud.onerror=res;aud.currentTime=0;aud.play().catch(res)});
+  play.onclick=()=>playMine();
+  cmp.onclick=()=>{msg.textContent="English voice… then your voice.";say(text).then(()=>setTimeout(()=>playMine().then(()=>msg.textContent="Do they sound the same? Record again if you want."),400))};
+  const block=why=>{recBlocked="Recording does not work in this page ("+why+"). Say the sentence out loud and press Next. To record your voice, open the game file in Chrome on your computer.";
+    msg.textContent=recBlocked;btn.disabled=true};
+  const stop=()=>{clearTimeout(timer);if(mr&&mr.state!=="inactive")mr.stop()};
+  btn.onclick=async()=>{
+    if(mr&&mr.state==="recording")return stop();
+    try{speechSynthesis.cancel()}catch(e){}aud.pause();
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder)return block("not supported");
+    try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){return block(e.name||"error")}
+    chunks=[];try{mr=new MediaRecorder(stream)}catch(e){stream.getTracks().forEach(t=>t.stop());return block("recorder error")}
+    mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+    mr.onstop=()=>{stream.getTracks().forEach(t=>t.stop());btn.classList.remove("on");
+      if(!chunks.length){msg.textContent="Nothing was recorded. Try again.";btn.textContent="Record";return}
+      ready(URL.createObjectURL(new Blob(chunks,{type:mr.mimeType||"audio/webm"})));playMine()};
+    mr.start();btn.classList.add("on");btn.textContent="Stop";msg.textContent="Recording… Say the sentence. Press Stop when you finish.";
+    timer=setTimeout(stop,10000)};
+}
+
+/* ---------- level 5: word search ---------- */
+const WS_N=12;
+function wsMake(){const mw=missed().slice(0,8);const words=[...mw,...shuffle(K.map(k=>k[0]).filter(w=>!mw.includes(w)))].slice(0,15).sort((a,b)=>b.replace(/ /g,"").length-a.replace(/ /g,"").length);const D=[[0,1],[1,0],[-1,0]];
+  for(let t=0;t<400;t++){const g=Array.from({length:WS_N},()=>Array(WS_N).fill(""));const pl={};let ok=true;
+    for(const w of words){const L=w.replace(/ /g,"").toUpperCase();const c=[];
+      for(const[dr,dc]of D)for(let r=0;r<WS_N;r++)for(let q=0;q<WS_N;q++){const er=r+dr*(L.length-1),ec=q+dc*(L.length-1);if(er<0||er>=WS_N||ec>=WS_N)continue;
+        let fit=true;for(let k=0;k<L.length;k++){const x=g[r+dr*k][q+dc*k];if(x&&x!==L[k]){fit=false;break}}if(fit)c.push([r,q,dr,dc])}
+      if(!c.length){ok=false;break}
+      const[r,q,dr,dc]=c[Math.floor(Math.random()*c.length)];for(let k=0;k<L.length;k++)g[r+dr*k][q+dc*k]=L[k];pl[w]=[r,q,dr,dc,L.length];}
+    if(!ok)continue;
+    const AB="ABCDEFGHIJKLMNOPRSTUWY";for(const row of g)for(let q=0;q<WS_N;q++)if(!row[q])row[q]=AB[Math.floor(Math.random()*AB.length)];
+    return{g:g.map(r=>r.join("")),pl,w:words.slice().sort()}}
+  return null}
+function ws(){setWhere("Kitchen · Level 5","kitchen");const W=S.ws;
+  if(!W.puz||!W.puz.w){W.p=0;W.puz=wsMake();W.found=[];save()}
+  const words=W.puz.w;
+  const P=W.puz,found=new Set(W.found);
+  app.innerHTML=`<p class="hint">Find the 15 kitchen words. <span class="pill" id="wl">Words left: ${words.length-found.size}</span></p>
+  <p style="margin:-6px 0 12px;color:var(--muted)">Tap the first letter and then the last letter. Or drag across the word. Words go across, down or up.</p>
+  <div class="wsw"><div class="wsg" id="wsg">${P.g.map((row,r)=>[...row].map((ch,q)=>`<div class="wc" data-r="${r}" data-q="${q}">${ch}</div>`).join("")).join("")}</div>
+  <div class="wsl">${words.map(w=>`<button class="wli ${found.has(w)?"got":""}" data-w="${esc(w)}">${thumb(w,40)}<span>${esc(w)}</span></button>`).join("")}</div></div>
+  <div class="fb" id="fb"></div>`;
+  const grid=$("#wsg"),cell=(r,q)=>grid.children[r*WS_N+q];
+  const cellsOf=(r,q,dr,dc,n)=>Array.from({length:n},(_,k)=>cell(r+dr*k,q+dc*k));
+  const mark=w=>{const[r,q,dr,dc,n]=P.pl[w];cellsOf(r,q,dr,dc,n).forEach(c=>c.classList.add("hit"))};
+  found.forEach(mark);
+  app.querySelectorAll(".wli").forEach(b=>b.onclick=()=>say(cap(b.dataset.w)));
+  const line=(a,b)=>{const r1=+a.dataset.r,q1=+a.dataset.q,r2=+b.dataset.r,q2=+b.dataset.q,dr=Math.sign(r2-r1),dc=Math.sign(q2-q1),n=Math.max(Math.abs(r2-r1),Math.abs(q2-q1))+1;
+    if(!(r1===r2||q1===q2||Math.abs(r2-r1)===Math.abs(q2-q1)))return null;return cellsOf(r1,q1,dr,dc,n)};
+  const clearSel=()=>grid.querySelectorAll(".sel").forEach(c=>c.classList.remove("sel"));
+  const check=(a,b)=>{const cs=line(a,b);clearSel();if(!cs)return;const txt=cs.map(c=>c.textContent).join("");
+    const w=words.find(x=>!found.has(x)&&(x.replace(/ /g,"").toUpperCase()===txt||x.replace(/ /g,"").toUpperCase()===[...txt].reverse().join("")));
+    const fb=$("#fb");
+    if(w){found.add(w);addHit(w);W.found=[...found];save();cs.forEach(c=>c.classList.add("hit"));app.querySelector(`.wli[data-w="${CSS.escape(w)}"]`).classList.add("got");
+      $("#wl").textContent="Words left: "+(words.length-found.size);fb.className="fb ok";fb.textContent=cap(w)+"!";say(cap(w));
+      if(found.size===words.length){W.puz=null;W.found=[];save();
+        setTimeout(()=>finish("ws","Excellent! You found all 15 words.",null),1500)}}
+    else if(cs.length>1){cs.forEach(c=>c.classList.add("miss"));setTimeout(()=>cs.forEach(c=>c.classList.remove("miss")),500);fb.className="fb no";fb.textContent="That's not a word from the list. Try again."}};
+  let start=null,drag=false,pending=false;
+  const at=e=>{const el=document.elementFromPoint(e.clientX,e.clientY);return el&&el.classList.contains("wc")?el:null};
+  grid.addEventListener("pointerdown",e=>{const c=at(e);if(!c)return;e.preventDefault();
+    if(pending&&start){pending=false;const s=start;start=null;if(c!==s)check(s,c);else clearSel();return}
+    start=c;drag=true;clearSel();c.classList.add("sel")});
+  grid.addEventListener("pointermove",e=>{if(!drag||!start)return;const c=at(e);if(!c)return;const cs=line(start,c);clearSel();(cs||[start]).forEach(x=>x.classList.add("sel"))});
+  const up=e=>{if(!drag)return;drag=false;const c=at(e);if(c&&c!==start){const s=start;start=null;check(s,c)}else{pending=true}};
+  grid.addEventListener("pointerup",up);grid.addEventListener("pointercancel",()=>{drag=false;pending=true});
+}
+
+/* ---------- quiz ---------- */
+/* ---------- microphone ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let dict=null,dictCb=null,dictState="waiting",micDead=null;const micLog=[];
+function mlog(t){micLog.push(new Date().toLocaleTimeString()+"  "+t);if(micLog.length>12)micLog.shift();const d=$("#diag");if(d)d.textContent=diagText()}
+function diagText(){return["Claude dictation: "+(dict?"available":dictState),"Browser speech recognition: "+(SR?"present (may be blocked in this page)":"not present"),"Microphone: "+(micDead?"not working ("+micDead+")":"not tested yet or OK"),...micLog].join("\n")}
+function setDict(d){dict=d;dictState=d?"available":"not available here";mlog("dictation "+(d?"ready":"not available"));if(!d)return;
+  d.onFinal(({text})=>{dictCb&&dictCb.final(text)});d.onPartial(({text})=>{dictCb&&dictCb.partial(text)});d.onState(({state,reason})=>{dictCb&&dictCb.state(state,reason)})}
+function micKind(){return micDead?null:dict?"dictation":SR?"browser":null}
+function micMsg(why){return "The microphone does not work here ("+(why||"unknown")+"). That's OK: say it out loud and press Next."}
+const NUM={"1":"one","2":"two","3":"three","4":"four","5":"five","10":"ten","12":"twelve","20":"twenty"};
+const norm=s=>s.toLowerCase().replace(/\d+/g,d=>" "+(NUM[d]||d)+" ").replace(/[^a-z ]/g," ").replace(/\s+/g," ").trim();
+const stem=w=>w.replace(/(es|s)$/,"");
+function wordHits(heard,target){const H=new Set(norm(heard).split(" ").map(stem));return norm(target).split(" ").filter(Boolean).map(w=>H.has(stem(w)))}
+function phraseOK(heard,target){const m=wordHits(heard,target);return m.length>0&&m.filter(Boolean).length/m.length>=0.75}
+function markWords(heard,target){const words=target.split(" "),m=wordHits(heard,target);let j=0;
+  return words.map(w=>{const has=norm(w).length>0;const ok=has?m[j++]:true;return `<span class="${ok?"wok":"wno"}">${esc(w)}</span>`}).join(" ")}
+function listenOnce(btn,heard,isMatch,onDone){
+  if(btn.classList.contains("on")){btn.stopNow&&btn.stopNow();return}
+  try{speechSynthesis.cancel()}catch(e){}
+  let got="",part="",fin=false,timer=null;
+  const reset=()=>{btn.classList.remove("on");btn.textContent="Speak"};
+  const conclude=()=>{if(fin)return;fin=true;clearTimeout(timer);reset();dictCb=null;mlog("heard: "+(got.trim()||part.trim()||"(nothing)"));onDone(got.trim()||part.trim())};
+  const fail=why=>{if(fin)return;fin=true;clearTimeout(timer);reset();dictCb=null;micDead=why||"unknown";mlog("failed: "+micDead);onDone(null,micDead)};
+  btn.classList.add("on");btn.textContent="Stop";heard.textContent="Starting the microphone…";
+  if(dict){mlog("start dictation");
+    const stopNow=()=>{clearTimeout(timer);dict.stop().catch(()=>{}).then(()=>setTimeout(conclude,500))};btn.stopNow=stopNow;
+    dictCb={final:t=>{got+=" "+t;heard.textContent="I hear: "+got.trim();if(isMatch(got))stopNow()},
+      partial:t=>{part=got+" "+t;heard.textContent="I hear: "+part.trim();if(isMatch(part))stopNow()},
+      state:(st,reason)=>{mlog("dictation "+st+(reason?" ("+reason+")":""));
+        if(st==="listening"){heard.textContent="Listening… Speak now.";clearTimeout(timer);timer=setTimeout(stopNow,7000)}
+        else if(st==="idle"){if(!got&&!part&&reason&&!/stop/.test(reason))fail("dictation: "+reason);else setTimeout(conclude,500)}}};
+    dict.start().catch(e=>fail("dictation: "+((e&&(e.code||e.message))||"error")));
+    timer=setTimeout(()=>{if(!fin&&!got&&!part)fail("dictation did not start")},9000);return}
+  if(SR){mlog("start browser recognition");let r;try{r=new SR()}catch(e){return fail("browser: "+e.message)}
+    r.lang="en-US";r.interimResults=true;r.maxAlternatives=3;
+    btn.stopNow=()=>{try{r.stop()}catch(e){}};
+    r.onstart=()=>{mlog("browser listening");heard.textContent="Listening… Speak now.";timer=setTimeout(()=>{try{r.stop()}catch(e){}},7000)};
+    r.onresult=e=>{let f="",p="";for(const res of e.results){if(res.isFinal)f+=" "+res[0].transcript;else p+=" "+res[0].transcript}got=f;part=f+" "+p;heard.textContent="I hear: "+part.trim();if(isMatch(part))btn.stopNow()};
+    r.onerror=e=>{mlog("browser error: "+e.error);if(e.error==="no-speech"||e.error==="aborted")return;fail("browser: "+e.error)};
+    r.onend=()=>setTimeout(conclude,200);
+    try{r.start()}catch(e){fail("browser: "+e.message)}return}
+  fail("no speech recognition in this browser")}
+const diagBox=()=>`<details class="diag"><summary>Microphone details</summary><pre id="diag">${esc(diagText())}</pre></details>`;
+
+/* ---------- words to practice ---------- */
+S.miss=S.miss||{};
+function addMiss(w){if(!OBJ[w])return;S.miss[w]=(S.miss[w]||0)+1;save()}
+function addHit(w){if(S.miss[w]){S.miss[w]--;if(!S.miss[w])delete S.miss[w];save()}}
+const missed=()=>Object.keys(S.miss).sort((a,b)=>S.miss[b]-S.miss[a]);
+const byMiss=list=>{const m=missed();return list.map((x,i)=>[x,i]).sort((a,b)=>{const ia=m.indexOf(a[0].k),ib=m.indexOf(b[0].k);return(ia<0?99:ia)-(ib<0?99:ib)||a[1]-b[1]}).map(x=>x[0])};
+
+/* ---------- quiz 1: listening ---------- */
+const LQ=[
+{s:"Put the milk in the refrigerator.",q:"What did you hear?",o:["Put the milk in the refrigerator.","Put the milk in the microwave.","Put the bread in the refrigerator."],k:"milk"},
+{s:"I need two eggs and a bowl.",q:"What do you need?",o:["Two eggs and a bowl.","Two apples and a bowl.","Two eggs and a mug."],k:"eggs"},
+{s:"The knife is on the cutting board.",q:"Where is the knife?",o:["On the cutting board.","In the sink.","Under the table."],k:"knife"},
+{s:"Yesterday I baked cookies in the oven.",q:"What did the person do yesterday?",o:["Baked cookies.","Fried eggs.","Made coffee."],k:"cookies"},
+{s:"Can you pass me the salt, please?",q:"What does the person want?",o:["The salt.","The pepper.","The sponge."],k:"salt"},
+{s:"The bananas are next to the apples.",q:"Where are the bananas?",o:["Next to the apples.","In the refrigerator.","On the stove."],k:"bananas"},
+{s:"Please turn off the stove. The soup is ready.",q:"What should you turn off?",o:["The stove.","The toaster.","The blender."],k:"stove"},
+{s:"I washed the plates and the frying pan.",q:"What did the person wash?",o:["The plates and the frying pan.","The plates and the pot.","The mugs and the frying pan."],k:"frying pan"},
+{s:"Heat the milk in the microwave for one minute.",q:"How long?",o:["One minute.","Ten minutes.","One hour."],k:"microwave"},
+{s:"There are three carrots and one tomato.",q:"How many carrots are there?",o:["Three.","Two.","One."],k:"carrots"},
+{s:"The coffee maker is between the blender and the toaster.",q:"Where is the coffee maker?",o:["Between the blender and the toaster.","Next to the sink.","In the oven."],k:"coffee maker"},
+{s:"Don't put the kettle in the sink. Put it on the stove.",q:"Where should the kettle go?",o:["On the stove.","In the sink.","In the refrigerator."],k:"kettle"}];
+function lq(){setWhere("Kitchen · Quiz 1","kitchen");const Q=S.lq;
+  if(!Q.list){Q.list=byMiss(LQ.map((x,i)=>({k:x.k,i}))).map(x=>x.i);Q.i=0;save()}
+  if(Q.i>=Q.list.length){Q.list=null;Q.i=0;save();return finish("lq","Excellent! You understood the sentences.","quiz")}
+  const it=LQ[Q.list[Q.i]],opts=shuffle(it.o);let failed=false;
+  app.innerHTML=`<div class="card"><div class="prog">Sentence ${Q.i+1} of ${Q.list.length}</div><h2>Listen.</h2>
+   <div class="row"><button class="spk" id="play" style="font-size:20px;padding:14px 26px">${SPK}Listen again</button></div>
+   <p class="big" style="margin:16px 0 4px">${esc(it.q)}</p>
+   <div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}"><span>${esc(o)}</span></button>`).join("")}</div>
+   <div class="fb" id="fb"></div><p class="heard" id="tr"></p></div>`;
+  const play=()=>say(it.s);$("#play").onclick=play;play();
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const o=opts[+b.dataset.k],fb=$("#fb");
+    if(o===it.o[0]){b.classList.add("ok");app.querySelectorAll(".opt").forEach(x=>x.disabled=true);if(!failed)addHit(it.k);
+      fb.className="fb ok";fb.textContent="Correct!";$("#tr").textContent='You heard: "'+it.s+'"';
+      say("Correct! "+it.s).then(()=>setTimeout(()=>{Q.i++;save();lq()},700))}
+    else{b.classList.add("no");if(!failed){failed=true;addMiss(it.k)}fb.className="fb no";fb.textContent="Not quite. Listen again and try again.";say("Not quite. Listen again.").then(play)}});
+}
+
+/* ---------- quiz 2: speaking ---------- */
+const SQ=[
+{s:"I need a frying pan.",k:"frying pan"},{s:"Turn on the oven, please.",k:"oven"},{s:"The milk is in the refrigerator.",k:"refrigerator"},
+{s:"Can you pass me the salt?",k:"salt"},{s:"I fried two eggs.",k:"eggs"},{s:"Put the bread in the toaster.",k:"toaster"},
+{s:"Wash the plates in the sink.",k:"sink"},{s:"Pour the coffee in the mug.",k:"mug"},{s:"Cut the tomato with the knife.",k:"knife"},
+{s:"The bananas are next to the apples.",k:"bananas"},{s:"Boil water in the kettle.",k:"kettle"},{s:"Heat the milk in the microwave.",k:"microwave"}];
+function quiz(){setWhere("Kitchen · Quiz 2","kitchen");const Q=S.quiz;
+  if(!Q.list){const base=byMiss(SQ.map((x,i)=>({k:x.k,s:x.s})));
+    const extra=missed().filter(w=>!SQ.some(x=>x.k===w)).slice(0,3).map(w=>({k:w,s:cap(OBJ[w].a)+"."}));Q.list=[...base,...extra];Q.i=0;save()}
+  if(Q.i>=Q.list.length){Q.list=null;Q.i=0;save();return finish("quiz","Excellent! You finished the speaking quiz.","ws")}
+  const it=Q.list[Q.i];
+  app.innerHTML=`<div class="card" style="text-align:center"><div class="prog">Sentence ${Q.i+1} of ${Q.list.length}</div><div style="display:flex;justify-content:center">${thumb(it.k,140)}</div>
+   <p class="big" style="font-size:clamp(26px,4.4vw,40px);margin:12px 0">${esc(it.s)}</p>
+   ${recorderBox(it.s)}<div class="row" style="justify-content:center;margin-top:12px"><button class="btn honey" id="skip">Next</button></div></div>`;
+  wireRecorder(it.s);say(it.s);
+  $("#skip").onclick=()=>{try{speechSynthesis.cancel()}catch(e){}dropRec();Q.i++;save();quiz()};
+}
+
+/* ---------- start ---------- */
+$("#go").onclick=()=>{$("#start").hidden=true;say("Welcome! Tap a room to hear its name. Tap the kitchen to start.")};
+house();
+function hook(n){if(window.claude&&window.claude.use){window.claude.use("dictation").then(setDict).catch(e=>{dictState="error: "+(e&&e.message);mlog(dictState)})}else if(n<20)setTimeout(()=>hook(n+1),500);else{dictState="not offered in this view";mlog(dictState)}}
+hook(0);
+}
+</script>
+</body>
+</html>
