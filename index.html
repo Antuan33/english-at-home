@@ -105,6 +105,9 @@ input.type{font:inherit;font-size:22px;padding:10px 14px;border-radius:12px;bord
 .diag{margin-top:18px;text-align:left;font-size:13px;color:var(--muted)}.diag pre{white-space:pre-wrap;font-size:12px}
 .rec{margin-top:6px}.rec .row{gap:10px}.rec .btn{display:inline-flex;align-items:center;gap:8px}.rec svg{width:20px;height:20px}
 .filebtn{display:inline-flex;align-items:center;margin-top:8px;cursor:pointer}
+.meter{height:10px;border-radius:6px;background:var(--line);overflow:hidden;max-width:360px;margin:12px auto 0}.meter i{display:block;height:100%;width:0;background:var(--ok);transition:width .08s}
+.rec audio{display:block;margin:10px auto 0;width:min(100%,360px)}
+.rinfo{font-size:13px;color:var(--muted);margin:6px 0 0}.heard.err{color:var(--bad);font-weight:600}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -216,7 +219,7 @@ function showTag(text,b,W,H){const st=$("#stage");st.querySelectorAll(".tag").fo
   t.style.left=Math.min(88,Math.max(12,cx))+"%";t.style.top=ty+"%";st.appendChild(t);}
 let screen="house";
 function setWhere(t,exitTo){$("#where").textContent=t;const e=$("#exit");e.hidden=!exitTo;e.onclick=()=>{try{speechSynthesis.cancel()}catch(x){}go(exitTo)}}
-function go(s){screen=s;dropRec();window.scrollTo(0,0);({house,kitchen,l1,l2,l3,lq,quiz,ws})[s]();}
+function go(s){screen=s;dropRec();window.scrollTo(0,0);({house,kitchen,l1,l2,l3,lq,quiz,ws,mictest})[s]();}
 app.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b)say(b.dataset.say)});
 
 /* ---------- house ---------- */
@@ -242,9 +245,10 @@ function kitchen(){setWhere("Kitchen","house");say("Kitchen.");
    ["lq","Quiz 1: Listen","Listen to sentences. Choose the right answer."],
    ["quiz","Quiz 2: Speak","Record your voice. Compare it with the English voice."],
    ["ws","Level 5: Word search","Find 15 kitchen words in a word search."]];
-  app.innerHTML=`<div class="hero"><img src="kitchen.jpg" alt=""><div><h2 style="font-size:clamp(30px,4vw,46px);margin:0 0 6px;line-height:1.05">Kitchen</h2><p class="big" style="margin:0 0 12px">Choose a level.</p>${spkBtn("Kitchen. Choose a level.")}${missed().length?`<p style="margin:14px 0 0"><b>Words to practice:</b> ${missed().slice(0,6).map(esc).join(", ")}</p>`:""}</div></div>
+  app.innerHTML=`<div class="hero"><img src="kitchen.jpg" alt=""><div><h2 style="font-size:clamp(30px,4vw,46px);margin:0 0 6px;line-height:1.05">Kitchen</h2><p class="big" style="margin:0 0 12px">Choose a level.</p>${spkBtn("Kitchen. Choose a level.")}<p style="margin:12px 0 0"><button class="btn alt" id="mtest">Test my microphone</button></p>${missed().length?`<p style="margin:14px 0 0"><b>Words to practice:</b> ${missed().slice(0,6).map(esc).join(", ")}</p>`:""}</div></div>
    <div class="levels">${L.map(([k,t,d])=>{const u=unlocked(k),st=u?status(k):"Locked";
    return `<div class="lv ${S[k].done?"done":""} ${u?"":"off"}"><span class="st">${st}</span><h3>${t}</h3><p>${d}</p><button class="btn ${u?"honey":""}" data-lv="${k}" ${u?"":"disabled"}>${u?(st==="Done"?"Play again":st):"Locked"}</button></div>`}).join("")}</div>`;
+  $("#mtest").onclick=()=>go("mictest");
   app.querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>{const k=b.dataset.lv;
     if(S[k].done){if(k==="l1")S.l1.found=[];else if(k==="ws"){S.ws.p=0;S.ws.puz=null;S.ws.found=[]}else{S[k].i=0;S[k].m=0;S[k].seen=false;S[k].list=null}save()}go(k)});
 }
@@ -482,36 +486,65 @@ function repeatAloud(text,next){const box=$("#rep");if(!box)return next();
   say(text);$("#rnx").onclick=()=>{try{speechSynthesis.cancel()}catch(e){}dropRec();next()};
 }
 /* ---------- record and compare (no speech recognition) ---------- */
-let recUrl=null,recBlocked=null;
-function dropRec(){if(recUrl){URL.revokeObjectURL(recUrl);recUrl=null}}
+let recUrl=null,recBlocked=null,recKill=null;
+function dropRec(){if(recKill){recKill();recKill=null}if(recUrl){URL.revokeObjectURL(recUrl);recUrl=null}}
 function recorderBox(text){return `<div class="rec">
   <div class="row" style="justify-content:center">${spkBtn(text,"English")}<button class="mic" id="rbtn">Record</button><button class="btn alt" id="rplay" disabled>${SPK} My voice</button><button class="btn alt" id="rcmp" disabled>Compare</button></div>
+  <div class="meter" id="rmeter" hidden><i id="rlvl"></i></div>
   <p class="heard" id="rmsg">${recBlocked?esc(recBlocked):"Press Record and say the sentence. Then listen to your voice."}</p>
-  <audio id="raud" hidden></audio></div>`}
+  <audio id="raud" controls hidden></audio>
+  <p class="rinfo" id="rinfo"></p></div>`}
+function pickMime(){if(!window.MediaRecorder||!MediaRecorder.isTypeSupported)return"";
+  return["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg;codecs=opus","audio/ogg"].find(t=>MediaRecorder.isTypeSupported(t))||""}
 function wireRecorder(text){dropRec();
-  const btn=$("#rbtn"),play=$("#rplay"),cmp=$("#rcmp"),msg=$("#rmsg"),aud=$("#raud");if(recBlocked)btn.disabled=true;
-  let mr=null,stream=null,chunks=[],timer=null;
-  const ready=url=>{dropRec();recUrl=url;aud.src=url;play.disabled=false;cmp.disabled=false;btn.textContent="Record again";msg.textContent="Listen to your voice. Compare it with the English voice. Record again if you want."};
-  const playMine=()=>new Promise(res=>{try{speechSynthesis.cancel()}catch(e){}aud.onended=res;aud.onerror=res;aud.currentTime=0;aud.play().catch(res)});
+  const btn=$("#rbtn"),play=$("#rplay"),cmp=$("#rcmp"),msg=$("#rmsg"),aud=$("#raud"),info=$("#rinfo"),meter=$("#rmeter"),lvl=$("#rlvl");
+  if(recBlocked)btn.disabled=true;
+  let mr=null,stream=null,chunks=[],timer=null,ctx=null,raf=0,peak=0,t0=0,dev="";
+  const showErr=t=>{msg.textContent=t;msg.classList.add("err")};
+  const stopMeter=()=>{cancelAnimationFrame(raf);meter.hidden=true;if(ctx){ctx.close().catch(()=>{});ctx=null}};
+  const release=()=>{stopMeter();if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}};
+  recKill=()=>{clearTimeout(timer);try{if(mr&&mr.state!=="inactive"){mr.onstop=null;mr.stop()}}catch(e){}release()};
+  const playMine=()=>new Promise(res=>{try{speechSynthesis.cancel()}catch(e){}
+    if(!aud.src){showErr("There is no recording yet. Press Record first.");return res()}
+    aud.onended=res;aud.onerror=()=>{showErr("Your recording cannot play in this browser ("+(aud.error&&aud.error.code)+").");res()};
+    aud.currentTime=0;aud.play().catch(e=>{showErr("Your recording cannot play: "+(e.name||e.message));res()})});
   play.onclick=()=>playMine();
-  cmp.onclick=()=>{msg.textContent="English voice… then your voice.";say(text).then(()=>setTimeout(()=>playMine().then(()=>msg.textContent="Do they sound the same? Record again if you want."),400))};
-  const block=why=>{recBlocked="Recording does not work in this page ("+why+"). Say the sentence out loud and press Next. To record your voice, open the game file in Chrome on your computer.";
-    msg.textContent=recBlocked;btn.disabled=true};
+  cmp.onclick=()=>{msg.classList.remove("err");msg.textContent="English voice… then your voice.";say(text).then(()=>setTimeout(()=>playMine().then(()=>{if(!msg.classList.contains("err"))msg.textContent="Do they sound the same? Record again if you want."}),400))};
+  const block=why=>{recBlocked="Recording does not work here ("+why+"). Say the sentence out loud and press Next.";showErr(recBlocked);btn.disabled=true};
+  const meterOn=()=>{try{const AC=window.AudioContext||window.webkitAudioContext;ctx=new AC();const src=ctx.createMediaStreamSource(stream),an=ctx.createAnalyser();an.fftSize=512;src.connect(an);
+      const d=new Uint8Array(an.fftSize);meter.hidden=false;
+      const tick=()=>{an.getByteTimeDomainData(d);let m=0;for(const v of d)m=Math.max(m,Math.abs(v-128));const l=Math.min(1,m/64);peak=Math.max(peak,l);lvl.style.width=(l*100)+"%";raf=requestAnimationFrame(tick)};tick()}catch(e){info.textContent="Volume meter not available: "+e.message}};
   const stop=()=>{clearTimeout(timer);if(mr&&mr.state!=="inactive")mr.stop()};
   btn.onclick=async()=>{
     if(mr&&mr.state==="recording")return stop();
-    try{speechSynthesis.cancel()}catch(e){}aud.pause();
-    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder)return block("not supported");
-    try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){return block(e.name||"error")}
-    chunks=[];try{mr=new MediaRecorder(stream)}catch(e){stream.getTracks().forEach(t=>t.stop());return block("recorder error")}
-    mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
-    mr.onstop=()=>{stream.getTracks().forEach(t=>t.stop());btn.classList.remove("on");
-      if(!chunks.length){msg.textContent="Nothing was recorded. Try again.";btn.textContent="Record";return}
-      ready(URL.createObjectURL(new Blob(chunks,{type:mr.mimeType||"audio/webm"})));playMine()};
-    mr.start();btn.classList.add("on");btn.textContent="Stop";msg.textContent="Recording… Say the sentence. Press Stop when you finish.";
+    try{speechSynthesis.cancel()}catch(e){}aud.pause();msg.classList.remove("err");
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return block("no microphone access in this browser");
+    if(!window.MediaRecorder)return block("this browser cannot record");
+    btn.disabled=true;msg.textContent="Opening the microphone…";
+    try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){btn.disabled=false;return block(e.name||"error")}
+    btn.disabled=false;
+    const tr=stream.getAudioTracks()[0];dev=tr?tr.label:"";
+    if(tr&&tr.muted)info.textContent="Warning: the microphone is muted by the system.";
+    const mime=pickMime();chunks=[];peak=0;
+    try{mr=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream)}catch(e){release();return block("recorder error: "+e.message)}
+    mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+    mr.onerror=e=>{showErr("Recording error: "+((e.error&&e.error.name)||"unknown"))};
+    mr.onstop=()=>{const secs=((performance.now()-t0)/1000).toFixed(1);release();btn.classList.remove("on");btn.textContent="Record again";
+      const type=(mr.mimeType||mime||"audio/webm").split(";")[0];const blob=new Blob(chunks,{type});
+      info.textContent=`Microphone: ${dev||"unknown"} · ${secs} s · ${Math.round(blob.size/1024)} KB · ${type}`;
+      if(!blob.size){showErr("Nothing was recorded. Try again.");return}
+      if(recUrl)URL.revokeObjectURL(recUrl);recUrl=URL.createObjectURL(blob);aud.src=recUrl;aud.hidden=false;aud.load();
+      play.disabled=false;cmp.disabled=false;
+      if(peak<0.04){showErr("Your recording is silent. Check that the right microphone is selected (click the microphone icon in the address bar) and that it is not muted. Then press Record again.");return}
+      msg.textContent="Listen to your voice. Compare it with the English voice. Record again if you want.";playMine()};
+    try{mr.start(250)}catch(e){release();return block("recorder error: "+e.message)}
+    t0=performance.now();meterOn();
+    btn.classList.add("on");btn.textContent="Stop";msg.textContent="Recording… Say the sentence. Press Stop when you finish.";
     timer=setTimeout(stop,10000)};
 }
 
+function mictest(){setWhere("Microphone test","kitchen");const t="Hello! I am learning English.";
+  app.innerHTML=`<div class="card" style="text-align:center"><h2>Test your microphone</h2><p class="big">${esc(t)}</p>${recorderBox(t)}</div>`;wireRecorder(t);}
 /* ---------- level 5: word search ---------- */
 const WS_N=12;
 function wsMake(){const mw=missed().slice(0,8);const words=[...mw,...shuffle(K.map(k=>k[0]).filter(w=>!mw.includes(w)))].slice(0,15).sort((a,b)=>b.replace(/ /g,"").length-a.replace(/ /g,"").length);const D=[[0,1],[1,0],[-1,0]];
