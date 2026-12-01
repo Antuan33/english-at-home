@@ -1,9 +1,10 @@
 # English at Home: historial de versiones
 
-Cada carpeta `vX.Y` contiene el juego completo (`index.html`, `house.jpg`, `kitchen.jpg`). Para volver a una versión, Claude vuelve a publicar esa carpeta en la misma página del juego.
+Cada carpeta `vX.Y` contiene el juego completo (`index.html` y las imágenes). Para volver a una versión, Claude vuelve a publicar esa carpeta en la misma página del juego.
 
 | Versión | Fecha | Copia guardada | Contenido |
 |---|---|---|---|
+| v3.0 | 1 dic 2026 | Sí (`v3.0/`) | Nuevo escenario: la sala (living room), con 30 objetos, Niveles 1 a 3, Quiz 1 y 2, sopa de letras y repaso. Nivel 3 de la sala: 4 historias con Rocío, a quien le encanta el orden y la limpieza. La cocina suma la historia 7 "Plan a dinner". Se agregan el futuro (will / going to) y el presente perfecto en ambos escenarios. El juego ahora admite varias habitaciones. |
 | v2.6 | 1 dic 2026 | Sí (`v2.6/`) | Porcentaje de pronunciación: si el navegador lo permite, el reconocimiento escucha tu grabación (no el micrófono predeterminado). Si no, explica cómo elegir el micrófono predeterminado en Edge o Chrome y en Windows. Se muestran los detalles del reconocimiento para diagnosticar. |
 | v2.5 | 1 dic 2026 | Sí (`v2.5/`) | Porcentaje aproximado de pronunciación: mientras grabas, el reconocimiento de voz de Chrome escucha el mismo micrófono. Al pulsar Compare se muestra el porcentaje de palabras entendidas, las palabras en rojo y lo que entendió. Sam pasa a llamarse Rocío (tu esposa), con voz femenina. |
 | v2.4 | 1 dic 2026 | Sí (`v2.4/`) | Selector de micrófono en la grabación. El juego evita elegir "Mezcla estéreo" / "Stereo Mix" (graba el sonido de la computadora, no tu voz), recuerda el micrófono que elijas y muestra un aviso si eliges uno de esos. |
