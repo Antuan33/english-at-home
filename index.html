@@ -109,6 +109,8 @@ input.type{font:inherit;font-size:22px;padding:10px 14px;border-radius:12px;bord
 .rec audio{display:block;margin:10px auto 0;width:min(100%,360px)}
 .rinfo{font-size:13px;color:var(--muted);margin:6px 0 0}.heard.err{color:var(--bad);font-weight:600}
 .microw{margin:10px 0 0;font-size:15px}.microw select{font:inherit;font-size:15px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:min(100%,320px)}
+.score{margin:12px auto 0;max-width:520px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.score .pct{font-size:26px;font-weight:700}.score .sent{font-size:19px;margin:4px 0}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -190,12 +192,16 @@ if(!S.l3||S.l3.v!==2){S.l3={v:2,m:0,i:0,seen:false,done:!!(S.l3&&S.l3.done)};sav
 let voice=null;
 function pickVoice(){const v=speechSynthesis.getVoices().filter(v=>/en[-_]US/i.test(v.lang));
   const pref=["Google US English","Samantha","Microsoft Aria","Microsoft Jenny","Microsoft Guy","Alex"];
-  voice=pref.map(p=>v.find(x=>x.name.includes(p))).find(Boolean)||v[0]||null;}
+  voice=pref.map(p=>v.find(x=>x.name.includes(p))).find(Boolean)||v[0]||null;
+  const fem=["Microsoft Aria","Microsoft Jenny","Microsoft Zira","Samantha","Google US English","Allison","Ava","Susan"];
+  rocioVoice=fem.map(p=>v.find(x=>x.name.includes(p)&&x!==voice)).find(Boolean)||null;}
+let rocioVoice=null;
 if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
 let curU=null;
-function say(t){return new Promise(res=>{let done=false;const end=()=>{if(!done){done=true;res()}};
-  try{if(!("speechSynthesis" in window))return setTimeout(end,1200);speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);curU=u;u.lang="en-US";if(voice)u.voice=voice;u.rate=1;
+function say(t,vk){return new Promise(res=>{let done=false;const end=()=>{if(!done){done=true;res()}};
+  try{if(!("speechSynthesis" in window))return setTimeout(end,1200);speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);curU=u;u.lang="en-US";const vv=vk==="rocio"?(rocioVoice||voice):voice;if(vv)u.voice=vv;u.rate=1;u.pitch=vk==="rocio"&&!rocioVoice?1.25:1;
     u.onend=end;u.onerror=end;setTimeout(end,2500+t.length*110);speechSynthesis.speak(u)}catch(e){setTimeout(end,1200)}})}
+const sayParts=parts=>parts.reduce((p,[t,vk])=>p.then(()=>say(t,vk)),Promise.resolve());
 const sayThen=(t,f)=>say(t).then(()=>setTimeout(f,500));
 const SPK='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
 const spkBtn=(t,label="Listen")=>`<button class="spk" data-say="${esc(t)}">${SPK}${label}</button>`;
@@ -242,7 +248,7 @@ function unlocked(k){return k==="l1"||(k==="l2"&&S.l1.done)||(k==="l3"&&S.l2.don
 function kitchen(){setWhere("Kitchen","house");say("Kitchen.");
   const L=[["l1","Level 1: Find the objects","Find 30 objects in the kitchen. Listen to their names."],
    ["l2","Level 2: Use the objects","Learn what we do with each object."],
-   ["l3","Level 3: Cook with Sam","Talk with your friend Sam. Choose the right sentences and cook together."],
+   ["l3","Level 3: Cook with Rocío","Talk with Rocío, your wife. Choose the right sentences and cook together."],
    ["lq","Quiz 1: Listen","Listen to sentences. Choose the right answer."],
    ["quiz","Quiz 2: Speak","Record your voice. Compare it with the English voice."],
    ["ws","Level 5: Word search","Find 15 kitchen words in a word search."]];
@@ -303,7 +309,7 @@ function mcWire(a,wrongMsg,next){app.querySelectorAll(".opt").forEach(b=>b.oncli
   else{b.classList.add("no");addMiss(a);const m=wrongMsg(o);fb.className="fb no";fb.textContent=m;say(m)}})}
 
 /* ---------- level 3 ---------- */
-/* Level 3: stories with Sam and Pat. Dialogue, full sentences, real-life reading, actions */
+/* Level 3: stories with Rocío and Pat. Dialogue, full sentences, real-life reading, actions */
 const C=(o,f)=>[o,f||""];
 const MILK_LABEL={title:"WHOLE MILK",lines:["1 gallon","Keep refrigerated","Best before: December 10"]};
 const RECIPE={title:"BANANA SMOOTHIE (2 glasses)",lines:["2 bananas","1 apple","1 cup of milk","1. Cut the bananas and the apple.","2. Put the fruit and the milk in the blender.","3. Blend for one minute."]};
@@ -331,10 +337,10 @@ const L3=[
   C("Put water and coffee in the coffee maker, and turn it on."),
   C("Put the coffee in the toaster.","No. The toaster is for bread. We make coffee in the coffee maker."),
   C("Put the coffee in the blender with bananas.","No. That makes a smoothie, not coffee. Use the coffee maker.")]},
- {t:"choose",you:"How do you like your coffee?",sam:"With milk, please. No sugar.",q:"What does Sam want in the coffee?",o:[
-  C("Sam wants milk in the coffee."),
-  C("Sam wants salt in the coffee.","No. Listen again. Sam said: with milk, please."),
-  C("Sam wants sugar in the coffee.","No. Sam said: no sugar. Sam wants milk.")]},
+ {t:"choose",you:"How do you like your coffee?",sam:"With milk, please. No sugar.",q:"What does Rocío want in the coffee?",o:[
+  C("Rocío wants milk in the coffee."),
+  C("Rocío wants salt in the coffee.","No. Listen again. Rocío said: with milk, please."),
+  C("Rocío wants sugar in the coffee.","No. Rocío said: no sugar. She wants milk.")]},
  {t:"tap",q:"Take the mug and the milk.",a:["mug","milk"]},
  {t:"fill",q:"Put two slices of bread in the ___.",a:"toaster",x:{refrigerator:"No. The refrigerator keeps bread cold. The toaster makes toast.",sink:"No. Bread in the sink is wet bread! Use the toaster."}},
  {t:"choose",sam:"Can I have cheese on my toast?",q:"What do you answer?",o:[
@@ -438,16 +444,16 @@ function l3Log(m,i){const M=L3[m],log=[["sam",M.intro]];
 const noteCard=c=>`<div class="note"><b>${esc(c.title)}</b>${c.lines.map(l=>`<span>${esc(l)}</span>`).join("")}</div>`;
 function l3(){l3.busy=false;setWhere("Kitchen · Level 3","kitchen");const L=S.l3;
   if(L.m>=L3.length){L.m=0;L.i=0;L.seen=false;save();return finish("l3","Great job! You finished all the kitchen stories.","lq")}
-  const M=L3[L.m],who=M.who||"Sam";
+  const M=L3[L.m],who=M.who||"Rocío",vk=who==="Rocío"?"rocio":null;
   const bubble=([w,t])=>`<div class="bub ${w}"><span class="who">${w==="sam"?esc(who):"You"}</span><span>${esc(t)}</span></div>`;
   const head=`<div class="prog">Story ${L.m+1} of ${L3.length}: ${esc(M.title)}</div>`;
-  if(!L.seen){app.innerHTML=`<div class="card">${head}<h2>${esc(M.title)}</h2><div class="chat">${bubble(["sam",M.intro])}</div><p style="color:var(--muted)">${who==="Sam"?"Sam is your friend. Sam lives with you. Talk with Sam and cook together.":"Pat is your neighbor. Pat lives next door."}</p><div class="row">${spkBtn(who+" says: "+M.intro)}<button class="btn honey" id="nx">Let's start</button></div></div>`;
-    say(M.intro);$("#nx").onclick=()=>{L.seen=true;save();l3()};return}
-  if(L.i>=M.steps.length){app.innerHTML=`<div class="card">${head}<div class="chat">${l3Log(L.m,L.i).map(bubble).join("")}${bubble(["sam",M.end])}</div><div class="row">${spkBtn(M.end)}<button class="btn honey" id="nx">${L.m+1<L3.length?"Next story":"Finish"}</button></div></div>`;
-    say(M.end);$("#nx").onclick=()=>{L.m++;L.i=0;L.seen=false;save();l3()};const c=app.querySelector(".chat");c.scrollTop=c.scrollHeight;return}
+  if(!L.seen){app.innerHTML=`<div class="card">${head}<h2>${esc(M.title)}</h2><div class="chat">${bubble(["sam",M.intro])}</div><p style="color:var(--muted)">${who==="Rocío"?"Rocío is your wife. She lives with you. Talk with her and cook together.":"Pat is your neighbor. Pat lives next door."}</p><div class="row"><button class="spk" id="vsay">${SPK}Listen</button><button class="btn honey" id="nx">Let's start</button></div></div>`;
+    say(M.intro,vk);$("#vsay").onclick=()=>say(M.intro,vk);$("#nx").onclick=()=>{L.seen=true;save();l3()};return}
+  if(L.i>=M.steps.length){app.innerHTML=`<div class="card">${head}<div class="chat">${l3Log(L.m,L.i).map(bubble).join("")}${bubble(["sam",M.end])}</div><div class="row"><button class="spk" id="vsay">${SPK}Listen</button><button class="btn honey" id="nx">${L.m+1<L3.length?"Next story":"Finish"}</button></div></div>`;
+    say(M.end,vk);$("#vsay").onclick=()=>say(M.end,vk);$("#nx").onclick=()=>{L.m++;L.i=0;L.seen=false;save();l3()};const c=app.querySelector(".chat");c.scrollTop=c.scrollHeight;return}
   const st=M.steps[L.i],log=l3Log(L.m,L.i);
   if(st.you)log.push(["you",st.you]);if(st.sam)log.push(["sam",st.sam]);
-  const spoken=(st.you?"You ask: "+st.you+" ":"")+(st.sam?who+" says: "+st.sam+" ":"")+st.q.replace("___","blank");
+  const parts=[...(st.you?[["You ask: "+st.you]]:[]),...(st.sam?[[who+" says:"],[st.sam,vk]]:[]),[st.q.replace("___","blank")]];
   const next=()=>{L.i++;save();l3()};
   const lock=()=>app.querySelectorAll(".opt,.chip2,#chk,#clr").forEach(x=>x.disabled=true);
   const ok=(m)=>{if(l3.busy)return;l3.busy=true;const fb=$("#fb");fb.className="fb ok";fb.textContent=m;lock();sayThen(m,next)};
@@ -477,8 +483,8 @@ function l3(){l3.busy=false;setWhere("Kitchen · Level 3","kitchen");const L=S.l
     $("#clr").onclick=()=>{built=[];draw();app.querySelectorAll(".chip2").forEach(c=>c.hidden=false)};
     $("#chk").onclick=()=>{if(built.length<st.lines.length)return no("Choose all the steps first.");
       if(built.join("|")===st.lines.join("|"))ok("Correct! "+st.lines.join(" "));else{no("Not yet. Think: what do you do first? Try again.");$("#clr").onclick()}};}
-  function render(){app.innerHTML=`<div class="card">${head}<div class="chat">${log.map(bubble).join("")}</div>${st.card?noteCard(st.card):""}${st.img?`<img src="kitchen.jpg" alt="" class="mini">`:""}<p class="big" style="margin:12px 0 8px">${esc(st.q)}</p>${spkBtn(spoken)}${task}<div class="fb" id="fb"></div><div id="rep"></div></div>`;
-    const c=app.querySelector(".chat");c.scrollTop=c.scrollHeight;say(spoken);}
+  function render(){app.innerHTML=`<div class="card">${head}<div class="chat">${log.map(bubble).join("")}</div>${st.card?noteCard(st.card):""}${st.img?`<img src="kitchen.jpg" alt="" class="mini">`:""}<p class="big" style="margin:12px 0 8px">${esc(st.q)}</p><button class="spk" id="vsay">${SPK}Listen</button>${task}<div class="fb" id="fb"></div><div id="rep"></div></div>`;
+    const c=app.querySelector(".chat");c.scrollTop=c.scrollHeight;$("#vsay").onclick=()=>sayParts(parts);sayParts(parts);}
 }
 /* after a correct sentence: the player says it out loud, records it and compares. Never blocks: Next is always there. */
 function repeatAloud(text,next){const box=$("#rep");if(!box)return next();
@@ -500,6 +506,7 @@ function recorderBox(text){return `<div class="rec">
   <div class="meter" id="rmeter" hidden><i id="rlvl"></i></div>
   <p class="heard" id="rmsg">${recBlocked?esc(recBlocked):"Press Record and say the sentence. Then listen to your voice."}</p>
   <audio id="raud" controls hidden></audio>
+  <div class="score" id="rscore" hidden></div>
   <p class="rinfo" id="rinfo"></p></div>`}
 function pickMime(){if(!window.MediaRecorder||!MediaRecorder.isTypeSupported)return"";
   return["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg;codecs=opus","audio/ogg"].find(t=>MediaRecorder.isTypeSupported(t))||""}
@@ -514,6 +521,30 @@ function wireRecorder(text){dropRec();
   if(navigator.mediaDevices&&navigator.mediaDevices.enumerateDevices)listMics().then(m=>{const b=bestMic(m);fill(m,b&&b.deviceId)});
   const open=id=>navigator.mediaDevices.getUserMedia({audio:Object.assign({echoCancellation:true,noiseSuppression:true},id?{deviceId:{exact:id}}:{})});
   let mr=null,stream=null,chunks=[],timer=null,ctx=null,raf=0,peak=0,t0=0,dev="";
+  let srec=null,srDone=null,srErr="",heardTxt="",result=null;const scoreBox=$("#rscore");
+  const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const startSR=track=>{heardTxt="";srErr="";srec=null;srDone=null;if(!SRC)return;
+    try{const r=new SRC();r.lang="en-US";r.continuous=true;r.interimResults=true;r.maxAlternatives=3;
+      r.onresult=e=>{let f="",p="";for(const res of e.results){const alts=[...res].map(a=>a.transcript);
+          const best=alts.sort((a,b)=>wordHits(b,text).filter(Boolean).length-wordHits(a,text).filter(Boolean).length)[0]||"";
+          if(res.isFinal)f+=" "+best;else p+=" "+best}heardTxt=(f+" "+p).replace(/\s+/g," ").trim()};
+      r.onerror=e=>{srErr=e.error||"error"};
+      srDone=new Promise(res=>{r.onend=res});
+      try{r.start(track)}catch(e){r.start()}
+      srec=r}catch(e){srErr=e.message||"error";srec=null}};
+  const finishSR=async()=>{if(srec){try{srec.stop()}catch(e){}await Promise.race([srDone,new Promise(r=>setTimeout(r,3500))])}
+    if(!SRC)return result={na:"The score needs Chrome or Edge."};
+    if(!heardTxt&&srErr&&!/no-speech|aborted/.test(srErr))return result={na:"The pronunciation score is not available right now ("+srErr+"). Check your internet connection."};
+    if(!heardTxt)return result={pct:0,heard:"",why:srErr};
+    const words=text.split(" ").filter(w=>norm(w)),ok=words.map(w=>wordHits(heardTxt,w).every(Boolean));
+    return result={pct:Math.round(100*ok.filter(Boolean).length/words.length),heard:heardTxt,miss:words.filter((w,i)=>!ok[i]).map(w=>w.replace(/[^A-Za-zí']/g,""))}};
+  const showScore=()=>{if(!result)return;scoreBox.hidden=false;
+    if(result.na){scoreBox.innerHTML=`<span class="rinfo">${esc(result.na)}</span>`;return}
+    const p=result.pct,col=p>=80?"var(--ok)":p>=50?"var(--accent)":"var(--bad)";
+    scoreBox.innerHTML=`<div class="pct" style="color:${col}">Pronunciation: ${p}%</div>`+
+      `<div class="sent">${markWords(result.heard,text)}</div>`+
+      (result.heard?`<div class="rinfo">I understood: "${esc(result.heard)}"</div>`:`<div class="rinfo">I could not understand the recording${result.why?" ("+esc(result.why)+")":""}. Speak a little louder and closer to the microphone.</div>`)+
+      (result.miss&&result.miss.length?`<div class="rinfo">Not understood: <b>${esc(result.miss.join(", "))}</b></div>`:"")};
   const showErr=t=>{msg.textContent=t;msg.classList.add("err")};
   const stopMeter=()=>{cancelAnimationFrame(raf);meter.hidden=true;if(ctx){ctx.close().catch(()=>{});ctx=null}};
   const release=()=>{stopMeter();if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}};
@@ -523,7 +554,7 @@ function wireRecorder(text){dropRec();
     aud.onended=res;aud.onerror=()=>{showErr("Your recording cannot play in this browser ("+(aud.error&&aud.error.code)+").");res()};
     aud.currentTime=0;aud.play().catch(e=>{showErr("Your recording cannot play: "+(e.name||e.message));res()})});
   play.onclick=()=>playMine();
-  cmp.onclick=()=>{msg.classList.remove("err");msg.textContent="English voice… then your voice.";say(text).then(()=>setTimeout(()=>playMine().then(()=>{if(!msg.classList.contains("err"))msg.textContent="Do they sound the same? Record again if you want."}),400))};
+  cmp.onclick=()=>{msg.classList.remove("err");msg.textContent="English voice… then your voice.";say(text).then(()=>setTimeout(()=>playMine().then(()=>{showScore();if(!msg.classList.contains("err"))msg.textContent="Do they sound the same? Record again if you want."}),400))};
   const block=why=>{recBlocked="Recording does not work here ("+why+"). Say the sentence out loud and press Next.";showErr(recBlocked);btn.disabled=true};
   const meterOn=()=>{try{const AC=window.AudioContext||window.webkitAudioContext;ctx=new AC();const src=ctx.createMediaStreamSource(stream),an=ctx.createAnalyser();an.fftSize=512;src.connect(an);
       const d=new Uint8Array(an.fftSize);meter.hidden=false;
@@ -547,16 +578,16 @@ function wireRecorder(text){dropRec();
     try{mr=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream)}catch(e){release();return block("recorder error: "+e.message)}
     mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
     mr.onerror=e=>{showErr("Recording error: "+((e.error&&e.error.name)||"unknown"))};
-    mr.onstop=()=>{const secs=((performance.now()-t0)/1000).toFixed(1);release();btn.classList.remove("on");btn.textContent="Record again";
+    mr.onstop=async()=>{await finishSR();const secs=((performance.now()-t0)/1000).toFixed(1);release();btn.classList.remove("on");btn.textContent="Record again";
       const type=(mr.mimeType||mime||"audio/webm").split(";")[0];const blob=new Blob(chunks,{type});
       info.textContent=`Microphone: ${dev||"unknown"} · ${secs} s · ${Math.round(blob.size/1024)} KB · ${type}`;
       if(!blob.size){showErr("Nothing was recorded. Try again.");return}
       if(recUrl)URL.revokeObjectURL(recUrl);recUrl=URL.createObjectURL(blob);aud.src=recUrl;aud.hidden=false;aud.load();
       play.disabled=false;cmp.disabled=false;
       if(peak<0.04){showErr("Your recording is silent. Check that the right microphone is selected (click the microphone icon in the address bar) and that it is not muted. Then press Record again.");return}
-      msg.textContent="Listen to your voice. Compare it with the English voice. Record again if you want.";playMine()};
+      msg.textContent="Listen to your voice. Press Compare to see your pronunciation score.";playMine()};
     try{mr.start(250)}catch(e){release();return block("recorder error: "+e.message)}
-    t0=performance.now();meterOn();
+    t0=performance.now();meterOn();scoreBox.hidden=true;result=null;startSR(stream.getAudioTracks()[0]);
     btn.classList.add("on");btn.textContent="Stop";msg.textContent="Recording… Say the sentence. Press Stop when you finish.";
     timer=setTimeout(stop,10000)};
 }
