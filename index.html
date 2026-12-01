@@ -135,7 +135,7 @@ let OBJ={};K.forEach(([n,a,b])=>OBJ[n]={n,a,b});
 const HOUSE=[
 ["master bedroom","The master bedroom is upstairs.",[80,100,470,200],"room","bedroom"],["bathroom","The bathroom is next to the master bedroom.",[560,100,325,200],"room"],
 ["home gym","The home gym is between the bathroom and the guest bedroom.",[893,100,350,200],"room","gym"],["guest bedroom","The guest bedroom is upstairs, above the kitchen.",[1250,100,340,200],"room"],
-["home office","The home office is next to the living room.",[80,318,310,220],"room"],["living room","The living room is between the home office and the dining room.",[398,318,487,220],"room","livingroom"],
+["home office","The home office is next to the living room.",[80,318,310,220],"room","office"],["living room","The living room is between the home office and the dining room.",[398,318,487,220],"room","livingroom"],
 ["dining room","The dining room is between the living room and the kitchen.",[885,318,262,220],"room"],["kitchen","The kitchen is next to the dining room.",[1147,318,443,220],"room","kitchen"],
 ["garage","The garage is downstairs, next to the entrance hall.",[95,598,465,235],"room","garage"],["entrance hall","The entrance hall is between the garage and the pantry.",[600,565,375,255],"room"],
 ["pantry","The pantry is next to the laundry room.",[1030,580,130,232],"room"],["laundry room","The laundry room is between the pantry and the half bathroom.",[1182,575,218,237],"room"],
@@ -231,7 +231,7 @@ app.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b)say
 
 /* ---------- house ---------- */
 function house(){setWhere("",null);
-  app.innerHTML=`<p class="hint">Tap a room. Listen to its name. <b>Tap the kitchen, the living room, the garage, the master bedroom or the home gym to start.</b></p>`+
+  app.innerHTML=`<p class="hint">Tap a room. Listen to its name. <b>Tap a room with a name to start: the kitchen, the living room, the garage, the master bedroom, the home gym or the home office.</b></p>`+
    stage("house.jpg",HW,HH,HOUSE.map(([n,s,b,k,open])=>({id:n,b,label:n,cls:k==="room"&&!open?"locked":""})))+
    `<div class="caption" id="cap"><span class="s">Tap the roof, the door, the windows, the stairs, the garden and the rooms.</span></div>`;
   app.querySelectorAll(".hs").forEach(h=>h.onclick=()=>{const r=HOUSE.find(x=>x[0]===h.dataset.id);
@@ -1372,19 +1372,164 @@ const GY_SQ=[
 {s:"Put on the boxing gloves.",k:"boxing gloves"},{s:"I have used the rowing machine.",k:"rowing machine"},{s:"Where is my water bottle?",k:"water bottle"},
 {s:"I'm going to lift the dumbbells.",k:"dumbbells"},{s:"Turn on the projector, please.",k:"projector"},{s:"I will stretch on the yoga mat.",k:"yoga mat"},
 {s:"Rocío was dancing on the rug.",k:"rug"},{s:"Put the towel in the laundry.",k:"towel"},{s:"We will celebrate after the contest.",k:"sofa"}];
+/* ---------- scenario 6: home office ---------- */
+const OF_K=[
+["desk","a desk",[290,585,840,335]],["office chair","an office chair",[335,697,255,340]],["monitors","monitors",[560,478,408,135]],["keyboard","a keyboard",[633,612,152,22]],
+["mouse","a mouse",[800,612,75,24]],["laptop","a laptop",[418,548,152,108]],["printer","a printer",[137,445,137,88]],["file cabinet","a file cabinet",[112,520,170,203]],
+["desk lamp","a desk lamp",[420,430,115,185]],["phone charger","a phone charger",[372,622,48,52]],["headphones","headphones",[970,528,62,100]],["tape dispenser","a tape dispenser",[820,645,58,38]],
+["calculator","a calculator",[970,642,62,34]],["notebook","a notebook",[540,645,103,40]],["pencil holder","a pencil holder",[500,518,48,82]],["mug","a mug",[900,592,52,52]],
+["bookshelf","a bookshelf",[265,175,302,520]],["books","books",[290,280,175,65]],["binders","binders",[335,352,98,72]],["folders","folders",[450,368,90,58]],
+["globe","a globe",[480,278,55,65]],["plant","a plant",[1140,375,128,115]],["painting","a painting",[640,200,296,190]],["ceiling fan","a ceiling fan",[488,0,455,150]],
+["window","a window",[1088,215,120,255]],["curtains","curtains",[20,78,62,672]],["trash can","a trash can",[40,656,88,118]],["rug","a rug",[0,760,1448,326]],
+["table","a table",[1078,490,272,200]],["chessboard","a chessboard",[1145,483,138,40]]];
+const OF_SING={monitors:"a monitor",headphones:"a pair of headphones",books:"a book",binders:"a binder",folders:"a folder",curtains:"a curtain"};
+const OF_TB={desk:[290,585,840,335],rug:[600,930,300,150],bookshelf:[265,175,302,300],keyboard:[630,570,160,110],mouse:[785,575,105,100],"phone charger":[345,600,100,100],"tape dispenser":[800,615,100,100],calculator:[950,610,100,100],notebook:[540,610,105,105],mug:[875,570,100,100],chessboard:[1140,450,150,110],globe:[455,260,105,100],"pencil holder":[475,510,100,100],"office chair":[335,697,255,255]};
+const OF_L2=[
+{t:"learn",o:["desk","office chair"],s:"Sit on the office chair and work at the desk."},
+{t:"mc",q:"Where do you work?",a:"desk",x:["rug","table"],lab:{desk:"At the desk",rug:"On the rug",table:"At the glass table"}},
+{t:"learn",o:["laptop","monitors"],s:"Connect the laptop to the monitors."},
+{t:"mc",q:"What do you connect to the monitors?",a:"laptop",x:["mug","globe"]},
+{t:"learn",o:["keyboard","mouse"],s:"Type with the keyboard and click with the mouse."},
+{t:"mc",q:"What do you use to click?",a:"mouse",x:["calculator","notebook"]},
+{t:"tap",q:"Tap the printer.",a:"printer"},
+{t:"learn",o:["printer"],s:"Print the documents on the printer."},
+{t:"mc",q:"What do you use to print a document?",a:"printer",x:["desk lamp","trash can"]},
+{t:"learn",o:["binders","folders"],s:"Keep your papers in binders and folders."},
+{t:"mc",q:"Where do you keep your papers?",a:"folders",x:["mug","trash can"],lab:{folders:"In the folders",mug:"In the mug","trash can":"In the trash can"}},
+{t:"order",s:"Type with the keyboard and click with the mouse"},
+{t:"learn",o:["file cabinet"],s:"Put the important documents in the file cabinet."},
+{t:"mc",q:"Where do you put important documents?",a:"file cabinet",x:["trash can","globe"],lab:{"file cabinet":"In the file cabinet","trash can":"In the trash can",globe:"On the globe"}},
+{t:"learn",o:["phone charger"],s:"Put your phone on the phone charger."},
+{t:"mc",q:"What do you use to charge your phone?",a:"phone charger",x:["tape dispenser","keyboard"]},
+{t:"learn",o:["calculator"],s:"Use the calculator to add the numbers."},
+{t:"mc",q:"What do you use to add numbers?",a:"calculator",x:["headphones","painting"]},
+{t:"type",a:"desk"},
+{t:"learn",o:["pencil holder"],s:"Keep your pens and scissors in the pencil holder."},
+{t:"mc",q:"Where do you keep your pens?",a:"pencil holder",x:["printer","mug"],lab:{"pencil holder":"In the pencil holder",printer:"In the printer",mug:"In the mug"}},
+{t:"learn",o:["tape dispenser"],s:"Use the tape dispenser to close the envelope."},
+{t:"mc",q:"What do you use to get tape?",a:"tape dispenser",x:["mouse","notebook"]},
+{t:"tap",q:"Tap the chessboard.",a:"chessboard"},
+{t:"learn",o:["chessboard","table"],s:"Play chess on the chessboard at the glass table."},
+{t:"mc",q:"Where do you play chess?",a:"chessboard",x:["keyboard","calculator"],lab:{chessboard:"On the chessboard",keyboard:"On the keyboard",calculator:"On the calculator"}},
+{t:"learn",o:["headphones"],s:"Put on your headphones for a video call."},
+{t:"mc",q:"What do you put on for a video call?",a:"headphones",x:["tape dispenser","folders"]},
+{t:"learn",o:["trash can"],s:"Throw the old papers in the trash can."},
+{t:"mc",q:"Where do you throw old papers?",a:"trash can",x:["file cabinet","bookshelf"],lab:{"trash can":"In the trash can","file cabinet":"In the file cabinet",bookshelf:"On the bookshelf"}},
+{t:"order",s:"Put the important documents in the file cabinet"},
+{t:"type",a:"mouse"}];
+const DANCE_EMAIL={title:"EMAIL FROM THE DANCE SCHOOL",lines:["Hi Rocío,","Your marinera class is on Tuesday at 6 p.m.","Please print the form and bring it.","Thank you!","Peru Dance School"]};
+const OF_L3=[
+{title:"Working from home",intro:"It's Monday morning. You are working from home today. Rocío brings you a coffee.",end:"Good work today! Now it's time to rest.",steps:[
+ {t:"choose",sam:"Here is your coffee. Where do you want the mug?",q:"What do you answer?",o:[
+  C("Please put it on the desk, next to the mouse."),
+  C("Please put it on the keyboard.","No! Coffee and a keyboard are a bad idea. Put it next to the mouse."),
+  C("Please put it in the printer.","Ha ha! No. Put it on the desk, next to the mouse.")]},
+ {t:"tap",q:"Find the mug.",a:["mug"]},
+ {t:"choose",sam:"What are you doing?",q:"You are in a video call. What do you answer?",o:[
+  C("I'm talking with my boss on a video call."),
+  C("I talked with my boss tomorrow.","No. Rocío asks about now: I'm talking."),
+  C("I talk with my boss yesterday.","No. For now, use the -ing form: I'm talking.")]},
+ {t:"fill",q:"The video call is starting. Put on your ___.",a:"headphones",x:{"tape dispenser":"No. Tape is for envelopes. Put on your headphones.",globe:"No. A globe shows the world. Put on your headphones."}},
+ {t:"choose",sam:"What time do you usually start work?",q:"What do you answer?",o:[
+  C("I usually start at eight o'clock."),
+  C("I usually starting at eight.","Almost. For habits, use the simple present: I usually start."),
+  C("I usually will start yesterday.","No. For habits, say: I usually start at eight.")]},
+ {t:"choose",sam:"Have you sent the report?",q:"What do you answer?",o:[
+  C("Yes, I have sent it. I printed a copy too."),
+  C("Yes, I have send it.","Almost. After have, use the participle: sent."),
+  C("Yes, I sended it.","No. Sended is not a word. The past of send is sent.")]}]},
+{title:"Tidy the desk",intro:"Rocío looks at your desk and says: Oh no! There are papers everywhere. Let's organize it!",end:"Wow! A clean desk and a happy Rocío.",steps:[
+ {t:"choose",img:true,q:"There are old papers on the desk. What should you do?",o:[
+  C("Throw them in the trash can, next to the file cabinet."),
+  C("Put them under the rug.","No. Nobody puts papers under the rug! Use the trash can."),
+  C("Put them in the mug.","Ha ha! No. Throw them in the trash can.")]},
+ {t:"tap",q:"Important papers go in a folder. Tap the folders, then tap the file cabinet.",a:["folders","file cabinet"]},
+ {t:"choose",sam:"Where did you put my pens?",q:"What do you answer?",o:[
+  C("I put them in the pencil holder."),
+  C("I putted them in the pencil holder.","No. Putted is not a word. The past of put is put."),
+  C("I will put them yesterday.","No. Yesterday is past: I put them.")]},
+ {t:"choose",sam:"What were you doing when I came in?",q:"What do you answer?",o:[
+  C("I was putting the binders on the bookshelf."),
+  C("I am putting the binders yesterday.","No. Rocío asks about the past: I was putting."),
+  C("I were putting the binders.","Almost. With I, use was: I was putting.")]},
+ {t:"order",q:"Put the sentences in time order.",lines:["First, I threw the old papers in the trash can.","Then, I put the documents in the folders.","Now, I am cleaning the keyboard.","Later, I will dust the bookshelf."]},
+ {t:"choose",img:true,sam:"Where is the calculator?",q:"Look at the office. What do you answer?",o:[
+  C("It's on the desk, in front of the headphones."),
+  C("It's on the bookshelf, next to the globe.","No. Look again. The calculator is on the desk, in front of the headphones."),
+  C("It's on the glass table.","No. The chessboard is on the glass table. The calculator is on the desk.")]}]},
+{title:"A chess game",intro:"The work day is over. Rocío says: Let's play chess at the glass table!",end:"Good game! Tomorrow you will play again.",steps:[
+ {t:"choose",sam:"Do you want to play chess with me?",q:"What do you answer?",o:[
+  C("Yes! I love to play chess with you."),
+  C("Yes! I loved to play chess tomorrow.","No. Say: Yes! I love to play chess with you."),
+  C("Yes! Let's play on the printer.","Ha ha! No. You play on the chessboard.")]},
+ {t:"tap",q:"Find the chessboard.",a:["chessboard"]},
+ {t:"choose",sam:"Have you ever won a chess game against me?",q:"What do you answer?",o:[
+  C("Yes, I have won one or two games."),
+  C("Yes, I have win one game.","Almost. After have, use the participle: won."),
+  C("Yes, I winned one game.","No. Winned is not a word. The past of win is won.")]},
+ {t:"choose",sam:"Who won the game yesterday?",q:"What do you answer?",o:[
+  C("You won. You played very well."),
+  C("You win yesterday.","Almost. Yesterday is past: you won."),
+  C("You will win yesterday.","No. Yesterday is past: you won.")]},
+ {t:"choose",sam:"What are you going to do after the game?",q:"What do you answer?",o:[
+  C("I'm going to turn off the monitors and the desk lamp."),
+  C("I turned off the monitors after the game tomorrow.","No. After the game is future: I'm going to turn off."),
+  C("I am turn off the monitors.","Almost. Say: I'm going to turn off the monitors.")]},
+ {t:"fill",q:"It's dark. Turn on the ___ to read.",a:"desk lamp",x:{"ceiling fan":"No. A ceiling fan moves the air. Turn on the desk lamp.",calculator:"No. A calculator adds numbers. Turn on the desk lamp."}}]},
+{title:"The marinera class",intro:"Rocío got an email from her dance school. She needs your help.",end:"Everything is ready. Rocío is going to dance beautifully on Tuesday!",steps:[
+ {t:"choose",card:DANCE_EMAIL,q:"Read the email. When is the marinera class?",o:[
+  C("On Tuesday at 6 p.m."),
+  C("On Thursday at 6 a.m.","No. Read again: Tuesday at 6 p.m."),
+  C("On Sunday at 9 p.m.","No. The email says Tuesday at 6 p.m.")]},
+ {t:"choose",card:DANCE_EMAIL,q:"What does Rocío need to bring?",o:[
+  C("The printed form."),
+  C("The chessboard.","No. Read the email: print the form and bring it."),
+  C("The calculator.","No. She needs to bring the printed form.")]},
+ {t:"tap",q:"Print the form. Tap the laptop, then tap the printer.",a:["laptop","printer"]},
+ {t:"choose",sam:"Have you printed my form?",q:"What do you answer?",o:[
+  C("Yes, I have printed it. Here it is."),
+  C("Yes, I will printed it.","Not correct. Say: Yes, I have printed it."),
+  C("Yes, I have print it.","Almost. After have, use the participle: printed.")]},
+ {t:"choose",sam:"Where can I keep the form so it stays clean?",q:"What do you answer?",o:[
+  C("You can keep it in a folder."),
+  C("You can keep it in the trash can.","No! The trash can is for old papers. Use a folder."),
+  C("You can keep it under the mug.","No. The mug can make it dirty. Use a folder.")]},
+ {t:"choose",sam:"Will you take me to the class on Tuesday?",q:"What do you answer?",o:[
+  C("Of course. I will drive you there at five thirty."),
+  C("Of course. I drove you there on Tuesday.","No. Tuesday is the future: I will drive you."),
+  C("Of course. I am drive you.","Almost. For the future, say: I will drive you.")]}]}];
+const OF_LQ=[
+{s:"The printer is on the file cabinet.",q:"Where is the printer?",o:["On the file cabinet.","On the desk.","On the bookshelf."],k:"printer"},
+{s:"I have sent the report to my boss.",q:"What has the person sent?",o:["The report.","A letter.","A photo."],k:"laptop"},
+{s:"Tomorrow I will organize the binders.",q:"What will the person do tomorrow?",o:["Organize the binders.","Play chess.","Buy a printer."],k:"binders"},
+{s:"Please throw the old papers in the trash can.",q:"Where should the old papers go?",o:["In the trash can.","In the file cabinet.","In the folders."],k:"trash can"},
+{s:"I left my phone on the phone charger.",q:"Where did the person leave the phone?",o:["On the phone charger.","On the chessboard.","In the drawer."],k:"phone charger"},
+{s:"The painting is above the desk.",q:"Where is the painting?",o:["Above the desk.","Next to the window.","On the floor."],k:"painting"},
+{s:"There are two monitors on the desk.",q:"How many monitors are there?",o:["Two.","One.","Three."],k:"monitors"},
+{s:"I'm going to play chess with Rocío.",q:"What is the person going to do?",o:["Play chess.","Print a form.","Clean the desk."],k:"chessboard"},
+{s:"The globe is on the bookshelf, next to the books.",q:"Where is the globe?",o:["On the bookshelf.","On the desk.","On the glass table."],k:"globe"},
+{s:"Rocío's marinera class is on Tuesday.",q:"When is Rocío's class?",o:["On Tuesday.","On Friday.","On Sunday."],k:"printer"},
+{s:"I have already cleaned the keyboard.",q:"Did the person clean the keyboard?",o:["Yes, already.","Not yet.","Tomorrow."],k:"keyboard"},
+{s:"I was working at my desk when Rocío called me.",q:"What was the person doing?",o:["Working at the desk.","Playing chess.","Sleeping."],k:"desk"}];
+const OF_SQ=[
+{s:"I usually start work at eight.",k:"desk"},{s:"Put on your headphones, please.",k:"headphones"},{s:"I have printed the form.",k:"printer"},
+{s:"Throw the old papers in the trash can.",k:"trash can"},{s:"Let's play chess at the glass table.",k:"chessboard"},{s:"Where is my calculator?",k:"calculator"},
+{s:"I'm going to turn off the monitors.",k:"monitors"},{s:"Keep the pens in the pencil holder.",k:"pencil holder"},{s:"I will organize the binders tomorrow.",k:"binders"},
+{s:"I was working at my desk.",k:"desk"},{s:"Put the documents in the file cabinet.",k:"file cabinet"},{s:"Rocío's marinera class is on Tuesday.",k:"printer"}];
 /* ---------- scenarios ---------- */
 let SCX={l3t:"Cook with Rocío"};
 const SCENES={kitchen:{name:"Kitchen",img:"kitchen.jpg",W:1448,H:1086,K,L2,L3,LQ,SQ,TB,SING,l3t:"Cook with Rocío"},
   livingroom:{name:"Living room",img:"living.jpg",W:1448,H:1086,K:LR_K,L2:LR_L2,L3:LR_L3,LQ:LR_LQ,SQ:LR_SQ,TB:LR_TB,SING:LR_SING,l3t:"A tidy home with Rocío"},
   garage:{name:"Garage",img:"garage.jpg",W:1448,H:1086,K:GR_K,L2:GR_L2,L3:GR_L3,LQ:GR_LQ,SQ:GR_SQ,TB:GR_TB,SING:GR_SING,l3t:"The garage with Rocío"},
   bedroom:{name:"Bedroom",img:"bedroom.jpg",W:1448,H:1086,K:BR_K,L2:BR_L2,L3:BR_L3,LQ:BR_LQ,SQ:BR_SQ,TB:BR_TB,SING:BR_SING,l3t:"A tidy bedroom with Rocío"},
-  gym:{name:"Home gym",img:"gym.jpg",W:1448,H:1086,K:GY_K,L2:GY_L2,L3:GY_L3,LQ:GY_LQ,SQ:GY_SQ,TB:GY_TB,SING:GY_SING,l3t:"Exercise and dance with Rocío"}};
+  gym:{name:"Home gym",img:"gym.jpg",W:1448,H:1086,K:GY_K,L2:GY_L2,L3:GY_L3,LQ:GY_LQ,SQ:GY_SQ,TB:GY_TB,SING:GY_SING,l3t:"Exercise and dance with Rocío"},
+  office:{name:"Home office",img:"office.jpg",W:1448,H:1086,K:OF_K,L2:OF_L2,L3:OF_L3,LQ:OF_LQ,SQ:OF_SQ,TB:OF_TB,SING:OF_SING,l3t:"Work and play with Rocío"}};
 function initState(id){const d={l1:{found:[]},l2:{i:0},l3:{v:2,m:0,i:0,seen:false},quiz:{v:2,i:0},lq:{i:0},ws:{p:0,puz:null,found:[]},miss:{}};
   P[id]=P[id]||{};for(const k in d)if(!P[id][k])P[id][k]=d[k];save();return P[id]}
 function useScene(id){const c=SCENES[id];if(!c)return;SCID=id;SCN=c.name;IMG=c.img;KW=c.W;KH=c.H;K=c.K;L2=c.L2;L3=c.L3;LQ=c.LQ;SQ=c.SQ;TB=c.TB;SING=c.SING;SCX=c;
   OBJ={};K.forEach(([n,a,b])=>OBJ[n]={n,a,b});S=initState(id)}
 /* ---------- start ---------- */
-$("#go").onclick=()=>{$("#start").hidden=true;say("Welcome! Tap a room to hear its name. Tap the kitchen, the living room, the garage, the master bedroom or the home gym to start.")};
+$("#go").onclick=()=>{$("#start").hidden=true;say("Welcome! Tap a room to hear its name. Tap a room with a name to start: the kitchen, the living room, the garage, the master bedroom, the home gym or the home office.")};
 house();
 function hook(n){if(window.claude&&window.claude.use){window.claude.use("dictation").then(setDict).catch(e=>{dictState="error: "+(e&&e.message);mlog(dictState)})}else if(n<20)setTimeout(()=>hook(n+1),500);else{dictState="not offered in this view";mlog(dictState)}}
 hook(0);
