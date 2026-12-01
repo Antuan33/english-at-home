@@ -137,10 +137,10 @@ const HOUSE=[
 ["home gym","The home gym is between the bathroom and the guest bedroom.",[893,100,350,200],"room"],["guest bedroom","The guest bedroom is upstairs, above the kitchen.",[1250,100,340,200],"room"],
 ["home office","The home office is next to the living room.",[80,318,310,220],"room"],["living room","The living room is between the home office and the dining room.",[398,318,487,220],"room","livingroom"],
 ["dining room","The dining room is between the living room and the kitchen.",[885,318,262,220],"room"],["kitchen","The kitchen is next to the dining room.",[1147,318,443,220],"room","kitchen"],
-["garage","The garage is downstairs, next to the entrance hall.",[95,598,465,235],"room"],["entrance hall","The entrance hall is between the garage and the pantry.",[600,565,375,255],"room"],
+["garage","The garage is downstairs, next to the entrance hall.",[95,598,465,235],"room","garage"],["entrance hall","The entrance hall is between the garage and the pantry.",[600,565,375,255],"room"],
 ["pantry","The pantry is next to the laundry room.",[1030,580,130,232],"room"],["laundry room","The laundry room is between the pantry and the half bathroom.",[1182,575,218,237],"room"],
 ["half bathroom","The half bathroom is next to the laundry room.",[1418,575,170,237],"room"],
-["roof","The roof is on top of the house.",[20,0,1630,92],"part"],["car","The car is in the garage.",[195,645,240,165],"part"],["front door","The front door is in the entrance hall.",[690,595,62,195],"part"],
+["roof","The roof is on top of the house.",[20,0,1630,92],"part"],["car","The car is in the garage.",[195,645,240,165],"part","garage"],["front door","The front door is in the entrance hall.",[690,595,62,195],"part"],
 ["stairs","The stairs are in the entrance hall.",[845,570,92,195],"part"],["window","The window is in the home gym.",[960,165,95,75],"part"],
 ["garden","The garden is in front of the house.",[890,845,782,96],"part"],["driveway","The driveway is in front of the garage.",[0,835,560,106],"part"]];
 
@@ -231,13 +231,13 @@ app.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b)say
 
 /* ---------- house ---------- */
 function house(){setWhere("",null);
-  app.innerHTML=`<p class="hint">Tap a room. Listen to its name. <b>Tap the kitchen or the living room to start.</b></p>`+
+  app.innerHTML=`<p class="hint">Tap a room. Listen to its name. <b>Tap the kitchen, the living room or the garage to start.</b></p>`+
    stage("house.jpg",HW,HH,HOUSE.map(([n,s,b,k,open])=>({id:n,b,label:n,cls:k==="room"&&!open?"locked":""})))+
    `<div class="caption" id="cap"><span class="s">Tap the roof, the door, the windows, the stairs, the garden and the rooms.</span></div>`;
   app.querySelectorAll(".hs").forEach(h=>h.onclick=()=>{const r=HOUSE.find(x=>x[0]===h.dataset.id);
     showTag(cap(r[0]),r[2],HW,HH);say(cap(r[0])+". "+r[1]);
     $("#cap").innerHTML=`<span class="w">${esc(cap(r[0]))}</span><span class="s">${esc(r[1])}${r[3]==="room"&&!r[4]?" This room is closed for now.":""}</span>`+
-      (r[4]?`<button class="btn honey" id="enter">Go to the ${esc(r[0])}</button>`:"")+spkBtn(cap(r[0])+". "+r[1]);
+      (r[4]?`<button class="btn honey" id="enter">Go to the ${esc(SCENES[r[4]].name.toLowerCase())}</button>`:"")+spkBtn(cap(r[0])+". "+r[1]);
     const en=$("#enter");if(en)en.onclick=()=>{useScene(r[4]);go("menu")};});
 }
 
@@ -641,8 +641,8 @@ function mictest(){setWhere("Microphone test","menu");const t="Hello! I am learn
   app.innerHTML=`<div class="card" style="text-align:center"><h2>Test your microphone</h2><p class="big">${esc(t)}</p>${recorderBox(t)}</div>`;wireRecorder(t);}
 /* ---------- level 5: word search ---------- */
 const WS_N=12;
-function wsMake(){const mw=missed().slice(0,8);const words=[...mw,...shuffle(K.map(k=>k[0]).filter(w=>!mw.includes(w)))].slice(0,15).sort((a,b)=>b.replace(/ /g,"").length-a.replace(/ /g,"").length);const D=[[0,1],[1,0],[-1,0]];
-  for(let t=0;t<400;t++){const g=Array.from({length:WS_N},()=>Array(WS_N).fill(""));const pl={};let ok=true;
+function wsMake(){const fits=w=>w.replace(/ /g,"").length<=WS_N;const mw=missed().filter(fits).slice(0,8);const pick=()=>[...mw,...shuffle(K.map(k=>k[0]).filter(w=>fits(w)&&!mw.includes(w)))].slice(0,15).sort((a,b)=>b.replace(/ /g,"").length-a.replace(/ /g,"").length);let words=pick();const D=[[0,1],[1,0],[-1,0]];
+  for(let t=0;t<400;t++){if(t&&t%40===0)words=pick();const g=Array.from({length:WS_N},()=>Array(WS_N).fill(""));const pl={};let ok=true;
     for(const w of words){const L=w.replace(/ /g,"").toUpperCase();const c=[];
       for(const[dr,dc]of D)for(let r=0;r<WS_N;r++)for(let q=0;q<WS_N;q++){const er=r+dr*(L.length-1),ec=q+dc*(L.length-1);if(er<0||er>=WS_N||ec>=WS_N)continue;
         let fit=true;for(let k=0;k<L.length;k++){const x=g[r+dr*k][q+dc*k];if(x&&x!==L[k]){fit=false;break}}if(fit)c.push([r,q,dr,dc])}
@@ -940,16 +940,161 @@ const LR_SQ=[
 {s:"Sit on the sofa and relax.",k:"sofa"},{s:"Where are my keys?",k:"keys"},{s:"Light the candles, please.",k:"candles"},
 {s:"I'm going to clean the mirror.",k:"mirror"},{s:"The painting is above the fireplace.",k:"painting"},{s:"Rocío loves a clean living room.",k:"coffee table"}];
 
+/* ---------- scenario 3: garage ---------- */
+const GR_K=[
+["car","a car",[398,530,462,345]],["garage door","a garage door",[80,82,1290,170]],["lights","lights",[378,208,652,34]],["shelves","shelves",[82,310,222,495]],
+["boxes","boxes",[96,250,195,120]],["paint can","a paint can",[117,376,66,72]],["screwdriver","a screwdriver",[115,515,92,22]],["tape measure","a tape measure",[225,492,55,42]],
+["gloves","gloves",[112,570,88,55]],["flashlight","a flashlight",[203,572,78,38]],["toolbox","a toolbox",[1118,542,126,72]],["trash can","a trash can",[85,722,175,262]],
+["ladder","a ladder",[305,348,120,395]],["steering wheel","a steering wheel",[453,298,90,88]],["headlights","headlights",[580,320,195,45]],["license plate","a license plate",[806,320,93,45]],
+["bicycle","a bicycle",[458,388,270,152]],["helmet","a helmet",[748,398,72,45]],["tire","a tire",[908,343,126,122]],["lawn mower","a lawn mower",[872,510,160,228]],
+["broom","a broom",[998,462,60,250]],["bucket","a bucket",[1003,722,72,82]],["hose","a hose",[1086,298,78,132]],["extension cord","an extension cord",[1088,436,72,110]],
+["window","a window",[1190,222,125,316]],["workbench","a workbench",[1055,602,312,378]],["drill","a drill",[1268,548,85,95]],["hammer","a hammer",[1110,610,110,28]],
+["wrench","a wrench",[1180,632,98,24]],["saw","a saw",[1193,656,165,38]]];
+const GR_SING={lights:"a light",shelves:"a shelf",boxes:"a box",gloves:"a pair of gloves",headlights:"a headlight"};
+const GR_TB={car:[430,540,400,330],"garage door":[400,82,500,170],lights:[370,180,260,90],shelves:[82,310,222,300],workbench:[1055,590,312,250],screwdriver:[110,476,100,100],"tape measure":[205,465,95,95],hammer:[1110,575,110,100],wrench:[1175,595,110,100],saw:[1190,620,170,110],headlights:[575,280,205,120],"license plate":[800,295,105,100],helmet:[735,370,100,100],flashlight:[190,545,100,100]};
+const GR_L2=[
+{t:"learn",o:["car"],s:"Park the car in the garage."},
+{t:"mc",q:"What do you park in the garage?",a:"car",x:["ladder","bucket"]},
+{t:"learn",o:["garage door"],s:"Open the garage door to drive the car out."},
+{t:"mc",q:"What do you open to drive the car out?",a:"garage door",x:["window","toolbox"]},
+{t:"learn",o:["toolbox","hammer"],s:"Keep the hammer in the toolbox."},
+{t:"mc",q:"Where do you keep the hammer?",a:"toolbox",x:["trash can","helmet"],lab:{toolbox:"In the toolbox","trash can":"In the trash can",helmet:"In the helmet"}},
+{t:"tap",q:"Tap the bicycle.",a:"bicycle"},
+{t:"learn",o:["bicycle","helmet"],s:"Wear a helmet when you ride a bicycle."},
+{t:"mc",q:"What do you wear when you ride a bicycle?",a:"helmet",x:["gloves","tire"]},
+{t:"learn",o:["ladder"],s:"Use the ladder to reach the high shelves."},
+{t:"mc",q:"What do you use to reach high places?",a:"ladder",x:["broom","drill"]},
+{t:"order",s:"Wear a helmet when you ride a bicycle"},
+{t:"learn",o:["lawn mower"],s:"Use the lawn mower to cut the grass."},
+{t:"mc",q:"What do you use to cut the grass?",a:"lawn mower",x:["saw","hose"]},
+{t:"learn",o:["hose"],s:"Wash the car with the hose."},
+{t:"mc",q:"What do you use to wash the car with water?",a:"hose",x:["extension cord","flashlight"]},
+{t:"learn",o:["broom"],s:"Sweep the floor with the broom."},
+{t:"mc",q:"What do you use to sweep the floor?",a:"broom",x:["wrench","ladder"]},
+{t:"type",a:"car"},
+{t:"learn",o:["tire"],s:"This tire is the spare tire. Use it if you get a flat tire."},
+{t:"mc",q:"What do you change when it is flat?",a:"tire",x:["steering wheel","license plate"]},
+{t:"learn",o:["drill","screwdriver"],s:"Use the drill or the screwdriver to put in screws."},
+{t:"mc",q:"What do you use to put in screws?",a:"screwdriver",x:["broom","bucket"]},
+{t:"tap",q:"Tap the flashlight.",a:"flashlight"},
+{t:"learn",o:["flashlight"],s:"Use the flashlight when the power goes out."},
+{t:"mc",q:"What do you use when there is no light?",a:"flashlight",x:["paint can","gloves"]},
+{t:"learn",o:["saw","workbench"],s:"Cut the wood with the saw on the workbench."},
+{t:"mc",q:"What do you use to cut wood?",a:"saw",x:["hammer","tape measure"]},
+{t:"learn",o:["trash can"],s:"Take the trash can to the street on Monday."},
+{t:"mc",q:"Where do you put the trash?",a:"trash can",x:["bucket","toolbox"],lab:{"trash can":"In the trash can",bucket:"In the bucket",toolbox:"In the toolbox"}},
+{t:"order",s:"Wash the car with the hose and the bucket"},
+{t:"type",a:"tire"}];
+const CAR_NOTE={title:"CAR SERVICE REMINDER",lines:["Next oil change:","Saturday, 9 a.m.","Check the tires.","Check the headlights.","Bring your license plate number."]};
+const GR_L3=[
+{title:"Wash the car",intro:"It's a sunny day! Rocío wants a clean car. Let's wash it together.",end:"Look at that! The car is clean and shiny. Rocío is happy.",steps:[
+ {t:"choose",q:"What do you need to wash the car?",o:[
+  C("I need the hose and the bucket."),
+  C("I need the lawn mower and the saw.","No. Those cut grass and wood. Use the hose and the bucket."),
+  C("I need the ladder and the drill.","No. Use water: the hose and the bucket.")]},
+ {t:"tap",q:"Find the hose and the bucket. Tap the hose, then tap the bucket.",a:["hose","bucket"]},
+ {t:"choose",sam:"What are you doing?",q:"You are washing the car right now. What do you answer?",o:[
+  C("I'm washing the car."),
+  C("I washed the car tomorrow.","No. Rocío asks about now: I'm washing the car."),
+  C("I wash the car yesterday.","No. Now, use the -ing form: I'm washing the car.")]},
+ {t:"fill",q:"The car is wet. Open the ___ so the sun can dry it.",a:"garage door",x:{window:"Almost! But the car can't go out through the window. Open the garage door.",toolbox:"No. The toolbox has tools. Open the garage door."}},
+ {t:"choose",sam:"Have you cleaned the headlights?",q:"What do you answer?",o:[
+  C("Yes, I have cleaned the headlights."),
+  C("Yes, I have clean the headlights.","Almost. After have, use the participle: cleaned."),
+  C("Yes, I cleaning the headlights.","No. Say: Yes, I have cleaned the headlights.")]},
+ {t:"choose",sam:"Please don't leave the bucket in the middle of the garage!",q:"What do you say?",o:[
+  C("Sorry, Rocío. I'll put it next to the broom."),
+  C("The bucket likes the middle.","Ha ha! Rocío loves order. Say sorry and put it away."),
+  C("I put it in the car.","No! A wet bucket in the car? Put it next to the broom.")]}]},
+{title:"Organize the garage",intro:"Rocío says the garage is a disaster. Every tool needs a place!",end:"Wow! A place for everything, and everything in its place.",steps:[
+ {t:"choose",img:true,q:"The hammer and the wrench are on the workbench. Where should they go?",o:[
+  C("In the toolbox."),
+  C("In the trash can.","No! They are good tools. Put them in the toolbox."),
+  C("In the car.","No. Tools go in the toolbox, not in the car.")]},
+ {t:"tap",q:"Tap the hammer, then tap the toolbox.",a:["hammer","toolbox"]},
+ {t:"choose",sam:"Where were the gloves yesterday?",q:"What do you answer?",o:[
+  C("They were on the floor, but now they are on the shelves."),
+  C("They are on the floor yesterday.","No. Yesterday is past: they were on the floor."),
+  C("They will be on the floor yesterday.","No. Yesterday is past: they were.")]},
+ {t:"choose",img:true,sam:"Where is the flashlight now?",q:"Look at the garage. What do you answer?",o:[
+  C("It's on the shelves, next to the gloves."),
+  C("It's on the workbench, next to the drill.","No. The drill is there. The flashlight is on the shelves, next to the gloves."),
+  C("It's under the car.","No. Look again. It's on the shelves, next to the gloves.")]},
+ {t:"order",q:"Put the sentences in time order.",lines:["First, I swept the floor with the broom.","Then, I put the tools in the toolbox.","Now, I am organizing the boxes.","Later, I will take out the trash can."]},
+ {t:"choose",sam:"Were you working in the garage all morning?",q:"What do you answer?",o:[
+  C("Yes, I was working here all morning."),
+  C("Yes, I were working here all morning.","Almost. With I, use was: I was working."),
+  C("Yes, I am work here all morning.","No. Rocío asks about the past: I was working here.")]}]},
+{title:"A bike ride",intro:"Tomorrow is Sunday. Rocío wants to go for a bike ride in the park.",end:"Great plan! Tomorrow we will ride in the park. Safety first!",steps:[
+ {t:"choose",sam:"What are you going to do tomorrow?",q:"What do you answer?",o:[
+  C("I'm going to ride my bicycle in the park."),
+  C("I rode my bicycle tomorrow.","No. Rode is past. For tomorrow, say: I'm going to ride."),
+  C("I am riding my bicycle yesterday.","No. The plan is for tomorrow: I'm going to ride.")]},
+ {t:"choose",sam:"The tire is flat! What will you do?",q:"What do you answer?",o:[
+  C("Don't worry. I will fix it tonight."),
+  C("Don't worry. I fixed it tomorrow.","No. Tomorrow is the future: I will fix it."),
+  C("Don't worry. I will throw the bicycle in the trash can.","Ha ha! No. A flat tire is easy to fix.")]},
+ {t:"tap",q:"Safety first! Find the helmet.",a:["helmet"]},
+ {t:"choose",q:"Choose the correct sentence.",o:[
+  C("Always wear a helmet when you ride a bicycle."),
+  C("Always wear a bucket when you ride a bicycle.","Ha ha! No. Wear a helmet."),
+  C("Never wear a helmet when you ride a bicycle.","No! A helmet protects your head. Always wear it.")]},
+ {t:"choose",sam:"Have you ever ridden a bicycle in the rain?",q:"What do you answer?",o:[
+  C("No, I have never ridden a bicycle in the rain."),
+  C("No, I have never ride a bicycle in the rain.","Almost. After have, use the participle: ridden."),
+  C("No, I never rided a bicycle.","No. Rided is not a word. Say: I have never ridden.")]},
+ {t:"choose",sam:"Who will clean the bicycle after the ride?",q:"What do you answer?",o:[
+  C("I will clean it and hang it on the wall."),
+  C("I cleaned it after the ride tomorrow.","No. Cleaned is past. Say: I will clean it."),
+  C("The bicycle will clean me.","Ha ha! No. You will clean it: I will clean it.")]}]},
+{title:"Car service day",intro:"Look! There is a reminder from the car shop on the workbench.",end:"Everything is ready. The car will be in good hands on Saturday!",steps:[
+ {t:"choose",card:CAR_NOTE,q:"Read the reminder. When is the next oil change?",o:[
+  C("On Saturday at nine a.m."),
+  C("On Sunday at nine p.m.","No. Read again: Saturday, 9 a.m."),
+  C("On Monday at five p.m.","No. The reminder says Saturday, 9 a.m.")]},
+ {t:"choose",card:CAR_NOTE,q:"What do you need to check?",o:[
+  C("The tires and the headlights."),
+  C("The bicycle and the helmet.","No. Read the reminder: check the tires and the headlights."),
+  C("The broom and the bucket.","No. The reminder is about the car: the tires and the headlights.")]},
+ {t:"tap",q:"Find the license plate.",a:["license plate"]},
+ {t:"choose",sam:"Is the car ready for Saturday?",q:"What do you answer?",o:[
+  C("Yes. I have checked the tires and I have cleaned the headlights."),
+  C("Yes. I will checked the tires.","Not correct. Say what you have done: I have checked the tires."),
+  C("No, but the car doesn't care.","Rocío loves order! Tell her what you have done.")]},
+ {t:"fill",q:"The garage is dark. Turn on the ___ to see the car.",a:"lights",x:{tire:"No. A tire doesn't give light. Turn on the lights.",helmet:"No. A helmet protects your head. Turn on the lights."}},
+ {t:"choose",sam:"Who usually drives the car to the shop?",q:"What do you answer?",o:[
+  C("I usually drive it, but this time you can drive."),
+  C("I am usually driving it yesterday.","No. For habits, use the simple present: I usually drive it."),
+  C("I usually drove it tomorrow.","No. Say: I usually drive it.")]}]}];
+const GR_LQ=[
+{s:"The car is in the garage.",q:"Where is the car?",o:["In the garage.","In the kitchen.","In the park."],k:"car"},
+{s:"Rocío has washed the car.",q:"What has Rocío washed?",o:["The car.","The bicycle.","The bucket."],k:"car"},
+{s:"Tomorrow we will ride our bicycles.",q:"What will they do tomorrow?",o:["Ride their bicycles.","Wash the car.","Cut the grass."],k:"bicycle"},
+{s:"Please put the hammer in the toolbox.",q:"Where should the hammer go?",o:["In the toolbox.","On the shelves.","In the trash can."],k:"hammer"},
+{s:"I left the gloves on the floor yesterday.",q:"Where did the person leave the gloves?",o:["On the floor.","In the car.","On the workbench."],k:"gloves"},
+{s:"The tire is on the wall, next to the hose.",q:"Where is the tire?",o:["On the wall.","Under the car.","On the shelves."],k:"tire"},
+{s:"There are two lights on the ceiling.",q:"How many lights are there?",o:["Two.","Three.","One."],k:"lights"},
+{s:"I'm going to cut the grass with the lawn mower.",q:"What is the person going to do?",o:["Cut the grass.","Fix the car.","Paint the wall."],k:"lawn mower"},
+{s:"Wear your helmet when you ride your bicycle.",q:"What should you wear?",o:["A helmet.","Gloves.","A hat."],k:"helmet"},
+{s:"The ladder is next to the shelves.",q:"Where is the ladder?",o:["Next to the shelves.","On the car.","Next to the window."],k:"ladder"},
+{s:"I have already swept the floor.",q:"Did the person sweep the floor?",o:["Yes, already.","Not yet.","Tomorrow."],k:"broom"},
+{s:"Take the trash can to the street on Monday.",q:"When does the trash can go to the street?",o:["On Monday.","On Saturday.","On Friday."],k:"trash can"}];
+const GR_SQ=[
+{s:"Open the garage door, please.",k:"garage door"},{s:"The car is in the garage.",k:"car"},{s:"I have washed the car.",k:"car"},
+{s:"Put the hammer in the toolbox.",k:"toolbox"},{s:"I will fix the tire tonight.",k:"tire"},{s:"Wear a helmet on your bicycle.",k:"helmet"},
+{s:"Sweep the floor with the broom.",k:"broom"},{s:"Where is the flashlight?",k:"flashlight"},{s:"I'm going to cut the grass.",k:"lawn mower"},
+{s:"I was working in the garage all morning.",k:"workbench"},{s:"Use the ladder to reach the shelves.",k:"ladder"},{s:"Rocío loves a clean garage.",k:"garage door"}];
 /* ---------- scenarios ---------- */
 let SCX={l3t:"Cook with Rocío"};
 const SCENES={kitchen:{name:"Kitchen",img:"kitchen.jpg",W:1448,H:1086,K,L2,L3,LQ,SQ,TB,SING,l3t:"Cook with Rocío"},
-  livingroom:{name:"Living room",img:"living.jpg",W:1448,H:1086,K:LR_K,L2:LR_L2,L3:LR_L3,LQ:LR_LQ,SQ:LR_SQ,TB:LR_TB,SING:LR_SING,l3t:"A tidy home with Rocío"}};
+  livingroom:{name:"Living room",img:"living.jpg",W:1448,H:1086,K:LR_K,L2:LR_L2,L3:LR_L3,LQ:LR_LQ,SQ:LR_SQ,TB:LR_TB,SING:LR_SING,l3t:"A tidy home with Rocío"},
+  garage:{name:"Garage",img:"garage.jpg",W:1448,H:1086,K:GR_K,L2:GR_L2,L3:GR_L3,LQ:GR_LQ,SQ:GR_SQ,TB:GR_TB,SING:GR_SING,l3t:"The garage with Rocío"}};
 function initState(id){const d={l1:{found:[]},l2:{i:0},l3:{v:2,m:0,i:0,seen:false},quiz:{v:2,i:0},lq:{i:0},ws:{p:0,puz:null,found:[]},miss:{}};
   P[id]=P[id]||{};for(const k in d)if(!P[id][k])P[id][k]=d[k];save();return P[id]}
 function useScene(id){const c=SCENES[id];if(!c)return;SCID=id;SCN=c.name;IMG=c.img;KW=c.W;KH=c.H;K=c.K;L2=c.L2;L3=c.L3;LQ=c.LQ;SQ=c.SQ;TB=c.TB;SING=c.SING;SCX=c;
   OBJ={};K.forEach(([n,a,b])=>OBJ[n]={n,a,b});S=initState(id)}
 /* ---------- start ---------- */
-$("#go").onclick=()=>{$("#start").hidden=true;say("Welcome! Tap a room to hear its name. Tap the kitchen or the living room to start.")};
+$("#go").onclick=()=>{$("#start").hidden=true;say("Welcome! Tap a room to hear its name. Tap the kitchen, the living room or the garage to start.")};
 house();
 function hook(n){if(window.claude&&window.claude.use){window.claude.use("dictation").then(setDict).catch(e=>{dictState="error: "+(e&&e.message);mlog(dictState)})}else if(n<20)setTimeout(()=>hook(n+1),500);else{dictState="not offered in this view";mlog(dictState)}}
 hook(0);
