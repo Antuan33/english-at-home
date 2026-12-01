@@ -134,7 +134,7 @@ let SING={eggs:"an egg",plates:"a plate",bananas:"a banana",apples:"an apple",ca
 let OBJ={};K.forEach(([n,a,b])=>OBJ[n]={n,a,b});
 const HOUSE=[
 ["master bedroom","The master bedroom is upstairs.",[80,100,470,200],"room","bedroom"],["bathroom","The bathroom is next to the master bedroom.",[560,100,325,200],"room"],
-["home gym","The home gym is between the bathroom and the guest bedroom.",[893,100,350,200],"room"],["guest bedroom","The guest bedroom is upstairs, above the kitchen.",[1250,100,340,200],"room"],
+["home gym","The home gym is between the bathroom and the guest bedroom.",[893,100,350,200],"room","gym"],["guest bedroom","The guest bedroom is upstairs, above the kitchen.",[1250,100,340,200],"room"],
 ["home office","The home office is next to the living room.",[80,318,310,220],"room"],["living room","The living room is between the home office and the dining room.",[398,318,487,220],"room","livingroom"],
 ["dining room","The dining room is between the living room and the kitchen.",[885,318,262,220],"room"],["kitchen","The kitchen is next to the dining room.",[1147,318,443,220],"room","kitchen"],
 ["garage","The garage is downstairs, next to the entrance hall.",[95,598,465,235],"room","garage"],["entrance hall","The entrance hall is between the garage and the pantry.",[600,565,375,255],"room"],
@@ -231,7 +231,7 @@ app.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b)say
 
 /* ---------- house ---------- */
 function house(){setWhere("",null);
-  app.innerHTML=`<p class="hint">Tap a room. Listen to its name. <b>Tap the kitchen, the living room, the garage or the master bedroom to start.</b></p>`+
+  app.innerHTML=`<p class="hint">Tap a room. Listen to its name. <b>Tap the kitchen, the living room, the garage, the master bedroom or the home gym to start.</b></p>`+
    stage("house.jpg",HW,HH,HOUSE.map(([n,s,b,k,open])=>({id:n,b,label:n,cls:k==="room"&&!open?"locked":""})))+
    `<div class="caption" id="cap"><span class="s">Tap the roof, the door, the windows, the stairs, the garden and the rooms.</span></div>`;
   app.querySelectorAll(".hs").forEach(h=>h.onclick=()=>{const r=HOUSE.find(x=>x[0]===h.dataset.id);
@@ -1228,18 +1228,163 @@ const BR_SQ=[
 {s:"Put the dirty clothes in the laundry basket.",k:"laundry basket"},{s:"I will change the sheets tomorrow.",k:"sheets"},{s:"Where are my slippers?",k:"slippers"},
 {s:"Turn on the lamp, please.",k:"lamp"},{s:"I'm going to wear my blue shirt.",k:"shirt"},{s:"The mirror is above the dresser.",k:"mirror"},
 {s:"I was reading in bed.",k:"book"},{s:"Put your socks in the drawers.",k:"drawers"},{s:"Rocío loves a tidy bedroom.",k:"pillows"}];
+/* ---------- scenario 5: home gym ---------- */
+const GY_K=[
+["treadmill","a treadmill",[128,362,152,258]],["stair climber","a stair climber",[285,332,118,262]],["exercise bike","an exercise bike",[0,445,172,250]],["weight machine","a weight machine",[1003,255,200,330]],
+["rowing machine","a rowing machine",[997,488,372,218]],["dumbbells","dumbbells",[598,436,76,112]],["weight bench","a weight bench",[762,500,98,145]],["barbell","a barbell",[683,415,240,70]],
+["weight plates","weight plates",[925,425,90,170]],["punching bag","a punching bag",[1278,173,80,335]],["boxing gloves","boxing gloves",[1378,288,64,122]],["yoga mat","a yoga mat",[1112,726,190,58]],
+["kettlebell","a kettlebell",[1302,826,72,92]],["foam roller","a foam roller",[1288,730,125,60]],["towel","a towel",[1188,778,105,90]],["sneakers","sneakers",[1130,855,105,62]],
+["water bottle","a water bottle",[555,393,22,52]],["headphones","headphones",[515,402,40,42]],["laptop","a laptop",[440,400,62,45]],["projector","a projector",[692,128,80,62]],
+["projector screen","a projector screen",[605,195,368,210]],["bookshelf","a bookshelf",[415,258,178,316]],["sofa","a sofa",[0,686,320,400]],["rug","a rug",[298,795,765,240]],
+["rubber mat","a rubber mat",[322,572,895,150]],["clock","a clock",[244,215,86,88]],["speaker","a speaker",[1185,200,50,65]],["window","a window",[18,155,155,280]],
+["globe","a globe",[525,276,42,52]],["plant","a plant",[375,200,128,170]]];
+const GY_SING={dumbbells:"a dumbbell","weight plates":"a weight plate","boxing gloves":"a boxing glove",sneakers:"a sneaker"};
+const GY_TB={sofa:[0,700,320,320],rug:[400,820,300,200],"rubber mat":[330,600,250,120],bookshelf:[415,258,178,316],"water bottle":[515,370,100,100],headphones:[485,375,100,100],laptop:[420,370,105,100],globe:[495,250,100,100],speaker:[1160,180,100,100],projector:[680,110,105,100],"boxing gloves":[1360,280,95,130],sneakers:[1120,820,125,110],kettlebell:[1285,810,105,110]};
+const GY_L2=[
+{t:"learn",o:["treadmill"],s:"Walk or run on the treadmill."},
+{t:"mc",q:"Where do you run inside the house?",a:"treadmill",x:["sofa","bookshelf"],lab:{treadmill:"On the treadmill",sofa:"On the sofa",bookshelf:"On the bookshelf"}},
+{t:"learn",o:["exercise bike"],s:"Ride the exercise bike for twenty minutes."},
+{t:"mc",q:"What do you ride in the gym?",a:"exercise bike",x:["rowing machine","punching bag"]},
+{t:"learn",o:["dumbbells"],s:"Lift the dumbbells to make your arms strong."},
+{t:"mc",q:"What do you lift to make your arms strong?",a:"dumbbells",x:["towel","headphones"]},
+{t:"tap",q:"Tap the punching bag.",a:"punching bag"},
+{t:"learn",o:["boxing gloves","punching bag"],s:"Put on the boxing gloves and hit the punching bag."},
+{t:"mc",q:"What do you put on to hit the punching bag?",a:"boxing gloves",x:["sneakers","headphones"]},
+{t:"learn",o:["yoga mat"],s:"Stretch on the yoga mat after your workout."},
+{t:"mc",q:"Where do you stretch?",a:"yoga mat",x:["treadmill","projector"],lab:{"yoga mat":"On the yoga mat",treadmill:"On the treadmill",projector:"On the projector"}},
+{t:"order",s:"Put on the boxing gloves and hit the punching bag"},
+{t:"learn",o:["water bottle"],s:"Drink water from your water bottle."},
+{t:"mc",q:"What do you drink from when you exercise?",a:"water bottle",x:["kettlebell","globe"]},
+{t:"learn",o:["towel"],s:"Use a towel when you sweat."},
+{t:"mc",q:"What do you use when you sweat?",a:"towel",x:["laptop","foam roller"]},
+{t:"learn",o:["sneakers"],s:"Put on your sneakers before you run."},
+{t:"mc",q:"What do you put on your feet to run?",a:"sneakers",x:["boxing gloves","headphones"]},
+{t:"type",a:"towel"},
+{t:"learn",o:["headphones","speaker"],s:"Listen to music with headphones or on the speaker."},
+{t:"mc",q:"What do you use to listen to music alone?",a:"headphones",x:["clock","window"]},
+{t:"learn",o:["projector","projector screen"],s:"Turn on the projector to watch a video on the screen."},
+{t:"mc",q:"What do you turn on to watch a video on the screen?",a:"projector",x:["kettlebell","plant"]},
+{t:"tap",q:"Tap the rowing machine.",a:"rowing machine"},
+{t:"learn",o:["rowing machine"],s:"Sit on the rowing machine and pull."},
+{t:"mc",q:"What machine do you sit on and pull?",a:"rowing machine",x:["stair climber","treadmill"]},
+{t:"learn",o:["barbell","weight plates"],s:"Put the weight plates on the barbell."},
+{t:"mc",q:"What do you put on the barbell?",a:"weight plates",x:["towel","globe"]},
+{t:"learn",o:["foam roller"],s:"Use the foam roller to relax your legs."},
+{t:"mc",q:"What do you use to relax your legs?",a:"foam roller",x:["barbell","laptop"]},
+{t:"order",s:"Drink water from your water bottle"},
+{t:"type",a:"sofa"}];
+const CONTEST={title:"MARINERA CONTEST",lines:["Saturday, December 13","7 p.m.","Community Center","Bring your handkerchief!","Good luck, dancers!"]};
+const GY_L3=[
+{title:"Morning workout",intro:"Good morning! Rocío is already in the gym. Let's exercise together!",end:"Great workout! You feel strong and happy.",steps:[
+ {t:"choose",sam:"What do you usually do first?",q:"What do you answer?",o:[
+  C("I usually walk on the treadmill for ten minutes."),
+  C("I usually walking on the treadmill.","Almost. For habits, use the simple present: I usually walk."),
+  C("I usually walked on the treadmill tomorrow.","No. For habits, say: I usually walk.")]},
+ {t:"tap",q:"Find the treadmill.",a:["treadmill"]},
+ {t:"choose",sam:"What are you doing now?",q:"You are on the exercise bike. What do you answer?",o:[
+  C("I'm riding the exercise bike."),
+  C("I rode the exercise bike tomorrow.","No. Rocío asks about now: I'm riding."),
+  C("I ride the exercise bike yesterday.","No. For now, use the -ing form: I'm riding.")]},
+ {t:"fill",q:"You are thirsty. Drink from your ___.",a:"water bottle",x:{kettlebell:"Ha ha! No. A kettlebell is heavy. Drink from your water bottle.",globe:"No. A globe shows the world. Drink from your water bottle."}},
+ {t:"choose",sam:"Have you used the rowing machine today?",q:"What do you answer?",o:[
+  C("Yes, I have used it for fifteen minutes."),
+  C("Yes, I have use it.","Almost. After have, use the participle: used."),
+  C("Yes, I using it.","No. Say: Yes, I have used it.")]},
+ {t:"choose",img:true,sam:"Where is the towel?",q:"Look at the gym. What do you answer?",o:[
+  C("It's on the wooden bench, next to the yoga mat."),
+  C("It's on the treadmill.","No. Look again. The towel is on the wooden bench, next to the yoga mat."),
+  C("It's on the bookshelf.","No. The laptop is on the bookshelf. The towel is on the wooden bench.")]}]},
+{title:"Marinera practice",intro:"Rocío loves to dance. Today she is practicing marinera, a dance from Peru!",end:"Beautiful! Rocío danced marinera with a lot of joy. Bravo!",steps:[
+ {t:"choose",sam:"I need music for my marinera. What should we use?",q:"What do you answer?",o:[
+  C("Let's play the music on the speaker."),
+  C("Let's play the music on the punching bag.","Ha ha! No. Music comes from the speaker."),
+  C("Let's play the music on the foam roller.","No. A foam roller is for your legs. Use the speaker.")]},
+ {t:"tap",q:"Find the speaker.",a:["speaker"]},
+ {t:"choose",sam:"I want to watch a marinera video first.",q:"What do you do?",o:[
+  C("I turn on the projector and the video plays on the screen."),
+  C("I turn on the treadmill.","No. The treadmill is for running. Turn on the projector."),
+  C("I open the window.","No. To watch a video, turn on the projector.")]},
+ {t:"choose",img:true,q:"Rocío needs space to dance. Where is the best place?",o:[
+  C("On the rug, in front of the sofa."),
+  C("On the rowing machine.","No! That is dangerous. She can dance on the rug."),
+  C("On the bookshelf.","Ha ha! No. She can dance on the rug.")]},
+ {t:"choose",sam:"I was dancing when you came in. Did you see me?",q:"What do you answer?",o:[
+  C("Yes! You were dancing marinera. You looked great."),
+  C("Yes! You are dancing yesterday.","No. It was in the past: you were dancing."),
+  C("Yes! You was dancing.","Almost. With you, use were: you were dancing.")]},
+ {t:"choose",sam:"Have you ever danced marinera?",q:"What do you answer?",o:[
+  C("No, I have never danced marinera, but I want to learn."),
+  C("No, I have never dance marinera.","Almost. After have, use the participle: danced."),
+  C("No, I never will danced it.","No. Say: I have never danced marinera.")]}]},
+{title:"Clean up the gym",intro:"After the workout, the gym is a mess. Rocío says: Everything goes back in its place!",end:"Perfect! The gym is clean and ready for tomorrow.",steps:[
+ {t:"choose",img:true,q:"You used the dumbbells. Where should they go?",o:[
+  C("Back on the dumbbell rack, next to the barbell."),
+  C("On the sofa.","No! Dumbbells are heavy. Put them back on the rack."),
+  C("Under the rug.","No. Put them back on the dumbbell rack.")]},
+ {t:"tap",q:"Tap the dumbbells.",a:["dumbbells"]},
+ {t:"choose",sam:"Where did you leave your sneakers?",q:"What do you answer?",o:[
+  C("I left them under the wooden bench."),
+  C("I leaved them under the bench.","No. Leaved is not a word. The past of leave is left."),
+  C("I will leave them yesterday.","No. Yesterday is past: I left them.")]},
+ {t:"order",q:"Put the sentences in time order.",lines:["First, I lifted the dumbbells.","Then, I stretched on the yoga mat.","Now, I am cleaning the weight bench.","Later, I will take a shower."]},
+ {t:"choose",sam:"Have you rolled up the yoga mat?",q:"What do you answer?",o:[
+  C("Yes, I have rolled it up."),
+  C("Yes, I have roll it up.","Almost. After have, use the participle: rolled."),
+  C("Yes, I am roll it up yesterday.","No. Say: Yes, I have rolled it up.")]},
+ {t:"fill",q:"You are sweating a lot. Dry your face with the ___.",a:"towel",x:{globe:"No. A globe shows the world. Use the towel.",headphones:"No. Headphones are for music. Use the towel."}}]},
+{title:"The dance contest",intro:"Look! There is a poster for a marinera contest. Rocío is so excited!",end:"Good luck, Rocío! We will cheer for you on Saturday!",steps:[
+ {t:"choose",card:CONTEST,q:"Read the poster. When is the contest?",o:[
+  C("On Saturday, December 13, at 7 p.m."),
+  C("On Sunday, at 7 a.m.","No. Read again: Saturday, at 7 p.m."),
+  C("On Monday, at 10 p.m.","No. The poster says Saturday, December 13, at 7 p.m.")]},
+ {t:"choose",card:CONTEST,q:"Where is the contest?",o:[
+  C("At the Community Center."),
+  C("In our gym.","No. Read the poster: at the Community Center."),
+  C("At the park.","No. The poster says Community Center.")]},
+ {t:"choose",sam:"I'm going to dance in the contest! Will you come?",q:"What do you answer?",o:[
+  C("Of course! I will be there with flowers."),
+  C("Of course! I was there with flowers.","No. The contest is in the future: I will be there."),
+  C("Of course! I am there yesterday.","No. Say: I will be there.")]},
+ {t:"choose",sam:"I have practiced every day this week. Am I ready?",q:"What do you answer?",o:[
+  C("Yes! You have practiced a lot. You are ready."),
+  C("Yes! You have practice a lot.","Almost. After have, use the participle: practiced."),
+  C("No, you need the punching bag.","Ha ha! Rocío needs music, not a punching bag. Tell her she is ready.")]},
+ {t:"tap",q:"Help Rocío practice. Tap the laptop, then tap the speaker.",a:["laptop","speaker"]},
+ {t:"choose",sam:"What will you do after the contest?",q:"What do you answer?",o:[
+  C("We are going to celebrate with dinner."),
+  C("We celebrated with dinner tomorrow.","No. After the contest is the future: we are going to celebrate."),
+  C("We are celebrate with dinner.","Almost. Say: we are going to celebrate.")]}]}];
+const GY_LQ=[
+{s:"Rocío is dancing marinera on the rug.",q:"What is Rocío doing?",o:["Dancing marinera.","Running on the treadmill.","Reading a book."],k:"rug"},
+{s:"I have used the rowing machine today.",q:"What has the person used?",o:["The rowing machine.","The treadmill.","The exercise bike."],k:"rowing machine"},
+{s:"Tomorrow I will run on the treadmill.",q:"What will the person do tomorrow?",o:["Run on the treadmill.","Lift dumbbells.","Dance."],k:"treadmill"},
+{s:"Please put the dumbbells back on the rack.",q:"Where should the dumbbells go?",o:["On the rack.","On the sofa.","Under the rug."],k:"dumbbells"},
+{s:"I left my sneakers under the wooden bench.",q:"Where did the person leave the sneakers?",o:["Under the wooden bench.","On the treadmill.","On the bookshelf."],k:"sneakers"},
+{s:"The clock is next to the window.",q:"Where is the clock?",o:["Next to the window.","Above the sofa.","On the bookshelf."],k:"clock"},
+{s:"There are two boxing gloves on the wall.",q:"How many boxing gloves are there?",o:["Two.","One.","Four."],k:"boxing gloves"},
+{s:"I'm going to turn on the projector.",q:"What is the person going to do?",o:["Turn on the projector.","Open the window.","Hit the punching bag."],k:"projector"},
+{s:"Drink water from your water bottle.",q:"What should you drink from?",o:["The water bottle.","The kettlebell.","The globe."],k:"water bottle"},
+{s:"The laptop is on the bookshelf, next to the headphones.",q:"Where is the laptop?",o:["On the bookshelf.","On the sofa.","On the weight bench."],k:"laptop"},
+{s:"I have already stretched on the yoga mat.",q:"Did the person stretch?",o:["Yes, already.","Not yet.","Tomorrow."],k:"yoga mat"},
+{s:"Rocío was practicing when the phone rang.",q:"What was Rocío doing?",o:["She was practicing.","She was sleeping.","She was cooking."],k:"speaker"}];
+const GY_SQ=[
+{s:"I usually walk on the treadmill.",k:"treadmill"},{s:"Rocío loves to dance marinera.",k:"rug"},{s:"Play the music on the speaker.",k:"speaker"},
+{s:"Put on the boxing gloves.",k:"boxing gloves"},{s:"I have used the rowing machine.",k:"rowing machine"},{s:"Where is my water bottle?",k:"water bottle"},
+{s:"I'm going to lift the dumbbells.",k:"dumbbells"},{s:"Turn on the projector, please.",k:"projector"},{s:"I will stretch on the yoga mat.",k:"yoga mat"},
+{s:"Rocío was dancing on the rug.",k:"rug"},{s:"Put the towel in the laundry.",k:"towel"},{s:"We will celebrate after the contest.",k:"sofa"}];
 /* ---------- scenarios ---------- */
 let SCX={l3t:"Cook with Rocío"};
 const SCENES={kitchen:{name:"Kitchen",img:"kitchen.jpg",W:1448,H:1086,K,L2,L3,LQ,SQ,TB,SING,l3t:"Cook with Rocío"},
   livingroom:{name:"Living room",img:"living.jpg",W:1448,H:1086,K:LR_K,L2:LR_L2,L3:LR_L3,LQ:LR_LQ,SQ:LR_SQ,TB:LR_TB,SING:LR_SING,l3t:"A tidy home with Rocío"},
   garage:{name:"Garage",img:"garage.jpg",W:1448,H:1086,K:GR_K,L2:GR_L2,L3:GR_L3,LQ:GR_LQ,SQ:GR_SQ,TB:GR_TB,SING:GR_SING,l3t:"The garage with Rocío"},
-  bedroom:{name:"Bedroom",img:"bedroom.jpg",W:1448,H:1086,K:BR_K,L2:BR_L2,L3:BR_L3,LQ:BR_LQ,SQ:BR_SQ,TB:BR_TB,SING:BR_SING,l3t:"A tidy bedroom with Rocío"}};
+  bedroom:{name:"Bedroom",img:"bedroom.jpg",W:1448,H:1086,K:BR_K,L2:BR_L2,L3:BR_L3,LQ:BR_LQ,SQ:BR_SQ,TB:BR_TB,SING:BR_SING,l3t:"A tidy bedroom with Rocío"},
+  gym:{name:"Home gym",img:"gym.jpg",W:1448,H:1086,K:GY_K,L2:GY_L2,L3:GY_L3,LQ:GY_LQ,SQ:GY_SQ,TB:GY_TB,SING:GY_SING,l3t:"Exercise and dance with Rocío"}};
 function initState(id){const d={l1:{found:[]},l2:{i:0},l3:{v:2,m:0,i:0,seen:false},quiz:{v:2,i:0},lq:{i:0},ws:{p:0,puz:null,found:[]},miss:{}};
   P[id]=P[id]||{};for(const k in d)if(!P[id][k])P[id][k]=d[k];save();return P[id]}
 function useScene(id){const c=SCENES[id];if(!c)return;SCID=id;SCN=c.name;IMG=c.img;KW=c.W;KH=c.H;K=c.K;L2=c.L2;L3=c.L3;LQ=c.LQ;SQ=c.SQ;TB=c.TB;SING=c.SING;SCX=c;
   OBJ={};K.forEach(([n,a,b])=>OBJ[n]={n,a,b});S=initState(id)}
 /* ---------- start ---------- */
-$("#go").onclick=()=>{$("#start").hidden=true;say("Welcome! Tap a room to hear its name. Tap the kitchen, the living room, the garage or the master bedroom to start.")};
+$("#go").onclick=()=>{$("#start").hidden=true;say("Welcome! Tap a room to hear its name. Tap the kitchen, the living room, the garage, the master bedroom or the home gym to start.")};
 house();
 function hook(n){if(window.claude&&window.claude.use){window.claude.use("dictation").then(setDict).catch(e=>{dictState="error: "+(e&&e.message);mlog(dictState)})}else if(n<20)setTimeout(()=>hook(n+1),500);else{dictState="not offered in this view";mlog(dictState)}}
 hook(0);
