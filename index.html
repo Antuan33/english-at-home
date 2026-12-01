@@ -133,7 +133,7 @@ let K=[
 let SING={eggs:"an egg",plates:"a plate",bananas:"a banana",apples:"an apple",carrots:"a carrot",cookies:"a cookie"};
 let OBJ={};K.forEach(([n,a,b])=>OBJ[n]={n,a,b});
 const HOUSE=[
-["master bedroom","The master bedroom is upstairs.",[80,100,470,200],"room"],["bathroom","The bathroom is next to the master bedroom.",[560,100,325,200],"room"],
+["master bedroom","The master bedroom is upstairs.",[80,100,470,200],"room","bedroom"],["bathroom","The bathroom is next to the master bedroom.",[560,100,325,200],"room"],
 ["home gym","The home gym is between the bathroom and the guest bedroom.",[893,100,350,200],"room"],["guest bedroom","The guest bedroom is upstairs, above the kitchen.",[1250,100,340,200],"room"],
 ["home office","The home office is next to the living room.",[80,318,310,220],"room"],["living room","The living room is between the home office and the dining room.",[398,318,487,220],"room","livingroom"],
 ["dining room","The dining room is between the living room and the kitchen.",[885,318,262,220],"room"],["kitchen","The kitchen is next to the dining room.",[1147,318,443,220],"room","kitchen"],
@@ -231,7 +231,7 @@ app.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b)say
 
 /* ---------- house ---------- */
 function house(){setWhere("",null);
-  app.innerHTML=`<p class="hint">Tap a room. Listen to its name. <b>Tap the kitchen, the living room or the garage to start.</b></p>`+
+  app.innerHTML=`<p class="hint">Tap a room. Listen to its name. <b>Tap the kitchen, the living room, the garage or the master bedroom to start.</b></p>`+
    stage("house.jpg",HW,HH,HOUSE.map(([n,s,b,k,open])=>({id:n,b,label:n,cls:k==="room"&&!open?"locked":""})))+
    `<div class="caption" id="cap"><span class="s">Tap the roof, the door, the windows, the stairs, the garden and the rooms.</span></div>`;
   app.querySelectorAll(".hs").forEach(h=>h.onclick=()=>{const r=HOUSE.find(x=>x[0]===h.dataset.id);
@@ -260,7 +260,7 @@ function menu(){setWhere(SCN,"house");say(SCN+".");
     if(S[k].done){if(k==="l1")S.l1.found=[];else if(k==="ws"){S.ws.p=0;S.ws.puz=null;S.ws.found=[]}else{S[k].i=0;S[k].m=0;S[k].seen=false;S[k].list=null}save()}go(k)});
 }
 function finish(k,msg,next){S[k].done=true;save();
-  app.innerHTML=`<div class="card" style="text-align:center"><h2>${msg}</h2><p class="big">${next?"The next level is open.":"You finished the "+SCN.toLowerCase()+"!"}</p><div class="row" style="justify-content:center">${next?`<button class="btn honey" id="nx">Next level</button>`:""}<button class="btn alt" id="bk">Back to the kitchen</button></div></div>`;
+  app.innerHTML=`<div class="card" style="text-align:center"><h2>${msg}</h2><p class="big">${next?"The next level is open.":"You finished the "+SCN.toLowerCase()+"!"}</p><div class="row" style="justify-content:center">${next?`<button class="btn honey" id="nx">Next level</button>`:""}<button class="btn alt" id="bk">Back to the ${SCN.toLowerCase()}</button></div></div>`;
   say(msg+(next?" The next level is open.":""));
   if(next)$("#nx").onclick=()=>go(next);$("#bk").onclick=()=>go("menu");}
 
@@ -1084,17 +1084,162 @@ const GR_SQ=[
 {s:"Put the hammer in the toolbox.",k:"toolbox"},{s:"I will fix the tire tonight.",k:"tire"},{s:"Wear a helmet on your bicycle.",k:"helmet"},
 {s:"Sweep the floor with the broom.",k:"broom"},{s:"Where is the flashlight?",k:"flashlight"},{s:"I'm going to cut the grass.",k:"lawn mower"},
 {s:"I was working in the garage all morning.",k:"workbench"},{s:"Use the ladder to reach the shelves.",k:"ladder"},{s:"Rocío loves a clean garage.",k:"garage door"}];
+/* ---------- scenario 4: bedroom ---------- */
+const BR_K=[
+["bed","a bed",[195,520,720,390]],["pillows","pillows",[362,448,382,108]],["sheets","sheets",[290,557,530,48]],["blanket","a blanket",[195,605,712,240]],
+["headboard","a headboard",[338,368,428,80]],["nightstand","a nightstand",[142,540,186,195]],["alarm clock","an alarm clock",[180,482,42,58]],["lamp","a lamp",[198,356,110,180]],
+["dresser","a dresser",[790,478,358,242]],["drawers","drawers",[818,614,316,62]],["closet","a closet",[1130,480,240,235]],["hangers","hangers",[1222,280,130,42]],
+["shirt","a shirt",[1205,306,92,172]],["dress","a dress",[1278,322,72,243]],["shoes","shoes",[1210,632,76,44]],["slippers","slippers",[628,866,130,44]],
+["mirror","a mirror",[856,222,214,248]],["jewelry box","a jewelry box",[820,412,78,76]],["perfume","perfume",[930,436,38,48]],["hairbrush","a hairbrush",[975,464,60,22]],
+["laundry basket","a laundry basket",[1300,642,140,190]],["rug","a rug",[0,770,1405,300]],["window","a window",[55,145,70,405]],["curtains","curtains",[0,60,56,750]],
+["ceiling fan","a ceiling fan",[450,0,495,158]],["painting","a painting",[390,175,288,178]],["picture frame","a picture frame",[1054,412,62,70]],["book","a book",[168,533,64,18]],
+["phone charger","a phone charger",[235,515,72,55]],["robe","a robe",[1348,215,95,370]]];
+const BR_SING={pillows:"a pillow",sheets:"a sheet",drawers:"a drawer",hangers:"a hanger",shoes:"a shoe",slippers:"a slipper",curtains:"a curtain"};
+const BR_TB={bed:[195,370,720,540],rug:[300,900,300,170],closet:[1130,190,240,520],headboard:[338,368,428,200],sheets:[290,520,250,180],drawers:[818,500,316,178],book:[150,490,100,100],"phone charger":[225,490,100,100],hairbrush:[955,425,100,100],perfume:[905,415,90,90],curtains:[0,60,190,500],"ceiling fan":[450,0,495,170],slippers:[613,820,160,110],shoes:[1195,600,105,105]};
+const BR_L2=[
+{t:"learn",o:["bed","pillows"],s:"Sleep in the bed. Put your head on the pillows."},
+{t:"mc",q:"Where do you sleep?",a:"bed",x:["dresser","closet"],lab:{bed:"In the bed",dresser:"In the dresser",closet:"In the closet"}},
+{t:"learn",o:["alarm clock"],s:"The alarm clock wakes you up in the morning."},
+{t:"mc",q:"What wakes you up in the morning?",a:"alarm clock",x:["perfume","rug"]},
+{t:"learn",o:["lamp","nightstand"],s:"Turn on the lamp on the nightstand to read at night."},
+{t:"mc",q:"What do you turn on to read at night?",a:"lamp",x:["mirror","hairbrush"]},
+{t:"tap",q:"Tap the closet.",a:"closet"},
+{t:"learn",o:["shirt","hangers","closet"],s:"Hang the shirt on a hanger in the closet."},
+{t:"mc",q:"What do you use to hang a shirt?",a:"hangers",x:["pillows","slippers"]},
+{t:"learn",o:["sheets","blanket"],s:"Change the sheets every week. Use the blanket when it is cold."},
+{t:"mc",q:"What do you use when it is cold at night?",a:"blanket",x:["book","perfume"]},
+{t:"order",s:"Hang the shirt in the closet"},
+{t:"learn",o:["dresser","drawers"],s:"Put your socks in the drawers of the dresser."},
+{t:"mc",q:"Where do you put your socks?",a:"drawers",x:["laundry basket","jewelry box"],lab:{drawers:"In the drawers","laundry basket":"In the laundry basket","jewelry box":"In the jewelry box"}},
+{t:"learn",o:["laundry basket"],s:"Put the dirty clothes in the laundry basket."},
+{t:"mc",q:"Where do you put the dirty clothes?",a:"laundry basket",x:["closet","nightstand"],lab:{"laundry basket":"In the laundry basket",closet:"In the closet",nightstand:"On the nightstand"}},
+{t:"learn",o:["slippers"],s:"Put on your slippers when you get out of bed."},
+{t:"mc",q:"What do you put on your feet at home?",a:"slippers",x:["hangers","sheets"]},
+{t:"type",a:"bed"},
+{t:"learn",o:["mirror","hairbrush"],s:"Look in the mirror and brush your hair with the hairbrush."},
+{t:"mc",q:"What do you use to brush your hair?",a:"hairbrush",x:["phone charger","alarm clock"]},
+{t:"learn",o:["jewelry box"],s:"Keep your rings and necklaces in the jewelry box."},
+{t:"mc",q:"Where do you keep your rings?",a:"jewelry box",x:["laundry basket","pillows"],lab:{"jewelry box":"In the jewelry box","laundry basket":"In the laundry basket",pillows:"Under the pillows"}},
+{t:"tap",q:"Tap the phone charger.",a:"phone charger"},
+{t:"learn",o:["phone charger"],s:"Charge your phone at night with the phone charger."},
+{t:"mc",q:"What do you use to charge your phone?",a:"phone charger",x:["lamp","book"]},
+{t:"learn",o:["ceiling fan"],s:"Turn on the ceiling fan when it is hot."},
+{t:"mc",q:"What do you turn on when it is hot?",a:"ceiling fan",x:["alarm clock","painting"]},
+{t:"learn",o:["robe"],s:"Put on your robe after a shower."},
+{t:"mc",q:"What do you put on after a shower?",a:"robe",x:["dress","curtains"]},
+{t:"order",s:"Put the dirty clothes in the laundry basket"},
+{t:"type",a:"pillows"}];
+const ROCIO_LIST={title:"ROCÍO'S LIST",lines:["Saturday:","1. Change the sheets.","2. Wash the clothes in the laundry basket.","3. Clean the mirror.","Thank you, my love!"]};
+const BR_L3=[
+{title:"Good morning!",intro:"Beep, beep! It's seven o'clock. Rocío is awake. Time to get up!",end:"Good job! The bed is made and the day can start.",steps:[
+ {t:"choose",sam:"Can you turn off the alarm clock, please?",q:"What do you answer?",o:[
+  C("Sure. I'm turning it off now."),
+  C("Sure. I turned it off tomorrow.","No. Rocío means now: I'm turning it off now."),
+  C("Sure. I will turn off the lamp.","No. The noise comes from the alarm clock.")]},
+ {t:"tap",q:"Find the alarm clock.",a:["alarm clock"]},
+ {t:"choose",sam:"What do you do every morning?",q:"What do you answer?",o:[
+  C("I get up, put on my slippers and make the bed."),
+  C("I getting up and make the bed.","Almost. For habits, use the simple present: I get up."),
+  C("I got up tomorrow.","No. For every morning, say: I get up.")]},
+ {t:"fill",q:"The floor is cold. Put on your ___.",a:"slippers",x:{hangers:"Ha ha! No. Hangers are for clothes. Put on your slippers.",pillows:"No. Pillows are for your head. Put on your slippers."}},
+ {t:"choose",sam:"Have you made the bed?",q:"What do you answer?",o:[
+  C("Yes, I have made the bed."),
+  C("Yes, I have make the bed.","Almost. After have, use the participle: made."),
+  C("Yes, I maked the bed.","No. Maked is not a word. The participle is made.")]},
+ {t:"choose",img:true,sam:"Where are the pillows?",q:"Look at the bedroom. What do you answer?",o:[
+  C("They are on the bed, in front of the headboard."),
+  C("They are under the bed.","No. The slippers are under the bed. The pillows are on the bed."),
+  C("They are in the closet.","No. Look again. The pillows are on the bed.")]}]},
+{title:"Tidy the closet",intro:"Rocío opened the closet and said: What a mess! Let's put everything in order.",end:"Beautiful! Every shirt on a hanger and every shoe in its place.",steps:[
+ {t:"choose",img:true,q:"Your shirt is on the bed. Where should it go?",o:[
+  C("On a hanger in the closet."),
+  C("In the jewelry box.","Ha ha! A shirt is too big for the jewelry box. Hang it in the closet."),
+  C("Under the rug.","No. Nobody keeps a shirt under the rug! Hang it in the closet.")]},
+ {t:"tap",q:"Tap the shirt, then tap the closet.",a:["shirt","closet"]},
+ {t:"choose",sam:"What were you doing when I called you?",q:"What do you answer?",o:[
+  C("I was hanging my shirts in the closet."),
+  C("I am hanging my shirts yesterday.","No. Rocío asks about the past: I was hanging."),
+  C("I were hanging my shirts.","Almost. With I, use was: I was hanging.")]},
+ {t:"choose",sam:"Where did you put the dirty clothes?",q:"What do you answer?",o:[
+  C("I put them in the laundry basket."),
+  C("I putted them in the laundry basket.","No. Putted is not a word. The past of put is put."),
+  C("I put them in the drawers.","No! Dirty clothes go in the laundry basket.")]},
+ {t:"order",q:"Put the sentences in time order.",lines:["First, I took the clothes out of the closet.","Then, I put the dirty clothes in the laundry basket.","Now, I am hanging the shirts.","Later, I will put the socks in the drawers."]},
+ {t:"choose",img:true,sam:"Where are your shoes?",q:"Look at the bedroom. What do you answer?",o:[
+  C("They are on the floor of the closet."),
+  C("They are on the dresser.","No. The jewelry box and the perfume are on the dresser. The shoes are in the closet."),
+  C("They are next to the alarm clock.","No. Look again. The shoes are on the floor of the closet.")]}]},
+{title:"A party tonight",intro:"Tonight we are going to a party! Rocío wants to look beautiful.",end:"You both look great. Have fun at the party!",steps:[
+ {t:"choose",sam:"What are you going to wear tonight?",q:"What do you answer?",o:[
+  C("I'm going to wear my blue shirt."),
+  C("I wore my blue shirt tonight.","No. Tonight is the future: I'm going to wear."),
+  C("I am wearing my blue shirt yesterday.","No. The party is tonight: I'm going to wear.")]},
+ {t:"choose",sam:"And I'm going to wear this dress. Do you like it?",q:"What do you answer?",o:[
+  C("I love it. You will look beautiful."),
+  C("I love it. You looked beautiful tomorrow.","No. Tonight is the future: you will look beautiful."),
+  C("I love the robe.","Ha ha! The robe is for after the shower. Talk about the dress.")]},
+ {t:"tap",q:"Find the dress, then find the jewelry box.",a:["dress","jewelry box"]},
+ {t:"choose",sam:"Have you ever bought me perfume?",q:"What do you answer?",o:[
+  C("Yes, I have bought you perfume many times."),
+  C("Yes, I have buy you perfume.","Almost. After have, use the participle: bought."),
+  C("Yes, I buyed you perfume.","No. Buyed is not a word. Say: I have bought.")]},
+ {t:"fill",q:"Rocío wants to check her dress. She looks in the ___.",a:"mirror",x:{window:"No. You look outside through the window. Look in the mirror.",painting:"No. A painting is art. Look in the mirror."}},
+ {t:"choose",sam:"Who will turn off the lamp and the ceiling fan?",q:"What do you answer?",o:[
+  C("I will turn them off before we go."),
+  C("I turned them off before we go.","No. Before we go is future: I will turn them off."),
+  C("The lamp will turn me off.","Ha ha! No. Say: I will turn them off.")]}]},
+{title:"Rocío's list",intro:"Look! Rocío left a list on the nightstand.",end:"Thank you, my love! The bedroom is clean and in order.",steps:[
+ {t:"choose",card:ROCIO_LIST,q:"Read the list. What is the first thing to do?",o:[
+  C("Change the sheets."),
+  C("Clean the mirror.","No. That is number 3. Number 1 is: change the sheets."),
+  C("Buy a new bed.","No. Read the list again: change the sheets.")]},
+ {t:"choose",card:ROCIO_LIST,q:"What will you wash?",o:[
+  C("The clothes in the laundry basket."),
+  C("The ceiling fan.","No. Read the list: wash the clothes in the laundry basket."),
+  C("The alarm clock.","No. You don't wash an alarm clock! Wash the clothes.")]},
+ {t:"tap",q:"Change the sheets. Tap the sheets, then tap the bed.",a:["sheets","bed"]},
+ {t:"choose",sam:"Have you finished my list?",q:"What do you answer?",o:[
+  C("Yes. I have changed the sheets and I have cleaned the mirror."),
+  C("Yes. I will changed the sheets.","Not correct. Say what you have done: I have changed the sheets."),
+  C("No, but the bedroom doesn't care.","Rocío loves order! Tell her what you have done.")]},
+ {t:"choose",sam:"Do you usually read in bed?",q:"What do you answer?",o:[
+  C("Yes, I usually read a book before I sleep."),
+  C("Yes, I usually reading a book.","Almost. For habits, say: I usually read."),
+  C("Yes, I usually will read a book yesterday.","No. For habits, use the simple present: I usually read.")]},
+ {t:"choose",img:true,sam:"Where is your book now?",q:"Look at the bedroom. What do you answer?",o:[
+  C("It's on the nightstand, next to the alarm clock."),
+  C("It's on the dresser, next to the perfume.","No. Look again. The book is on the nightstand."),
+  C("It's in the laundry basket.","No! A book is not dirty clothes. It's on the nightstand.")]}]}];
+const BR_LQ=[
+{s:"The alarm clock is on the nightstand.",q:"Where is the alarm clock?",o:["On the nightstand.","On the dresser.","Under the bed."],k:"alarm clock"},
+{s:"Rocío has made the bed.",q:"What has Rocío done?",o:["She has made the bed.","She has cleaned the window.","She has bought perfume."],k:"bed"},
+{s:"Tomorrow I will change the sheets.",q:"What will the person do tomorrow?",o:["Change the sheets.","Clean the mirror.","Wash the car."],k:"sheets"},
+{s:"Please put the dirty clothes in the laundry basket.",q:"Where should the dirty clothes go?",o:["In the laundry basket.","In the closet.","In the drawers."],k:"laundry basket"},
+{s:"I left my slippers under the bed last night.",q:"Where did the person leave the slippers?",o:["Under the bed.","In the closet.","On the rug."],k:"slippers"},
+{s:"The painting is above the bed.",q:"Where is the painting?",o:["Above the bed.","Next to the closet.","On the dresser."],k:"painting"},
+{s:"There is a shirt and a dress in the closet.",q:"What is in the closet?",o:["A shirt and a dress.","Two shirts.","A robe and a blanket."],k:"shirt"},
+{s:"I'm going to turn on the ceiling fan. It's hot.",q:"What is the person going to do?",o:["Turn on the ceiling fan.","Open the window.","Turn off the lamp."],k:"ceiling fan"},
+{s:"Rocío keeps her rings in the jewelry box.",q:"Where does Rocío keep her rings?",o:["In the jewelry box.","In the drawers.","On the nightstand."],k:"jewelry box"},
+{s:"The mirror is above the dresser.",q:"Where is the mirror?",o:["Above the dresser.","Next to the window.","In the closet."],k:"mirror"},
+{s:"I have already hung the robe.",q:"Did the person hang the robe?",o:["Yes, already.","Not yet.","Tomorrow."],k:"robe"},
+{s:"I was reading in bed when the phone rang.",q:"What was the person doing?",o:["Reading in bed.","Making the bed.","Cleaning the closet."],k:"book"}];
+const BR_SQ=[
+{s:"Turn off the alarm clock, please.",k:"alarm clock"},{s:"I have made the bed.",k:"bed"},{s:"Hang the shirt in the closet.",k:"closet"},
+{s:"Put the dirty clothes in the laundry basket.",k:"laundry basket"},{s:"I will change the sheets tomorrow.",k:"sheets"},{s:"Where are my slippers?",k:"slippers"},
+{s:"Turn on the lamp, please.",k:"lamp"},{s:"I'm going to wear my blue shirt.",k:"shirt"},{s:"The mirror is above the dresser.",k:"mirror"},
+{s:"I was reading in bed.",k:"book"},{s:"Put your socks in the drawers.",k:"drawers"},{s:"Rocío loves a tidy bedroom.",k:"pillows"}];
 /* ---------- scenarios ---------- */
 let SCX={l3t:"Cook with Rocío"};
 const SCENES={kitchen:{name:"Kitchen",img:"kitchen.jpg",W:1448,H:1086,K,L2,L3,LQ,SQ,TB,SING,l3t:"Cook with Rocío"},
   livingroom:{name:"Living room",img:"living.jpg",W:1448,H:1086,K:LR_K,L2:LR_L2,L3:LR_L3,LQ:LR_LQ,SQ:LR_SQ,TB:LR_TB,SING:LR_SING,l3t:"A tidy home with Rocío"},
-  garage:{name:"Garage",img:"garage.jpg",W:1448,H:1086,K:GR_K,L2:GR_L2,L3:GR_L3,LQ:GR_LQ,SQ:GR_SQ,TB:GR_TB,SING:GR_SING,l3t:"The garage with Rocío"}};
+  garage:{name:"Garage",img:"garage.jpg",W:1448,H:1086,K:GR_K,L2:GR_L2,L3:GR_L3,LQ:GR_LQ,SQ:GR_SQ,TB:GR_TB,SING:GR_SING,l3t:"The garage with Rocío"},
+  bedroom:{name:"Bedroom",img:"bedroom.jpg",W:1448,H:1086,K:BR_K,L2:BR_L2,L3:BR_L3,LQ:BR_LQ,SQ:BR_SQ,TB:BR_TB,SING:BR_SING,l3t:"A tidy bedroom with Rocío"}};
 function initState(id){const d={l1:{found:[]},l2:{i:0},l3:{v:2,m:0,i:0,seen:false},quiz:{v:2,i:0},lq:{i:0},ws:{p:0,puz:null,found:[]},miss:{}};
   P[id]=P[id]||{};for(const k in d)if(!P[id][k])P[id][k]=d[k];save();return P[id]}
 function useScene(id){const c=SCENES[id];if(!c)return;SCID=id;SCN=c.name;IMG=c.img;KW=c.W;KH=c.H;K=c.K;L2=c.L2;L3=c.L3;LQ=c.LQ;SQ=c.SQ;TB=c.TB;SING=c.SING;SCX=c;
   OBJ={};K.forEach(([n,a,b])=>OBJ[n]={n,a,b});S=initState(id)}
 /* ---------- start ---------- */
-$("#go").onclick=()=>{$("#start").hidden=true;say("Welcome! Tap a room to hear its name. Tap the kitchen, the living room or the garage to start.")};
+$("#go").onclick=()=>{$("#start").hidden=true;say("Welcome! Tap a room to hear its name. Tap the kitchen, the living room, the garage or the master bedroom to start.")};
 house();
 function hook(n){if(window.claude&&window.claude.use){window.claude.use("dictation").then(setDict).catch(e=>{dictState="error: "+(e&&e.message);mlog(dictState)})}else if(n<20)setTimeout(()=>hook(n+1),500);else{dictState="not offered in this view";mlog(dictState)}}
 hook(0);
