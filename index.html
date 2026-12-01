@@ -110,7 +110,7 @@ input.type{font:inherit;font-size:22px;padding:10px 14px;border-radius:12px;bord
 .rinfo{font-size:13px;color:var(--muted);margin:6px 0 0}.heard.err{color:var(--bad);font-weight:600}
 .microw{margin:10px 0 0;font-size:15px}.microw select{font:inherit;font-size:15px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:min(100%,320px)}
 .score{margin:12px auto 0;max-width:520px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
-.score .pct{font-size:26px;font-weight:700}.score .sent{font-size:19px;margin:4px 0}
+.score .err2{color:var(--bad)}.score .pct{font-size:26px;font-weight:700}.score .sent{font-size:19px;margin:4px 0}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -493,7 +493,10 @@ function repeatAloud(text,next){const box=$("#rep");if(!box)return next();
   say(text);$("#rnx").onclick=()=>{try{speechSynthesis.cancel()}catch(e){}dropRec();next()};
 }
 /* ---------- record and compare (no speech recognition) ---------- */
-let recUrl=null,recBlocked=null,recKill=null;
+let recUrl=null,recBlocked=null,recKill=null,srTrack=null;
+const BR=/Edg\//.test(navigator.userAgent)?"Edge":"Chrome",BR_SET=BR==="Edge"?"edge://settings/content/microphone":"chrome://settings/content/microphone";
+/* does this Chrome let the speech recognizer listen to an audio track (not only the default microphone)? */
+function srTrackSupport(SRC){if(srTrack!==null)return srTrack;try{const r=new SRC();try{r.start("x");srTrack=false;try{r.abort()}catch(e){}}catch(e){srTrack=e instanceof TypeError}}catch(e){srTrack=false}return srTrack}
 const MICKEY="englishAtHome.mic",LOOP=/stereo mix|mezcla est|what u hear|wave out|loopback|monitor of|cable output/i;
 async function listMics(){try{const d=await navigator.mediaDevices.enumerateDevices();return d.filter(x=>x.kind==="audioinput"&&x.label&&x.deviceId!=="default"&&x.deviceId!=="communications")}catch(e){return[]}}
 function bestMic(mics){let saved=null;try{saved=localStorage.getItem(MICKEY)}catch(e){}
@@ -521,30 +524,45 @@ function wireRecorder(text){dropRec();
   if(navigator.mediaDevices&&navigator.mediaDevices.enumerateDevices)listMics().then(m=>{const b=bestMic(m);fill(m,b&&b.deviceId)});
   const open=id=>navigator.mediaDevices.getUserMedia({audio:Object.assign({echoCancellation:true,noiseSuppression:true},id?{deviceId:{exact:id}}:{})});
   let mr=null,stream=null,chunks=[],timer=null,ctx=null,raf=0,peak=0,t0=0,dev="";
-  let srec=null,srDone=null,srErr="",heardTxt="",result=null;const scoreBox=$("#rscore");
+  let live=null,heardTxt="",result=null,scoreP=null;const scoreBox=$("#rscore");
   const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;
-  const startSR=track=>{heardTxt="";srErr="";srec=null;srDone=null;if(!SRC)return;
-    try{const r=new SRC();r.lang="en-US";r.continuous=true;r.interimResults=true;r.maxAlternatives=3;
-      r.onresult=e=>{let f="",p="";for(const res of e.results){const alts=[...res].map(a=>a.transcript);
-          const best=alts.sort((a,b)=>wordHits(b,text).filter(Boolean).length-wordHits(a,text).filter(Boolean).length)[0]||"";
-          if(res.isFinal)f+=" "+best;else p+=" "+best}heardTxt=(f+" "+p).replace(/\s+/g," ").trim()};
-      r.onerror=e=>{srErr=e.error||"error"};
-      srDone=new Promise(res=>{r.onend=res});
-      try{r.start(track)}catch(e){r.start()}
-      srec=r}catch(e){srErr=e.message||"error";srec=null}};
-  const finishSR=async()=>{if(srec){try{srec.stop()}catch(e){}await Promise.race([srDone,new Promise(r=>setTimeout(r,3500))])}
-    if(!SRC)return result={na:"The score needs Chrome or Edge."};
-    if(!heardTxt&&srErr&&!/no-speech|aborted/.test(srErr))return result={na:"The pronunciation score is not available right now ("+srErr+"). Check your internet connection."};
-    if(!heardTxt)return result={pct:0,heard:"",why:srErr};
-    const words=text.split(" ").filter(w=>norm(w)),ok=words.map(w=>wordHits(heardTxt,w).every(Boolean));
-    return result={pct:Math.round(100*ok.filter(Boolean).length/words.length),heard:heardTxt,miss:words.filter((w,i)=>!ok[i]).map(w=>w.replace(/[^A-Za-zí']/g,""))}};
+  const makeSR=(ev,onText)=>{const r=new SRC();r.lang="en-US";r.continuous=true;r.interimResults=true;r.maxAlternatives=3;
+    r.onresult=e=>{let f="",p="";for(const res of e.results){const alts=[...res].map(a=>a.transcript);
+        const best=alts.sort((a,b)=>wordHits(b,text).filter(Boolean).length-wordHits(a,text).filter(Boolean).length)[0]||"";
+        if(res.isFinal)f+=" "+best;else p+=" "+best}onText((f+" "+p).replace(/\s+/g," ").trim())};
+    ["audiostart","soundstart","speechstart","nomatch"].forEach(n=>r["on"+n]=()=>ev.push(n));
+    r.onerror=e=>ev.push("error:"+(e.error||"?"));
+    const done=new Promise(res=>{r.onend=()=>{ev.push("end");res()}});return{r,done}};
+  /* live mode: only when this Chrome cannot listen to a given track (then it uses the default microphone) */
+  const startLive=()=>{heardTxt="";live=null;if(!SRC||srTrackSupport(SRC))return;
+    try{const ev=[];const{r,done}=makeSR(ev,t=>heardTxt=t);r.start();live={r,done,ev}}catch(e){live={ev:["error:"+e.message]}}};
+  const stopLive=async()=>{if(live&&live.r){try{live.r.stop()}catch(e){}await Promise.race([live.done,new Promise(r=>setTimeout(r,3500))])}};
+  /* replay mode: the recognizer listens to your recording, so it uses the same microphone as the recording */
+  const recognizeBlob=(url,secs)=>new Promise(async res=>{const ev=[];let txt="",ac=null;
+    try{const a=new Audio(url);ac=new(window.AudioContext||window.webkitAudioContext)();await ac.resume();
+      const src=ac.createMediaElementSource(a),dest=ac.createMediaStreamDestination();src.connect(dest);
+      const{r,done}=makeSR(ev,t=>txt=t);r.start(dest.stream.getAudioTracks()[0]);
+      await new Promise(x=>setTimeout(x,300));a.onended=()=>setTimeout(()=>{try{r.stop()}catch(e){}},900);
+      await a.play();await Promise.race([done,new Promise(x=>setTimeout(x,(secs+8)*1000))]);try{r.abort()}catch(e){}
+    }catch(e){ev.push("error:"+(e.name||e.message))}
+    if(ac)ac.close().catch(()=>{});res({txt,ev})});
+  const build=(heard,ev,mode)=>{const err=(ev.find(x=>x.startsWith("error:"))||"").slice(6);
+    const det="Recognition: "+(mode==="replay"?"your recording":BR+"'s default microphone")+" · "+(ev.join(", ")||"no events");
+    if(!SRC)return{na:"The score needs Chrome or Edge."};
+    if(!heard&&err&&!/no-speech|aborted/.test(err))return{na:"The pronunciation score is not available right now ("+err+"). Check your internet connection.",det};
+    if(!heard)return{pct:0,heard:"",det,why:mode==="live"
+      ?BR+"'s speech recognizer did not hear you. It uses the default microphone, not the one in the list. Choose your microphone ("+(dev||"your microphone")+") as the default: in "+BR+" open "+BR_SET+" and choose it there. In Windows, also open Settings > System > Sound > Input and choose it."
+      :"The recognizer could not understand your recording. Speak clearly, a little slower, close to the microphone, and try again."};
+    const words=text.split(" ").filter(w=>norm(w)),ok=words.map(w=>wordHits(heard,w).every(Boolean));
+    return{pct:Math.round(100*ok.filter(Boolean).length/words.length),heard,det,miss:words.filter((w,i)=>!ok[i]).map(w=>w.replace(/[^A-Za-zí']/g,""))}};
   const showScore=()=>{if(!result)return;scoreBox.hidden=false;
-    if(result.na){scoreBox.innerHTML=`<span class="rinfo">${esc(result.na)}</span>`;return}
+    if(result.na){scoreBox.innerHTML=`<span class="rinfo">${esc(result.na)}</span>`+(result.det?`<div class="rinfo" style="font-size:12px">${esc(result.det)}</div>`:"");return}
     const p=result.pct,col=p>=80?"var(--ok)":p>=50?"var(--accent)":"var(--bad)";
     scoreBox.innerHTML=`<div class="pct" style="color:${col}">Pronunciation: ${p}%</div>`+
       `<div class="sent">${markWords(result.heard,text)}</div>`+
-      (result.heard?`<div class="rinfo">I understood: "${esc(result.heard)}"</div>`:`<div class="rinfo">I could not understand the recording${result.why?" ("+esc(result.why)+")":""}. Speak a little louder and closer to the microphone.</div>`)+
-      (result.miss&&result.miss.length?`<div class="rinfo">Not understood: <b>${esc(result.miss.join(", "))}</b></div>`:"")};
+      (result.heard?`<div class="rinfo">I understood: "${esc(result.heard)}"</div>`:`<div class="rinfo err2">${esc(result.why||"")}</div>`)+
+      (result.miss&&result.miss.length?`<div class="rinfo">Not understood: <b>${esc(result.miss.join(", "))}</b></div>`:"")+
+      (result.det?`<div class="rinfo" style="font-size:12px">${esc(result.det)}</div>`:"")};
   const showErr=t=>{msg.textContent=t;msg.classList.add("err")};
   const stopMeter=()=>{cancelAnimationFrame(raf);meter.hidden=true;if(ctx){ctx.close().catch(()=>{});ctx=null}};
   const release=()=>{stopMeter();if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}};
@@ -554,7 +572,7 @@ function wireRecorder(text){dropRec();
     aud.onended=res;aud.onerror=()=>{showErr("Your recording cannot play in this browser ("+(aud.error&&aud.error.code)+").");res()};
     aud.currentTime=0;aud.play().catch(e=>{showErr("Your recording cannot play: "+(e.name||e.message));res()})});
   play.onclick=()=>playMine();
-  cmp.onclick=()=>{msg.classList.remove("err");msg.textContent="English voice… then your voice.";say(text).then(()=>setTimeout(()=>playMine().then(()=>{showScore();if(!msg.classList.contains("err"))msg.textContent="Do they sound the same? Record again if you want."}),400))};
+  cmp.onclick=()=>{msg.classList.remove("err");msg.textContent="English voice… then your voice.";say(text).then(()=>setTimeout(()=>playMine().then(async()=>{if(scoreP&&!result){scoreBox.hidden=false;scoreBox.innerHTML='<span class="rinfo">Checking your pronunciation…</span>';await scoreP}showScore();if(!msg.classList.contains("err"))msg.textContent="Do they sound the same? Record again if you want."}),400))};
   const block=why=>{recBlocked="Recording does not work here ("+why+"). Say the sentence out loud and press Next.";showErr(recBlocked);btn.disabled=true};
   const meterOn=()=>{try{const AC=window.AudioContext||window.webkitAudioContext;ctx=new AC();const src=ctx.createMediaStreamSource(stream),an=ctx.createAnalyser();an.fftSize=512;src.connect(an);
       const d=new Uint8Array(an.fftSize);meter.hidden=false;
@@ -578,16 +596,17 @@ function wireRecorder(text){dropRec();
     try{mr=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream)}catch(e){release();return block("recorder error: "+e.message)}
     mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
     mr.onerror=e=>{showErr("Recording error: "+((e.error&&e.error.name)||"unknown"))};
-    mr.onstop=async()=>{await finishSR();const secs=((performance.now()-t0)/1000).toFixed(1);release();btn.classList.remove("on");btn.textContent="Record again";
+    mr.onstop=async()=>{const liveMode=!!(live&&live.r);await stopLive();const secs=((performance.now()-t0)/1000).toFixed(1);release();btn.classList.remove("on");btn.textContent="Record again";
       const type=(mr.mimeType||mime||"audio/webm").split(";")[0];const blob=new Blob(chunks,{type});
       info.textContent=`Microphone: ${dev||"unknown"} · ${secs} s · ${Math.round(blob.size/1024)} KB · ${type}`;
       if(!blob.size){showErr("Nothing was recorded. Try again.");return}
       if(recUrl)URL.revokeObjectURL(recUrl);recUrl=URL.createObjectURL(blob);aud.src=recUrl;aud.hidden=false;aud.load();
       play.disabled=false;cmp.disabled=false;
+      scoreP=(liveMode||!SRC)?Promise.resolve(result=build(heardTxt,live?live.ev:[],"live")):recognizeBlob(recUrl,+secs).then(o=>result=build(o.txt,o.ev,"replay"));
       if(peak<0.04){showErr("Your recording is silent. Check that the right microphone is selected (click the microphone icon in the address bar) and that it is not muted. Then press Record again.");return}
       msg.textContent="Listen to your voice. Press Compare to see your pronunciation score.";playMine()};
     try{mr.start(250)}catch(e){release();return block("recorder error: "+e.message)}
-    t0=performance.now();meterOn();scoreBox.hidden=true;result=null;startSR(stream.getAudioTracks()[0]);
+    t0=performance.now();meterOn();scoreBox.hidden=true;result=null;scoreP=null;startLive();
     btn.classList.add("on");btn.textContent="Stop";msg.textContent="Recording… Say the sentence. Press Stop when you finish.";
     timer=setTimeout(stop,10000)};
 }

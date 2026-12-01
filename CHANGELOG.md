@@ -4,6 +4,7 @@ Cada carpeta `vX.Y` contiene el juego completo (`index.html`, `house.jpg`, `kitc
 
 | Versión | Fecha | Copia guardada | Contenido |
 |---|---|---|---|
+| v2.6 | 1 dic 2026 | Sí (`v2.6/`) | Porcentaje de pronunciación: si el navegador lo permite, el reconocimiento escucha tu grabación (no el micrófono predeterminado). Si no, explica cómo elegir el micrófono predeterminado en Edge o Chrome y en Windows. Se muestran los detalles del reconocimiento para diagnosticar. |
 | v2.5 | 1 dic 2026 | Sí (`v2.5/`) | Porcentaje aproximado de pronunciación: mientras grabas, el reconocimiento de voz de Chrome escucha el mismo micrófono. Al pulsar Compare se muestra el porcentaje de palabras entendidas, las palabras en rojo y lo que entendió. Sam pasa a llamarse Rocío (tu esposa), con voz femenina. |
 | v2.4 | 1 dic 2026 | Sí (`v2.4/`) | Selector de micrófono en la grabación. El juego evita elegir "Mezcla estéreo" / "Stereo Mix" (graba el sonido de la computadora, no tu voz), recuerda el micrófono que elijas y muestra un aviso si eliges uno de esos. |
 | v2.3 | 1 dic 2026 | Sí (`v2.3/`) | Grabación de voz revisada: medidor de volumen mientras grabas, reproductor visible de tu grabación, mensaje si la grabación quedó en silencio o no se puede reproducir, y datos del micrófono usado (nombre, segundos, tamaño). Botón "Test my microphone" en el menú de la cocina. Publicado también en GitHub Pages: https://antuan33.github.io/english-at-home/ |
