@@ -4,6 +4,7 @@ Cada carpeta `vX.Y` contiene el juego completo (`index.html`, `house.jpg`, `kitc
 
 | Versión | Fecha | Copia guardada | Contenido |
 |---|---|---|---|
+| v2.4 | 1 dic 2026 | Sí (`v2.4/`) | Selector de micrófono en la grabación. El juego evita elegir "Mezcla estéreo" / "Stereo Mix" (graba el sonido de la computadora, no tu voz), recuerda el micrófono que elijas y muestra un aviso si eliges uno de esos. |
 | v2.3 | 1 dic 2026 | Sí (`v2.3/`) | Grabación de voz revisada: medidor de volumen mientras grabas, reproductor visible de tu grabación, mensaje si la grabación quedó en silencio o no se puede reproducir, y datos del micrófono usado (nombre, segundos, tamaño). Botón "Test my microphone" en el menú de la cocina. Publicado también en GitHub Pages: https://antuan33.github.io/english-at-home/ |
 | v2.2 | 1 dic 2026 | Sí (`v2.2/`) | Se quita la opción de elegir una grabación del dispositivo. Record graba directamente con el micrófono. Dentro de la página de Claude el micrófono está bloqueado, así que para grabar hay que usar la copia local `English_at_Home_v2.2.zip` en Chrome. |
 | v2.1 | 1 dic 2026 | Sí (`v2.1/`) | El micrófono ya no intenta reconocer palabras. Ahora graba tu voz: Record, My voice (escuchar tu grabación), Compare (primero la voz en inglés y luego la tuya) y Record again. Las grabaciones no se guardan. Se usa en el Quiz 2 y al repetir oraciones en el Nivel 3. Si el micrófono está bloqueado, se puede elegir una grabación del dispositivo. Copia para usar sin conexión: `English_at_Home_v2.1.zip`. |

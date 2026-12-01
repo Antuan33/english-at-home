@@ -108,6 +108,7 @@ input.type{font:inherit;font-size:22px;padding:10px 14px;border-radius:12px;bord
 .meter{height:10px;border-radius:6px;background:var(--line);overflow:hidden;max-width:360px;margin:12px auto 0}.meter i{display:block;height:100%;width:0;background:var(--ok);transition:width .08s}
 .rec audio{display:block;margin:10px auto 0;width:min(100%,360px)}
 .rinfo{font-size:13px;color:var(--muted);margin:6px 0 0}.heard.err{color:var(--bad);font-weight:600}
+.microw{margin:10px 0 0;font-size:15px}.microw select{font:inherit;font-size:15px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:min(100%,320px)}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -487,9 +488,15 @@ function repeatAloud(text,next){const box=$("#rep");if(!box)return next();
 }
 /* ---------- record and compare (no speech recognition) ---------- */
 let recUrl=null,recBlocked=null,recKill=null;
+const MICKEY="englishAtHome.mic",LOOP=/stereo mix|mezcla est|what u hear|wave out|loopback|monitor of|cable output/i;
+async function listMics(){try{const d=await navigator.mediaDevices.enumerateDevices();return d.filter(x=>x.kind==="audioinput"&&x.label&&x.deviceId!=="default"&&x.deviceId!=="communications")}catch(e){return[]}}
+function bestMic(mics){let saved=null;try{saved=localStorage.getItem(MICKEY)}catch(e){}
+  return mics.find(m=>m.deviceId===saved)||mics.find(m=>!LOOP.test(m.label))||mics[0]||null}
 function dropRec(){if(recKill){recKill();recKill=null}if(recUrl){URL.revokeObjectURL(recUrl);recUrl=null}}
 function recorderBox(text){return `<div class="rec">
   <div class="row" style="justify-content:center">${spkBtn(text,"English")}<button class="mic" id="rbtn">Record</button><button class="btn alt" id="rplay" disabled>${SPK} My voice</button><button class="btn alt" id="rcmp" disabled>Compare</button></div>
+  <p class="microw" id="rdevrow" hidden><label for="rdev">Microphone:</label> <select id="rdev"></select></p>
+  <p class="heard err" id="rwarn" hidden>This is not a microphone. It records the sound of the computer. Choose your microphone in the list.</p>
   <div class="meter" id="rmeter" hidden><i id="rlvl"></i></div>
   <p class="heard" id="rmsg">${recBlocked?esc(recBlocked):"Press Record and say the sentence. Then listen to your voice."}</p>
   <audio id="raud" controls hidden></audio>
@@ -499,6 +506,13 @@ function pickMime(){if(!window.MediaRecorder||!MediaRecorder.isTypeSupported)ret
 function wireRecorder(text){dropRec();
   const btn=$("#rbtn"),play=$("#rplay"),cmp=$("#rcmp"),msg=$("#rmsg"),aud=$("#raud"),info=$("#rinfo"),meter=$("#rmeter"),lvl=$("#rlvl");
   if(recBlocked)btn.disabled=true;
+  const sel=$("#rdev"),row=$("#rdevrow"),warn=$("#rwarn");
+  const fill=(mics,cur)=>{if(!mics.length)return;sel.innerHTML=mics.map((m,i)=>`<option value="${esc(m.deviceId)}">${esc(m.label||"Microphone "+(i+1))}</option>`).join("");
+    if(cur)sel.value=cur;row.hidden=false;checkWarn()};
+  const checkWarn=()=>{const o=sel.options[sel.selectedIndex];warn.hidden=!(o&&LOOP.test(o.textContent))};
+  sel.onchange=()=>{try{localStorage.setItem(MICKEY,sel.value)}catch(e){}checkWarn()};
+  if(navigator.mediaDevices&&navigator.mediaDevices.enumerateDevices)listMics().then(m=>{const b=bestMic(m);fill(m,b&&b.deviceId)});
+  const open=id=>navigator.mediaDevices.getUserMedia({audio:Object.assign({echoCancellation:true,noiseSuppression:true},id?{deviceId:{exact:id}}:{})});
   let mr=null,stream=null,chunks=[],timer=null,ctx=null,raf=0,peak=0,t0=0,dev="";
   const showErr=t=>{msg.textContent=t;msg.classList.add("err")};
   const stopMeter=()=>{cancelAnimationFrame(raf);meter.hidden=true;if(ctx){ctx.close().catch(()=>{});ctx=null}};
@@ -521,7 +535,11 @@ function wireRecorder(text){dropRec();
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return block("no microphone access in this browser");
     if(!window.MediaRecorder)return block("this browser cannot record");
     btn.disabled=true;msg.textContent="Opening the microphone…";
-    try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){btn.disabled=false;return block(e.name||"error")}
+    try{stream=await open(sel.value||null)}catch(e){try{stream=await open(null)}catch(e2){btn.disabled=false;return block(e2.name||"error")}}
+    if(!sel.value){const mics=await listMics(),b=bestMic(mics),cur=stream.getAudioTracks()[0];
+      const curId=cur&&cur.getSettings?cur.getSettings().deviceId:"";
+      if(b&&b.deviceId!==curId){stream.getTracks().forEach(t=>t.stop());try{stream=await open(b.deviceId)}catch(e){stream=await open(null)}}
+      const now=stream.getAudioTracks()[0];fill(mics,now&&now.getSettings?now.getSettings().deviceId:(b&&b.deviceId))}
     btn.disabled=false;
     const tr=stream.getAudioTracks()[0];dev=tr?tr.label:"";
     if(tr&&tr.muted)info.textContent="Warning: the microphone is muted by the system.";
