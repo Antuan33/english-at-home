@@ -133,7 +133,7 @@ let K=[
 let SING={eggs:"an egg",plates:"a plate",bananas:"a banana",apples:"an apple",carrots:"a carrot",cookies:"a cookie"};
 let OBJ={};K.forEach(([n,a,b])=>OBJ[n]={n,a,b});
 const HOUSE=[
-["master bedroom","The master bedroom is upstairs.",[80,100,470,200],"room","bedroom"],["bathroom","The bathroom is next to the master bedroom.",[560,100,325,200],"room"],
+["master bedroom","The master bedroom is upstairs.",[80,100,470,200],"room","bedroom"],["bathroom","The bathroom is next to the master bedroom.",[560,100,325,200],"room","bathroom"],
 ["home gym","The home gym is between the bathroom and the guest bedroom.",[893,100,350,200],"room","gym"],["guest bedroom","The guest bedroom is upstairs, above the kitchen.",[1250,100,340,200],"room"],
 ["home office","The home office is next to the living room.",[80,318,310,220],"room","office"],["living room","The living room is between the home office and the dining room.",[398,318,487,220],"room","livingroom"],
 ["dining room","The dining room is between the living room and the kitchen.",[885,318,262,220],"room"],["kitchen","The kitchen is next to the dining room.",[1147,318,443,220],"room","kitchen"],
@@ -231,7 +231,7 @@ app.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b)say
 
 /* ---------- house ---------- */
 function house(){setWhere("",null);
-  app.innerHTML=`<p class="hint">Tap a room. Listen to its name. <b>Tap a room with a name to start: the kitchen, the living room, the garage, the master bedroom, the home gym or the home office.</b></p>`+
+  app.innerHTML=`<p class="hint">Tap a room. Listen to its name. <b>Tap a room with a name to start: the kitchen, the living room, the garage, the master bedroom, the bathroom, the home gym or the home office.</b></p>`+
    stage("house.jpg",HW,HH,HOUSE.map(([n,s,b,k,open])=>({id:n,b,label:n,cls:k==="room"&&!open?"locked":""})))+
    `<div class="caption" id="cap"><span class="s">Tap the roof, the door, the windows, the stairs, the garden and the rooms.</span></div>`;
   app.querySelectorAll(".hs").forEach(h=>h.onclick=()=>{const r=HOUSE.find(x=>x[0]===h.dataset.id);
@@ -1516,6 +1516,150 @@ const OF_SQ=[
 {s:"Throw the old papers in the trash can.",k:"trash can"},{s:"Let's play chess at the glass table.",k:"chessboard"},{s:"Where is my calculator?",k:"calculator"},
 {s:"I'm going to turn off the monitors.",k:"monitors"},{s:"Keep the pens in the pencil holder.",k:"pencil holder"},{s:"I will organize the binders tomorrow.",k:"binders"},
 {s:"I was working at my desk.",k:"desk"},{s:"Put the documents in the file cabinet.",k:"file cabinet"},{s:"Rocío's marinera class is on Tuesday.",k:"printer"}];
+/* ---------- scenario 7: bathroom ---------- */
+const BA_K=[
+["bathtub","a bathtub",[0,683,318,400]],["shower","a shower",[30,110,245,570]],["shower curtain","a shower curtain",[272,110,112,705]],["sink","a sink",[688,528,175,26]],
+["faucet","a faucet",[716,465,118,63]],["mirror","a mirror",[624,165,305,290]],["medicine cabinet","a medicine cabinet",[412,155,186,240]],["toilet","a toilet",[1172,512,188,335]],
+["toilet paper","toilet paper",[1365,553,62,58]],["towels","towels",[1228,250,140,190]],["bath mat","a bath mat",[490,862,557,140]],["soap","soap",[622,503,68,34]],
+["shampoo","shampoo",[180,288,32,78]],["sponge","a sponge",[165,415,50,30]],["toothbrushes","toothbrushes",[868,450,44,38]],["cup","a cup",[873,488,36,50]],
+["toothpaste","toothpaste",[935,483,85,32]],["hair dryer","a hair dryer",[460,485,152,65]],["comb","a comb",[530,374,42,56]],["razor","a razor",[544,280,27,62]],
+["shaving cream","shaving cream",[486,358,34,72]],["cotton swabs","cotton swabs",[488,282,50,58]],["lotion","lotion",[498,188,42,70]],["scale","a scale",[1146,883,196,82]],
+["laundry hamper","a laundry hamper",[349,598,142,240]],["trash can","a trash can",[1072,668,92,163]],["plant","a plant",[1022,292,145,130]],["window","a window",[962,96,236,330]],
+["lights","lights",[655,68,238,82]],["drawers","drawers",[502,578,138,225]]];
+const BA_SING={towels:"a towel",toothbrushes:"a toothbrush",lights:"a light",drawers:"a drawer",soap:"a bar of soap","cotton swabs":"a cotton swab","toilet paper":"a roll of toilet paper"};
+const BA_TB={bathtub:[0,683,318,320],shower:[30,110,245,300],"shower curtain":[272,110,112,300],sink:[680,470,190,110],"bath mat":[490,862,300,140],soap:[605,470,100,100],shampoo:[146,277,100,100],sponge:[140,380,100,100],toothbrushes:[840,440,100,100],cup:[841,463,100,100],toothpaste:[927,449,100,100],comb:[501,352,100,100],razor:[507,261,100,100],"shaving cream":[453,344,100,100],"cotton swabs":[463,261,100,100],lotion:[469,173,100,100],"toilet paper":[1346,532,100,100],"medicine cabinet":[412,155,186,295]};
+const BA_L2=[
+{t:"learn",o:["toothbrushes","toothpaste"],s:"Brush your teeth with a toothbrush and toothpaste."},
+{t:"mc",q:"What do you use to brush your teeth?",a:"toothbrushes",x:["comb","razor"]},
+{t:"learn",o:["sink","faucet"],s:"Turn on the faucet and wash your hands in the sink."},
+{t:"mc",q:"Where do you wash your hands?",a:"sink",x:["bathtub","trash can"],lab:{sink:"In the sink",bathtub:"In the bathtub","trash can":"In the trash can"}},
+{t:"learn",o:["soap"],s:"Wash your hands with soap."},
+{t:"mc",q:"What do you use to wash your hands?",a:"soap",x:["lotion","toothpaste"]},
+{t:"tap",q:"Tap the mirror.",a:"mirror"},
+{t:"learn",o:["mirror","comb"],s:"Look in the mirror and comb your hair."},
+{t:"mc",q:"What do you use to comb your hair?",a:"comb",x:["sponge","cup"]},
+{t:"learn",o:["razor","shaving cream"],s:"Put on shaving cream and shave with the razor."},
+{t:"mc",q:"What do you use to shave?",a:"razor",x:["hair dryer","comb"]},
+{t:"order",s:"Brush your teeth with a toothbrush and toothpaste"},
+{t:"learn",o:["shower","shampoo"],s:"Take a shower and wash your hair with shampoo."},
+{t:"mc",q:"What do you use to wash your hair?",a:"shampoo",x:["shaving cream","lotion"]},
+{t:"learn",o:["bathtub","sponge"],s:"Take a bath in the bathtub with a sponge."},
+{t:"mc",q:"Where do you take a bath?",a:"bathtub",x:["sink","laundry hamper"],lab:{bathtub:"In the bathtub",sink:"In the sink","laundry hamper":"In the laundry hamper"}},
+{t:"learn",o:["towels"],s:"Dry your body with a towel."},
+{t:"mc",q:"What do you use to dry your body?",a:"towels",x:["bath mat","shower curtain"]},
+{t:"type",a:"soap"},
+{t:"learn",o:["hair dryer"],s:"Dry your hair with the hair dryer."},
+{t:"mc",q:"What do you use to dry your hair?",a:"hair dryer",x:["razor","scale"]},
+{t:"learn",o:["laundry hamper"],s:"Put the dirty towels in the laundry hamper."},
+{t:"mc",q:"Where do you put the dirty towels?",a:"laundry hamper",x:["medicine cabinet","drawers"],lab:{"laundry hamper":"In the laundry hamper","medicine cabinet":"In the medicine cabinet",drawers:"In the drawers"}},
+{t:"tap",q:"Tap the scale.",a:"scale"},
+{t:"learn",o:["scale"],s:"Stand on the scale to know your weight."},
+{t:"mc",q:"What tells you your weight?",a:"scale",x:["mirror","cup"]},
+{t:"learn",o:["medicine cabinet"],s:"Keep the cotton swabs and the razor in the medicine cabinet."},
+{t:"mc",q:"Where do you keep the razor?",a:"medicine cabinet",x:["bathtub","trash can"],lab:{"medicine cabinet":"In the medicine cabinet",bathtub:"In the bathtub","trash can":"In the trash can"}},
+{t:"learn",o:["shower curtain"],s:"Close the shower curtain before you take a shower."},
+{t:"mc",q:"What do you close before you take a shower?",a:"shower curtain",x:["window","drawers"]},
+{t:"order",s:"Put the dirty towels in the laundry hamper"},
+{t:"type",a:"towels"}];
+const SHOP_LIST={title:"BATHROOM SHOPPING LIST",lines:["toilet paper","toothpaste","shampoo","soap","(Rocío)"]};
+const BA_L3=[
+{title:"Good morning, bathroom!",intro:"It's seven in the morning. Time to get ready for the day!",end:"You look great! You are ready for the day.",steps:[
+ {t:"choose",sam:"What do you do first every morning?",q:"What do you answer?",o:[
+  C("I brush my teeth and wash my face."),
+  C("I brushing my teeth.","Almost. For habits, use the simple present: I brush my teeth."),
+  C("I brushed my teeth tomorrow.","No. For every morning, say: I brush my teeth.")]},
+ {t:"tap",q:"Find the toothbrushes and the toothpaste.",a:["toothbrushes","toothpaste"]},
+ {t:"choose",sam:"What are you doing?",q:"You are shaving right now. What do you answer?",o:[
+  C("I'm shaving with my razor."),
+  C("I shaved with my razor tomorrow.","No. Rocío asks about now: I'm shaving."),
+  C("I shave with my razor yesterday.","No. For now, use the -ing form: I'm shaving.")]},
+ {t:"fill",q:"Before you shave, put on ___.",a:"shaving cream",x:{toothpaste:"No! Toothpaste is for your teeth. Use shaving cream.",lotion:"Almost, but lotion is for your skin after the shower. Use shaving cream."}},
+ {t:"choose",sam:"Have you taken a shower?",q:"What do you answer?",o:[
+  C("Yes, I have taken a shower."),
+  C("Yes, I have take a shower.","Almost. After have, use the participle: taken."),
+  C("Yes, I taked a shower.","No. Taked is not a word. Say: I have taken a shower.")]},
+ {t:"choose",img:true,sam:"Where is the comb?",q:"Look at the bathroom. What do you answer?",o:[
+  C("It's in the medicine cabinet, next to the shaving cream."),
+  C("It's in the bathtub.","No. Look again. The comb is in the medicine cabinet."),
+  C("It's next to the toilet paper.","No. The comb is in the medicine cabinet, next to the shaving cream.")]}]},
+{title:"Clean the bathroom",intro:"Rocío opened the bathroom door and said: Who left the towels on the floor?",end:"The bathroom is clean and shiny. Rocío is very happy!",steps:[
+ {t:"choose",q:"There are dirty towels on the floor. What should you do?",o:[
+  C("Put them in the laundry hamper."),
+  C("Put them in the sink.","No. Dirty towels go in the laundry hamper."),
+  C("Put them in the medicine cabinet.","No! The medicine cabinet is small. Use the laundry hamper.")]},
+ {t:"tap",q:"Tap the towels, then tap the laundry hamper.",a:["towels","laundry hamper"]},
+ {t:"choose",sam:"What were you doing when I called you?",q:"What do you answer?",o:[
+  C("I was cleaning the bathtub."),
+  C("I am cleaning the bathtub yesterday.","No. Rocío asks about the past: I was cleaning."),
+  C("I were cleaning the bathtub.","Almost. With I, use was: I was cleaning.")]},
+ {t:"choose",sam:"Did you clean the mirror?",q:"What do you answer?",o:[
+  C("Yes, I cleaned it this morning."),
+  C("Yes, I clean it yesterday.","Almost. Yesterday is past: I cleaned it."),
+  C("Yes, I will clean it yesterday.","No. Say: Yes, I cleaned it this morning.")]},
+ {t:"order",q:"Put the sentences in time order.",lines:["First, I picked up the towels.","Then, I cleaned the sink and the mirror.","Now, I am cleaning the toilet.","Later, I will take out the trash can."]},
+ {t:"choose",img:true,sam:"Where is the trash can?",q:"Look at the bathroom. What do you answer?",o:[
+  C("It's next to the toilet."),
+  C("It's in the shower.","No. Look again. The trash can is next to the toilet."),
+  C("It's under the sink.","No. The trash can is next to the toilet.")]}]},
+{title:"A relaxing bath",intro:"Rocío practiced marinera for two hours. Now she is tired and wants to relax.",end:"Rocío feels relaxed and happy. Good night!",steps:[
+ {t:"choose",sam:"I'm so tired! What should I do?",q:"What do you answer?",o:[
+  C("You should take a hot bath in the bathtub."),
+  C("You should take a bath in the sink.","Ha ha! The sink is too small. Use the bathtub."),
+  C("You should stand on the scale.","No. A scale doesn't help you relax. Take a bath.")]},
+ {t:"choose",sam:"What are you going to do while I take a bath?",q:"What do you answer?",o:[
+  C("I'm going to prepare a clean towel for you."),
+  C("I prepared a clean towel tomorrow.","No. That is in the future: I'm going to prepare."),
+  C("I am prepare a towel.","Almost. Say: I'm going to prepare a clean towel.")]},
+ {t:"tap",q:"Find the sponge.",a:["sponge"]},
+ {t:"fill",q:"After the bath, Rocío dries her hair with the ___.",a:"hair dryer",x:{razor:"No! A razor is for shaving. Use the hair dryer.",sponge:"No. A sponge is wet. Use the hair dryer."}},
+ {t:"choose",sam:"Have you ever taken a bath with flowers?",q:"What do you answer?",o:[
+  C("No, I have never taken a bath with flowers."),
+  C("No, I have never take a bath with flowers.","Almost. After have, use the participle: taken."),
+  C("No, I never will took a bath.","No. Say: I have never taken a bath with flowers.")]},
+ {t:"choose",sam:"Will you dance marinera with me tomorrow?",q:"What do you answer?",o:[
+  C("Yes, I will dance with you tomorrow."),
+  C("Yes, I danced with you tomorrow.","No. Tomorrow is the future: I will dance."),
+  C("Yes, I dance with you yesterday.","No. Say: I will dance with you tomorrow.")]}]},
+{title:"The shopping list",intro:"Look! Rocío left a shopping list on the mirror.",end:"Great! The bathroom has everything we need.",steps:[
+ {t:"choose",card:SHOP_LIST,q:"Read the list. What is the first thing to buy?",o:[
+  C("Toilet paper."),
+  C("Shampoo.","No. Shampoo is number three. Toilet paper is first."),
+  C("A new bathtub.","Ha ha! No. Read the list: toilet paper.")]},
+ {t:"choose",card:SHOP_LIST,q:"What do you need to wash your hair?",o:[
+  C("Shampoo."),
+  C("Toothpaste.","No. Toothpaste is for your teeth. You need shampoo."),
+  C("Toilet paper.","No. You need shampoo to wash your hair.")]},
+ {t:"choose",sam:"Have you bought the toothpaste?",q:"What do you answer?",o:[
+  C("Yes, I have bought it. It's next to the cup."),
+  C("Yes, I have buy it.","Almost. After have, use the participle: bought."),
+  C("Yes, I buyed it.","No. Buyed is not a word. The past of buy is bought.")]},
+ {t:"tap",q:"Put the new soap in its place. Tap the soap, then tap the sink.",a:["soap","sink"]},
+ {t:"choose",sam:"Where did you put the new shampoo?",q:"What do you answer?",o:[
+  C("I put it in the shower, next to the sponge."),
+  C("I putted it in the shower.","No. Putted is not a word. The past of put is put."),
+  C("I put it in the trash can.","No! It's new. Put it in the shower.")]},
+ {t:"choose",sam:"Do we need more toilet paper?",q:"What do you answer?",o:[
+  C("No, we don't. I have already bought it."),
+  C("No, we doesn't.","Almost. With we, use don't: we don't."),
+  C("No, we will bought it yesterday.","No. Say: I have already bought it.")]}]}];
+const BA_LQ=[
+{s:"The towels are next to the window.",q:"Where are the towels?",o:["Next to the window.","In the bathtub.","Under the sink."],k:"towels"},
+{s:"Rocío has cleaned the mirror.",q:"What has Rocío cleaned?",o:["The mirror.","The bathtub.","The toilet."],k:"mirror"},
+{s:"Tomorrow I will buy toilet paper.",q:"What will the person buy tomorrow?",o:["Toilet paper.","Shampoo.","A towel."],k:"toilet paper"},
+{s:"Please put the dirty towels in the laundry hamper.",q:"Where should the dirty towels go?",o:["In the laundry hamper.","In the sink.","In the drawers."],k:"laundry hamper"},
+{s:"I left the hair dryer on the counter.",q:"Where did the person leave the hair dryer?",o:["On the counter.","In the bathtub.","On the scale."],k:"hair dryer"},
+{s:"The medicine cabinet is next to the mirror.",q:"Where is the medicine cabinet?",o:["Next to the mirror.","Above the toilet.","In the shower."],k:"medicine cabinet"},
+{s:"There are two toothbrushes in the cup.",q:"How many toothbrushes are there?",o:["Two.","Three.","One."],k:"toothbrushes"},
+{s:"I'm going to take a shower.",q:"What is the person going to do?",o:["Take a shower.","Take a bath.","Wash the car."],k:"shower"},
+{s:"Wash your hands with soap and water.",q:"What do you wash your hands with?",o:["Soap and water.","Shampoo.","Lotion."],k:"soap"},
+{s:"The scale is next to the toilet.",q:"Where is the scale?",o:["Next to the toilet.","In the shower.","Under the sink."],k:"scale"},
+{s:"I have already brushed my teeth.",q:"Did the person brush their teeth?",o:["Yes, already.","Not yet.","Tomorrow."],k:"toothbrushes"},
+{s:"I was shaving when the phone rang.",q:"What was the person doing?",o:["Shaving.","Taking a bath.","Cleaning the mirror."],k:"razor"}];
+const BA_SQ=[
+{s:"I brush my teeth every morning.",k:"toothbrushes"},{s:"Wash your hands with soap.",k:"soap"},{s:"I have taken a shower.",k:"shower"},
+{s:"Put the dirty towels in the laundry hamper.",k:"laundry hamper"},{s:"I'm going to take a bath.",k:"bathtub"},{s:"Where is my comb?",k:"comb"},
+{s:"Turn off the faucet, please.",k:"faucet"},{s:"I was shaving with my razor.",k:"razor"},{s:"I will buy toilet paper tomorrow.",k:"toilet paper"},
+{s:"Dry your hair with the hair dryer.",k:"hair dryer"},{s:"Close the shower curtain.",k:"shower curtain"},{s:"Rocío loves a clean bathroom.",k:"mirror"}];
 /* ---------- scenarios ---------- */
 let SCX={l3t:"Cook with Rocío"};
 const SCENES={kitchen:{name:"Kitchen",img:"kitchen.jpg",W:1448,H:1086,K,L2,L3,LQ,SQ,TB,SING,l3t:"Cook with Rocío"},
@@ -1523,13 +1667,14 @@ const SCENES={kitchen:{name:"Kitchen",img:"kitchen.jpg",W:1448,H:1086,K,L2,L3,LQ
   garage:{name:"Garage",img:"garage.jpg",W:1448,H:1086,K:GR_K,L2:GR_L2,L3:GR_L3,LQ:GR_LQ,SQ:GR_SQ,TB:GR_TB,SING:GR_SING,l3t:"The garage with Rocío"},
   bedroom:{name:"Bedroom",img:"bedroom.jpg",W:1448,H:1086,K:BR_K,L2:BR_L2,L3:BR_L3,LQ:BR_LQ,SQ:BR_SQ,TB:BR_TB,SING:BR_SING,l3t:"A tidy bedroom with Rocío"},
   gym:{name:"Home gym",img:"gym.jpg",W:1448,H:1086,K:GY_K,L2:GY_L2,L3:GY_L3,LQ:GY_LQ,SQ:GY_SQ,TB:GY_TB,SING:GY_SING,l3t:"Exercise and dance with Rocío"},
-  office:{name:"Home office",img:"office.jpg",W:1448,H:1086,K:OF_K,L2:OF_L2,L3:OF_L3,LQ:OF_LQ,SQ:OF_SQ,TB:OF_TB,SING:OF_SING,l3t:"Work and play with Rocío"}};
+  office:{name:"Home office",img:"office.jpg",W:1448,H:1086,K:OF_K,L2:OF_L2,L3:OF_L3,LQ:OF_LQ,SQ:OF_SQ,TB:OF_TB,SING:OF_SING,l3t:"Work and play with Rocío"},
+  bathroom:{name:"Bathroom",img:"bathroom.jpg",W:1448,H:1086,K:BA_K,L2:BA_L2,L3:BA_L3,LQ:BA_LQ,SQ:BA_SQ,TB:BA_TB,SING:BA_SING,l3t:"A clean bathroom with Rocío"}};
 function initState(id){const d={l1:{found:[]},l2:{i:0},l3:{v:2,m:0,i:0,seen:false},quiz:{v:2,i:0},lq:{i:0},ws:{p:0,puz:null,found:[]},miss:{}};
   P[id]=P[id]||{};for(const k in d)if(!P[id][k])P[id][k]=d[k];save();return P[id]}
 function useScene(id){const c=SCENES[id];if(!c)return;SCID=id;SCN=c.name;IMG=c.img;KW=c.W;KH=c.H;K=c.K;L2=c.L2;L3=c.L3;LQ=c.LQ;SQ=c.SQ;TB=c.TB;SING=c.SING;SCX=c;
   OBJ={};K.forEach(([n,a,b])=>OBJ[n]={n,a,b});S=initState(id)}
 /* ---------- start ---------- */
-$("#go").onclick=()=>{$("#start").hidden=true;say("Welcome! Tap a room to hear its name. Tap a room with a name to start: the kitchen, the living room, the garage, the master bedroom, the home gym or the home office.")};
+$("#go").onclick=()=>{$("#start").hidden=true;say("Welcome! Tap a room to hear its name. Tap a room with a name to start: the kitchen, the living room, the garage, the master bedroom, the bathroom, the home gym or the home office.")};
 house();
 function hook(n){if(window.claude&&window.claude.use){window.claude.use("dictation").then(setDict).catch(e=>{dictState="error: "+(e&&e.message);mlog(dictState)})}else if(n<20)setTimeout(()=>hook(n+1),500);else{dictState="not offered in this view";mlog(dictState)}}
 hook(0);
