@@ -138,8 +138,8 @@ const HOUSE=[
 ["home office","The home office is next to the living room.",[80,318,310,220],"room","office"],["living room","The living room is between the home office and the dining room.",[398,318,487,220],"room","livingroom"],
 ["dining room","The dining room is between the living room and the kitchen.",[885,318,262,220],"room"],["kitchen","The kitchen is next to the dining room.",[1147,318,443,220],"room","kitchen"],
 ["garage","The garage is downstairs, next to the entrance hall.",[95,598,465,235],"room","garage"],["entrance hall","The entrance hall is between the garage and the pantry.",[600,565,375,255],"room"],
-["pantry","The pantry is next to the laundry room.",[1030,580,130,232],"room"],["laundry room","The laundry room is between the pantry and the half bathroom.",[1182,575,218,237],"room"],
-["half bathroom","The half bathroom is next to the laundry room.",[1418,575,170,237],"room"],
+["pantry","The pantry is next to the laundry room.",[1030,580,130,232],"room"],["laundry room","The laundry room is between the pantry and the walk-in closet.",[1182,575,218,237],"room"],
+["walk-in closet","The walk-in closet is next to the laundry room.",[1418,575,170,237],"room","closet"],
 ["roof","The roof is on top of the house.",[20,0,1630,92],"part"],["car","The car is in the garage.",[195,645,240,165],"part","garage"],["front door","The front door is in the entrance hall.",[690,595,62,195],"part"],
 ["stairs","The stairs are in the entrance hall.",[845,570,92,195],"part"],["window","The window is in the home gym.",[960,165,95,75],"part"],
 ["garden","The garden is in front of the house.",[890,845,782,96],"part"],["driveway","The driveway is in front of the garage.",[0,835,560,106],"part"]];
@@ -231,7 +231,7 @@ app.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b)say
 
 /* ---------- house ---------- */
 function house(){setWhere("",null);
-  app.innerHTML=`<p class="hint">Tap a room. Listen to its name. <b>Tap a room with a name to start: the kitchen, the living room, the garage, the master bedroom, the bathroom, the home gym or the home office.</b></p>`+
+  app.innerHTML=`<p class="hint">Tap a room. Listen to its name. <b>Tap a room with a name to start: the kitchen, the living room, the garage, the master bedroom, the bathroom, the home gym, the home office or the walk-in closet.</b></p>`+
    stage("house.jpg",HW,HH,HOUSE.map(([n,s,b,k,open])=>({id:n,b,label:n,cls:k==="room"&&!open?"locked":""})))+
    `<div class="caption" id="cap"><span class="s">Tap the roof, the door, the windows, the stairs, the garden and the rooms.</span></div>`;
   app.querySelectorAll(".hs").forEach(h=>h.onclick=()=>{const r=HOUSE.find(x=>x[0]===h.dataset.id);
@@ -1660,6 +1660,150 @@ const BA_SQ=[
 {s:"Put the dirty towels in the laundry hamper.",k:"laundry hamper"},{s:"I'm going to take a bath.",k:"bathtub"},{s:"Where is my comb?",k:"comb"},
 {s:"Turn off the faucet, please.",k:"faucet"},{s:"I was shaving with my razor.",k:"razor"},{s:"I will buy toilet paper tomorrow.",k:"toilet paper"},
 {s:"Dry your hair with the hair dryer.",k:"hair dryer"},{s:"Close the shower curtain.",k:"shower curtain"},{s:"Rocío loves a clean bathroom.",k:"mirror"}];
+/* ---------- scenario 8: walk-in closet ---------- */
+const CL_K=[
+["mirror","a mirror",[12,95,113,855]],["hat","a hat",[170,165,165,80]],["beanie","a beanie",[175,262,82,92]],["scarf","a scarf",[262,290,72,88]],
+["sweaters","sweaters",[172,385,160,112]],["gloves","gloves",[228,516,90,45]],["drawers","drawers",[155,565,180,295]],["bedspreads","bedspreads",[362,130,230,95]],
+["boxes","boxes",[612,140,258,85]],["suitcases","suitcases",[358,632,165,232]],["jackets","jackets",[355,272,152,265]],["tuxedo","a tuxedo",[507,280,128,245]],
+["coat","a coat",[634,270,96,288]],["raincoat","a raincoat",[728,282,96,240]],["evening gowns","evening gowns",[810,295,182,395]],["summer dresses","summer dresses",[975,290,145,295]],
+["hangers","hangers",[380,256,720,26]],["ties","ties",[1155,195,120,175]],["belts","belts",[1148,412,165,30]],["jeans","jeans",[1142,515,165,90]],
+["shorts","shorts",[1345,435,95,105]],["dress shoes","dress shoes",[555,612,312,48]],["high heels","high heels",[570,670,310,62]],["boots","boots",[540,740,64,112]],
+["winter boots","winter boots",[620,768,82,85]],["sneakers","sneakers",[714,785,92,66]],["sandals","sandals",[814,792,80,60]],["duffel bag","a duffel bag",[930,728,178,128]],
+["bench","a bench",[468,878,500,185]],["swimsuit","a swimsuit",[1352,575,66,64]]];
+const CL_SING={sweaters:"a sweater",gloves:"a pair of gloves",drawers:"a drawer",bedspreads:"a bedspread",boxes:"a box",suitcases:"a suitcase",jackets:"a jacket","evening gowns":"an evening gown","summer dresses":"a summer dress",hangers:"a hanger",ties:"a tie",belts:"a belt",jeans:"a pair of jeans",shorts:"a pair of shorts","dress shoes":"a pair of dress shoes","high heels":"a pair of high heels",boots:"a pair of boots","winter boots":"a pair of winter boots",sneakers:"a pair of sneakers",sandals:"a pair of sandals"};
+const CL_TB={mirror:[12,250,113,300],bench:[468,878,500,185],drawers:[155,565,180,180],hangers:[640,240,140,100],"evening gowns":[810,295,182,300],belts:[1140,375,180,100],"dress shoes":[555,590,160,90],"high heels":[565,650,180,100],gloves:[220,490,110,100],swimsuit:[1335,560,100,100]};
+const CL_L2=[
+{t:"learn",o:["coat","scarf"],s:"Wear a coat and a scarf in winter."},
+{t:"mc",q:"What do you wear in winter?",a:"coat",x:["swimsuit","sandals"]},
+{t:"learn",o:["swimsuit","sandals"],s:"Wear a swimsuit and sandals at the beach."},
+{t:"mc",q:"What do you wear at the beach?",a:"swimsuit",x:["tuxedo","beanie"]},
+{t:"learn",o:["raincoat"],s:"Put on your raincoat when it rains."},
+{t:"mc",q:"What do you put on when it rains?",a:"raincoat",x:["shorts","hat"]},
+{t:"tap",q:"Tap the tuxedo.",a:"tuxedo"},
+{t:"learn",o:["tuxedo","dress shoes"],s:"Wear a tuxedo and dress shoes to a formal party."},
+{t:"mc",q:"What does a man wear to a formal party?",a:"tuxedo",x:["raincoat","shorts"]},
+{t:"learn",o:["evening gowns","high heels"],s:"Rocío wears an evening gown and high heels to a wedding."},
+{t:"mc",q:"What does Rocío wear to a wedding?",a:"evening gowns",x:["sweaters","jeans"],lab:{"evening gowns":"An evening gown",sweaters:"A sweater",jeans:"Jeans"}},
+{t:"order",s:"Wear a coat and a scarf in winter"},
+{t:"learn",o:["suitcases","duffel bag"],s:"Pack your clothes in a suitcase or a duffel bag."},
+{t:"mc",q:"Where do you pack your clothes for a trip?",a:"suitcases",x:["drawers","boxes"],lab:{suitcases:"In a suitcase",drawers:"In the drawers",boxes:"In the boxes"}},
+{t:"learn",o:["hangers","jackets"],s:"Hang the jackets on hangers."},
+{t:"mc",q:"What do you hang the jackets on?",a:"hangers",x:["belts","ties"]},
+{t:"learn",o:["ties","belts"],s:"Choose a tie and a belt for work."},
+{t:"mc",q:"What do men wear around the neck with a shirt?",a:"ties",x:["belts","gloves"],lab:{ties:"A tie",belts:"A belt",gloves:"Gloves"}},
+{t:"type",a:"coat"},
+{t:"learn",o:["sweaters","beanie"],s:"Wear a warm sweater and a beanie when it is cold."},
+{t:"mc",q:"What do you wear on your head when it is cold?",a:"beanie",x:["sandals","belts"]},
+{t:"learn",o:["bedspreads"],s:"Keep the extra bedspreads on the top shelf."},
+{t:"mc",q:"What do you put on the bed when it is cold?",a:"bedspreads",x:["high heels","ties"]},
+{t:"tap",q:"Tap the winter boots.",a:"winter boots"},
+{t:"learn",o:["winter boots","gloves"],s:"Put on winter boots and gloves when it snows."},
+{t:"mc",q:"What do you wear on your hands when it snows?",a:"gloves",x:["sandals","shorts"]},
+{t:"learn",o:["sneakers","jeans"],s:"Wear jeans and sneakers on the weekend."},
+{t:"mc",q:"What do you wear on your feet to walk?",a:"sneakers",x:["hat","scarf"]},
+{t:"learn",o:["mirror","bench"],s:"Sit on the bench and look in the mirror."},
+{t:"mc",q:"Where do you look to see your clothes?",a:"mirror",x:["boxes","drawers"],lab:{mirror:"In the mirror",boxes:"In the boxes",drawers:"In the drawers"}},
+{t:"order",s:"Pack your clothes in a suitcase"},
+{t:"type",a:"hat"}];
+const INVITE={title:"WEDDING INVITATION",lines:["Ana and Carlos are getting married!","Saturday, January 10","6 p.m., Lima Garden Hotel","Formal clothes, please.","Dinner and dancing"]};
+const CL_L3=[
+{title:"A trip to the beach",intro:"Good news! Next week we are going to the beach. Rocío wants to pack today.",end:"The suitcase is ready. The beach is waiting for us!",steps:[
+ {t:"choose",sam:"What are you going to pack for the beach?",q:"What do you answer?",o:[
+  C("I'm going to pack my swimsuit, my shorts and my sandals."),
+  C("I'm going to pack my coat and my winter boots.","Ha ha! It's hot at the beach. Pack a swimsuit, shorts and sandals."),
+  C("I packed my swimsuit next week.","No. Next week is future: I'm going to pack.")]},
+ {t:"tap",q:"Find the suitcases.",a:["suitcases"]},
+ {t:"choose",sam:"The sun is very strong at the beach. What should I take?",q:"What do you answer?",o:[
+  C("You should take your hat."),
+  C("You should take your beanie.","No. A beanie is for cold days. Take your hat."),
+  C("You should take your raincoat.","No. It's sunny, not rainy. Take your hat.")]},
+ {t:"fill",q:"Rocío wants light clothes for the beach. She packs her ___.",a:"summer dresses",x:{"evening gowns":"No. Evening gowns are for formal parties. She packs her summer dresses.",sweaters:"No. Sweaters are for winter. She packs her summer dresses."}},
+ {t:"choose",sam:"Have you packed your sneakers?",q:"What do you answer?",o:[
+  C("Yes, I have packed them."),
+  C("Yes, I have pack them.","Almost. After have, use the participle: packed."),
+  C("Yes, I packing them.","No. Say: Yes, I have packed them.")]},
+ {t:"choose",sam:"Will we take the suitcase or the duffel bag?",q:"What do you answer?",o:[
+  C("We will take the duffel bag. It's a short trip."),
+  C("We took the duffel bag next week.","No. Next week is future: we will take."),
+  C("We will take the bench.","Ha ha! No. We will take the duffel bag.")]}]},
+{title:"Winter is coming",intro:"It's getting cold. Rocío says: Time to put away the summer clothes and take out the winter clothes!",end:"Perfect! The winter clothes are ready, and the summer clothes are in the boxes.",steps:[
+ {t:"choose",img:true,q:"Where should you put the summer clothes?",o:[
+  C("In the boxes on the top shelf."),
+  C("In the suitcases under the bench.","No. Look again. Put them in the boxes on the top shelf."),
+  C("On the floor.","No! Rocío loves order. Put them in the boxes.")]},
+ {t:"tap",q:"Tap the boxes.",a:["boxes"]},
+ {t:"choose",sam:"What were you doing when I came in?",q:"What do you answer?",o:[
+  C("I was folding the summer dresses."),
+  C("I am folding the dresses yesterday.","No. Rocío asks about the past: I was folding."),
+  C("I were folding the dresses.","Almost. With I, use was: I was folding.")]},
+ {t:"choose",sam:"Where did you put the sweaters?",q:"What do you answer?",o:[
+  C("I put them on the shelf, under the beanie."),
+  C("I putted them on the shelf.","No. Putted is not a word. The past of put is put."),
+  C("I will put them yesterday.","No. Yesterday is past: I put them.")]},
+ {t:"order",q:"Put the sentences in time order.",lines:["First, I folded the summer clothes.","Then, I put them in the boxes.","Now, I am taking out the coat and the scarf.","Later, I will put the bedspreads on the bed."]},
+ {t:"choose",sam:"Have you found my winter boots?",q:"What do you answer?",o:[
+  C("Yes, I have found them. They are next to the boots."),
+  C("Yes, I have find them.","Almost. After have, use the participle: found."),
+  C("Yes, I finded them.","No. Finded is not a word. The participle is found.")]}]},
+{title:"A wedding",intro:"Look! We got an invitation to a wedding.",end:"We look elegant! Let's go to the wedding and dance.",steps:[
+ {t:"choose",card:INVITE,q:"Read the invitation. When is the wedding?",o:[
+  C("On Saturday, January 10, at 6 p.m."),
+  C("On Sunday, January 10, at 6 a.m.","No. Read again: Saturday, at 6 p.m."),
+  C("On Friday, June 10, at 10 p.m.","No. The invitation says Saturday, January 10, at 6 p.m.")]},
+ {t:"choose",card:INVITE,q:"What clothes should you wear?",o:[
+  C("Formal clothes."),
+  C("A swimsuit and sandals.","Ha ha! No. The invitation says formal clothes."),
+  C("Jeans and sneakers.","No. Read again: formal clothes, please.")]},
+ {t:"tap",q:"Get ready! Tap the tuxedo, then tap the ties.",a:["tuxedo","ties"]},
+ {t:"choose",sam:"Which dress should I wear? The purple one or the green one?",q:"What do you answer?",o:[
+  C("Wear the green evening gown. You will look beautiful."),
+  C("Wear the yellow raincoat.","Ha ha! No. Choose an evening gown."),
+  C("You looked beautiful tomorrow.","No. Tomorrow is future: you will look beautiful.")]},
+ {t:"choose",sam:"Are you wearing your dress shoes?",q:"What do you answer?",o:[
+  C("Yes, I'm wearing my black dress shoes."),
+  C("Yes, I wear my dress shoes yesterday.","No. Rocío asks about now: I'm wearing."),
+  C("Yes, I'm wearing my sandals.","No. Sandals are for the beach. Wear dress shoes.")]},
+ {t:"choose",sam:"Have you ever danced at a wedding?",q:"What do you answer?",o:[
+  C("Yes, I have danced at many weddings."),
+  C("Yes, I have dance at many weddings.","Almost. After have, use the participle: danced."),
+  C("Yes, I will danced yesterday.","No. Say: Yes, I have danced at many weddings.")]}]},
+{title:"Rocío's perfect closet",intro:"Rocío loves order. Today she wants a perfect closet: everything in its place!",end:"Wow! This is the most organized closet in the world.",steps:[
+ {t:"choose",img:true,q:"Where should the belts go?",o:[
+  C("In the open drawer, under the ties."),
+  C("In the suitcases.","No. Look again. The belts go in the drawer, under the ties."),
+  C("On the bench.","No. Rocío loves order. Put the belts in the drawer.")]},
+ {t:"tap",q:"Tap the jackets, then tap the hangers.",a:["jackets","hangers"]},
+ {t:"choose",sam:"Do you usually hang your jackets?",q:"What do you answer?",o:[
+  C("Yes, I always hang them after work."),
+  C("Yes, I always hanging them.","Almost. For habits, say: I always hang them."),
+  C("Yes, I always hanged them tomorrow.","No. For habits, use the simple present: I always hang them.")]},
+ {t:"fill",q:"Rocío looks out the window. It's raining! Put on your ___.",a:"raincoat",x:{swimsuit:"Ha ha! No. A swimsuit is for the beach. Put on your raincoat.",sandals:"No. Your feet will get wet. Put on your raincoat."}},
+ {t:"choose",sam:"Have you folded the bedspreads?",q:"What do you answer?",o:[
+  C("Yes, I have folded them and put them on the top shelf."),
+  C("Yes, I will folded them.","Not correct. Say: Yes, I have folded them."),
+  C("No, but the closet doesn't care.","Rocío loves order! Tell her what you have done.")]},
+ {t:"choose",img:true,sam:"Where are my high heels?",q:"Look at the closet. What do you answer?",o:[
+  C("They are on the shoe shelf, under the dress shoes."),
+  C("They are in the duffel bag.","No. Look again. They are on the shoe shelf."),
+  C("They are next to the mirror.","No. The high heels are on the shoe shelf, under the dress shoes.")]}]}];
+const CL_LQ=[
+{s:"The coat is next to the raincoat.",q:"Where is the coat?",o:["Next to the raincoat.","In the suitcase.","Under the bench."],k:"coat"},
+{s:"Rocío has packed the suitcase.",q:"What has Rocío packed?",o:["The suitcase.","The boxes.","The drawers."],k:"suitcases"},
+{s:"Next week we will go to the beach.",q:"Where will they go next week?",o:["To the beach.","To the mountains.","To a wedding."],k:"swimsuit"},
+{s:"Please put the summer clothes in the boxes.",q:"Where should the summer clothes go?",o:["In the boxes.","In the suitcase.","On the bench."],k:"boxes"},
+{s:"I left my gloves in the open drawer.",q:"Where did the person leave the gloves?",o:["In the open drawer.","On the bench.","In the coat."],k:"gloves"},
+{s:"The ties are next to the belts.",q:"Where are the ties?",o:["Next to the belts.","In the suitcase.","Under the bench."],k:"ties"},
+{s:"There are two evening gowns in the closet.",q:"How many evening gowns are there?",o:["Two.","Three.","One."],k:"evening gowns"},
+{s:"I'm going to wear my tuxedo to the wedding.",q:"What is the person going to wear?",o:["A tuxedo.","A raincoat.","Shorts."],k:"tuxedo"},
+{s:"Wear your beanie and your scarf. It's cold.",q:"What should you wear?",o:["A beanie and a scarf.","A hat and sandals.","A swimsuit."],k:"beanie"},
+{s:"The bedspreads are on the top shelf.",q:"Where are the bedspreads?",o:["On the top shelf.","On the bench.","In the drawers."],k:"bedspreads"},
+{s:"I have already hung the jackets.",q:"Did the person hang the jackets?",o:["Yes, already.","Not yet.","Tomorrow."],k:"jackets"},
+{s:"I was folding the sweaters when Rocío called.",q:"What was the person doing?",o:["Folding the sweaters.","Packing the suitcase.","Dancing."],k:"sweaters"}];
+const CL_SQ=[
+{s:"Wear a coat and a scarf in winter.",k:"coat"},{s:"I'm going to pack my swimsuit.",k:"swimsuit"},{s:"I have packed the suitcase.",k:"suitcases"},
+{s:"Hang the jackets on the hangers.",k:"hangers"},{s:"I will wear my tuxedo to the wedding.",k:"tuxedo"},{s:"Where are my high heels?",k:"high heels"},
+{s:"Put the summer clothes in the boxes.",k:"boxes"},{s:"I was folding the sweaters.",k:"sweaters"},{s:"Take your raincoat. It's raining.",k:"raincoat"},
+{s:"Rocío loves an organized closet.",k:"drawers"},{s:"Sit on the bench and put on your boots.",k:"bench"},{s:"Choose a tie and a belt.",k:"ties"}];
 /* ---------- scenarios ---------- */
 let SCX={l3t:"Cook with Rocío"};
 const SCENES={kitchen:{name:"Kitchen",img:"kitchen.jpg",W:1448,H:1086,K,L2,L3,LQ,SQ,TB,SING,l3t:"Cook with Rocío"},
@@ -1668,13 +1812,14 @@ const SCENES={kitchen:{name:"Kitchen",img:"kitchen.jpg",W:1448,H:1086,K,L2,L3,LQ
   bedroom:{name:"Bedroom",img:"bedroom.jpg",W:1448,H:1086,K:BR_K,L2:BR_L2,L3:BR_L3,LQ:BR_LQ,SQ:BR_SQ,TB:BR_TB,SING:BR_SING,l3t:"A tidy bedroom with Rocío"},
   gym:{name:"Home gym",img:"gym.jpg",W:1448,H:1086,K:GY_K,L2:GY_L2,L3:GY_L3,LQ:GY_LQ,SQ:GY_SQ,TB:GY_TB,SING:GY_SING,l3t:"Exercise and dance with Rocío"},
   office:{name:"Home office",img:"office.jpg",W:1448,H:1086,K:OF_K,L2:OF_L2,L3:OF_L3,LQ:OF_LQ,SQ:OF_SQ,TB:OF_TB,SING:OF_SING,l3t:"Work and play with Rocío"},
-  bathroom:{name:"Bathroom",img:"bathroom.jpg",W:1448,H:1086,K:BA_K,L2:BA_L2,L3:BA_L3,LQ:BA_LQ,SQ:BA_SQ,TB:BA_TB,SING:BA_SING,l3t:"A clean bathroom with Rocío"}};
+  bathroom:{name:"Bathroom",img:"bathroom.jpg",W:1448,H:1086,K:BA_K,L2:BA_L2,L3:BA_L3,LQ:BA_LQ,SQ:BA_SQ,TB:BA_TB,SING:BA_SING,l3t:"A clean bathroom with Rocío"},
+  closet:{name:"Walk-in closet",img:"closet.jpg",W:1448,H:1086,K:CL_K,L2:CL_L2,L3:CL_L3,LQ:CL_LQ,SQ:CL_SQ,TB:CL_TB,SING:CL_SING,l3t:"Clothes and trips with Rocío"}};
 function initState(id){const d={l1:{found:[]},l2:{i:0},l3:{v:2,m:0,i:0,seen:false},quiz:{v:2,i:0},lq:{i:0},ws:{p:0,puz:null,found:[]},miss:{}};
   P[id]=P[id]||{};for(const k in d)if(!P[id][k])P[id][k]=d[k];save();return P[id]}
 function useScene(id){const c=SCENES[id];if(!c)return;SCID=id;SCN=c.name;IMG=c.img;KW=c.W;KH=c.H;K=c.K;L2=c.L2;L3=c.L3;LQ=c.LQ;SQ=c.SQ;TB=c.TB;SING=c.SING;SCX=c;
   OBJ={};K.forEach(([n,a,b])=>OBJ[n]={n,a,b});S=initState(id)}
 /* ---------- start ---------- */
-$("#go").onclick=()=>{$("#start").hidden=true;say("Welcome! Tap a room to hear its name. Tap a room with a name to start: the kitchen, the living room, the garage, the master bedroom, the bathroom, the home gym or the home office.")};
+$("#go").onclick=()=>{$("#start").hidden=true;say("Welcome! Tap a room to hear its name. Tap a room with a name to start: the kitchen, the living room, the garage, the master bedroom, the bathroom, the home gym, the home office or the walk-in closet.")};
 house();
 function hook(n){if(window.claude&&window.claude.use){window.claude.use("dictation").then(setDict).catch(e=>{dictState="error: "+(e&&e.message);mlog(dictState)})}else if(n<20)setTimeout(()=>hook(n+1),500);else{dictState="not offered in this view";mlog(dictState)}}
 hook(0);
