@@ -134,7 +134,7 @@ let SING={eggs:"an egg",plates:"a plate",bananas:"a banana",apples:"an apple",ca
 let OBJ={};K.forEach(([n,a,b])=>OBJ[n]={n,a,b});
 const HOUSE=[
 ["master bedroom","The master bedroom is upstairs.",[80,100,470,200],"room","bedroom"],["bathroom","The bathroom is next to the master bedroom.",[560,100,325,200],"room","bathroom"],
-["home gym","The home gym is between the bathroom and the guest bedroom.",[893,100,350,200],"room","gym"],["guest bedroom","The guest bedroom is upstairs, above the kitchen.",[1250,100,340,200],"room"],
+["home gym","The home gym is between the bathroom and the game room.",[893,100,350,200],"room","gym"],["game room","The game room is upstairs, above the kitchen.",[1250,100,340,200],"room","gameroom"],
 ["home office","The home office is next to the living room.",[80,318,310,220],"room","office"],["living room","The living room is between the home office and the dining room.",[398,318,487,220],"room","livingroom"],
 ["dining room","The dining room is between the living room and the kitchen.",[885,318,262,220],"room"],["kitchen","The kitchen is next to the dining room.",[1147,318,443,220],"room","kitchen"],
 ["garage","The garage is downstairs, next to the entrance hall.",[95,598,465,235],"room","garage"],["entrance hall","The entrance hall is between the garage and the pantry.",[600,565,375,255],"room"],
@@ -231,7 +231,7 @@ app.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b)say
 
 /* ---------- house ---------- */
 function house(){setWhere("",null);
-  app.innerHTML=`<p class="hint">Tap a room. Listen to its name. <b>Tap a room with a name to start: the kitchen, the living room, the garage, the master bedroom, the bathroom, the home gym, the home office, the laundry room or the walk-in closet.</b></p>`+
+  app.innerHTML=`<p class="hint">Tap a room. Listen to its name. <b>Tap a room with a name to start: the kitchen, the living room, the garage, the master bedroom, the bathroom, the home gym, the home office, the game room, the laundry room or the walk-in closet.</b></p>`+
    stage("house.jpg",HW,HH,HOUSE.map(([n,s,b,k,open])=>({id:n,b,label:n,cls:k==="room"&&!open?"locked":""})))+
    `<div class="caption" id="cap"><span class="s">Tap the roof, the door, the windows, the stairs, the garden and the rooms.</span></div>`;
   app.querySelectorAll(".hs").forEach(h=>h.onclick=()=>{const r=HOUSE.find(x=>x[0]===h.dataset.id);
@@ -1948,6 +1948,150 @@ const LW_SQ=[
 {s:"Use bleach only for white clothes.",k:"bleach"},{s:"I'm going to iron my shirts.",k:"iron"},{s:"Where are the clean towels?",k:"towels"},
 {s:"Put the wet clothes in the dryer.",k:"dryer"},{s:"I washed my shirts with a red sock.",k:"shirts"},{s:"I will fold the clean clothes.",k:"clean clothes"},
 {s:"I was ironing when Rocío came home.",k:"ironing board"},{s:"Hang the shirts on the clothes rack.",k:"clothes rack"},{s:"Rocío loves a clean laundry room.",k:"mop"}];
+/* ---------- scenario 10: game room ---------- */
+const GM_K=[
+["pool table","a pool table",[322,465,630,272]],["cues","cues",[245,168,70,302]],["triangle","a triangle",[318,220,70,72]],["pool balls","pool balls",[500,483,92,38]],
+["jukebox","a jukebox",[65,315,160,268]],["clock","a clock",[42,78,92,130]],["lamp","a lamp",[115,205,92,75]],["poster","a poster",[424,150,135,202]],
+["television","a television",[587,166,278,164]],["dartboard","a dartboard",[900,168,127,192]],["darts","darts",[922,303,92,45]],["speaker","a speaker",[582,348,48,77]],
+["bottles","bottles",[1068,170,262,78]],["glasses","glasses",[1086,272,122,60]],["beer mugs","beer mugs",[1236,282,102,50]],["shaker","a shaker",[1086,343,36,75]],
+["ice bucket","an ice bucket",[1183,355,78,63]],["bar","a bar",[975,405,352,90]],["bar stools","bar stools",[1020,475,320,170]],["fridge","a fridge",[1325,438,100,183]],
+["poker table","a poker table",[818,695,572,240]],["poker chips","poker chips",[935,705,140,105]],["cards","cards",[1025,783,148,30]],["bottle opener","a bottle opener",[1198,788,92,25]],
+["chair","a chair",[672,690,140,360]],["sofa","a sofa",[0,522,315,505]],["cushions","cushions",[30,555,188,138]],["coffee table","a coffee table",[208,755,322,270]],
+["pretzels","pretzels",[316,752,90,65]],["coasters","coasters",[404,796,66,38]]];
+const GM_SING={cues:"a cue","pool balls":"a pool ball",darts:"a dart",bottles:"a bottle",glasses:"a glass","beer mugs":"a beer mug","bar stools":"a bar stool","poker chips":"a poker chip",cards:"a card",cushions:"a cushion",pretzels:"a pretzel",coasters:"a coaster"};
+const GM_TB={sofa:[0,522,315,300],"pool table":[322,465,630,272],"bar stools":[1020,475,320,170],"poker table":[818,695,572,240],chair:[672,690,140,200],cards:[1050,750,100,100],"bottle opener":[1195,750,100,100],coasters:[387,765,100,100],pretzels:[311,735,100,100],"pool balls":[496,452,100,100],darts:[918,275,100,100],shaker:[1054,330,100,100],speaker:[556,337,100,100]};
+const GM_L2=[
+{t:"learn",o:["pool table","cues"],s:"Play pool on the pool table with a cue."},
+{t:"mc",q:"What do you use to hit the pool balls?",a:"cues",x:["darts","cards"],lab:{cues:"A cue",darts:"A dart",cards:"A card"}},
+{t:"learn",o:["triangle","pool balls"],s:"Put the pool balls in the triangle to start the game."},
+{t:"mc",q:"What do you use to put the pool balls together?",a:"triangle",x:["ice bucket","coasters"]},
+{t:"learn",o:["poker table","poker chips"],s:"Play poker at the poker table with poker chips."},
+{t:"mc",q:"What do you bet with in poker?",a:"poker chips",x:["pretzels","coasters"]},
+{t:"tap",q:"Tap the cards.",a:"cards"},
+{t:"learn",o:["cards"],s:"Shuffle the cards before the game."},
+{t:"mc",q:"What do you shuffle before a poker game?",a:"cards",x:["darts","bottles"]},
+{t:"learn",o:["dartboard","darts"],s:"Throw the darts at the dartboard."},
+{t:"mc",q:"What do you throw at the dartboard?",a:"darts",x:["pool balls","glasses"]},
+{t:"order",s:"Play pool on the pool table with a cue"},
+{t:"learn",o:["jukebox"],s:"Play some music on the jukebox."},
+{t:"mc",q:"What plays music in the game room?",a:"jukebox",x:["fridge","clock"]},
+{t:"learn",o:["fridge","beer mugs"],s:"Take a cold drink from the fridge and pour it into a beer mug."},
+{t:"mc",q:"Where are the cold drinks?",a:"fridge",x:["jukebox","poster"],lab:{fridge:"In the fridge",jukebox:"In the jukebox",poster:"On the poster"}},
+{t:"learn",o:["bar","bar stools"],s:"Sit on a bar stool at the bar."},
+{t:"mc",q:"Where do you sit at the bar?",a:"bar stools",x:["poker table","pool table"],lab:{"bar stools":"On a bar stool","poker table":"On the poker table","pool table":"On the pool table"}},
+{t:"type",a:"cards"},
+{t:"learn",o:["ice bucket","glasses"],s:"Put ice from the ice bucket in the glasses."},
+{t:"mc",q:"Where is the ice?",a:"ice bucket",x:["shaker","fridge"],lab:{"ice bucket":"In the ice bucket",shaker:"In the shaker",fridge:"In the fridge"}},
+{t:"learn",o:["shaker"],s:"Use the shaker to make a cocktail."},
+{t:"mc",q:"What do you use to make a cocktail?",a:"shaker",x:["triangle","lamp"]},
+{t:"tap",q:"Tap the bottle opener.",a:"bottle opener"},
+{t:"learn",o:["bottle opener"],s:"Open the bottle with the bottle opener."},
+{t:"mc",q:"What do you use to open a bottle?",a:"bottle opener",x:["cues","coasters"]},
+{t:"learn",o:["coasters","coffee table"],s:"Put your glass on a coaster, not on the table."},
+{t:"mc",q:"Where do you put your glass?",a:"coasters",x:["pool table","cards"],lab:{coasters:"On a coaster","pool table":"On the pool table",cards:"On the cards"}},
+{t:"learn",o:["television"],s:"Watch the game on the television."},
+{t:"mc",q:"Where do you watch the football game?",a:"television",x:["dartboard","poster"],lab:{television:"On the television",dartboard:"On the dartboard",poster:"On the poster"}},
+{t:"order",s:"Put your glass on a coaster"},
+{t:"type",a:"darts"}];
+const GAME_NIGHT={title:"GAME NIGHT!",lines:["Friday, 8 p.m.","At Luis and Rocío's house","Pool, poker and darts","Bring snacks. We have the drinks!","See you there!"]};
+const GM_L3=[
+{title:"Game night invitation",intro:"Rocío made an invitation for your friends. Let's read it!",end:"The invitations are ready. Friday will be fun!",steps:[
+ {t:"choose",card:GAME_NIGHT,q:"Read the invitation. When is game night?",o:[
+  C("On Friday at 8 p.m."),
+  C("On Saturday at 8 a.m.","No. Read again: Friday, 8 p.m."),
+  C("On Monday at 6 p.m.","No. The invitation says Friday, 8 p.m.")]},
+ {t:"choose",card:GAME_NIGHT,q:"What should the friends bring?",o:[
+  C("Snacks."),
+  C("Drinks.","No. Luis and Rocío have the drinks. The friends bring snacks."),
+  C("A pool table.","Ha ha! No. Read again: bring snacks.")]},
+ {t:"choose",sam:"Who are you going to invite?",q:"What do you answer?",o:[
+  C("I'm going to invite Pat and some friends from work."),
+  C("I invited Pat tomorrow.","No. That is future: I'm going to invite."),
+  C("I am invite Pat.","Almost. Say: I'm going to invite Pat.")]},
+ {t:"choose",sam:"What will we play first?",q:"What do you answer?",o:[
+  C("We will play pool first, and then poker."),
+  C("We played pool first on Friday.","No. Friday is in the future: we will play."),
+  C("We will playing pool.","Almost. After will, use the base verb: we will play.")]},
+ {t:"tap",q:"Get the room ready. Tap the triangle, then tap the pool table.",a:["triangle","pool table"]},
+ {t:"choose",sam:"Have you cleaned the game room?",q:"What do you answer?",o:[
+  C("Yes, I have cleaned it. Everything is in its place."),
+  C("Yes, I have clean it.","Almost. After have, use the participle: cleaned."),
+  C("No, but my friends don't care.","Rocío loves order! Tell her you have cleaned it.")]}]},
+{title:"A game of pool",intro:"It's Friday night. Pat wants to play pool with you.",end:"What a great game! Pat says: Next time I will win!",steps:[
+ {t:"choose",q:"Pat asks: Can you show me how to start?",o:[
+  C("Sure. First, put the pool balls in the triangle."),
+  C("Sure. First, throw the darts.","No. Darts is another game. For pool, put the balls in the triangle."),
+  C("Sure. First, shuffle the cards.","No. That is for poker. For pool, use the triangle.")]},
+ {t:"tap",q:"Find the cues.",a:["cues"]},
+ {t:"choose",q:"Pat asks: What are you doing?",o:[
+  C("I'm hitting the white ball with my cue."),
+  C("I hit the white ball tomorrow.","No. Pat asks about now: I'm hitting."),
+  C("I'm hitting the ball with a dart.","Ha ha! No. Use the cue.")]},
+ {t:"choose",q:"Pat asks: Do you play pool often?",o:[
+  C("Yes, I play every Friday with my friends."),
+  C("Yes, I playing every Friday.","Almost. For habits, say: I play every Friday."),
+  C("Yes, I will play every Friday yesterday.","No. For habits, use the simple present: I play.")]},
+ {t:"fill",q:"The music is too low. Turn up the ___.",a:"jukebox",x:{fridge:"No. The fridge has cold drinks. Turn up the jukebox.",clock:"No. The clock tells the time. Turn up the jukebox."}},
+ {t:"choose",sam:"Who is winning?",q:"What do you answer?",o:[
+  C("I'm winning! Pat has three balls on the table."),
+  C("I won tomorrow!","No. Rocío asks about now: I'm winning."),
+  C("I am win.","Almost. Use the -ing form: I'm winning.")]}]},
+{title:"Poker night",intro:"Last Friday, you and your friends played poker. Rocío wants to know everything!",end:"Next Friday is a new game. Good luck!",steps:[
+ {t:"choose",sam:"Who won the poker game last Friday?",q:"What do you answer?",o:[
+  C("Pat won. Pat had a lot of poker chips."),
+  C("Pat wins last Friday.","Almost. Last Friday is past: Pat won."),
+  C("Pat will win last Friday.","No. Last Friday is past: Pat won.")]},
+ {t:"tap",q:"Find the poker chips.",a:["poker chips"]},
+ {t:"choose",sam:"What were you doing when I came in?",q:"What do you answer?",o:[
+  C("I was shuffling the cards."),
+  C("I am shuffling the cards yesterday.","No. Rocío asks about the past: I was shuffling."),
+  C("I were shuffling the cards.","Almost. With I, use was: I was shuffling.")]},
+ {t:"choose",sam:"Did you play darts too?",q:"What do you answer?",o:[
+  C("Yes, we did. I threw the darts very well."),
+  C("Yes, we did. I throwed the darts.","No. Throwed is not a word. The past of throw is threw."),
+  C("Yes, we do. I throw the darts yesterday.","Almost. Say: Yes, we did. I threw the darts.")]},
+ {t:"order",q:"Put the sentences in time order.",lines:["First, we played pool.","Then, we watched the football game on TV.","After that, we played poker.","Finally, we cleaned the game room."]},
+ {t:"choose",sam:"Have you ever won a poker game?",q:"What do you answer?",o:[
+  C("Yes, I have won many times."),
+  C("Yes, I have win many times.","Almost. After have, use the participle: won."),
+  C("Yes, I winned many times.","No. Winned is not a word. Say: I have won.")]}]},
+{title:"Behind the bar",intro:"Your friends are thirsty! Rocío helps you at the bar.",end:"Cheers! Everybody is happy, and the tables are clean.",steps:[
+ {t:"choose",q:"Pat says: Can I have a cold drink, please?",o:[
+  C("Sure! Here is a cold drink from the fridge."),
+  C("Sure! Here is a drink from the jukebox.","Ha ha! No. Cold drinks are in the fridge."),
+  C("Sure! I gave you a drink tomorrow.","No. Say: Sure! Here is a cold drink.")]},
+ {t:"tap",q:"Open the bottle. Tap the bottle opener.",a:["bottle opener"]},
+ {t:"fill",q:"Rocío wants a cocktail. Use the ___.",a:"shaker",x:{triangle:"No. The triangle is for pool balls. Use the shaker.",darts:"No. Darts are for the dartboard. Use the shaker."}},
+ {t:"choose",sam:"Please don't put the glasses on the table without a coaster!",q:"What do you say?",o:[
+  C("Sorry, Rocío. I'll use the coasters."),
+  C("The table likes the glasses.","Ha ha! Rocío loves order. Say sorry and use the coasters."),
+  C("I put the glass on the pool table.","No! Never on the pool table. Use a coaster.")]},
+ {t:"choose",sam:"Have you put ice in the ice bucket?",q:"What do you answer?",o:[
+  C("Yes, I have put ice in it."),
+  C("Yes, I have putted ice in it.","No. Putted is not a word. The participle of put is put."),
+  C("Yes, I will put ice yesterday.","No. Say: Yes, I have put ice in it.")]},
+ {t:"choose",q:"Everybody has a drink. What do you say?",o:[
+  C("Cheers! Thank you for coming, my friends."),
+  C("Goodbye! Thank you for coming.","Not yet! The party continues. Make a toast: Cheers!"),
+  C("Cheers! You came tomorrow.","No. Say: Cheers! Thank you for coming.")]}]}];
+const GM_LQ=[
+{s:"The jukebox is next to the sofa.",q:"Where is the jukebox?",o:["Next to the sofa.","Behind the bar.","Under the pool table."],k:"jukebox"},
+{s:"Pat has won the poker game.",q:"Who has won the game?",o:["Pat.","Rocío.","Luis."],k:"poker chips"},
+{s:"On Friday we will play pool with our friends.",q:"What will they play on Friday?",o:["Pool.","Tennis.","Soccer."],k:"pool table"},
+{s:"Please put your glass on a coaster.",q:"Where should you put your glass?",o:["On a coaster.","On the pool table.","On the cards."],k:"coasters"},
+{s:"I left the bottle opener on the poker table.",q:"Where did the person leave the bottle opener?",o:["On the poker table.","In the fridge.","On the bar stool."],k:"bottle opener"},
+{s:"The dartboard is next to the television.",q:"Where is the dartboard?",o:["Next to the television.","Above the sofa.","Under the bar."],k:"dartboard"},
+{s:"There are three bar stools at the bar.",q:"How many bar stools are there?",o:["Three.","Two.","Four."],k:"bar stools"},
+{s:"I'm going to put the pool balls in the triangle.",q:"What is the person going to do?",o:["Put the pool balls in the triangle.","Shuffle the cards.","Open a bottle."],k:"triangle"},
+{s:"The cold drinks are in the fridge.",q:"Where are the cold drinks?",o:["In the fridge.","On the bar.","In the ice bucket."],k:"fridge"},
+{s:"The cues are on the wall, next to the poster.",q:"Where are the cues?",o:["On the wall.","On the poker table.","Under the sofa."],k:"cues"},
+{s:"I have already shuffled the cards.",q:"Did the person shuffle the cards?",o:["Yes, already.","Not yet.","Tomorrow."],k:"cards"},
+{s:"We were watching the game when Pat arrived.",q:"What were they doing?",o:["Watching the game.","Playing poker.","Cleaning the bar."],k:"television"}];
+const GM_SQ=[
+{s:"Let's play pool tonight.",k:"pool table"},{s:"Shuffle the cards, please.",k:"cards"},{s:"I have won the poker game.",k:"poker chips"},
+{s:"Put your glass on a coaster.",k:"coasters"},{s:"I'm going to invite my friends.",k:"poker table"},{s:"Where is the bottle opener?",k:"bottle opener"},
+{s:"Play some music on the jukebox.",k:"jukebox"},{s:"I was shuffling the cards.",k:"cards"},{s:"Take a cold drink from the fridge.",k:"fridge"},
+{s:"We will watch the game on TV.",k:"television"},{s:"Cheers! Thank you for coming.",k:"glasses"},{s:"Rocío loves a clean game room.",k:"bar"}];
 /* ---------- scenarios ---------- */
 let SCX={l3t:"Cook with Rocío"};
 const SCENES={kitchen:{name:"Kitchen",img:"kitchen.jpg",W:1448,H:1086,K,L2,L3,LQ,SQ,TB,SING,l3t:"Cook with Rocío"},
@@ -1958,13 +2102,14 @@ const SCENES={kitchen:{name:"Kitchen",img:"kitchen.jpg",W:1448,H:1086,K,L2,L3,LQ
   office:{name:"Home office",img:"office.jpg",W:1448,H:1086,K:OF_K,L2:OF_L2,L3:OF_L3,LQ:OF_LQ,SQ:OF_SQ,TB:OF_TB,SING:OF_SING,l3t:"Work and play with Rocío"},
   bathroom:{name:"Bathroom",img:"bathroom.jpg",W:1448,H:1086,K:BA_K,L2:BA_L2,L3:BA_L3,LQ:BA_LQ,SQ:BA_SQ,TB:BA_TB,SING:BA_SING,l3t:"A clean bathroom with Rocío"},
   closet:{name:"Walk-in closet",img:"closet.jpg",W:1448,H:1086,K:CL_K,L2:CL_L2,L3:CL_L3,LQ:CL_LQ,SQ:CL_SQ,TB:CL_TB,SING:CL_SING,l3t:"Clothes and trips with Rocío"},
-  laundry:{name:"Laundry room",img:"laundry.jpg",W:1448,H:1086,K:LW_K,L2:LW_L2,L3:LW_L3,LQ:LW_LQ,SQ:LW_SQ,TB:LW_TB,SING:LW_SING,l3t:"Laundry day with Rocío"}};
+  laundry:{name:"Laundry room",img:"laundry.jpg",W:1448,H:1086,K:LW_K,L2:LW_L2,L3:LW_L3,LQ:LW_LQ,SQ:LW_SQ,TB:LW_TB,SING:LW_SING,l3t:"Laundry day with Rocío"},
+  gameroom:{name:"Game room",img:"gameroom.jpg",W:1448,H:1086,K:GM_K,L2:GM_L2,L3:GM_L3,LQ:GM_LQ,SQ:GM_SQ,TB:GM_TB,SING:GM_SING,l3t:"Game night with Rocío and friends"}};
 function initState(id){const d={l1:{found:[]},l2:{i:0},l3:{v:2,m:0,i:0,seen:false},quiz:{v:2,i:0},lq:{i:0},ws:{p:0,puz:null,found:[]},miss:{}};
   P[id]=P[id]||{};for(const k in d)if(!P[id][k])P[id][k]=d[k];save();return P[id]}
 function useScene(id){const c=SCENES[id];if(!c)return;SCID=id;SCN=c.name;IMG=c.img;KW=c.W;KH=c.H;K=c.K;L2=c.L2;L3=c.L3;LQ=c.LQ;SQ=c.SQ;TB=c.TB;SING=c.SING;SCX=c;
   OBJ={};K.forEach(([n,a,b])=>OBJ[n]={n,a,b});S=initState(id)}
 /* ---------- start ---------- */
-$("#go").onclick=()=>{$("#start").hidden=true;say("Welcome! Tap a room to hear its name. Tap a room with a name to start: the kitchen, the living room, the garage, the master bedroom, the bathroom, the home gym, the home office, the laundry room or the walk-in closet.")};
+$("#go").onclick=()=>{$("#start").hidden=true;say("Welcome! Tap a room to hear its name. Tap a room with a name to start: the kitchen, the living room, the garage, the master bedroom, the bathroom, the home gym, the home office, the game room, the laundry room or the walk-in closet.")};
 house();
 function hook(n){if(window.claude&&window.claude.use){window.claude.use("dictation").then(setDict).catch(e=>{dictState="error: "+(e&&e.message);mlog(dictState)})}else if(n<20)setTimeout(()=>hook(n+1),500);else{dictState="not offered in this view";mlog(dictState)}}
 hook(0);
