@@ -112,6 +112,7 @@ input.type{font:inherit;font-size:22px;padding:10px 14px;border-radius:12px;bord
 .score{margin:12px auto 0;max-width:520px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .score .err2{color:var(--bad)}.score .pct{font-size:26px;font-weight:700}.score .sent{font-size:19px;margin:4px 0}
 [hidden]{display:none!important}
+.floors{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:14px 0 0}.floor{background:#fff;border:1px solid #e6e1d6;border-radius:14px;padding:12px 14px}.floor h3{margin:0 0 4px}.floor p{margin:0 0 8px}
 </style>
 </head>
 <body>
@@ -133,16 +134,21 @@ let K=[
 let SING={eggs:"an egg",plates:"a plate",bananas:"a banana",apples:"an apple",carrots:"a carrot",cookies:"a cookie"};
 let OBJ={};K.forEach(([n,a,b])=>OBJ[n]={n,a,b});
 const HOUSE=[
-["master bedroom","The master bedroom is upstairs.",[80,100,470,200],"room","bedroom"],["bathroom","The bathroom is next to the master bedroom.",[560,100,325,200],"room","bathroom"],
-["home gym","The home gym is between the bathroom and the game room.",[893,100,350,200],"room","gym"],["game room","The game room is upstairs, above the kitchen.",[1250,100,340,200],"room","gameroom"],
-["home office","The home office is next to the living room.",[80,318,310,220],"room","office"],["living room","The living room is between the home office and the dining room.",[398,318,487,220],"room","livingroom"],
-["dining room","The dining room is between the living room and the kitchen.",[885,318,262,220],"room","dining"],["kitchen","The kitchen is next to the dining room.",[1147,318,443,220],"room","kitchen"],
-["garage","The garage is downstairs, next to the entrance hall.",[95,598,465,235],"room","garage"],["entrance hall","The entrance hall is between the garage and the pantry.",[600,565,375,255],"room","entry"],
-["pantry","The pantry is next to the laundry room.",[1030,580,130,232],"room","pantry"],["laundry room","The laundry room is between the pantry and the walk-in closet.",[1182,575,218,237],"room","laundry"],
-["walk-in closet","The walk-in closet is next to the laundry room.",[1418,575,170,237],"room","closet"],
-["roof","The roof is on top of the house.",[20,0,1630,92],"part"],["car","The car is in the garage.",[195,645,240,165],"part","garage"],["front door","The front door is in the entrance hall.",[690,595,62,195],"part","entry"],
-["stairs","The stairs are in the entrance hall.",[845,570,92,195],"part","entry"],["window","The window is in the home gym.",[960,165,95,75],"part"],
+["master bedroom","The master bedroom is on the third floor, next to the bathroom.",[80,100,470,200],"room","bedroom"],["bathroom","The bathroom is on the third floor, between the master bedroom and the home gym.",[560,100,325,200],"room","bathroom"],
+["home gym","The home gym is on the third floor, between the bathroom and the game room.",[893,100,350,200],"room","gym"],["game room","The game room is on the third floor, above the kitchen.",[1250,100,340,200],"room","gameroom"],
+["home office","The home office is on the second floor, next to the living room.",[80,318,310,220],"room","office"],["living room","The living room is on the second floor, between the home office and the dining room.",[398,318,487,220],"room","livingroom"],
+["dining room","The dining room is on the second floor, between the living room and the kitchen.",[885,318,262,220],"room","dining"],["kitchen","The kitchen is on the second floor, next to the dining room.",[1147,318,443,220],"room","kitchen"],
+["garage","The garage is on the first floor, next to the entrance hall.",[95,598,465,235],"room","garage"],["entrance hall","The entrance hall is on the first floor, between the garage and the pantry.",[600,565,375,255],"room","entry"],
+["pantry","The pantry is on the first floor, next to the laundry room.",[1030,580,130,232],"room","pantry"],["laundry room","The laundry room is on the first floor, between the pantry and the walk-in closet.",[1182,575,218,237],"room","laundry"],
+["walk-in closet","The walk-in closet is on the first floor, next to the laundry room.",[1418,575,170,237],"room","closet"],
+["roof","The roof is on top of the house.",[20,0,1630,92],"part"],["car","The car is in the garage, on the first floor.",[195,645,240,165],"part","garage"],["front door","The front door is in the entrance hall, on the first floor.",[690,595,62,195],"part","entry"],
+["stairs","The stairs are in the entrance hall. They go up to the second floor and the third floor.",[845,570,92,195],"part","entry"],["window","The window is in the home gym, on the third floor.",[960,165,95,75],"part"],
 ["garden","The garden is in front of the house.",[890,845,782,96],"part"],["driveway","The driveway is in front of the garage.",[0,835,560,106],"part"]];
+const FLOORS=[
+["Third floor","The third floor is at the top of the house. It has four rooms: the master bedroom, the bathroom, the home gym and the game room."],
+["Second floor","The second floor is in the middle of the house. It has four rooms: the home office, the living room, the dining room and the kitchen."],
+["First floor","The first floor is at the bottom of the house. It has five rooms: the garage, the entrance hall, the pantry, the laundry room and the walk-in closet."]];
+const SCFLOOR={bedroom:"third",bathroom:"third",gym:"third",gameroom:"third",office:"second",livingroom:"second",dining:"second",kitchen:"second",garage:"first",entry:"first",pantry:"first",laundry:"first",closet:"first"};
 
 /* Level 2: learn cards, questions and a few other exercises */
 let L2=[
@@ -231,9 +237,10 @@ app.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b)say
 
 /* ---------- house ---------- */
 function house(){setWhere("",null);
-  app.innerHTML=`<p class="hint">Tap a room. Listen to its name. <b>Tap a room with a name to start: the kitchen, the living room, the dining room, the entrance hall, the garage, the master bedroom, the bathroom, the home gym, the home office, the game room, the pantry, the laundry room or the walk-in closet.</b></p>`+
+  app.innerHTML=`<p class="hint">Tap a room. Listen to its name. <b>The house has three floors. Tap a room to start.</b></p>`+
    stage("house.jpg",HW,HH,HOUSE.map(([n,s,b,k,open])=>({id:n,b,label:n,cls:k==="room"&&!open?"locked":""})))+
-   `<div class="caption" id="cap"><span class="s">Tap the roof, the door, the windows, the stairs, the garden and the rooms.</span></div>`;
+   `<div class="caption" id="cap"><span class="s">Tap the roof, the door, the windows, the stairs, the garden and the rooms.</span></div>`+
+   `<div class="floors">${FLOORS.map(([f,d])=>`<div class="floor"><h3>${f}</h3><p>${esc(d)}</p>${spkBtn(f+". "+d)}</div>`).join("")}</div>`;
   app.querySelectorAll(".hs").forEach(h=>h.onclick=()=>{const r=HOUSE.find(x=>x[0]===h.dataset.id);
     showTag(cap(r[0]),r[2],HW,HH);say(cap(r[0])+". "+r[1]);
     $("#cap").innerHTML=`<span class="w">${esc(cap(r[0]))}</span><span class="s">${esc(r[1])}${r[3]==="room"&&!r[4]?" This room is closed for now.":""}</span>`+
@@ -245,14 +252,15 @@ function house(){setWhere("",null);
 function status(k){const d=S[k].done;if(d)return"Done";
   const started=k==="l1"?S.l1.found.length>0:k==="ws"?S.ws.found.length>0:(S[k].i>0||!!S[k].seen||S[k].m>0);return started?"Continue":"Start";}
 function unlocked(k){return k==="l1"||(k==="l2"&&S.l1.done)||(k==="l3"&&S.l2.done)||(k==="lq"&&S.l3.done)||(k==="quiz"&&(S.lq.done||S.quiz.done))||(k==="ws"&&S.quiz.done)}
-function menu(){setWhere(SCN,"house");say(SCN+".");
+function floorLine(){const f=SCFLOOR[SCID];return f?"The "+SCN.toLowerCase()+" is on the "+f+" floor.":""}
+function menu(){setWhere(SCN,"house");say(SCN+". "+floorLine());
   const L=[["l1","Level 1: Find the objects",`Find ${K.length} objects in the ${SCN.toLowerCase()}. Listen to their names.`],
    ["l2","Level 2: Use the objects","Learn what we do with each object."],
    ["l3","Level 3: "+SCX.l3t,"Talk with Rocío, your wife. Choose the right sentences."],
    ["lq","Quiz 1: Listen","Listen to sentences. Choose the right answer."],
    ["quiz","Quiz 2: Speak","Record your voice. Compare it with the English voice."],
    ["ws","Level 5: Word search",`Find 15 ${SCN.toLowerCase()} words in a word search.`]];
-  app.innerHTML=`<div class="hero"><img src="${IMG}" alt=""><div><h2 style="font-size:clamp(30px,4vw,46px);margin:0 0 6px;line-height:1.05">${SCN}</h2><p class="big" style="margin:0 0 12px">Choose a level.</p>${spkBtn(SCN+". Choose a level.")}<p style="margin:12px 0 0"><button class="btn alt" id="mtest">Test my microphone</button></p>${missed().length?`<p style="margin:14px 0 0"><b>Words to practice:</b> ${missed().slice(0,6).map(esc).join(", ")}</p>`:""}</div></div>
+  app.innerHTML=`<div class="hero"><img src="${IMG}" alt=""><div><h2 style="font-size:clamp(30px,4vw,46px);margin:0 0 6px;line-height:1.05">${SCN}</h2><p class="big" style="margin:0 0 6px">${esc(floorLine())}</p><p class="big" style="margin:0 0 12px">Choose a level.</p>${spkBtn(SCN+". "+floorLine()+" Choose a level.")}<p style="margin:12px 0 0"><button class="btn alt" id="mtest">Test my microphone</button></p>${missed().length?`<p style="margin:14px 0 0"><b>Words to practice:</b> ${missed().slice(0,6).map(esc).join(", ")}</p>`:""}</div></div>
    <div class="levels">${L.map(([k,t,d])=>{const u=unlocked(k),st=u?status(k):"Locked";
    return `<div class="lv ${S[k].done?"done":""} ${u?"":"off"}"><span class="st">${st}</span><h3>${t}</h3><p>${d}</p><button class="btn ${u?"honey":""}" data-lv="${k}" ${u?"":"disabled"}>${u?(st==="Done"?"Play again":st):"Locked"}</button></div>`}).join("")}</div>`;
   $("#mtest").onclick=()=>go("mictest");
@@ -2532,7 +2540,7 @@ let SCX={l3t:"Cook with Rocío"};
 const SCENES={kitchen:{name:"Kitchen",img:"kitchen.jpg",W:1448,H:1086,K,L2,L3,LQ,SQ,TB,SING,l3t:"Cook with Rocío"},
   livingroom:{name:"Living room",img:"living.jpg",W:1448,H:1086,K:LR_K,L2:LR_L2,L3:LR_L3,LQ:LR_LQ,SQ:LR_SQ,TB:LR_TB,SING:LR_SING,l3t:"A tidy home with Rocío"},
   garage:{name:"Garage",img:"garage.jpg",W:1448,H:1086,K:GR_K,L2:GR_L2,L3:GR_L3,LQ:GR_LQ,SQ:GR_SQ,TB:GR_TB,SING:GR_SING,l3t:"The garage with Rocío"},
-  bedroom:{name:"Bedroom",img:"bedroom.jpg",W:1448,H:1086,K:BR_K,L2:BR_L2,L3:BR_L3,LQ:BR_LQ,SQ:BR_SQ,TB:BR_TB,SING:BR_SING,l3t:"A tidy bedroom with Rocío"},
+  bedroom:{name:"Master bedroom",img:"bedroom.jpg",W:1448,H:1086,K:BR_K,L2:BR_L2,L3:BR_L3,LQ:BR_LQ,SQ:BR_SQ,TB:BR_TB,SING:BR_SING,l3t:"A tidy bedroom with Rocío"},
   gym:{name:"Home gym",img:"gym.jpg",W:1448,H:1086,K:GY_K,L2:GY_L2,L3:GY_L3,LQ:GY_LQ,SQ:GY_SQ,TB:GY_TB,SING:GY_SING,l3t:"Exercise and dance with Rocío"},
   office:{name:"Home office",img:"office.jpg",W:1448,H:1086,K:OF_K,L2:OF_L2,L3:OF_L3,LQ:OF_LQ,SQ:OF_SQ,TB:OF_TB,SING:OF_SING,l3t:"Work and play with Rocío"},
   bathroom:{name:"Bathroom",img:"bathroom.jpg",W:1448,H:1086,K:BA_K,L2:BA_L2,L3:BA_L3,LQ:BA_LQ,SQ:BA_SQ,TB:BA_TB,SING:BA_SING,l3t:"A clean bathroom with Rocío"},
@@ -2547,7 +2555,7 @@ function initState(id){const d={l1:{found:[]},l2:{i:0},l3:{v:2,m:0,i:0,seen:fals
 function useScene(id){const c=SCENES[id];if(!c)return;SCID=id;SCN=c.name;IMG=c.img;KW=c.W;KH=c.H;K=c.K;L2=c.L2;L3=c.L3;LQ=c.LQ;SQ=c.SQ;TB=c.TB;SING=c.SING;SCX=c;
   OBJ={};K.forEach(([n,a,b])=>OBJ[n]={n,a,b});S=initState(id)}
 /* ---------- start ---------- */
-$("#go").onclick=()=>{$("#start").hidden=true;say("Welcome! Tap a room to hear its name. Tap a room with a name to start: the kitchen, the living room, the dining room, the entrance hall, the garage, the master bedroom, the bathroom, the home gym, the home office, the game room, the pantry, the laundry room or the walk-in closet.")};
+$("#go").onclick=()=>{$("#start").hidden=true;say("Welcome! This house has three floors. Tap a room to hear its name. Tap a room to start.")};
 house();
 function hook(n){if(window.claude&&window.claude.use){window.claude.use("dictation").then(setDict).catch(e=>{dictState="error: "+(e&&e.message);mlog(dictState)})}else if(n<20)setTimeout(()=>hook(n+1),500);else{dictState="not offered in this view";mlog(dictState)}}
 hook(0);
