@@ -138,7 +138,7 @@ const HOUSE=[
 ["home office","The home office is next to the living room.",[80,318,310,220],"room","office"],["living room","The living room is between the home office and the dining room.",[398,318,487,220],"room","livingroom"],
 ["dining room","The dining room is between the living room and the kitchen.",[885,318,262,220],"room","dining"],["kitchen","The kitchen is next to the dining room.",[1147,318,443,220],"room","kitchen"],
 ["garage","The garage is downstairs, next to the entrance hall.",[95,598,465,235],"room","garage"],["entrance hall","The entrance hall is between the garage and the pantry.",[600,565,375,255],"room","entry"],
-["pantry","The pantry is next to the laundry room.",[1030,580,130,232],"room"],["laundry room","The laundry room is between the pantry and the walk-in closet.",[1182,575,218,237],"room","laundry"],
+["pantry","The pantry is next to the laundry room.",[1030,580,130,232],"room","pantry"],["laundry room","The laundry room is between the pantry and the walk-in closet.",[1182,575,218,237],"room","laundry"],
 ["walk-in closet","The walk-in closet is next to the laundry room.",[1418,575,170,237],"room","closet"],
 ["roof","The roof is on top of the house.",[20,0,1630,92],"part"],["car","The car is in the garage.",[195,645,240,165],"part","garage"],["front door","The front door is in the entrance hall.",[690,595,62,195],"part","entry"],
 ["stairs","The stairs are in the entrance hall.",[845,570,92,195],"part","entry"],["window","The window is in the home gym.",[960,165,95,75],"part"],
@@ -231,7 +231,7 @@ app.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b)say
 
 /* ---------- house ---------- */
 function house(){setWhere("",null);
-  app.innerHTML=`<p class="hint">Tap a room. Listen to its name. <b>Tap a room with a name to start: the kitchen, the living room, the dining room, the entrance hall, the garage, the master bedroom, the bathroom, the home gym, the home office, the game room, the laundry room or the walk-in closet.</b></p>`+
+  app.innerHTML=`<p class="hint">Tap a room. Listen to its name. <b>Tap a room with a name to start: the kitchen, the living room, the dining room, the entrance hall, the garage, the master bedroom, the bathroom, the home gym, the home office, the game room, the pantry, the laundry room or the walk-in closet.</b></p>`+
    stage("house.jpg",HW,HH,HOUSE.map(([n,s,b,k,open])=>({id:n,b,label:n,cls:k==="room"&&!open?"locked":""})))+
    `<div class="caption" id="cap"><span class="s">Tap the roof, the door, the windows, the stairs, the garden and the rooms.</span></div>`;
   app.querySelectorAll(".hs").forEach(h=>h.onclick=()=>{const r=HOUSE.find(x=>x[0]===h.dataset.id);
@@ -2383,6 +2383,150 @@ const EN_SQ=[
 {s:"Hang your jacket, please.",k:"jackets"},{s:"I'm going to clean the doormat.",k:"doormat"},{s:"Where is the package?",k:"package"},
 {s:"Put the mail on the table.",k:"mail"},{s:"I was going out when Rocío called.",k:"backpack"},{s:"I will pick up the package after five.",k:"package"},
 {s:"Sit on the bench and take off your shoes.",k:"bench"},{s:"Welcome home!",k:"front door"},{s:"Rocío loves a tidy entryway.",k:"shoes"}];
+/* ---------- scenario 13: pantry ---------- */
+const PN_K=[
+["mineral water","mineral water",[148,152,170,125]],["soda","soda",[352,170,138,108]],["cereal","cereal",[538,170,202,115]],["pasta","pasta",[770,168,138,118]],
+["boxes","boxes",[952,177,248,100]],["light bulbs","light bulbs",[1228,205,85,72]],["cooking oil","cooking oil",[158,302,138,115]],["canned tuna","canned tuna",[335,345,138,72]],
+["flour","flour",[555,326,98,102]],["sugar","sugar",[678,326,95,102]],["first aid kit","a first aid kit",[968,320,115,95]],["medicine","medicine",[1112,345,100,70]],
+["face masks","face masks",[1210,350,105,65]],["canned soup","canned soup",[143,468,182,72]],["beans","beans",[345,470,138,72]],["lentils","lentils",[552,460,103,110]],
+["rice","rice",[672,460,105,110]],["spices","spices",[1118,462,195,78]],["jam","jam",[150,600,165,78]],["peanut butter","peanut butter",[347,587,125,90]],
+["potatoes","potatoes",[148,712,182,100]],["onions","onions",[348,718,138,95]],["paper towels","paper towels",[152,840,160,115]],["toilet paper","toilet paper",[335,843,150,112]],
+["freezer","a freezer",[538,632,372,345]],["cleaning cloths","cleaning cloths",[960,595,118,82]],["spray bottle","a spray bottle",[1088,565,50,115]],["dish soap","dish soap",[1142,565,48,115]],
+["step stool","a step stool",[1128,792,212,250]],["rug","a rug",[300,1000,840,86]]];
+const PN_SING={boxes:"a box","light bulbs":"a light bulb","face masks":"a face mask",beans:"a bean",lentils:"a lentil",spices:"a spice",potatoes:"a potato",onions:"an onion","cleaning cloths":"a cleaning cloth","canned tuna":"a can of tuna","canned soup":"a can of soup","mineral water":"a bottle of water",soda:"a bottle of soda","paper towels":"a roll of paper towels","toilet paper":"a roll of toilet paper"};
+const PN_TB={freezer:[538,632,372,345],rug:[500,990,300,96],"step stool":[1128,792,212,250],"spray bottle":[1063,572,100,100],"dish soap":[1116,572,100,100],"light bulbs":[1220,190,100,100],medicine:[1110,325,100,100]};
+const PN_L2=[
+{t:"learn",o:["freezer"],s:"Keep the meat in the freezer."},
+{t:"mc",q:"Where do you keep the meat?",a:"freezer",x:["boxes","step stool"],lab:{freezer:"In the freezer",boxes:"In the boxes","step stool":"On the step stool"}},
+{t:"learn",o:["canned tuna","canned soup"],s:"Canned tuna and canned soup last a long time."},
+{t:"mc",q:"What food comes in a can?",a:"canned tuna",x:["potatoes","onions"]},
+{t:"learn",o:["mineral water","soda"],s:"Drink mineral water. Drink soda only sometimes."},
+{t:"mc",q:"What is the healthy drink?",a:"mineral water",x:["soda","cooking oil"]},
+{t:"tap",q:"Tap the cooking oil.",a:"cooking oil"},
+{t:"learn",o:["cooking oil"],s:"Use cooking oil to fry the potatoes."},
+{t:"mc",q:"What do you use to fry food?",a:"cooking oil",x:["dish soap","sugar"]},
+{t:"learn",o:["rice","lentils","beans"],s:"Rice, lentils and beans are in the pantry."},
+{t:"mc",q:"What do you cook with lentils for lunch?",a:"rice",x:["jam","cereal"]},
+{t:"order",s:"Keep the meat in the freezer"},
+{t:"learn",o:["flour","sugar"],s:"You need flour and sugar to make a cake."},
+{t:"mc",q:"What makes a cake sweet?",a:"sugar",x:["flour","spices"]},
+{t:"learn",o:["cereal"],s:"Eat cereal with milk for breakfast."},
+{t:"mc",q:"What do you eat with milk for breakfast?",a:"cereal",x:["pasta","onions"]},
+{t:"learn",o:["medicine","first aid kit"],s:"Keep the medicine and the first aid kit on the top shelf."},
+{t:"mc",q:"What do you use when you cut your finger?",a:"first aid kit",x:["cleaning cloths","light bulbs"]},
+{t:"type",a:"rice"},
+{t:"learn",o:["face masks"],s:"Wear a face mask when you are sick."},
+{t:"mc",q:"What do you wear when you are sick?",a:"face masks",x:["paper towels","spices"],lab:{"face masks":"A face mask","paper towels":"Paper towels",spices:"Spices"}},
+{t:"learn",o:["cleaning cloths","spray bottle"],s:"Clean the shelves with a cleaning cloth and the spray bottle."},
+{t:"mc",q:"What do you use to clean the shelves?",a:"cleaning cloths",x:["jam","peanut butter"]},
+{t:"tap",q:"Tap the light bulbs.",a:"light bulbs"},
+{t:"learn",o:["light bulbs","step stool"],s:"Stand on the step stool to change a light bulb."},
+{t:"mc",q:"What do you stand on to reach high places?",a:"step stool",x:["freezer","rug"]},
+{t:"learn",o:["potatoes","onions"],s:"Keep the potatoes and onions in baskets."},
+{t:"mc",q:"What vegetables are in the baskets?",a:"potatoes",x:["pasta","flour"]},
+{t:"learn",o:["paper towels","toilet paper"],s:"We have paper towels and toilet paper on the bottom shelf."},
+{t:"mc",q:"What do you use to dry your hands in the kitchen?",a:"paper towels",x:["toilet paper","face masks"]},
+{t:"order",s:"Use cooking oil to fry the potatoes"},
+{t:"type",a:"sugar"}];
+const RECEIPT={title:"GROCERY RECEIPT",lines:["6 cans of tuna ........ $9.00","4 bottles of water .... $4.00","1 bag of rice ........... $3.50","Meat for the freezer .. $25.00","TOTAL ..................... $41.50"]};
+const PN_L3=[
+{title:"What do we need?",intro:"Rocío is making a shopping list. Let's check the pantry together.",end:"The shopping list is ready. Let's go to the supermarket!",steps:[
+ {t:"choose",sam:"How much rice do we have?",q:"Look at the pantry. What do you answer?",img:true,o:[
+  C("We have two bags of rice."),
+  C("We have two rices.","Almost. Rice is uncountable. Say: two bags of rice."),
+  C("We don't have any rice.","Look again. There are bags of rice on the shelf.")]},
+ {t:"choose",sam:"How many cans of tuna are there?",q:"What do you answer?",o:[
+  C("There are six cans of tuna."),
+  C("There is six cans of tuna.","Almost. With many things, use there are."),
+  C("There are six tunas.","Almost. Say: six cans of tuna.")]},
+ {t:"tap",q:"Find the canned tuna.",a:["canned tuna"]},
+ {t:"choose",sam:"Do we need cooking oil?",q:"What do you answer?",o:[
+  C("No, we don't. We have three bottles."),
+  C("No, we doesn't.","Almost. With we, use don't."),
+  C("No, we didn't need tomorrow.","No. Say: No, we don't. We have three bottles.")]},
+ {t:"fill",q:"We are going to fry potatoes. We need ___.",a:"cooking oil",x:{"dish soap":"No! Dish soap is for cleaning. We need cooking oil.",sugar:"No. Sugar is sweet. We need cooking oil."}},
+ {t:"choose",sam:"What are you writing on the list?",q:"What do you answer?",o:[
+  C("I'm writing mineral water and toilet paper."),
+  C("I wrote mineral water tomorrow.","No. Rocío asks about now: I'm writing."),
+  C("I am write mineral water.","Almost. Use the -ing form: I'm writing.")]}]},
+{title:"Back from the supermarket",intro:"You came back from the supermarket with a lot of bags. Rocío wants everything in its place!",end:"Everything is in its place. Rocío is proud of you!",steps:[
+ {t:"choose",img:true,q:"Where should you put the meat?",o:[
+  C("In the freezer."),
+  C("On the shelf, next to the potatoes.","No! Meat must be cold. Put it in the freezer."),
+  C("In the basket with the onions.","No. Meat goes in the freezer.")]},
+ {t:"tap",q:"Tap the freezer.",a:["freezer"]},
+ {t:"choose",card:RECEIPT,q:"Read the receipt. How much was the meat?",o:[
+  C("Twenty-five dollars."),
+  C("Nine dollars.","No. Nine dollars was the tuna. The meat was twenty-five dollars."),
+  C("Forty-one fifty.","No. That is the total. The meat was twenty-five dollars.")]},
+ {t:"choose",card:RECEIPT,q:"How many bottles of water did you buy?",o:[
+  C("Four bottles."),
+  C("Six bottles.","No. Six is for the cans of tuna. You bought four bottles of water."),
+  C("One bottle.","No. Read again: four bottles of water.")]},
+ {t:"choose",sam:"What were you doing when I called you?",q:"What do you answer?",o:[
+  C("I was paying at the supermarket."),
+  C("I am paying at the supermarket yesterday.","No. Rocío asks about the past: I was paying."),
+  C("I were paying.","Almost. With I, use was: I was paying.")]},
+ {t:"order",q:"Put the sentences in time order.",lines:["First, I drove to the supermarket.","Then, I bought meat, tuna and water.","Now, I am putting the meat in the freezer.","Later, I will cook rice with lentils."]}]},
+{title:"Rocío has a cold",intro:"Achoo! Rocío is sick today. She has a bad cold.",end:"Rest, drink water and get well soon, Rocío!",steps:[
+ {t:"choose",sam:"I feel terrible. Can you help me?",q:"What do you answer?",o:[
+  C("Of course. I will bring you some medicine and water."),
+  C("Of course. I brought you medicine tomorrow.","No. That is future: I will bring."),
+  C("Of course. I will bring you a soda and some jam.","Hmm, that is not good for a cold. Bring medicine and water.")]},
+ {t:"tap",q:"Find the medicine, then find the mineral water.",a:["medicine","mineral water"]},
+ {t:"choose",sam:"Can you take my temperature?",q:"What do you answer?",o:[
+  C("Sure. I'm going to get the thermometer from the first aid kit."),
+  C("Sure. I got the thermometer tomorrow.","No. That is future: I'm going to get it."),
+  C("Sure. The thermometer is in the freezer.","Ha ha! No. The thermometer is in the first aid kit.")]},
+ {t:"fill",q:"You don't want to get sick. Put on one of the ___.",a:"face masks",x:{"paper towels":"No. Paper towels are for cleaning. Put on a face mask.","light bulbs":"Ha ha! No. Put on a face mask."}},
+ {t:"choose",sam:"What are you going to cook for me?",q:"What do you answer?",o:[
+  C("I'm going to make some hot soup."),
+  C("I made some soup next hour.","No. That is future: I'm going to make."),
+  C("I'm going to make cold soda.","No! Soda is not good for a cold. Make hot soup.")]},
+ {t:"choose",sam:"Have you ever cooked soup for me before?",q:"What do you answer?",o:[
+  C("Yes, I have cooked soup for you many times."),
+  C("Yes, I have cook soup for you.","Almost. After have, use the participle: cooked."),
+  C("Yes, I cooking soup.","No. Say: Yes, I have cooked soup for you.")]}]},
+{title:"Clean the pantry",intro:"It's Saturday. Rocío feels better and she wants a clean pantry.",end:"The pantry is clean and organized. Rocío says: Perfect!",steps:[
+ {t:"choose",sam:"The light is not working. What should we do?",q:"What do you answer?",o:[
+  C("I will stand on the step stool and change the light bulb."),
+  C("I will stand on the freezer.","No! That is dangerous. Use the step stool."),
+  C("I changed the light bulb tomorrow.","No. That is future: I will change it.")]},
+ {t:"tap",q:"Tap the step stool, then tap the light bulbs.",a:["step stool","light bulbs"]},
+ {t:"choose",sam:"What do we use to clean the shelves?",q:"What do you answer?",o:[
+  C("We use cleaning cloths and the spray bottle."),
+  C("We use peanut butter.","Ha ha! No. Use cleaning cloths and the spray bottle."),
+  C("We using cleaning cloths.","Almost. For habits, say: we use.")]},
+ {t:"choose",sam:"Have you cleaned the freezer?",q:"What do you answer?",o:[
+  C("Yes, I have cleaned it, and I have organized the meat."),
+  C("Yes, I will cleaned it.","Not correct. Say: Yes, I have cleaned it."),
+  C("No, but the freezer doesn't care.","Rocío loves order! Tell her what you have done.")]},
+ {t:"choose",img:true,sam:"Where are the spices?",q:"Look at the pantry. What do you answer?",o:[
+  C("They are on the right, next to the small basket."),
+  C("They are in the freezer.","No. Look again. The spices are on the right, next to the small basket."),
+  C("They are under the rug.","No. The spices are on the shelf on the right.")]},
+ {t:"choose",sam:"Where did you put the cereal?",q:"What do you answer?",o:[
+  C("I put it on the top shelf, next to the pasta."),
+  C("I putted it on the top shelf.","No. Putted is not a word. The past of put is put."),
+  C("I will put it yesterday.","No. Yesterday is past: I put it.")]}]}];
+const PN_LQ=[
+{s:"The meat is in the freezer.",q:"Where is the meat?",o:["In the freezer.","On the shelf.","In the basket."],k:"freezer"},
+{s:"Rocío has bought six cans of tuna.",q:"How many cans of tuna has Rocío bought?",o:["Six.","Four.","Two."],k:"canned tuna"},
+{s:"Tomorrow I will cook rice with lentils.",q:"What will the person cook tomorrow?",o:["Rice with lentils.","Pasta.","Soup."],k:"lentils"},
+{s:"Please put the potatoes in the basket.",q:"Where should the potatoes go?",o:["In the basket.","In the freezer.","On the step stool."],k:"potatoes"},
+{s:"I left the medicine on the top shelf.",q:"Where did the person leave the medicine?",o:["On the top shelf.","In the freezer.","On the rug."],k:"medicine"},
+{s:"The mineral water is next to the soda.",q:"Where is the mineral water?",o:["Next to the soda.","Next to the jam.","In the freezer."],k:"mineral water"},
+{s:"There are three bottles of cooking oil.",q:"How many bottles of cooking oil are there?",o:["Three.","Two.","Five."],k:"cooking oil"},
+{s:"I'm going to change the light bulb.",q:"What is the person going to do?",o:["Change the light bulb.","Cook soup.","Clean the freezer."],k:"light bulbs"},
+{s:"Wear a face mask when you are sick.",q:"When should you wear a face mask?",o:["When you are sick.","When you cook.","When you sleep."],k:"face masks"},
+{s:"We don't need sugar. We have a lot.",q:"Do they need sugar?",o:["No, they don't.","Yes, they do.","They need flour."],k:"sugar"},
+{s:"I have already cleaned the shelves.",q:"Did the person clean the shelves?",o:["Yes, already.","Not yet.","Tomorrow."],k:"cleaning cloths"},
+{s:"I was making soup when Rocío woke up.",q:"What was the person making?",o:["Soup.","A cake.","Coffee."],k:"canned soup"}];
+const PN_SQ=[
+{s:"Keep the meat in the freezer.",k:"freezer"},{s:"How much rice do we have?",k:"rice"},{s:"There are six cans of tuna.",k:"canned tuna"},
+{s:"We need cooking oil.",k:"cooking oil"},{s:"I'm going to make some hot soup.",k:"canned soup"},{s:"Where is the medicine?",k:"medicine"},
+{s:"Wear a face mask, please.",k:"face masks"},{s:"I was paying at the supermarket.",k:"mineral water"},{s:"I will change the light bulb.",k:"light bulbs"},
+{s:"I have cleaned the shelves.",k:"cleaning cloths"},{s:"Drink mineral water, not soda.",k:"soda"},{s:"Rocío loves an organized pantry.",k:"boxes"}];
 /* ---------- scenarios ---------- */
 let SCX={l3t:"Cook with Rocío"};
 const SCENES={kitchen:{name:"Kitchen",img:"kitchen.jpg",W:1448,H:1086,K,L2,L3,LQ,SQ,TB,SING,l3t:"Cook with Rocío"},
@@ -2396,13 +2540,14 @@ const SCENES={kitchen:{name:"Kitchen",img:"kitchen.jpg",W:1448,H:1086,K,L2,L3,LQ
   laundry:{name:"Laundry room",img:"laundry.jpg",W:1448,H:1086,K:LW_K,L2:LW_L2,L3:LW_L3,LQ:LW_LQ,SQ:LW_SQ,TB:LW_TB,SING:LW_SING,l3t:"Laundry day with Rocío"},
   gameroom:{name:"Game room",img:"gameroom.jpg",W:1448,H:1086,K:GM_K,L2:GM_L2,L3:GM_L3,LQ:GM_LQ,SQ:GM_SQ,TB:GM_TB,SING:GM_SING,l3t:"Game night with Rocío and friends"},
   dining:{name:"Dining room",img:"dining.jpg",W:1448,H:1086,K:DN_K,L2:DN_L2,L3:DN_L3,LQ:DN_LQ,SQ:DN_SQ,TB:DN_TB,SING:DN_SING,l3t:"Dinner time with Rocío"},
-  entry:{name:"Entrance hall",img:"entry.jpg",W:1448,H:1086,K:EN_K,L2:EN_L2,L3:EN_L3,LQ:EN_LQ,SQ:EN_SQ,TB:EN_TB,SING:EN_SING,l3t:"Comings and goings with Rocío"}};
+  entry:{name:"Entrance hall",img:"entry.jpg",W:1448,H:1086,K:EN_K,L2:EN_L2,L3:EN_L3,LQ:EN_LQ,SQ:EN_SQ,TB:EN_TB,SING:EN_SING,l3t:"Comings and goings with Rocío"},
+  pantry:{name:"Pantry",img:"pantry.jpg",W:1448,H:1086,K:PN_K,L2:PN_L2,L3:PN_L3,LQ:PN_LQ,SQ:PN_SQ,TB:PN_TB,SING:PN_SING,l3t:"Shopping and storing with Rocío"}};
 function initState(id){const d={l1:{found:[]},l2:{i:0},l3:{v:2,m:0,i:0,seen:false},quiz:{v:2,i:0},lq:{i:0},ws:{p:0,puz:null,found:[]},miss:{}};
   P[id]=P[id]||{};for(const k in d)if(!P[id][k])P[id][k]=d[k];save();return P[id]}
 function useScene(id){const c=SCENES[id];if(!c)return;SCID=id;SCN=c.name;IMG=c.img;KW=c.W;KH=c.H;K=c.K;L2=c.L2;L3=c.L3;LQ=c.LQ;SQ=c.SQ;TB=c.TB;SING=c.SING;SCX=c;
   OBJ={};K.forEach(([n,a,b])=>OBJ[n]={n,a,b});S=initState(id)}
 /* ---------- start ---------- */
-$("#go").onclick=()=>{$("#start").hidden=true;say("Welcome! Tap a room to hear its name. Tap a room with a name to start: the kitchen, the living room, the dining room, the entrance hall, the garage, the master bedroom, the bathroom, the home gym, the home office, the game room, the laundry room or the walk-in closet.")};
+$("#go").onclick=()=>{$("#start").hidden=true;say("Welcome! Tap a room to hear its name. Tap a room with a name to start: the kitchen, the living room, the dining room, the entrance hall, the garage, the master bedroom, the bathroom, the home gym, the home office, the game room, the pantry, the laundry room or the walk-in closet.")};
 house();
 function hook(n){if(window.claude&&window.claude.use){window.claude.use("dictation").then(setDict).catch(e=>{dictState="error: "+(e&&e.message);mlog(dictState)})}else if(n<20)setTimeout(()=>hook(n+1),500);else{dictState="not offered in this view";mlog(dictState)}}
 hook(0);
