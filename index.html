@@ -136,7 +136,7 @@ const HOUSE=[
 ["master bedroom","The master bedroom is upstairs.",[80,100,470,200],"room","bedroom"],["bathroom","The bathroom is next to the master bedroom.",[560,100,325,200],"room","bathroom"],
 ["home gym","The home gym is between the bathroom and the game room.",[893,100,350,200],"room","gym"],["game room","The game room is upstairs, above the kitchen.",[1250,100,340,200],"room","gameroom"],
 ["home office","The home office is next to the living room.",[80,318,310,220],"room","office"],["living room","The living room is between the home office and the dining room.",[398,318,487,220],"room","livingroom"],
-["dining room","The dining room is between the living room and the kitchen.",[885,318,262,220],"room"],["kitchen","The kitchen is next to the dining room.",[1147,318,443,220],"room","kitchen"],
+["dining room","The dining room is between the living room and the kitchen.",[885,318,262,220],"room","dining"],["kitchen","The kitchen is next to the dining room.",[1147,318,443,220],"room","kitchen"],
 ["garage","The garage is downstairs, next to the entrance hall.",[95,598,465,235],"room","garage"],["entrance hall","The entrance hall is between the garage and the pantry.",[600,565,375,255],"room"],
 ["pantry","The pantry is next to the laundry room.",[1030,580,130,232],"room"],["laundry room","The laundry room is between the pantry and the walk-in closet.",[1182,575,218,237],"room","laundry"],
 ["walk-in closet","The walk-in closet is next to the laundry room.",[1418,575,170,237],"room","closet"],
@@ -231,7 +231,7 @@ app.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b)say
 
 /* ---------- house ---------- */
 function house(){setWhere("",null);
-  app.innerHTML=`<p class="hint">Tap a room. Listen to its name. <b>Tap a room with a name to start: the kitchen, the living room, the garage, the master bedroom, the bathroom, the home gym, the home office, the game room, the laundry room or the walk-in closet.</b></p>`+
+  app.innerHTML=`<p class="hint">Tap a room. Listen to its name. <b>Tap a room with a name to start: the kitchen, the living room, the dining room, the garage, the master bedroom, the bathroom, the home gym, the home office, the game room, the laundry room or the walk-in closet.</b></p>`+
    stage("house.jpg",HW,HH,HOUSE.map(([n,s,b,k,open])=>({id:n,b,label:n,cls:k==="room"&&!open?"locked":""})))+
    `<div class="caption" id="cap"><span class="s">Tap the roof, the door, the windows, the stairs, the garden and the rooms.</span></div>`;
   app.querySelectorAll(".hs").forEach(h=>h.onclick=()=>{const r=HOUSE.find(x=>x[0]===h.dataset.id);
@@ -2092,6 +2092,150 @@ const GM_SQ=[
 {s:"Put your glass on a coaster.",k:"coasters"},{s:"I'm going to invite my friends.",k:"poker table"},{s:"Where is the bottle opener?",k:"bottle opener"},
 {s:"Play some music on the jukebox.",k:"jukebox"},{s:"I was shuffling the cards.",k:"cards"},{s:"Take a cold drink from the fridge.",k:"fridge"},
 {s:"We will watch the game on TV.",k:"television"},{s:"Cheers! Thank you for coming.",k:"glasses"},{s:"Rocío loves a clean game room.",k:"bar"}];
+/* ---------- scenario 11: dining room ---------- */
+const DN_K=[
+["table","a table",[190,525,1068,535]],["chair","a chair",[10,530,525,555]],["wine glasses","wine glasses",[350,455,138,125]],["water glass","a water glass",[405,520,50,92]],
+["napkin","a napkin",[210,585,165,55]],["placemat","a placemat",[212,640,340,75]],["plate","a plate",[275,620,195,52]],["bowl","a bowl",[1000,610,110,58]],
+["forks","forks",[905,648,120,62]],["knife","a knife",[398,648,115,40]],["spoon","a spoon",[470,655,60,52]],["salad","salad",[500,548,160,78]],
+["bread basket","a bread basket",[595,578,168,98]],["butter","butter",[718,640,135,72]],["salt and pepper","salt and pepper",[768,555,66,75]],["flowers","flowers",[590,300,245,195]],
+["vase","a vase",[676,475,90,108]],["candles","candles",[560,392,40,160]],["pitcher","a pitcher",[868,442,105,148]],["wine bottle","a wine bottle",[975,410,52,190]],
+["chandelier","a chandelier",[512,0,408,212]],["painting","a painting",[912,32,352,248]],["lamp","a lamp",[1340,90,62,105]],["plant","a plant",[1285,215,163,465]],
+["sideboard","a sideboard",[462,340,795,190]],["fruit bowl","a fruit bowl",[512,262,150,85]],["teapot","a teapot",[1058,260,110,80]],["cups","cups",[940,305,150,40]],
+["window","a window",[160,0,175,470]],["curtains","curtains",[0,0,165,760]]];
+const DN_SING={"wine glasses":"a wine glass",forks:"a fork",flowers:"a flower",candles:"a candle",cups:"a cup",curtains:"a curtain"};
+const DN_TB={table:[190,525,1068,300],chair:[10,530,525,400],curtains:[0,0,165,400],knife:[400,615,110,110],spoon:[445,630,100,100],"salt and pepper":[750,545,100,100],candles:[530,390,100,170],forks:[905,620,120,110]};
+const DN_L2=[
+{t:"learn",o:["table","chair"],s:"Sit on a chair at the table."},
+{t:"mc",q:"Where do you eat dinner?",a:"table",x:["sideboard","window"],lab:{table:"At the table",sideboard:"On the sideboard",window:"At the window"}},
+{t:"learn",o:["plate","placemat"],s:"Put the plate on the placemat."},
+{t:"mc",q:"What do you put under the plate?",a:"placemat",x:["napkin","butter"]},
+{t:"learn",o:["forks","knife"],s:"Put the fork on the left and the knife on the right."},
+{t:"mc",q:"What do you use to cut the meat?",a:"knife",x:["spoon","cups"]},
+{t:"tap",q:"Tap the spoon.",a:"spoon"},
+{t:"learn",o:["spoon","bowl"],s:"Eat the soup from the bowl with a spoon."},
+{t:"mc",q:"What do you use to eat soup?",a:"spoon",x:["forks","knife"]},
+{t:"learn",o:["napkin"],s:"Clean your mouth with a napkin."},
+{t:"mc",q:"What do you use to clean your mouth?",a:"napkin",x:["placemat","candles"]},
+{t:"order",s:"Put the fork on the left and the knife on the right"},
+{t:"learn",o:["wine glasses","wine bottle"],s:"Pour the red wine into the wine glasses."},
+{t:"mc",q:"What do you drink wine from?",a:"wine glasses",x:["bowl","pitcher"],lab:{"wine glasses":"A wine glass",bowl:"A bowl",pitcher:"A pitcher"}},
+{t:"learn",o:["pitcher","water glass"],s:"Pour water from the pitcher into the water glass."},
+{t:"mc",q:"What has the water for the table?",a:"pitcher",x:["teapot","vase"]},
+{t:"learn",o:["bread basket","butter"],s:"Take some bread from the bread basket and add butter."},
+{t:"mc",q:"Where is the bread?",a:"bread basket",x:["fruit bowl","bowl"],lab:{"bread basket":"In the bread basket","fruit bowl":"In the fruit bowl",bowl:"In the bowl"}},
+{t:"type",a:"plate"},
+{t:"learn",o:["salt and pepper"],s:"Could you pass the salt and pepper, please?"},
+{t:"mc",q:"What do you add to make the food tasty?",a:"salt and pepper",x:["flowers","candles"]},
+{t:"learn",o:["flowers","vase"],s:"Put the flowers in the vase with water."},
+{t:"mc",q:"Where do you put the flowers?",a:"vase",x:["pitcher","teapot"],lab:{vase:"In the vase",pitcher:"In the pitcher",teapot:"In the teapot"}},
+{t:"tap",q:"Tap the candles.",a:"candles"},
+{t:"learn",o:["candles"],s:"Light the candles for a special dinner."},
+{t:"mc",q:"What do you light for a special dinner?",a:"candles",x:["salad","cups"]},
+{t:"learn",o:["teapot","cups"],s:"Make tea in the teapot and serve it in the cups."},
+{t:"mc",q:"What do you serve tea in?",a:"cups",x:["wine glasses","bowl"],lab:{cups:"In cups","wine glasses":"In wine glasses",bowl:"In a bowl"}},
+{t:"learn",o:["chandelier"],s:"Turn on the chandelier above the table."},
+{t:"mc",q:"What light hangs above the table?",a:"chandelier",x:["lamp","candles"]},
+{t:"order",s:"Pour water from the pitcher into the glass"},
+{t:"type",a:"knife"}];
+const DN_MENU={title:"ANNIVERSARY DINNER MENU",lines:["Salad with fresh tomatoes","Bread and butter","Lomo saltado","Red wine","Dessert: fruit from the fruit bowl"]};
+const DN_L3=[
+{title:"Set the table",intro:"Guests are coming tonight! Rocío wants a perfect table.",end:"The table is beautiful. Rocío says: Perfect, my love!",steps:[
+ {t:"choose",sam:"Where does the fork go?",q:"What do you answer?",o:[
+  C("The fork goes on the left of the plate."),
+  C("The fork goes in the wine glass.","Ha ha! No. The fork goes on the left of the plate."),
+  C("The fork goes on the chair.","No. The fork goes on the left of the plate.")]},
+ {t:"tap",q:"Put the plate on the placemat. Tap the plate, then tap the placemat.",a:["plate","placemat"]},
+ {t:"choose",sam:"What are you doing?",q:"You are folding the napkins now. What do you answer?",o:[
+  C("I'm folding the napkins."),
+  C("I folded the napkins tomorrow.","No. Rocío asks about now: I'm folding."),
+  C("I fold the napkins yesterday.","No. For now, use the -ing form: I'm folding.")]},
+ {t:"fill",q:"The guests need water. Fill the ___.",a:"pitcher",x:{vase:"No. The vase has flowers. Fill the pitcher.",teapot:"No. The teapot is for tea. Fill the pitcher with water."}},
+ {t:"choose",sam:"Have you put the wine glasses on the table?",q:"What do you answer?",o:[
+  C("Yes, I have put them next to the water glasses."),
+  C("Yes, I have putted them.","No. Putted is not a word. The participle of put is put."),
+  C("Yes, I putting them.","No. Say: Yes, I have put them.")]},
+ {t:"choose",img:true,sam:"Where is the bread basket?",q:"Look at the dining room. What do you answer?",o:[
+  C("It's on the table, next to the salad."),
+  C("It's on the sideboard.","No. The fruit bowl is on the sideboard. The bread basket is on the table."),
+  C("It's under the table.","No. Look again. It's on the table, next to the salad.")]}]},
+{title:"Dinner with friends",intro:"Pat and Ana are having dinner with you and Rocío. Everybody is hungry!",end:"What a delicious dinner! Pat says: Thank you for inviting us.",steps:[
+ {t:"choose",q:"You want the salt. What do you say?",o:[
+  C("Could you pass the salt and pepper, please?"),
+  C("Give me salt now!","That is not polite. Say: Could you pass the salt, please?"),
+  C("I passed the salt.","No. Ask politely: Could you pass the salt, please?")]},
+ {t:"tap",q:"Find the salt and pepper.",a:["salt and pepper"]},
+ {t:"choose",q:"Ana asks: Who made this salad? It's delicious!",o:[
+  C("Rocío made it. She bought the tomatoes this morning."),
+  C("Rocío make it yesterday.","Almost. Use the past: Rocío made it."),
+  C("Rocío will made it.","No. The salad is ready: Rocío made it.")]},
+ {t:"choose",q:"Pat asks: Can I have more bread?",o:[
+  C("Of course. Here is the bread basket."),
+  C("Of course. Here is the vase.","Ha ha! No. The bread is in the bread basket."),
+  C("Of course. Here is the teapot.","No. Give Pat the bread basket.")]},
+ {t:"order",q:"Put the sentences in time order.",lines:["First, we ate the salad.","Then, we ate the main dish.","After that, we had dessert.","Finally, we drank tea in the living room."]},
+ {t:"choose",sam:"What were you talking about when I came back?",q:"What do you answer?",o:[
+  C("We were talking about our trip to Peru."),
+  C("We are talking about it yesterday.","No. Rocío asks about the past: we were talking."),
+  C("We was talking about our trip.","Almost. With we, use were: we were talking.")]}]},
+{title:"Sunday tea",intro:"On Sunday afternoon, Rocío wants to have tea with her mother.",end:"A lovely afternoon with tea and good conversation.",steps:[
+ {t:"choose",sam:"What are you going to prepare for my mother?",q:"What do you answer?",o:[
+  C("I'm going to make tea in the teapot."),
+  C("I made tea on Sunday next week.","No. That is future: I'm going to make tea."),
+  C("I am make tea.","Almost. Say: I'm going to make tea.")]},
+ {t:"tap",q:"Find the teapot and the cups.",a:["teapot","cups"]},
+ {t:"choose",sam:"Will you put fresh fruit on the table?",q:"What do you answer?",o:[
+  C("Yes, I will bring the fruit bowl from the sideboard."),
+  C("Yes, I brought the fruit bowl next Sunday.","No. Next Sunday is future: I will bring."),
+  C("Yes, I will put the fruit in the vase.","No. The fruit goes in the fruit bowl.")]},
+ {t:"fill",q:"It's getting dark. Turn on the ___.",a:"chandelier",x:{painting:"No. A painting is art. Turn on the chandelier.",plant:"No. A plant needs water, not electricity. Turn on the chandelier."}},
+ {t:"choose",sam:"Have you ever met my mother's sister?",q:"What do you answer?",o:[
+  C("Yes, I have met her two times."),
+  C("Yes, I have meet her.","Almost. After have, use the participle: met."),
+  C("Yes, I meeted her.","No. Meeted is not a word. Say: I have met her.")]},
+ {t:"choose",sam:"Do you usually drink tea or coffee?",q:"What do you answer?",o:[
+  C("I usually drink coffee, but today I'm drinking tea."),
+  C("I usually drinking coffee.","Almost. For habits, say: I usually drink."),
+  C("I usually drank coffee tomorrow.","No. For habits, use the simple present: I usually drink.")]}]},
+{title:"Anniversary dinner",intro:"Today is your anniversary! You are cooking a special dinner for Rocío.",end:"Happy anniversary! Rocío says: This is the best dinner ever!",steps:[
+ {t:"choose",card:DN_MENU,q:"Read the menu. What is the dessert?",o:[
+  C("Fruit from the fruit bowl."),
+  C("Bread and butter.","No. That is before the main dish. The dessert is fruit."),
+  C("Salad.","No. The salad is first. The dessert is fruit.")]},
+ {t:"choose",card:DN_MENU,q:"What is the drink?",o:[
+  C("Red wine."),
+  C("Tea.","No. Read the menu again: red wine."),
+  C("Water from the vase.","Ha ha! No. The menu says red wine.")]},
+ {t:"tap",q:"Make it romantic. Tap the candles, then tap the flowers.",a:["candles","flowers"]},
+ {t:"choose",sam:"Have you opened the wine?",q:"What do you answer?",o:[
+  C("Yes, I have opened it. Here is your glass."),
+  C("Yes, I have open it.","Almost. After have, use the participle: opened."),
+  C("Yes, I will opened it.","No. Say: Yes, I have opened it.")]},
+ {t:"choose",sam:"Do you remember our first dinner together?",q:"What do you answer?",o:[
+  C("Of course. We ate lomo saltado and we danced marinera."),
+  C("Of course. We eat lomo saltado and dance.","Almost. It was in the past: we ate and we danced."),
+  C("Of course. We will eat lomo saltado.","No. The first dinner was in the past: we ate.")]},
+ {t:"choose",q:"Make a toast to Rocío. What do you say?",o:[
+  C("To you, Rocío! Happy anniversary!"),
+  C("To the knife! Happy anniversary!","Ha ha! No. Make a toast to Rocío."),
+  C("Happy anniversary yesterday!","No. Say: To you, Rocío! Happy anniversary!")]}]}];
+const DN_LQ=[
+{s:"The fork goes on the left of the plate.",q:"Where does the fork go?",o:["On the left of the plate.","On the right of the plate.","In the glass."],k:"forks"},
+{s:"Rocío has lit the candles.",q:"What has Rocío done?",o:["She has lit the candles.","She has opened the wine.","She has made tea."],k:"candles"},
+{s:"On Sunday we will drink tea with Rocío's mother.",q:"What will they drink on Sunday?",o:["Tea.","Wine.","Coffee."],k:"teapot"},
+{s:"Could you pass the salt, please?",q:"What does the person want?",o:["The salt.","The bread.","The wine."],k:"salt and pepper"},
+{s:"I put the fruit bowl on the sideboard.",q:"Where did the person put the fruit bowl?",o:["On the sideboard.","On the table.","On the chair."],k:"fruit bowl"},
+{s:"The painting is above the sideboard.",q:"Where is the painting?",o:["Above the sideboard.","Next to the window.","Under the table."],k:"painting"},
+{s:"There are four chairs at the table.",q:"How many chairs are there?",o:["Four.","Two.","Six."],k:"chair"},
+{s:"I'm going to pour water from the pitcher.",q:"What is the person going to do?",o:["Pour water.","Cut the bread.","Light the candles."],k:"pitcher"},
+{s:"The flowers are in a glass vase.",q:"Where are the flowers?",o:["In a glass vase.","In the bread basket.","On the chair."],k:"vase"},
+{s:"The bread basket is next to the salad.",q:"Where is the bread basket?",o:["Next to the salad.","On the sideboard.","Under the chair."],k:"bread basket"},
+{s:"I have already folded the napkins.",q:"Did the person fold the napkins?",o:["Yes, already.","Not yet.","Tomorrow."],k:"napkin"},
+{s:"We were eating dinner when Pat called.",q:"What were they doing?",o:["Eating dinner.","Watching TV.","Sleeping."],k:"table"}];
+const DN_SQ=[
+{s:"Put the fork on the left.",k:"forks"},{s:"Could you pass the salt, please?",k:"salt and pepper"},{s:"I have set the table.",k:"table"},
+{s:"Pour water into the glass.",k:"water glass"},{s:"I'm going to light the candles.",k:"candles"},{s:"Where is the bread basket?",k:"bread basket"},
+{s:"Put the flowers in the vase.",k:"vase"},{s:"We were eating dinner.",k:"plate"},{s:"I will make tea on Sunday.",k:"teapot"},
+{s:"Clean your mouth with a napkin.",k:"napkin"},{s:"Happy anniversary, Rocío!",k:"wine glasses"},{s:"Rocío loves a beautiful table.",k:"placemat"}];
 /* ---------- scenarios ---------- */
 let SCX={l3t:"Cook with Rocío"};
 const SCENES={kitchen:{name:"Kitchen",img:"kitchen.jpg",W:1448,H:1086,K,L2,L3,LQ,SQ,TB,SING,l3t:"Cook with Rocío"},
@@ -2103,13 +2247,14 @@ const SCENES={kitchen:{name:"Kitchen",img:"kitchen.jpg",W:1448,H:1086,K,L2,L3,LQ
   bathroom:{name:"Bathroom",img:"bathroom.jpg",W:1448,H:1086,K:BA_K,L2:BA_L2,L3:BA_L3,LQ:BA_LQ,SQ:BA_SQ,TB:BA_TB,SING:BA_SING,l3t:"A clean bathroom with Rocío"},
   closet:{name:"Walk-in closet",img:"closet.jpg",W:1448,H:1086,K:CL_K,L2:CL_L2,L3:CL_L3,LQ:CL_LQ,SQ:CL_SQ,TB:CL_TB,SING:CL_SING,l3t:"Clothes and trips with Rocío"},
   laundry:{name:"Laundry room",img:"laundry.jpg",W:1448,H:1086,K:LW_K,L2:LW_L2,L3:LW_L3,LQ:LW_LQ,SQ:LW_SQ,TB:LW_TB,SING:LW_SING,l3t:"Laundry day with Rocío"},
-  gameroom:{name:"Game room",img:"gameroom.jpg",W:1448,H:1086,K:GM_K,L2:GM_L2,L3:GM_L3,LQ:GM_LQ,SQ:GM_SQ,TB:GM_TB,SING:GM_SING,l3t:"Game night with Rocío and friends"}};
+  gameroom:{name:"Game room",img:"gameroom.jpg",W:1448,H:1086,K:GM_K,L2:GM_L2,L3:GM_L3,LQ:GM_LQ,SQ:GM_SQ,TB:GM_TB,SING:GM_SING,l3t:"Game night with Rocío and friends"},
+  dining:{name:"Dining room",img:"dining.jpg",W:1448,H:1086,K:DN_K,L2:DN_L2,L3:DN_L3,LQ:DN_LQ,SQ:DN_SQ,TB:DN_TB,SING:DN_SING,l3t:"Dinner time with Rocío"}};
 function initState(id){const d={l1:{found:[]},l2:{i:0},l3:{v:2,m:0,i:0,seen:false},quiz:{v:2,i:0},lq:{i:0},ws:{p:0,puz:null,found:[]},miss:{}};
   P[id]=P[id]||{};for(const k in d)if(!P[id][k])P[id][k]=d[k];save();return P[id]}
 function useScene(id){const c=SCENES[id];if(!c)return;SCID=id;SCN=c.name;IMG=c.img;KW=c.W;KH=c.H;K=c.K;L2=c.L2;L3=c.L3;LQ=c.LQ;SQ=c.SQ;TB=c.TB;SING=c.SING;SCX=c;
   OBJ={};K.forEach(([n,a,b])=>OBJ[n]={n,a,b});S=initState(id)}
 /* ---------- start ---------- */
-$("#go").onclick=()=>{$("#start").hidden=true;say("Welcome! Tap a room to hear its name. Tap a room with a name to start: the kitchen, the living room, the garage, the master bedroom, the bathroom, the home gym, the home office, the game room, the laundry room or the walk-in closet.")};
+$("#go").onclick=()=>{$("#start").hidden=true;say("Welcome! Tap a room to hear its name. Tap a room with a name to start: the kitchen, the living room, the dining room, the garage, the master bedroom, the bathroom, the home gym, the home office, the game room, the laundry room or the walk-in closet.")};
 house();
 function hook(n){if(window.claude&&window.claude.use){window.claude.use("dictation").then(setDict).catch(e=>{dictState="error: "+(e&&e.message);mlog(dictState)})}else if(n<20)setTimeout(()=>hook(n+1),500);else{dictState="not offered in this view";mlog(dictState)}}
 hook(0);
