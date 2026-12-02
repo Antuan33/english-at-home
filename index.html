@@ -138,7 +138,7 @@ const HOUSE=[
 ["home office","The home office is next to the living room.",[80,318,310,220],"room","office"],["living room","The living room is between the home office and the dining room.",[398,318,487,220],"room","livingroom"],
 ["dining room","The dining room is between the living room and the kitchen.",[885,318,262,220],"room"],["kitchen","The kitchen is next to the dining room.",[1147,318,443,220],"room","kitchen"],
 ["garage","The garage is downstairs, next to the entrance hall.",[95,598,465,235],"room","garage"],["entrance hall","The entrance hall is between the garage and the pantry.",[600,565,375,255],"room"],
-["pantry","The pantry is next to the laundry room.",[1030,580,130,232],"room"],["laundry room","The laundry room is between the pantry and the walk-in closet.",[1182,575,218,237],"room"],
+["pantry","The pantry is next to the laundry room.",[1030,580,130,232],"room"],["laundry room","The laundry room is between the pantry and the walk-in closet.",[1182,575,218,237],"room","laundry"],
 ["walk-in closet","The walk-in closet is next to the laundry room.",[1418,575,170,237],"room","closet"],
 ["roof","The roof is on top of the house.",[20,0,1630,92],"part"],["car","The car is in the garage.",[195,645,240,165],"part","garage"],["front door","The front door is in the entrance hall.",[690,595,62,195],"part"],
 ["stairs","The stairs are in the entrance hall.",[845,570,92,195],"part"],["window","The window is in the home gym.",[960,165,95,75],"part"],
@@ -231,7 +231,7 @@ app.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b)say
 
 /* ---------- house ---------- */
 function house(){setWhere("",null);
-  app.innerHTML=`<p class="hint">Tap a room. Listen to its name. <b>Tap a room with a name to start: the kitchen, the living room, the garage, the master bedroom, the bathroom, the home gym, the home office or the walk-in closet.</b></p>`+
+  app.innerHTML=`<p class="hint">Tap a room. Listen to its name. <b>Tap a room with a name to start: the kitchen, the living room, the garage, the master bedroom, the bathroom, the home gym, the home office, the laundry room or the walk-in closet.</b></p>`+
    stage("house.jpg",HW,HH,HOUSE.map(([n,s,b,k,open])=>({id:n,b,label:n,cls:k==="room"&&!open?"locked":""})))+
    `<div class="caption" id="cap"><span class="s">Tap the roof, the door, the windows, the stairs, the garden and the rooms.</span></div>`;
   app.querySelectorAll(".hs").forEach(h=>h.onclick=()=>{const r=HOUSE.find(x=>x[0]===h.dataset.id);
@@ -1804,6 +1804,150 @@ const CL_SQ=[
 {s:"Hang the jackets on the hangers.",k:"hangers"},{s:"I will wear my tuxedo to the wedding.",k:"tuxedo"},{s:"Where are my high heels?",k:"high heels"},
 {s:"Put the summer clothes in the boxes.",k:"boxes"},{s:"I was folding the sweaters.",k:"sweaters"},{s:"Take your raincoat. It's raining.",k:"raincoat"},
 {s:"Rocío loves an organized closet.",k:"drawers"},{s:"Sit on the bench and put on your boots.",k:"bench"},{s:"Choose a tie and a belt.",k:"ties"}];
+/* ---------- scenario 9: laundry room ---------- */
+const LW_K=[
+["washer","a washer",[533,487,240,355]],["dryer","a dryer",[775,490,242,352]],["detergent","detergent",[553,252,74,113]],["detergent pods","detergent pods",[635,295,80,68]],
+["bleach","bleach",[722,264,58,100]],["fabric softener","fabric softener",[790,258,60,107]],["clothespins","clothespins",[943,298,50,66]],["lint roller","a lint roller",[862,267,72,98]],
+["iron","an iron",[1070,313,78,82]],["ironing board","an ironing board",[1045,420,112,382]],["broom","a broom",[1210,318,68,292]],["dustpan","a dustpan",[1298,265,72,224]],
+["mop","a mop",[1392,265,48,355]],["bucket","a bucket",[1312,557,82,77]],["trash can","a trash can",[1318,670,118,250]],["drying rack","a drying rack",[1015,660,288,300]],
+["clothes rack","a clothes rack",[0,378,265,615]],["shirts","shirts",[0,405,265,265]],["hangers","hangers",[40,385,165,55]],["laundry basket","a laundry basket",[400,768,265,230]],
+["dirty clothes","dirty clothes",[428,765,212,92]],["clean clothes","clean clothes",[776,775,160,78]],["towels","towels",[825,135,168,95]],["sink","a sink",[283,532,233,95]],
+["spray bottle","a spray bottle",[815,412,42,88]],["socks","socks",[878,405,112,92]],["clock","a clock",[1308,75,122,145]],["window","a window",[175,105,232,350]],
+["plant","a plant",[432,425,105,110]],["rug","a rug",[160,885,1125,180]]];
+const LW_SING={"detergent pods":"a detergent pod",clothespins:"a clothespin",shirts:"a shirt",hangers:"a hanger",towels:"a towel",socks:"a sock"};
+const LW_TB={washer:[533,487,240,355],dryer:[775,490,242,352],rug:[300,960,300,100],"clothes rack":[0,378,265,300],shirts:[0,405,265,265],"drying rack":[1015,660,288,300],"spray bottle":[786,405,100,100],clothespins:[918,281,100,100],"laundry basket":[400,768,265,230]};
+const LW_L2=[
+{t:"learn",o:["dirty clothes","laundry basket"],s:"Put the dirty clothes in the laundry basket."},
+{t:"mc",q:"Where do you put the dirty clothes?",a:"laundry basket",x:["dryer","sink"],lab:{"laundry basket":"In the laundry basket",dryer:"In the dryer",sink:"In the sink"}},
+{t:"learn",o:["washer","detergent"],s:"Wash the clothes in the washer with detergent."},
+{t:"mc",q:"What machine washes the clothes?",a:"washer",x:["dryer","iron"]},
+{t:"learn",o:["detergent pods"],s:"Put one detergent pod in the washer."},
+{t:"mc",q:"What do you put in the washer to clean the clothes?",a:"detergent pods",x:["clothespins","socks"]},
+{t:"tap",q:"Tap the dryer.",a:"dryer"},
+{t:"learn",o:["dryer"],s:"Put the wet clothes in the dryer."},
+{t:"mc",q:"What machine dries the clothes?",a:"dryer",x:["washer","sink"]},
+{t:"learn",o:["bleach"],s:"Use bleach only for white clothes."},
+{t:"mc",q:"What do you use to make white clothes whiter?",a:"bleach",x:["fabric softener","spray bottle"]},
+{t:"order",s:"Wash the clothes in the washer with detergent"},
+{t:"learn",o:["fabric softener"],s:"Add fabric softener to make the clothes soft."},
+{t:"mc",q:"What makes the clothes soft?",a:"fabric softener",x:["bleach","detergent pods"]},
+{t:"learn",o:["iron","ironing board"],s:"Iron the shirts on the ironing board."},
+{t:"mc",q:"What do you use to iron a shirt?",a:"iron",x:["mop","broom"]},
+{t:"learn",o:["shirts","hangers","clothes rack"],s:"Hang the clean shirts on hangers on the clothes rack."},
+{t:"mc",q:"Where do you hang the clean shirts?",a:"clothes rack",x:["trash can","bucket"],lab:{"clothes rack":"On the clothes rack","trash can":"In the trash can",bucket:"In the bucket"}},
+{t:"type",a:"washer"},
+{t:"learn",o:["drying rack","clothespins"],s:"Dry the delicate clothes on the drying rack."},
+{t:"mc",q:"Where do you dry delicate clothes?",a:"drying rack",x:["dryer","washer"],lab:{"drying rack":"On the drying rack",dryer:"In the dryer",washer:"In the washer"}},
+{t:"learn",o:["lint roller"],s:"Use the lint roller to clean your jacket."},
+{t:"mc",q:"What do you use to remove lint from a jacket?",a:"lint roller",x:["iron","clock"]},
+{t:"tap",q:"Tap the mop.",a:"mop"},
+{t:"learn",o:["mop","bucket"],s:"Clean the floor with the mop and the bucket."},
+{t:"mc",q:"What do you use to clean the floor with water?",a:"mop",x:["dustpan","iron"]},
+{t:"learn",o:["broom","dustpan"],s:"Sweep with the broom and pick up the dirt with the dustpan."},
+{t:"mc",q:"What do you use to pick up the dirt?",a:"dustpan",x:["socks","hangers"]},
+{t:"learn",o:["clean clothes","towels"],s:"Fold the clean clothes and the towels."},
+{t:"mc",q:"What do you fold after you dry them?",a:"clean clothes",x:["dirty clothes","bleach"]},
+{t:"order",s:"Iron the shirts on the ironing board"},
+{t:"type",a:"iron"}];
+const LAUNDRY_NOTE={title:"ROCÍO'S LAUNDRY NOTE",lines:["1. White clothes: cold water and bleach.","2. Colors: no bleach!","3. Towels: hot water and fabric softener.","4. Hang the shirts right away.","Love, Rocío"]};
+const LW_L3=[
+{title:"Laundry day",intro:"It's Saturday, laundry day! The laundry basket is full of dirty clothes.",end:"Great! The washer is working and the laundry is in good hands.",steps:[
+ {t:"choose",sam:"What do we do every Saturday?",q:"What do you answer?",o:[
+  C("We do the laundry every Saturday."),
+  C("We doing the laundry every Saturday.","Almost. For habits, use the simple present: we do."),
+  C("We did the laundry every tomorrow.","No. For habits, say: we do the laundry every Saturday.")]},
+ {t:"tap",q:"Find the laundry basket.",a:["laundry basket"]},
+ {t:"choose",sam:"What are you doing with the dirty clothes?",q:"What do you answer?",o:[
+  C("I'm putting them in the washer."),
+  C("I put them in the dryer tomorrow.","No. Dirty clothes go in the washer first, and Rocío asks about now: I'm putting."),
+  C("I'm putting them in the sink.","No. The washer washes the clothes. I'm putting them in the washer.")]},
+ {t:"fill",q:"The washer needs soap. Put in the ___.",a:"detergent pods",x:{clothespins:"No. Clothespins hold clothes on a line. Use a detergent pod.",socks:"Ha ha! No. Socks are clothes. Use a detergent pod."}},
+ {t:"choose",sam:"Have you added the fabric softener?",q:"What do you answer?",o:[
+  C("Yes, I have added it."),
+  C("Yes, I have add it.","Almost. After have, use the participle: added."),
+  C("Yes, I adding it.","No. Say: Yes, I have added it.")]},
+ {t:"choose",img:true,sam:"Where is the fabric softener?",q:"Look at the laundry room. What do you answer?",o:[
+  C("It's on the shelf, next to the bleach."),
+  C("It's on the dryer.","No. The spray bottle is on the dryer. The fabric softener is on the shelf."),
+  C("It's under the sink.","No. Look again. It's on the shelf, next to the bleach.")]}]},
+{title:"The pink shirts",intro:"Oh no! Rocío found pink shirts on the clothes rack. They were white last week!",end:"Lesson learned: whites and colors are washed separately!",steps:[
+ {t:"choose",sam:"What happened to your white shirts?",q:"What do you answer?",o:[
+  C("I washed them with a red sock."),
+  C("I wash them with a red sock yesterday.","Almost. Yesterday is past: I washed them."),
+  C("I will wash them with a red sock.","No. It happened in the past: I washed them.")]},
+ {t:"tap",q:"Find the shirts.",a:["shirts"]},
+ {t:"choose",sam:"What were you doing when the red sock went in?",q:"What do you answer?",o:[
+  C("I was talking on the phone. I didn't see it."),
+  C("I am talking on the phone yesterday.","No. Rocío asks about the past: I was talking."),
+  C("I were talking on the phone.","Almost. With I, use was: I was talking.")]},
+ {t:"choose",sam:"What should you use for white clothes?",q:"What do you answer?",o:[
+  C("Bleach, but only for white clothes."),
+  C("Bleach for the colors.","No! Bleach damages colors. Use it only for white clothes."),
+  C("The mop.","Ha ha! No. The mop cleans the floor. Use bleach for white clothes.")]},
+ {t:"order",q:"Put the sentences in time order.",lines:["First, I separated the white clothes.","Then, I washed them with bleach.","Now, I am drying them in the dryer.","Later, I will hang them on the clothes rack."]},
+ {t:"choose",sam:"Have you ever washed colors with whites?",q:"What do you answer?",o:[
+  C("Yes, I have. But I will never do it again!"),
+  C("Yes, I have wash them.","Almost. After have, use the participle: washed."),
+  C("Yes, I washed never.","No. Say: Yes, I have. I will never do it again.")]}]},
+{title:"Ready for Monday",intro:"Tomorrow is Monday. You need clean shirts for work this week.",end:"Five clean shirts for five days of work. Perfect!",steps:[
+ {t:"choose",sam:"What are you going to do tonight?",q:"What do you answer?",o:[
+  C("I'm going to iron my shirts for the week."),
+  C("I ironed my shirts tonight.","No. Tonight is future: I'm going to iron."),
+  C("I am iron my shirts tomorrow.","Almost. Say: I'm going to iron my shirts.")]},
+ {t:"tap",q:"Find the iron, then find the ironing board.",a:["iron","ironing board"]},
+ {t:"choose",sam:"Be careful! The iron is very hot.",q:"What do you answer?",o:[
+  C("Don't worry. I will be careful."),
+  C("Don't worry. I was careful tomorrow.","No. Say: I will be careful."),
+  C("Don't worry. I will put it in the washer.","No! An iron doesn't go in the washer. Say: I will be careful.")]},
+ {t:"fill",q:"Hang the ironed shirts on the ___.",a:"hangers",x:{bucket:"No. A bucket is for water. Use the hangers.",dustpan:"No. A dustpan is for dirt. Use the hangers."}},
+ {t:"choose",sam:"Will you fold the towels too?",q:"What do you answer?",o:[
+  C("Yes, I will fold them after the shirts."),
+  C("Yes, I folded them after the shirts tomorrow.","No. That is future: I will fold them."),
+  C("Yes, I will folding them.","Almost. After will, use the base verb: I will fold.")]},
+ {t:"choose",img:true,sam:"Where are the clean towels?",q:"Look at the laundry room. What do you answer?",o:[
+  C("They are on the top shelf, next to the baskets."),
+  C("They are in the trash can.","No! Clean towels don't go in the trash. They are on the top shelf."),
+  C("They are in the washer.","No. Look again. They are on the top shelf.")]}]},
+{title:"Rocío's laundry note",intro:"Rocío is at her marinera class. She left you a note about the laundry.",end:"Rocío came home and said: Everything is perfect. Thank you, my love!",steps:[
+ {t:"choose",card:LAUNDRY_NOTE,q:"Read the note. What do you use for white clothes?",o:[
+  C("Cold water and bleach."),
+  C("Hot water and fabric softener.","No. That is for the towels. White clothes: cold water and bleach."),
+  C("No bleach.","No. No bleach is for colors. White clothes need bleach.")]},
+ {t:"choose",card:LAUNDRY_NOTE,q:"What should you do with the shirts?",o:[
+  C("Hang them right away."),
+  C("Put them in the trash can.","Ha ha! No. Read the note: hang them right away."),
+  C("Wash them with bleach.","No. Read the note: hang the shirts right away.")]},
+ {t:"tap",q:"Wash the towels. Tap the fabric softener, then tap the washer.",a:["fabric softener","washer"]},
+ {t:"choose",sam:"I'm home! Have you finished the laundry?",q:"What do you answer?",o:[
+  C("Yes. I have washed the towels and I have hung the shirts."),
+  C("Yes. I will washed the towels.","Not correct. Say what you have done: I have washed the towels."),
+  C("No, but the washer doesn't care.","Rocío loves order! Tell her what you have done.")]},
+ {t:"choose",sam:"Did you put bleach on my colors?",q:"What do you answer?",o:[
+  C("No, I didn't. I read your note."),
+  C("No, I didn't read your note.","Uh-oh! Rocío wants to hear: No, I didn't. I read your note."),
+  C("No, I don't put yesterday.","No. Say: No, I didn't. I read your note.")]},
+ {t:"choose",sam:"How was your marinera class?",q:"Ask Rocío about her class. What do you say?",o:[
+  C("Did you dance a lot today?"),
+  C("Do you danced a lot today?","Almost. With did, use the base verb: Did you dance?"),
+  C("You will dance yesterday?","No. Ask: Did you dance a lot today?")]}]}];
+const LW_LQ=[
+{s:"The washer is next to the dryer.",q:"Where is the washer?",o:["Next to the dryer.","Under the sink.","Next to the window."],k:"washer"},
+{s:"Rocío has folded the towels.",q:"What has Rocío folded?",o:["The towels.","The shirts.","The socks."],k:"towels"},
+{s:"Tomorrow I will iron the shirts.",q:"What will the person do tomorrow?",o:["Iron the shirts.","Wash the towels.","Clean the floor."],k:"iron"},
+{s:"Please put the dirty clothes in the laundry basket.",q:"Where should the dirty clothes go?",o:["In the laundry basket.","In the dryer.","On the clothes rack."],k:"laundry basket"},
+{s:"I washed my white shirts with a red sock.",q:"What did the person wash with the white shirts?",o:["A red sock.","A blue towel.","A black jacket."],k:"shirts"},
+{s:"The clock is above the mop.",q:"Where is the clock?",o:["Above the mop.","Next to the window.","On the dryer."],k:"clock"},
+{s:"Use bleach only for white clothes.",q:"When do you use bleach?",o:["Only for white clothes.","For all clothes.","For colors."],k:"bleach"},
+{s:"I'm going to put one detergent pod in the washer.",q:"How many detergent pods?",o:["One.","Two.","Three."],k:"detergent pods"},
+{s:"Hang the shirts on the clothes rack.",q:"Where should the shirts go?",o:["On the clothes rack.","In the washer.","On the drying rack."],k:"clothes rack"},
+{s:"The iron is above the ironing board.",q:"Where is the iron?",o:["Above the ironing board.","In the sink.","On the washer."],k:"iron"},
+{s:"I have already added the fabric softener.",q:"Did the person add the fabric softener?",o:["Yes, already.","Not yet.","Tomorrow."],k:"fabric softener"},
+{s:"I was ironing when Rocío came home.",q:"What was the person doing?",o:["Ironing.","Sleeping.","Cooking."],k:"ironing board"}];
+const LW_SQ=[
+{s:"We do the laundry every Saturday.",k:"washer"},{s:"Put the dirty clothes in the laundry basket.",k:"laundry basket"},{s:"I have added the fabric softener.",k:"fabric softener"},
+{s:"Use bleach only for white clothes.",k:"bleach"},{s:"I'm going to iron my shirts.",k:"iron"},{s:"Where are the clean towels?",k:"towels"},
+{s:"Put the wet clothes in the dryer.",k:"dryer"},{s:"I washed my shirts with a red sock.",k:"shirts"},{s:"I will fold the clean clothes.",k:"clean clothes"},
+{s:"I was ironing when Rocío came home.",k:"ironing board"},{s:"Hang the shirts on the clothes rack.",k:"clothes rack"},{s:"Rocío loves a clean laundry room.",k:"mop"}];
 /* ---------- scenarios ---------- */
 let SCX={l3t:"Cook with Rocío"};
 const SCENES={kitchen:{name:"Kitchen",img:"kitchen.jpg",W:1448,H:1086,K,L2,L3,LQ,SQ,TB,SING,l3t:"Cook with Rocío"},
@@ -1813,13 +1957,14 @@ const SCENES={kitchen:{name:"Kitchen",img:"kitchen.jpg",W:1448,H:1086,K,L2,L3,LQ
   gym:{name:"Home gym",img:"gym.jpg",W:1448,H:1086,K:GY_K,L2:GY_L2,L3:GY_L3,LQ:GY_LQ,SQ:GY_SQ,TB:GY_TB,SING:GY_SING,l3t:"Exercise and dance with Rocío"},
   office:{name:"Home office",img:"office.jpg",W:1448,H:1086,K:OF_K,L2:OF_L2,L3:OF_L3,LQ:OF_LQ,SQ:OF_SQ,TB:OF_TB,SING:OF_SING,l3t:"Work and play with Rocío"},
   bathroom:{name:"Bathroom",img:"bathroom.jpg",W:1448,H:1086,K:BA_K,L2:BA_L2,L3:BA_L3,LQ:BA_LQ,SQ:BA_SQ,TB:BA_TB,SING:BA_SING,l3t:"A clean bathroom with Rocío"},
-  closet:{name:"Walk-in closet",img:"closet.jpg",W:1448,H:1086,K:CL_K,L2:CL_L2,L3:CL_L3,LQ:CL_LQ,SQ:CL_SQ,TB:CL_TB,SING:CL_SING,l3t:"Clothes and trips with Rocío"}};
+  closet:{name:"Walk-in closet",img:"closet.jpg",W:1448,H:1086,K:CL_K,L2:CL_L2,L3:CL_L3,LQ:CL_LQ,SQ:CL_SQ,TB:CL_TB,SING:CL_SING,l3t:"Clothes and trips with Rocío"},
+  laundry:{name:"Laundry room",img:"laundry.jpg",W:1448,H:1086,K:LW_K,L2:LW_L2,L3:LW_L3,LQ:LW_LQ,SQ:LW_SQ,TB:LW_TB,SING:LW_SING,l3t:"Laundry day with Rocío"}};
 function initState(id){const d={l1:{found:[]},l2:{i:0},l3:{v:2,m:0,i:0,seen:false},quiz:{v:2,i:0},lq:{i:0},ws:{p:0,puz:null,found:[]},miss:{}};
   P[id]=P[id]||{};for(const k in d)if(!P[id][k])P[id][k]=d[k];save();return P[id]}
 function useScene(id){const c=SCENES[id];if(!c)return;SCID=id;SCN=c.name;IMG=c.img;KW=c.W;KH=c.H;K=c.K;L2=c.L2;L3=c.L3;LQ=c.LQ;SQ=c.SQ;TB=c.TB;SING=c.SING;SCX=c;
   OBJ={};K.forEach(([n,a,b])=>OBJ[n]={n,a,b});S=initState(id)}
 /* ---------- start ---------- */
-$("#go").onclick=()=>{$("#start").hidden=true;say("Welcome! Tap a room to hear its name. Tap a room with a name to start: the kitchen, the living room, the garage, the master bedroom, the bathroom, the home gym, the home office or the walk-in closet.")};
+$("#go").onclick=()=>{$("#start").hidden=true;say("Welcome! Tap a room to hear its name. Tap a room with a name to start: the kitchen, the living room, the garage, the master bedroom, the bathroom, the home gym, the home office, the laundry room or the walk-in closet.")};
 house();
 function hook(n){if(window.claude&&window.claude.use){window.claude.use("dictation").then(setDict).catch(e=>{dictState="error: "+(e&&e.message);mlog(dictState)})}else if(n<20)setTimeout(()=>hook(n+1),500);else{dictState="not offered in this view";mlog(dictState)}}
 hook(0);
