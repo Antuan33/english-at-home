@@ -137,11 +137,11 @@ const HOUSE=[
 ["home gym","The home gym is between the bathroom and the game room.",[893,100,350,200],"room","gym"],["game room","The game room is upstairs, above the kitchen.",[1250,100,340,200],"room","gameroom"],
 ["home office","The home office is next to the living room.",[80,318,310,220],"room","office"],["living room","The living room is between the home office and the dining room.",[398,318,487,220],"room","livingroom"],
 ["dining room","The dining room is between the living room and the kitchen.",[885,318,262,220],"room","dining"],["kitchen","The kitchen is next to the dining room.",[1147,318,443,220],"room","kitchen"],
-["garage","The garage is downstairs, next to the entrance hall.",[95,598,465,235],"room","garage"],["entrance hall","The entrance hall is between the garage and the pantry.",[600,565,375,255],"room"],
+["garage","The garage is downstairs, next to the entrance hall.",[95,598,465,235],"room","garage"],["entrance hall","The entrance hall is between the garage and the pantry.",[600,565,375,255],"room","entry"],
 ["pantry","The pantry is next to the laundry room.",[1030,580,130,232],"room"],["laundry room","The laundry room is between the pantry and the walk-in closet.",[1182,575,218,237],"room","laundry"],
 ["walk-in closet","The walk-in closet is next to the laundry room.",[1418,575,170,237],"room","closet"],
-["roof","The roof is on top of the house.",[20,0,1630,92],"part"],["car","The car is in the garage.",[195,645,240,165],"part","garage"],["front door","The front door is in the entrance hall.",[690,595,62,195],"part"],
-["stairs","The stairs are in the entrance hall.",[845,570,92,195],"part"],["window","The window is in the home gym.",[960,165,95,75],"part"],
+["roof","The roof is on top of the house.",[20,0,1630,92],"part"],["car","The car is in the garage.",[195,645,240,165],"part","garage"],["front door","The front door is in the entrance hall.",[690,595,62,195],"part","entry"],
+["stairs","The stairs are in the entrance hall.",[845,570,92,195],"part","entry"],["window","The window is in the home gym.",[960,165,95,75],"part"],
 ["garden","The garden is in front of the house.",[890,845,782,96],"part"],["driveway","The driveway is in front of the garage.",[0,835,560,106],"part"]];
 
 /* Level 2: learn cards, questions and a few other exercises */
@@ -231,7 +231,7 @@ app.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b)say
 
 /* ---------- house ---------- */
 function house(){setWhere("",null);
-  app.innerHTML=`<p class="hint">Tap a room. Listen to its name. <b>Tap a room with a name to start: the kitchen, the living room, the dining room, the garage, the master bedroom, the bathroom, the home gym, the home office, the game room, the laundry room or the walk-in closet.</b></p>`+
+  app.innerHTML=`<p class="hint">Tap a room. Listen to its name. <b>Tap a room with a name to start: the kitchen, the living room, the dining room, the entrance hall, the garage, the master bedroom, the bathroom, the home gym, the home office, the game room, the laundry room or the walk-in closet.</b></p>`+
    stage("house.jpg",HW,HH,HOUSE.map(([n,s,b,k,open])=>({id:n,b,label:n,cls:k==="room"&&!open?"locked":""})))+
    `<div class="caption" id="cap"><span class="s">Tap the roof, the door, the windows, the stairs, the garden and the rooms.</span></div>`;
   app.querySelectorAll(".hs").forEach(h=>h.onclick=()=>{const r=HOUSE.find(x=>x[0]===h.dataset.id);
@@ -2236,6 +2236,153 @@ const DN_SQ=[
 {s:"Pour water into the glass.",k:"water glass"},{s:"I'm going to light the candles.",k:"candles"},{s:"Where is the bread basket?",k:"bread basket"},
 {s:"Put the flowers in the vase.",k:"vase"},{s:"We were eating dinner.",k:"plate"},{s:"I will make tea on Sunday.",k:"teapot"},
 {s:"Clean your mouth with a napkin.",k:"napkin"},{s:"Happy anniversary, Rocío!",k:"wine glasses"},{s:"Rocío loves a beautiful table.",k:"placemat"}];
+/* ---------- scenario 12: entryway ---------- */
+const EN_K=[
+["front door","a front door",[555,222,270,545]],["doorknob","a doorknob",[788,472,32,66]],["doormat","a doormat",[524,772,335,68]],["rug","a rug",[315,860,905,226]],
+["mirror","a mirror",[48,58,198,420]],["lamp","a lamp",[0,290,170,335]],["flowers","flowers",[150,320,195,160]],["vase","a vase",[200,480,72,102]],
+["picture frame","a picture frame",[112,498,92,115]],["package","a package",[298,505,105,68]],["sunglasses","sunglasses",[270,543,68,24]],["mail","mail",[188,590,128,32]],
+["table","a table",[5,565,422,170]],["basket","a basket",[192,765,148,125]],["plant","a plant",[0,682,210,385]],["alarm","an alarm",[358,303,55,57]],
+["hat","a hat",[972,198,85,100]],["cap","a cap",[1083,240,52,95]],["jackets","jackets",[975,310,165,262]],["backpack","a backpack",[1155,322,98,215]],
+["purse","a purse",[1240,318,80,225]],["leash","a leash",[1320,310,32,250]],["umbrellas","umbrellas",[882,515,82,125]],["umbrella stand","an umbrella stand",[878,632,72,168]],
+["bench","a bench",[992,630,378,288]],["shoes","shoes",[1015,755,165,62]],["boots","boots",[1213,750,72,108]],["scarf","a scarf",[1158,637,170,105]],
+["stairs","stairs",[1180,0,268,250]],["light","a light",[625,0,180,128]]];
+const EN_SING={flowers:"a flower",jackets:"a jacket",umbrellas:"an umbrella",shoes:"a shoe",boots:"a boot",stairs:"a stair",sunglasses:"a pair of sunglasses"};
+const EN_TB={rug:[500,900,300,186],table:[5,565,422,450],plant:[0,682,210,385],stairs:[1180,0,268,400],bench:[992,630,378,288],doorknob:[755,455,100,100],sunglasses:[255,505,100,100],mail:[200,555,110,100],leash:[1290,380,95,180]};
+const EN_L2=[
+{t:"learn",o:["front door","doorknob"],s:"Turn the doorknob to open the front door."},
+{t:"mc",q:"What do you turn to open the door?",a:"doorknob",x:["alarm","lamp"]},
+{t:"learn",o:["doormat"],s:"Clean your shoes on the doormat."},
+{t:"mc",q:"Where do you clean your shoes before you come in?",a:"doormat",x:["bench","table"],lab:{doormat:"On the doormat",bench:"On the bench",table:"On the table"}},
+{t:"learn",o:["jackets"],s:"Hang your jacket on the coat rack."},
+{t:"mc",q:"What do you hang on the coat rack?",a:"jackets",x:["boots","mail"]},
+{t:"tap",q:"Tap the umbrellas.",a:"umbrellas"},
+{t:"learn",o:["umbrellas","umbrella stand"],s:"Take an umbrella when it rains. Keep it in the umbrella stand."},
+{t:"mc",q:"What do you take when it rains?",a:"umbrellas",x:["sunglasses","cap"]},
+{t:"learn",o:["alarm"],s:"Turn on the alarm when you leave the house."},
+{t:"mc",q:"What do you turn on when you leave the house?",a:"alarm",x:["mirror","basket"]},
+{t:"order",s:"Turn the doorknob to open the front door"},
+{t:"learn",o:["mail","table"],s:"Put the mail on the table."},
+{t:"mc",q:"Where do you put the mail?",a:"table",x:["doormat","umbrella stand"],lab:{table:"On the table",doormat:"On the doormat","umbrella stand":"In the umbrella stand"}},
+{t:"learn",o:["package"],s:"The mail carrier brought a package."},
+{t:"mc",q:"What did the mail carrier bring in a box?",a:"package",x:["vase","lamp"]},
+{t:"learn",o:["shoes","bench"],s:"Sit on the bench and take off your shoes."},
+{t:"mc",q:"Where do you sit to take off your shoes?",a:"bench",x:["table","stairs"],lab:{bench:"On the bench",table:"On the table",stairs:"On the stairs"}},
+{t:"type",a:"hat"},
+{t:"learn",o:["mirror"],s:"Look in the mirror before you go out."},
+{t:"mc",q:"Where do you look before you go out?",a:"mirror",x:["picture frame","alarm"]},
+{t:"learn",o:["backpack","purse"],s:"Take your backpack. Rocío takes her purse."},
+{t:"mc",q:"What does Rocío take when she goes out?",a:"purse",x:["leash","doormat"]},
+{t:"tap",q:"Tap the leash.",a:"leash"},
+{t:"learn",o:["leash"],s:"Use the leash to walk the dog."},
+{t:"mc",q:"What do you use to walk a dog?",a:"leash",x:["scarf","umbrellas"]},
+{t:"learn",o:["scarf","boots"],s:"Put on a scarf and boots when it is cold."},
+{t:"mc",q:"What do you wear on your neck when it is cold?",a:"scarf",x:["cap","sunglasses"]},
+{t:"learn",o:["stairs"],s:"Go up the stairs to the bedrooms."},
+{t:"mc",q:"What do you go up to the bedrooms?",a:"stairs",x:["rug","bench"]},
+{t:"order",s:"Sit on the bench and take off your shoes"},
+{t:"type",a:"mail"}];
+const DELIVERY={title:"DELIVERY NOTICE",lines:["Sorry we missed you!","Your package is at the neighbor's house.","Neighbor: Pat, house number 12","Pick it up after 5 p.m.","Thank you!"]};
+const EN_L3=[
+{title:"Leaving home",intro:"It's eight in the morning. You and Rocío are going out.",end:"The house is safe. Have a nice day!",steps:[
+ {t:"choose",sam:"It's raining! What should we take?",q:"What do you answer?",o:[
+  C("Let's take the umbrellas."),
+  C("Let's take the sunglasses.","No. It's raining, not sunny. Take the umbrellas."),
+  C("Let's take the doormat.","Ha ha! No. Take the umbrellas.")]},
+ {t:"tap",q:"Find the umbrellas.",a:["umbrellas"]},
+ {t:"choose",sam:"What are you doing?",q:"You are putting on your jacket. What do you answer?",o:[
+  C("I'm putting on my jacket."),
+  C("I put on my jacket tomorrow.","No. Rocío asks about now: I'm putting on."),
+  C("I am put on my jacket.","Almost. Use the -ing form: I'm putting on.")]},
+ {t:"choose",sam:"What do you usually do before you leave?",q:"What do you answer?",o:[
+  C("I always turn on the alarm and lock the door."),
+  C("I always turning on the alarm.","Almost. For habits, say: I always turn on."),
+  C("I always turned on the alarm tomorrow.","No. For habits, use the simple present: I always turn on.")]},
+ {t:"fill",q:"Before you go, turn on the ___.",a:"alarm",x:{lamp:"No. You turn off the lamp when you leave. Turn on the alarm.",mirror:"No. A mirror doesn't turn on. Turn on the alarm."}},
+ {t:"choose",sam:"Have you taken your backpack?",q:"What do you answer?",o:[
+  C("Yes, I have taken it. Let's go!"),
+  C("Yes, I have take it.","Almost. After have, use the participle: taken."),
+  C("Yes, I taked it.","No. Taked is not a word. Say: I have taken it.")]}]},
+{title:"A package for Rocío",intro:"Ding-dong! Somebody rang the doorbell, but nobody was home. There is a notice on the door.",end:"The package is here. Rocío is so happy!",steps:[
+ {t:"choose",card:DELIVERY,q:"Read the notice. Where is the package?",o:[
+  C("At Pat's house, the neighbor's house."),
+  C("Under the doormat.","No. Read again: at the neighbor's house."),
+  C("At the post office.","No. The notice says the package is at Pat's house.")]},
+ {t:"choose",card:DELIVERY,q:"When can you pick it up?",o:[
+  C("After 5 p.m."),
+  C("Before 5 a.m.","No. Read again: after 5 p.m."),
+  C("Tomorrow morning.","No. The notice says after 5 p.m.")]},
+ {t:"choose",sam:"What were you doing when the delivery man came?",q:"What do you answer?",o:[
+  C("I was working at the office."),
+  C("I am working at the office yesterday.","No. Rocío asks about the past: I was working."),
+  C("I were working.","Almost. With I, use was: I was working.")]},
+ {t:"choose",sam:"Did you bring my package from Pat's house?",q:"What do you answer?",o:[
+  C("Yes, I brought it. It's on the table."),
+  C("Yes, I bringed it.","No. Bringed is not a word. The past of bring is brought."),
+  C("Yes, I bring it yesterday.","Almost. Yesterday is past: I brought it.")]},
+ {t:"tap",q:"Find the package.",a:["package"]},
+ {t:"choose",img:true,sam:"Where is the mail?",q:"Look at the entryway. What do you answer?",o:[
+  C("It's on the table, next to the picture frame."),
+  C("It's on the bench.","No. The scarf is on the bench. The mail is on the table."),
+  C("It's on the doormat.","No. Look again. The mail is on the table.")]}]},
+{title:"Visitors are coming",intro:"Rocío's parents are coming to visit this afternoon. Let's get the entryway ready!",end:"Welcome! Rocío's parents feel at home.",steps:[
+ {t:"choose",sam:"What are you going to do before they arrive?",q:"What do you answer?",o:[
+  C("I'm going to clean the doormat and the mirror."),
+  C("I cleaned the doormat this afternoon later.","No. That is future: I'm going to clean."),
+  C("I am clean the doormat.","Almost. Say: I'm going to clean the doormat.")]},
+ {t:"choose",sam:"Please put the shoes under the bench, not on the floor!",q:"What do you say?",o:[
+  C("Sure, Rocío. I'll put them under the bench."),
+  C("The shoes like the floor.","Ha ha! Rocío loves order. Put them under the bench."),
+  C("I put them in the umbrella stand.","No! Shoes go under the bench.")]},
+ {t:"tap",q:"Tap the shoes, then tap the bench.",a:["shoes","bench"]},
+ {t:"choose",q:"Ding-dong! Rocío's parents are here. What do you say?",o:[
+  C("Welcome! Please come in. Can I take your jackets?"),
+  C("Goodbye! Please come in.","No. Goodbye is for leaving. Say: Welcome! Please come in."),
+  C("Welcome! Go to the doormat.","No. Say: Welcome! Please come in.")]},
+ {t:"fill",q:"Their jackets are wet. Hang them next to the ___.",a:"jackets",x:{mail:"No. The mail is on the table. Hang them next to the other jackets.",flowers:"No. Hang them next to the other jackets."}},
+ {t:"choose",q:"Rocío's father asks: Will it rain tonight?",o:[
+  C("Yes, it will. Take an umbrella when you leave."),
+  C("Yes, it rained tonight.","No. Tonight is future: it will rain."),
+  C("Yes, it will rains.","Almost. After will, use the base verb: it will rain.")]}]},
+{title:"Welcome home",intro:"You are back home after a trip to Lima. Rocío opens the front door.",end:"It's good to be home!",steps:[
+ {t:"choose",sam:"Welcome home! How was your trip?",q:"What do you answer?",o:[
+  C("It was great. I visited my family."),
+  C("It is great. I visit my family yesterday.","Almost. The trip was in the past: it was great, I visited."),
+  C("It will be great. I visited my family.","No. The trip is finished: it was great.")]},
+ {t:"choose",sam:"Have you brought your boots? It's very cold here.",q:"What do you answer?",o:[
+  C("Yes, I have brought them. They are under the bench."),
+  C("Yes, I have bring them.","Almost. After have, use the participle: brought."),
+  C("Yes, I brang them.","No. Brang is not a word. Say: I have brought them.")]},
+ {t:"tap",q:"Find the boots.",a:["boots"]},
+ {t:"choose",sam:"Have you ever left your keys in Lima?",q:"What do you answer?",o:[
+  C("No, I have never left my keys anywhere."),
+  C("No, I have never leave my keys.","Almost. After have, use the participle: left."),
+  C("No, I never leaved my keys.","No. Leaved is not a word. Say: I have never left my keys.")]},
+ {t:"choose",img:true,sam:"Where did you put your backpack?",q:"Look at the entryway. What do you answer?",o:[
+  C("I hung it on the hook, next to the purse."),
+  C("I put it on the stairs.","No. Look again. It's on the hook, next to the purse."),
+  C("I put it in the umbrella stand.","No. The backpack is on the hook, next to the purse.")]},
+ {t:"choose",sam:"Tomorrow we will dance marinera to celebrate. Are you ready?",q:"What do you answer?",o:[
+  C("Of course! I will put on my best shoes."),
+  C("Of course! I put on my best shoes tomorrow.","No. Tomorrow is future: I will put on."),
+  C("Of course! I will wearing my best shoes.","Almost. After will, use the base verb: I will wear.")]}]}];
+const EN_LQ=[
+{s:"The umbrellas are next to the front door.",q:"Where are the umbrellas?",o:["Next to the front door.","Under the bench.","On the table."],k:"umbrellas"},
+{s:"Rocío has turned on the alarm.",q:"What has Rocío done?",o:["She has turned on the alarm.","She has opened the door.","She has cleaned the mirror."],k:"alarm"},
+{s:"Rocío's parents will visit this afternoon.",q:"Who will visit this afternoon?",o:["Rocío's parents.","Pat.","The mail carrier."],k:"front door"},
+{s:"Please put your shoes under the bench.",q:"Where should the shoes go?",o:["Under the bench.","On the table.","On the doormat."],k:"shoes"},
+{s:"I left the package on the table.",q:"Where did the person leave the package?",o:["On the table.","On the stairs.","Under the rug."],k:"package"},
+{s:"The mirror is above the table.",q:"Where is the mirror?",o:["Above the table.","Next to the stairs.","On the door."],k:"mirror"},
+{s:"There are two umbrellas in the umbrella stand.",q:"How many umbrellas are there?",o:["Two.","Three.","One."],k:"umbrella stand"},
+{s:"I'm going to hang my jacket.",q:"What is the person going to do?",o:["Hang the jacket.","Open the package.","Walk the dog."],k:"jackets"},
+{s:"Clean your shoes on the doormat.",q:"Where should you clean your shoes?",o:["On the doormat.","On the rug.","On the bench."],k:"doormat"},
+{s:"The backpack is next to the purse.",q:"Where is the backpack?",o:["Next to the purse.","On the stairs.","In the basket."],k:"backpack"},
+{s:"I have already checked the mail.",q:"Did the person check the mail?",o:["Yes, already.","Not yet.","Tomorrow."],k:"mail"},
+{s:"I was going out when the doorbell rang.",q:"What was the person doing?",o:["Going out.","Sleeping.","Cooking."],k:"front door"}];
+const EN_SQ=[
+{s:"Please come in.",k:"front door"},{s:"Take an umbrella. It's raining.",k:"umbrellas"},{s:"I have turned on the alarm.",k:"alarm"},
+{s:"Hang your jacket, please.",k:"jackets"},{s:"I'm going to clean the doormat.",k:"doormat"},{s:"Where is the package?",k:"package"},
+{s:"Put the mail on the table.",k:"mail"},{s:"I was going out when Rocío called.",k:"backpack"},{s:"I will pick up the package after five.",k:"package"},
+{s:"Sit on the bench and take off your shoes.",k:"bench"},{s:"Welcome home!",k:"front door"},{s:"Rocío loves a tidy entryway.",k:"shoes"}];
 /* ---------- scenarios ---------- */
 let SCX={l3t:"Cook with Rocío"};
 const SCENES={kitchen:{name:"Kitchen",img:"kitchen.jpg",W:1448,H:1086,K,L2,L3,LQ,SQ,TB,SING,l3t:"Cook with Rocío"},
@@ -2248,13 +2395,14 @@ const SCENES={kitchen:{name:"Kitchen",img:"kitchen.jpg",W:1448,H:1086,K,L2,L3,LQ
   closet:{name:"Walk-in closet",img:"closet.jpg",W:1448,H:1086,K:CL_K,L2:CL_L2,L3:CL_L3,LQ:CL_LQ,SQ:CL_SQ,TB:CL_TB,SING:CL_SING,l3t:"Clothes and trips with Rocío"},
   laundry:{name:"Laundry room",img:"laundry.jpg",W:1448,H:1086,K:LW_K,L2:LW_L2,L3:LW_L3,LQ:LW_LQ,SQ:LW_SQ,TB:LW_TB,SING:LW_SING,l3t:"Laundry day with Rocío"},
   gameroom:{name:"Game room",img:"gameroom.jpg",W:1448,H:1086,K:GM_K,L2:GM_L2,L3:GM_L3,LQ:GM_LQ,SQ:GM_SQ,TB:GM_TB,SING:GM_SING,l3t:"Game night with Rocío and friends"},
-  dining:{name:"Dining room",img:"dining.jpg",W:1448,H:1086,K:DN_K,L2:DN_L2,L3:DN_L3,LQ:DN_LQ,SQ:DN_SQ,TB:DN_TB,SING:DN_SING,l3t:"Dinner time with Rocío"}};
+  dining:{name:"Dining room",img:"dining.jpg",W:1448,H:1086,K:DN_K,L2:DN_L2,L3:DN_L3,LQ:DN_LQ,SQ:DN_SQ,TB:DN_TB,SING:DN_SING,l3t:"Dinner time with Rocío"},
+  entry:{name:"Entrance hall",img:"entry.jpg",W:1448,H:1086,K:EN_K,L2:EN_L2,L3:EN_L3,LQ:EN_LQ,SQ:EN_SQ,TB:EN_TB,SING:EN_SING,l3t:"Comings and goings with Rocío"}};
 function initState(id){const d={l1:{found:[]},l2:{i:0},l3:{v:2,m:0,i:0,seen:false},quiz:{v:2,i:0},lq:{i:0},ws:{p:0,puz:null,found:[]},miss:{}};
   P[id]=P[id]||{};for(const k in d)if(!P[id][k])P[id][k]=d[k];save();return P[id]}
 function useScene(id){const c=SCENES[id];if(!c)return;SCID=id;SCN=c.name;IMG=c.img;KW=c.W;KH=c.H;K=c.K;L2=c.L2;L3=c.L3;LQ=c.LQ;SQ=c.SQ;TB=c.TB;SING=c.SING;SCX=c;
   OBJ={};K.forEach(([n,a,b])=>OBJ[n]={n,a,b});S=initState(id)}
 /* ---------- start ---------- */
-$("#go").onclick=()=>{$("#start").hidden=true;say("Welcome! Tap a room to hear its name. Tap a room with a name to start: the kitchen, the living room, the dining room, the garage, the master bedroom, the bathroom, the home gym, the home office, the game room, the laundry room or the walk-in closet.")};
+$("#go").onclick=()=>{$("#start").hidden=true;say("Welcome! Tap a room to hear its name. Tap a room with a name to start: the kitchen, the living room, the dining room, the entrance hall, the garage, the master bedroom, the bathroom, the home gym, the home office, the game room, the laundry room or the walk-in closet.")};
 house();
 function hook(n){if(window.claude&&window.claude.use){window.claude.use("dictation").then(setDict).catch(e=>{dictState="error: "+(e&&e.message);mlog(dictState)})}else if(n<20)setTimeout(()=>hook(n+1),500);else{dictState="not offered in this view";mlog(dictState)}}
 hook(0);
