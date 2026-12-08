@@ -244,41 +244,41 @@ app.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b)say
 const TW=1448,TH=1086;
 /* [id, label, spoken name, sentence, box, playable] — boxes in map pixels (town.jpg) */
 const TOWN=[
-["store","Store","The store","Buy food and things for the home. Ask for prices and pay.",[62,82,340,232]],
-["casino","Casino","The casino","Play review games: hangman, bingo and memory. It opens when you finish the house.",[478,38,494,272]],
-["hospital","Hospital","The hospital","Rocío works here. Make an appointment and buy medicine at the pharmacy.",[1040,48,350,262]],
-["bank","Bank","The bank","Open an account, deposit money and cash a check.",[68,340,326,180]],
-["police","Police station","The police station","Ask for help and make a report.",[58,538,330,160]],
-["houses","Houses","The houses","Five houses: your home in the middle and your four neighbors. Click your home to play.",[478,350,520,352],2],
-["warehouse","Warehouse","The warehouse","Luis works here. Shifts, boxes, shipping and safety.",[1080,352,320,160]],
-["restaurant","Restaurant","The restaurant","Order food, ask for the check and leave a tip.",[1090,520,320,172]],
-["post","Post office","The post office","Send a package, buy stamps and change your address.",[46,790,300,240]],
-["mall","Shopping center","The shopping center","Six stores: hair salon, pet store, clothing, electronics, dry cleaner and hardware store.",[448,770,606,280]],
-["gym","Gym","The gym","Work out inside and run on the track outside.",[1108,780,320,270]],
-["luis","Luis and Rocío's house","Luis and Rocío's house","This is your home. Click to go inside.",[630,458,192,150],1],
-["sue","Sue's house","Sue's house","Sue lives on the left. She is your neighbor.",[503,536,128,106]],
-["bet","Bet's house","Bet's house","Bet lives on the right. She is your neighbor.",[826,540,132,106]],
-["cordova","The Córdova family's house","The Córdova family's house","The Córdova family lives behind you, on the left.",[530,378,124,84]],
-["christina","Christina's house","Christina's house","Christina and her family live behind you, on the right.",[792,380,128,84]],
-["street1","Street","The street","Streets: directions, traffic lights, signs and crosswalks.",[0,310,1448,40]],
-["street2","Street","The street","Streets: directions, traffic lights, signs and crosswalks.",[0,706,1448,56]],
-["street3","Street","The street","Streets: directions, traffic lights, signs and crosswalks.",[404,0,70,310]],
-["street4","Street","The street","Streets: directions, traffic lights, signs and crosswalks.",[976,0,66,310]],
-["street5","Street","The street","Streets: directions, traffic lights, signs and crosswalks.",[400,350,76,356]],
-["street6","Street","The street","Streets: directions, traffic lights, signs and crosswalks.",[1000,350,76,356]],
-["street7","Street","The street","Streets: directions, traffic lights, signs and crosswalks.",[384,762,62,324]],
-["street8","Street","The street","Streets: directions, traffic lights, signs and crosswalks.",[1054,762,58,324]]];
-const isStreet=z=>z[0].startsWith("street");
+["store","Store","The store","Buy food and things for the home. Ask for prices and pay. It is on the corner of 1st Street and Washington Avenue.",[62,82,340,232]],
+["casino","Casino","The casino","Play review games: hangman, bingo and memory. It opens when you finish the house. It is on 1st Street, between Washington Avenue and Lincoln Avenue.",[478,38,494,272]],
+["hospital","Hospital","The hospital","Rocío works here. Make an appointment and buy medicine at the pharmacy. It is on the corner of 1st Street and Lincoln Avenue.",[1040,48,350,262]],
+["bank","Bank","The bank","Open an account, deposit money and cash a check. It is on the corner of Washington Avenue and 1st Street.",[68,340,326,180]],
+["police","Police station","The police station","Ask for help and make a report. It is on the corner of Washington Avenue and Main Street.",[58,538,330,160]],
+["houses","Houses","The houses","Five houses: your home in the middle and your four neighbors. They are between 1st Street and Main Street. Click your home to play.",[478,350,520,352],2],
+["warehouse","Warehouse","The warehouse","Luis works here. Shifts, boxes, shipping and safety. It is on the corner of Lincoln Avenue and 1st Street.",[1080,352,320,160]],
+["restaurant","Restaurant","The restaurant","Order food, ask for the check and leave a tip. It is on the corner of Lincoln Avenue and Main Street.",[1090,520,320,172]],
+["post","Post office","The post office","Send a package, buy stamps and change your address. It is on the corner of Main Street and Washington Avenue.",[46,790,300,240]],
+["mall","Shopping center","The shopping center","Six stores: hair salon, pet store, clothing, electronics, dry cleaner and hardware store. It is on Main Street, across from the houses.",[448,770,606,280]],
+["gym","Gym","The gym","Work out inside and run on the track outside. It is on the corner of Main Street and Lincoln Avenue.",[1108,780,320,270]],
+["luis","Luis and Rocío's house","Luis and Rocío's house","This is your home. It is on Main Street, in the middle. Click to go inside.",[630,458,192,150],1],
+["sue","Sue's house","Sue's house","Sue lives on the left. She is your neighbor. It is on Main Street, next to your house.",[503,536,128,106]],
+["bet","Bet's house","Bet's house","Bet lives on the right. She is your neighbor. It is on Main Street, next to your house.",[826,540,132,106]],
+["cordova","The Córdova family's house","The Córdova family's house","The Córdova family lives behind you, on the left. It is behind your house, near 1st Street.",[530,378,124,84]],
+["christina","Christina's house","Christina's house","Christina and her family live behind you, on the right. It is behind your house, near 1st Street.",[792,380,128,84]],
+["st1a","1st Street","1st Street","1st Street goes from east to west. The store, the casino, the hospital, the bank and the warehouse are on 1st Street.",[0, 310, 1448, 40],3],
+["st2a","Main Street","Main Street","Main Street goes from east to west. The houses, the shopping center, the restaurant, the gym, the police station and the post office are on Main Street.",[0, 706, 1448, 56],3],
+["st3a","Washington Avenue","Washington Avenue","Washington Avenue goes from north to south. The store, the bank, the police station and the post office are on Washington Avenue.",[404, 0, 70, 310],3],
+["st4a","Lincoln Avenue","Lincoln Avenue","Lincoln Avenue goes from north to south. The hospital, the warehouse, the restaurant and the gym are on Lincoln Avenue.",[976, 0, 66, 310],3],
+["st3b","Washington Avenue","Washington Avenue","Washington Avenue goes from north to south. The store, the bank, the police station and the post office are on Washington Avenue.",[400, 350, 76, 356],3],
+["st4b","Lincoln Avenue","Lincoln Avenue","Lincoln Avenue goes from north to south. The hospital, the warehouse, the restaurant and the gym are on Lincoln Avenue.",[1000, 350, 76, 356],3],
+["st3c","Washington Avenue","Washington Avenue","Washington Avenue goes from north to south. The store, the bank, the police station and the post office are on Washington Avenue.",[384, 762, 62, 324],3],
+["st4c","Lincoln Avenue","Lincoln Avenue","Lincoln Avenue goes from north to south. The hospital, the warehouse, the restaurant and the gym are on Lincoln Avenue.",[1054, 762, 58, 324],3]];
+const isStreet=z=>/^st\d/.test(z[0]);
 function town(){setWhere("",null);
-  const ZB=TOWN.filter(z=>!isStreet(z)||z[0]==="street1");
+  const ZB=TOWN.filter(z=>!isStreet(z)||z[0].endsWith("a"));
   app.innerHTML=`<p class="hint">This is your neighborhood. Move the mouse over a place to hear its name. <b>Click your home to play.</b></p>`+
    stage("town.jpg",TW,TH,TOWN.map(z=>({id:z[0],b:z[4],label:z[1],cls:z[5]===1?"home":"soon"})))+
    `<div class="caption" id="cap"><span class="s">Your home is in the middle: Luis and Rocío's house. The other places are coming soon.</span></div>`+
-   `<div class="zones">${ZB.map(z=>`<button data-z="${z[0]}" class="${z[5]===1?"open":""}">${esc(isStreet(z)?"Streets":z[1])}</button>`).join("")}</div>`;
+   `<div class="zones">${ZB.map(z=>`<button data-z="${z[0]}" class="${z[5]===1?"open":""}">${esc(z[1])}</button>`).join("")}</div>`;
   let last=null,timer=null;
-  const tag=z=>{const[x,y,w,h]=z[4];showTag(isStreet(z)?"Street":z[1],y<110?[x,110,w,h]:z[4],TW,TH);const t=$("#stage .tag");if(t&&z[5]!==2)t.classList.add(z[5]?"play":"soon")};
-  const info=z=>{$("#cap").innerHTML=`<span class="w">${esc(isStreet(z)?"Streets":z[1])}</span><span class="s">${esc(z[3])}${z[5]?"":" Coming soon."}</span>`+
-    (z[5]?`<button class="btn honey" id="enter">${z[5]===2?"Go to my house":"Go inside"}</button>`:`<span class="pill" style="background:var(--line);color:var(--ink)">Coming soon</span>`)+spkBtn(z[2]+". "+z[3]);
+  const tag=z=>{const[x,y,w,h]=z[4];showTag(z[1],y<110?[x,110,w,h]:z[4],TW,TH);const t=$("#stage .tag");if(t&&z[5]!==2&&z[5]!==3)t.classList.add(z[5]?"play":"soon")};
+  const info=z=>{$("#cap").innerHTML=`<span class="w">${esc(z[1])}</span><span class="s">${esc(z[3])}${z[5]?"":" Coming soon."}</span>`+
+    (z[5]===3?"":z[5]?`<button class="btn honey" id="enter">${z[5]===2?"Go to my house":"Go inside"}</button>`:`<span class="pill" style="background:var(--line);color:var(--ink)">Coming soon</span>`)+spkBtn(z[2]+". "+z[3]);
     const en=$("#enter");if(en)en.onclick=()=>go("house")};
   const hover=z=>{if(last===z[2])return;last=z[2];tag(z);clearTimeout(timer);timer=setTimeout(()=>say(z[2]),140)};
   const soon=z=>z[5]?"":" Coming soon.";
