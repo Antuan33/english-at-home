@@ -33,6 +33,11 @@ main{max-width:1280px;margin:0 auto;padding:16px max(3vw,12px) 40px}
 .hs.locked{background:rgba(70,70,70,.55);backdrop-filter:grayscale(1);-webkit-backdrop-filter:grayscale(1)}
 .hs.locked::after{content:"";position:absolute;left:50%;top:50%;width:22px;height:18px;margin:-4px 0 0 -11px;background:#fff;border-radius:3px;opacity:.85}
 .hs.locked::before{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-15px 0 0 -7px;border:3px solid #fff;border-bottom:0;border-radius:8px 8px 0 0;opacity:.85}
+.hs.soon{}
+.tag.soon::after{content:"Coming soon";display:block;font-size:.6em;font-weight:600;color:#8a5a12;text-align:center}
+.tag.play::after{content:"Click to play";display:block;font-size:.6em;font-weight:600;color:var(--ok);text-align:center}
+.hs.home{outline:3px dashed rgba(255,214,120,.95);outline-offset:-3px}
+.zones{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}.zones button{background:var(--card);border:1px solid var(--line);color:var(--ink);min-height:40px;padding:6px 14px;font-size:15px}.zones button.open{background:var(--accent);color:#1b1b1b;border-color:var(--accent);font-weight:700}
 .hs.found::after{content:"";position:absolute;right:4px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--ok);border:2px solid #fff}
 .tag{position:absolute;transform:translate(-50%,-100%);background:#fff;color:#1b221f;font-weight:700;font-size:clamp(16px,2.2vw,24px);padding:6px 14px;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.3);pointer-events:none;white-space:nowrap;z-index:5;animation:pop .25s ease-out}
 @keyframes pop{from{transform:translate(-50%,-80%);opacity:0}}
@@ -118,7 +123,7 @@ input.type{font:inherit;font-size:22px;padding:10px 14px;border-radius:12px;bord
 <body>
 <header><h1>English at Home</h1><span class="where" id="where"></span><button class="exit" id="exit" hidden>Exit</button></header>
 <main id="app"></main>
-<div class="overlay" id="start"><div class="card"><h2>Welcome!</h2><p class="big" style="font-size:22px">Look, listen and learn English in a home.</p><button class="btn honey" id="go" style="font-size:20px;padding:12px 30px">Start</button></div></div>
+<div class="overlay" id="start"><div class="card"><h2>Welcome to the neighborhood!</h2><p class="big" style="font-size:22px">Look, listen and learn English in your new neighborhood.</p><button class="btn honey" id="go" style="font-size:20px;padding:12px 30px">Start</button></div></div>
 <script>
 {
 const HW=1672,HH=941;let KW=1448,KH=1086,IMG="kitchen.jpg",SCID="kitchen",SCN="Kitchen";
@@ -230,13 +235,64 @@ function showTag(text,b,W,H){const st=$("#stage");st.querySelectorAll(".tag").fo
   const t=document.createElement("div");t.className="tag";t.textContent=text;
   const cx=(b[0]+b[2]/2)/W*100;let ty=b[1]/H*100;if(ty<9)ty=(b[1]+b[3])/H*100+9;
   t.style.left=Math.min(88,Math.max(12,cx))+"%";t.style.top=ty+"%";st.appendChild(t);}
-let screen="house";
-function setWhere(t,exitTo){$("#where").textContent=t;const e=$("#exit");e.hidden=!exitTo;e.onclick=()=>{try{speechSynthesis.cancel()}catch(x){}go(exitTo)}}
-function go(s){screen=s;dropRec();window.scrollTo(0,0);({house,menu,l1,l2,l3,lq,quiz,ws,mictest})[s]();}
+let screen="town";
+function setWhere(t,exitTo){$("#where").textContent=t;const e=$("#exit");e.hidden=!exitTo;e.textContent=exitTo==="town"?"Map":"Exit";e.onclick=()=>{try{speechSynthesis.cancel()}catch(x){}go(exitTo)}}
+function go(s){screen=s;dropRec();window.scrollTo(0,0);({town,house,menu,l1,l2,l3,lq,quiz,ws,mictest})[s]();}
 app.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b)say(b.dataset.say)});
 
+/* ---------- neighborhood map ---------- */
+const TW=1448,TH=1086;
+/* [id, label, spoken name, sentence, box, playable] — boxes in map pixels (town.jpg) */
+const TOWN=[
+["store","Store","The store","Buy food and things for the home. Ask for prices and pay.",[62,82,340,232]],
+["casino","Casino","The casino","Play review games: hangman, bingo and memory. It opens when you finish the house.",[478,38,494,272]],
+["hospital","Hospital","The hospital","Rocío works here. Make an appointment and buy medicine at the pharmacy.",[1040,48,350,262]],
+["bank","Bank","The bank","Open an account, deposit money and cash a check.",[68,340,326,180]],
+["police","Police station","The police station","Ask for help and make a report.",[58,538,330,160]],
+["houses","Houses","The houses","Five houses: your home in the middle and your four neighbors. Click your home to play.",[478,350,520,352],2],
+["warehouse","Warehouse","The warehouse","Luis works here. Shifts, boxes, shipping and safety.",[1080,352,320,160]],
+["restaurant","Restaurant","The restaurant","Order food, ask for the check and leave a tip.",[1090,520,320,172]],
+["post","Post office","The post office","Send a package, buy stamps and change your address.",[46,790,300,240]],
+["mall","Shopping center","The shopping center","Six stores: hair salon, pet store, clothing, electronics, dry cleaner and hardware store.",[448,770,606,280]],
+["gym","Gym","The gym","Work out inside and run on the track outside.",[1108,780,320,270]],
+["luis","Luis and Rocío's house","Luis and Rocío's house","This is your home. Click to go inside.",[630,458,192,150],1],
+["sue","Sue's house","Sue's house","Sue lives on the left. She is your neighbor.",[503,536,128,106]],
+["bet","Bet's house","Bet's house","Bet lives on the right. She is your neighbor.",[826,540,132,106]],
+["cordova","The Córdova family's house","The Córdova family's house","The Córdova family lives behind you, on the left.",[530,378,124,84]],
+["christina","Christina's house","Christina's house","Christina and her family live behind you, on the right.",[792,380,128,84]],
+["street1","Street","The street","Streets: directions, traffic lights, signs and crosswalks.",[0,310,1448,40]],
+["street2","Street","The street","Streets: directions, traffic lights, signs and crosswalks.",[0,706,1448,56]],
+["street3","Street","The street","Streets: directions, traffic lights, signs and crosswalks.",[404,0,70,310]],
+["street4","Street","The street","Streets: directions, traffic lights, signs and crosswalks.",[976,0,66,310]],
+["street5","Street","The street","Streets: directions, traffic lights, signs and crosswalks.",[400,350,76,356]],
+["street6","Street","The street","Streets: directions, traffic lights, signs and crosswalks.",[1000,350,76,356]],
+["street7","Street","The street","Streets: directions, traffic lights, signs and crosswalks.",[384,762,62,324]],
+["street8","Street","The street","Streets: directions, traffic lights, signs and crosswalks.",[1054,762,58,324]]];
+const isStreet=z=>z[0].startsWith("street");
+function town(){setWhere("",null);
+  const ZB=TOWN.filter(z=>!isStreet(z)||z[0]==="street1");
+  app.innerHTML=`<p class="hint">This is your neighborhood. Move the mouse over a place to hear its name. <b>Click your home to play.</b></p>`+
+   stage("town.jpg",TW,TH,TOWN.map(z=>({id:z[0],b:z[4],label:z[1],cls:z[5]===1?"home":"soon"})))+
+   `<div class="caption" id="cap"><span class="s">Your home is in the middle: Luis and Rocío's house. The other places are coming soon.</span></div>`+
+   `<div class="zones">${ZB.map(z=>`<button data-z="${z[0]}" class="${z[5]===1?"open":""}">${esc(isStreet(z)?"Streets":z[1])}</button>`).join("")}</div>`;
+  let last=null,timer=null;
+  const tag=z=>{const[x,y,w,h]=z[4];showTag(isStreet(z)?"Street":z[1],y<110?[x,110,w,h]:z[4],TW,TH);const t=$("#stage .tag");if(t&&z[5]!==2)t.classList.add(z[5]?"play":"soon")};
+  const info=z=>{$("#cap").innerHTML=`<span class="w">${esc(isStreet(z)?"Streets":z[1])}</span><span class="s">${esc(z[3])}${z[5]?"":" Coming soon."}</span>`+
+    (z[5]?`<button class="btn honey" id="enter">${z[5]===2?"Go to my house":"Go inside"}</button>`:`<span class="pill" style="background:var(--line);color:var(--ink)">Coming soon</span>`)+spkBtn(z[2]+". "+z[3]);
+    const en=$("#enter");if(en)en.onclick=()=>go("house")};
+  const hover=z=>{if(last===z[2])return;last=z[2];tag(z);clearTimeout(timer);timer=setTimeout(()=>say(z[2]),140)};
+  const soon=z=>z[5]?"":" Coming soon.";
+  const pick=z=>{if(z[5]===1){go("house");say(z[2]);return}last=z[2];tag(z);info(z);say(z[2]+". "+z[3]+soon(z))};
+  app.querySelectorAll("#stage .hs").forEach(h=>{const z=TOWN.find(x=>x[0]===h.dataset.id);
+    h.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")hover(z)});
+    h.addEventListener("focus",()=>hover(z));
+    h.onclick=()=>pick(z)});
+  $("#stage").addEventListener("pointerleave",()=>{last=null;clearTimeout(timer);$("#stage").querySelectorAll(".tag").forEach(t=>t.remove())});
+  app.querySelectorAll(".zones button").forEach(b=>b.onclick=()=>{const z=TOWN.find(x=>x[0]===b.dataset.z);if(z[5]===1)return go("house");tag(z);info(z);say(z[2]+". "+z[3]+soon(z))});
+}
+
 /* ---------- house ---------- */
-function house(){setWhere("",null);
+function house(){setWhere("Luis and Rocío's house","town");
   app.innerHTML=`<p class="hint">Tap a room. Listen to its name. <b>The house has three floors. Tap a room to start.</b></p>`+
    stage("house.jpg",HW,HH,HOUSE.map(([n,s,b,k,open])=>({id:n,b,label:n,cls:k==="room"&&!open?"locked":""})))+
    `<div class="caption" id="cap"><span class="s">Tap the roof, the door, the windows, the stairs, the garden and the rooms.</span></div>`+
@@ -2555,8 +2611,8 @@ function initState(id){const d={l1:{found:[]},l2:{i:0},l3:{v:2,m:0,i:0,seen:fals
 function useScene(id){const c=SCENES[id];if(!c)return;SCID=id;SCN=c.name;IMG=c.img;KW=c.W;KH=c.H;K=c.K;L2=c.L2;L3=c.L3;LQ=c.LQ;SQ=c.SQ;TB=c.TB;SING=c.SING;SCX=c;
   OBJ={};K.forEach(([n,a,b])=>OBJ[n]={n,a,b});S=initState(id)}
 /* ---------- start ---------- */
-$("#go").onclick=()=>{$("#start").hidden=true;say("Welcome! This house has three floors. Tap a room to hear its name. Tap a room to start.")};
-house();
+$("#go").onclick=()=>{$("#start").hidden=true;say("Welcome to the neighborhood! Move the mouse over a place to hear its name. Click your home to play.")};
+town();
 function hook(n){if(window.claude&&window.claude.use){window.claude.use("dictation").then(setDict).catch(e=>{dictState="error: "+(e&&e.message);mlog(dictState)})}else if(n<20)setTimeout(()=>hook(n+1),500);else{dictState="not offered in this view";mlog(dictState)}}
 hook(0);
 }
