@@ -2670,21 +2670,21 @@ function sayEs(t){return new Promise(res=>{let done=false;const end=()=>{if(!don
 function narrator(){setWhere("Villa Alta",null);let run=0;
   const N=[["Hola, "+YOU+". Estás en un juego interactivo.","Hi, "+YOU+". You are in an interactive game.","town"],
    ["Vives en un barrio bonito en el pueblo de Villa Alta.","You live in a nice neighborhood in the town of Villa Alta.","town"],
-   ["El objetivo es que te familiarices con un nuevo idioma.","The goal is to get to know a new language.","town"],
-   ["Este es el pueblo. Es muy bonito.","This is the town. It is very nice.","town"],
+   ["El objetivo es que te familiarices con un nuevo idioma.","The goal is to get familiar with a new language.","town"],
+   ["Este es el pueblo. Es muy bonito.","This is the town. It is very pretty.","town"],
    ["Y vives en esta casa.","And you live in this house.","house"],
    ["Puedes explorar el pueblo y todo lo que hay en él.","You can explore the town and everything in it.","town"],
-   ["Te recomiendo iniciar en tu propia casa y aprender el vocabulario básico.","Start in your own home and learn the basic words.","house"],
-   ["Conocerás personajes interesantes y podrás practicar tu pronunciación y tu escucha en diferentes situaciones.","You will meet interesting people and practice speaking and listening in different situations.","town"],
+   ["Te recomiendo iniciar en tu propia casa y aprender el vocabulario básico.","I recommend starting in your own home and learning the basic vocabulary.","house"],
+   ["Conocerás personajes interesantes y podrás practicar tu pronunciación y tu escucha en diferentes situaciones.","You will meet interesting characters, and you can practice your pronunciation and listening in different situations.","town"],
    ["Ahora, ¡iniciemos!","Now, let's start!","house"]];
   const AVA='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z"/></svg>';
   app.innerHTML=`<div class="card narr"><div class="pic"><img id="nTown" src="town.jpg" alt="The town of Villa Alta"><img id="nHouse" src="house.jpg" alt="Your house" style="opacity:0"></div>
-   <div class="who"><span class="ava">${AVA}</span>Narrador · Narrator</div>
-   <div class="lines">${N.map((l,i)=>`<p data-i="${i}">${esc(l[0])}</p>`).join("")}</div><p class="en" id="nEn"></p>
-   <div class="row"><button class="spk" id="nAgain">${SPK}Escuchar otra vez</button><button class="spk" id="nEng">${SPK}Listen in English</button><button class="btn honey" id="nGo">Ir a mi casa · Go to my house</button></div></div>`;
+   <div class="who"><span class="ava">${AVA}</span>Narrator</div>
+   <div class="lines">${N.map((l,i)=>`<p data-i="${i}">${esc(l[1])}</p>`).join("")}</div><p class="en" id="nEn"></p>
+   <div class="row"><button class="spk" id="nAgain">${SPK}Listen again</button><button class="spk" id="nEng">${SPK}Escuchar en español</button><button class="btn honey" id="nGo">Go to my house</button></div></div>`;
   const show=i=>{app.querySelectorAll(".narr .lines p").forEach(p=>p.classList.toggle("on",+p.dataset.i===i));
-    const h=N[i]&&N[i][2]==="house";$("#nHouse").style.opacity=h?1:0;$("#nEn").textContent=N[i]?N[i][1]:""};
-  const play=async(eng)=>{const my=++run;for(let i=0;i<N.length;i++){if(my!==run)return;show(i);await (eng?say(N[i][1]):sayEs(N[i][0]));if(my!==run)return;await new Promise(r=>setTimeout(r,350))}
+    const h=N[i]&&N[i][2]==="house";$("#nHouse").style.opacity=h?1:0;$("#nEn").textContent=N[i]?N[i][0]:""};
+  const play=async(eng)=>{const my=++run;for(let i=0;i<N.length;i++){if(my!==run)return;show(i);await (eng?sayEs(N[i][0]):say(N[i][1]));if(my!==run)return;await new Promise(r=>setTimeout(r,350))}
     if(my!==run)return;try{localStorage.setItem(IKEY,"1")}catch(e){}if(!eng)setTimeout(()=>{if(my===run&&screen==="narrator")go("house")},900)};
   const stop=()=>{run++;try{speechSynthesis.cancel()}catch(e){}};
   $("#nAgain").onclick=()=>{stop();play(false)};$("#nEng").onclick=()=>{stop();play(true)};
