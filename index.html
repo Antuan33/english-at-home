@@ -90,6 +90,13 @@ input.type{font:inherit;font-size:22px;padding:10px 14px;border-radius:12px;bord
 .seg button[aria-pressed=true]{background:var(--bar);border-color:var(--bar);color:#fff}
 .setup .err{color:#c0392b;font-weight:600;min-height:1.5em;margin:0 0 8px}
 .setup .say{background:color-mix(in srgb,var(--accent) 18%,var(--card));border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:18px}
+.narr{max-width:900px}.narr .pic{position:relative;border-radius:14px;overflow:hidden;height:min(32vh,360px);background:#000;margin:0 0 12px}
+.narr .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .9s}
+.narr .who{display:flex;align-items:center;gap:10px;font-weight:700;margin:0 0 8px}
+.narr .ava{width:44px;height:44px;border-radius:50%;background:var(--bar);color:#fff;display:grid;place-items:center;flex:none}.narr .ava svg{width:26px;height:26px}
+.narr .lines p{margin:0 0 4px;font-size:clamp(17px,2vw,20px);line-height:1.4;color:var(--muted);transition:color .3s}
+.narr .lines p.on{color:var(--ink);font-weight:600}.narr .lines p.on::before{content:"\25B6  ";color:var(--accent)}
+.narr .en{font-size:16px;color:var(--muted);margin:4px 0 12px}
 .me{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5);font-weight:600}
 .mic{background:var(--bad);color:#fff;font-weight:700}
 .mic.on{animation:pulse 1s infinite}
@@ -133,7 +140,7 @@ input.type{font:inherit;font-size:22px;padding:10px 14px;border-radius:12px;bord
 <body>
 <header><h1>English at Home</h1><span class="where" id="where"></span><button class="me" id="me" hidden title="Change your name / Cambiar tu nombre"></button><button class="exit" id="exit" hidden>Exit</button></header>
 <main id="app"></main>
-<div class="overlay" id="start"><div class="card"><h2>Welcome to the neighborhood!</h2><p class="big" style="font-size:22px">Look, listen and learn English in your new neighborhood.</p><button class="btn honey" id="go" style="font-size:20px;padding:12px 30px">Start</button></div></div>
+<div class="overlay" id="start"><div class="card"><h2>Welcome to the neighborhood!</h2><p class="big" style="font-size:22px">Look, listen and learn English in your new neighborhood.</p><button class="btn honey" id="go" style="font-size:20px;padding:12px 30px">Start</button><p style="margin:14px 0 0"><button class="btn alt" id="intro" hidden>Introducción · Introduction</button></p></div></div>
 <div class="overlay setup" id="setup" hidden><form class="card" id="setupForm" novalidate autocomplete="off">
 <h2>Welcome!</h2><p class="sub">Tell us about you. / Cuéntanos sobre ti.</p>
 <label class="fld"><span>What is your name? <small>/ ¿Cómo te llamas?</small></span><input id="suName" maxlength="20" required></label>
@@ -277,7 +284,7 @@ function showTag(text,b,W,H){const st=$("#stage");st.querySelectorAll(".tag").fo
   t.style.left=Math.min(88,Math.max(12,cx))+"%";t.style.top=ty+"%";st.appendChild(t);}
 let screen="town";
 function setWhere(t,exitTo){$("#where").textContent=t;const e=$("#exit");e.hidden=!exitTo;e.textContent=exitTo==="town"?"Map":"Exit";e.onclick=()=>{try{speechSynthesis.cancel()}catch(x){}go(exitTo)}}
-function go(s){screen=s;dropRec();window.scrollTo(0,0);({town,house,menu,l1,l2,l3,lq,quiz,ws,mictest})[s]();}
+function go(s){screen=s;dropRec();window.scrollTo(0,0);({town,house,menu,l1,l2,l3,lq,quiz,ws,mictest,narrator})[s]();}
 app.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b)say(b.dataset.say)});
 
 /* ---------- neighborhood map ---------- */
@@ -2650,6 +2657,40 @@ function initState(id){const d={l1:{found:[]},l2:{i:0},l3:{v:2,m:0,i:0,seen:fals
   P[id]=P[id]||{};for(const k in d)if(!P[id][k])P[id][k]=d[k];save();return P[id]}
 function useScene(id){const c=SCENES[id];if(!c)return;SCID=id;SCN=c.name;IMG=c.img;KW=c.W;KH=c.H;K=c.K;L2=c.L2;L3=c.L3;LQ=c.LQ;SQ=c.SQ;TB=c.TB;SING=c.SING;SCX=c;
   OBJ={};K.forEach(([n,a,b])=>OBJ[n]={n,a,b});S=initState(id)}
+/* ---------- narrator: welcome to Villa Alta (after the first setup) ---------- */
+const IKEY="englishAtHome.intro";
+let esVoice=null;
+function pickEs(){try{const v=speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang));
+  const rank=x=>/es[-_](MX|US|419)/i.test(x.lang)?0:/es[-_]ES/i.test(x.lang)?2:1;
+  esVoice=v.sort((a,b)=>rank(a)-rank(b)||(/Google|Microsoft/.test(b.name)-/Google|Microsoft/.test(a.name)))[0]||null}catch(e){}}
+if("speechSynthesis" in window){pickEs();speechSynthesis.addEventListener("voiceschanged",pickEs)}
+function sayEs(t){return new Promise(res=>{let done=false;const end=()=>{if(!done){done=true;res()}};
+  try{if(!("speechSynthesis" in window))return setTimeout(end,1500);speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);
+    u.lang=esVoice?esVoice.lang:"es-MX";if(esVoice)u.voice=esVoice;u.rate=.95;u.onend=end;u.onerror=end;setTimeout(end,3000+t.length*120);speechSynthesis.speak(u)}catch(e){setTimeout(end,1500)}})}
+function narrator(){setWhere("Villa Alta",null);let run=0;
+  const N=[["Hola, "+YOU+". Estás en un juego interactivo.","Hi, "+YOU+". You are in an interactive game.","town"],
+   ["Vives en un barrio bonito en el pueblo de Villa Alta.","You live in a nice neighborhood in the town of Villa Alta.","town"],
+   ["El objetivo es que te familiarices con un nuevo idioma.","The goal is to get to know a new language.","town"],
+   ["Este es el pueblo. Es muy bonito.","This is the town. It is very nice.","town"],
+   ["Y vives en esta casa.","And you live in this house.","house"],
+   ["Puedes explorar el pueblo y todo lo que hay en él.","You can explore the town and everything in it.","town"],
+   ["Te recomiendo iniciar en tu propia casa y aprender el vocabulario básico.","Start in your own home and learn the basic words.","house"],
+   ["Conocerás personajes interesantes y podrás practicar tu pronunciación y tu escucha en diferentes situaciones.","You will meet interesting people and practice speaking and listening in different situations.","town"],
+   ["Ahora, ¡iniciemos!","Now, let's start!","house"]];
+  const AVA='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z"/></svg>';
+  app.innerHTML=`<div class="card narr"><div class="pic"><img id="nTown" src="town.jpg" alt="The town of Villa Alta"><img id="nHouse" src="house.jpg" alt="Your house" style="opacity:0"></div>
+   <div class="who"><span class="ava">${AVA}</span>Narrador · Narrator</div>
+   <div class="lines">${N.map((l,i)=>`<p data-i="${i}">${esc(l[0])}</p>`).join("")}</div><p class="en" id="nEn"></p>
+   <div class="row"><button class="spk" id="nAgain">${SPK}Escuchar otra vez</button><button class="spk" id="nEng">${SPK}Listen in English</button><button class="btn honey" id="nGo">Ir a mi casa · Go to my house</button></div></div>`;
+  const show=i=>{app.querySelectorAll(".narr .lines p").forEach(p=>p.classList.toggle("on",+p.dataset.i===i));
+    const h=N[i]&&N[i][2]==="house";$("#nHouse").style.opacity=h?1:0;$("#nEn").textContent=N[i]?N[i][1]:""};
+  const play=async(eng)=>{const my=++run;for(let i=0;i<N.length;i++){if(my!==run)return;show(i);await (eng?say(N[i][1]):sayEs(N[i][0]));if(my!==run)return;await new Promise(r=>setTimeout(r,350))}
+    if(my!==run)return;try{localStorage.setItem(IKEY,"1")}catch(e){}if(!eng)setTimeout(()=>{if(my===run&&screen==="narrator")go("house")},900)};
+  const stop=()=>{run++;try{speechSynthesis.cancel()}catch(e){}};
+  $("#nAgain").onclick=()=>{stop();play(false)};$("#nEng").onclick=()=>{stop();play(true)};
+  $("#nGo").onclick=()=>{stop();try{localStorage.setItem(IKEY,"1")}catch(e){}go("house")};
+  show(0);play(false)}
+
 /* ---------- start ---------- */
 personalize(TOWN,false);personalize(SCENES,true);personalize(SCX,true);
 function setup(first){const f=$("#setupForm"),nm=$("#suName"),ag=$("#suAge"),pt=$("#suPart"),er=$("#suErr"),sy=$("#suSay");let pg=ME?ME.pg:null;
@@ -2662,7 +2703,7 @@ function setup(first){const f=$("#setupForm"),nm=$("#suName"),ag=$("#suAge"),pt=
   const clean=v=>v.trim().replace(/\s+/g," "),okName=v=>/^\p{L}[\p{L}\p{M} .-]{0,19}$/u.test(v),up=v=>v.replace(/(^|[ -])(\p{L})/gu,(m,a,c)=>a+c.toUpperCase());
   let ready=null;
   f.onsubmit=e=>{e.preventDefault();
-    if(ready){try{localStorage.setItem(PKEY,JSON.stringify(ready))}catch(x){}location.reload();return}
+    if(ready){try{localStorage.setItem(PKEY,JSON.stringify(ready));if(first)localStorage.removeItem(IKEY)}catch(x){}location.reload();return}
     const n=up(clean(nm.value)),p=up(clean(pt.value)),a=parseInt(ag.value,10);
     if(!okName(n)){er.textContent="Write your name, with letters only. / Escribe tu nombre, solo con letras.";return nm.focus()}
     if(!(a>=16&&a<=110)){er.textContent="Write your age with numbers, for example 35. / Escribe tu edad con números, por ejemplo 35.";return ag.focus()}
@@ -2674,8 +2715,9 @@ function setup(first){const f=$("#setupForm"),nm=$("#suName"),ag=$("#suAge"),pt=
     $("#suOk").textContent="Let's go!";say(txt);
     [nm,ag,pt].forEach(i=>i.oninput=()=>{ready=null;sy.hidden=true;$("#suOk").textContent="Save"});segs.forEach(s=>s.addEventListener("click",()=>{ready=null;sy.hidden=true;$("#suOk").textContent="Save"}))}}
 if(ME){const me=$("#me");me.hidden=false;me.textContent=YOU;me.onclick=()=>setup(false);
-  $("#start h2").textContent=`Welcome to the neighborhood, ${YOU}!`}
-$("#go").onclick=()=>{$("#start").hidden=true;say(`Welcome to the neighborhood, ${YOU}! Move the mouse over a place to hear its name. Click your home to play.`)};
+  $("#start h2").textContent=`Welcome to the neighborhood, ${YOU}!`;const ib=$("#intro");ib.hidden=false;ib.onclick=()=>{$("#start").hidden=true;go("narrator")}}
+let introDone=true;try{introDone=localStorage.getItem(IKEY)==="1"}catch(e){}
+$("#go").onclick=()=>{$("#start").hidden=true;if(ME&&!introDone){introDone=true;return go("narrator")}say(`Welcome to the neighborhood, ${YOU}! Move the mouse over a place to hear its name. Click your home to play.`)};
 town();
 if(!ME)setup(true);
 function hook(n){if(window.claude&&window.claude.use){window.claude.use("dictation").then(setDict).catch(e=>{dictState="error: "+(e&&e.message);mlog(dictState)})}else if(n<20)setTimeout(()=>hook(n+1),500);else{dictState="not offered in this view";mlog(dictState)}}
