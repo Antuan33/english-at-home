@@ -185,6 +185,42 @@ input.type{font:inherit;font-size:22px;padding:10px 14px;border-radius:12px;bord
 .hm-msg{font-size:clamp(22px,3vw,30px);font-weight:700;letter-spacing:.03em;margin:6px 0 10px}.hm-msg.ok{color:var(--ok)}.hm-msg.mid{color:#b07a14}.hm-msg.no{color:var(--bad)}
 .hm-tag{font-size:12px;background:var(--accent);color:#1b1b1b;border-radius:999px;padding:1px 8px;margin-left:4px}
 @media(max-width:900px){.hm{grid-template-columns:1fr;gap:12px}.hm-side{order:-1;display:grid;grid-template-columns:130px 1fr;gap:10px;align-items:stretch}.hm-draw{grid-row:span 2;padding:8px}.hm-draw .hm-svg{max-height:120px}.hm-mis{font-size:16px}.hm-btns .btn{font-size:16px;padding:8px}.hm-legend{font-size:13px;padding:6px 10px}.hm-clue{gap:12px}.hm-pic,.hm-ph{width:120px;min-height:120px;height:auto}.hm-ph{height:120px}}
+.mm-opt{max-width:720px}.mm-opt h3{margin:16px 0 8px}
+.mm-modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.mm-modes button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px;background:var(--card);color:var(--ink);border:3px solid var(--line);border-radius:16px;text-align:center;font-weight:400}
+.mm-modes button[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--card))}
+.mm-modes b{font-size:21px}.mm-modes small{font-size:16px;color:var(--muted)}
+.mm-ico{width:86px;height:86px;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center}.mm-ico .mm-pic{width:100%;height:100%}
+.mm-ico-t{background:var(--bar);color:#fff;font-size:20px;font-weight:700}
+.mm-best{font-weight:700;color:var(--ok);font-size:15px}
+.mm{display:grid;grid-template-columns:auto 300px;justify-content:center;gap:18px;max-width:1240px;margin:0 auto;align-items:start}
+.mm .card{margin:0;max-width:none}.mm-main{padding:12px}
+.mm-board{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;width:max(300px,min(calc(100vw - 400px),calc(100vh - 150px)));margin:0 auto;container-type:inline-size}
+.mm-card{aspect-ratio:1;padding:0;border:0;background:none;min-height:0;perspective:600px;cursor:pointer;border-radius:12px}
+.mm-card:disabled{cursor:default;opacity:1}
+.mm-in{position:relative;display:block;width:100%;height:100%;transition:transform .35s;transform-style:preserve-3d}
+.mm-card.open .mm-in{transform:rotateY(180deg)}
+.mm-back,.mm-face{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.mm-back{background:repeating-linear-gradient(45deg,#2a5244 0 8px,var(--bar) 8px 16px);color:var(--accent);font-size:clamp(18px,5cqi,40px);font-weight:700;border:3px solid color-mix(in srgb,var(--accent) 60%,var(--bar));box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.mm-card:not(:disabled):hover .mm-back{filter:brightness(1.25)}
+.mm-face{transform:rotateY(180deg);background:var(--card);border:3px solid var(--line)}
+.mm-pic{display:block;width:100%;height:100%;background-repeat:no-repeat;background-color:#ddd}
+.mm-word{font-size:clamp(11px,3.3cqi,24px);font-weight:700;line-height:1.1;padding:4px;text-align:center;overflow-wrap:anywhere;hyphens:auto}
+.mm-card.matched .mm-face{border-color:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 45%,transparent)}
+.mm-card.matched .mm-word{color:var(--ok)}
+.mm-card.miss .mm-face{border-color:var(--bad)}
+.mm-side{display:flex;flex-direction:column;gap:12px}.mm-endb{font-size:19px;padding:12px}
+.mm-stats{text-align:center;padding:14px}
+.mm-time{font-size:52px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}.mm-time.low{color:var(--bad)}
+.mm-nums{display:flex;justify-content:space-around;gap:14px;margin-top:8px;font-size:18px;color:var(--muted)}.mm-nums b{color:var(--ink);font-size:22px}
+.mm-last{padding:14px;min-height:120px}.mm-hint{color:var(--muted);margin:0}
+.mm-ok{color:var(--ok);font-weight:700;font-size:24px;margin:0 0 8px}
+.mm-lw{display:flex;gap:12px;align-items:center;margin-bottom:8px}.mm-w{font-size:24px;font-weight:700;margin:0}.mm-es{color:var(--muted);margin:0;font-style:italic}
+.mm-ex{font-size:18px;margin:0 0 10px}
+.mm-of{font-size:.45em;color:var(--muted)}.mm-sum{font-size:18px;color:var(--muted)}.mm-sum b{color:var(--ink)}
+.mm-final .mm-es{display:block;font-size:14px}.mm-final h3{margin:18px 0 6px;text-align:left}
+@media(max-width:900px){.mm{grid-template-columns:1fr;gap:10px}.mm-side{order:-1;display:grid;grid-template-columns:1fr auto;gap:10px}.mm-last{grid-column:1/-1;order:3;min-height:0;padding:10px}.mm-stats{padding:8px}.mm-time{font-size:38px}.mm-board{width:100%;gap:5px}.mm-endb{align-self:center}}
+@media(max-width:560px){.mm-modes{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -342,7 +378,7 @@ function showTag(text,b,W,H){const st=$("#stage");st.querySelectorAll(".tag").fo
   t.style.left=Math.min(88,Math.max(12,cx))+"%";t.style.top=ty+"%";st.appendChild(t);}
 let screen="town";
 function setWhere(t,exitTo){$("#where").textContent=t;const e=$("#exit");e.hidden=!exitTo;e.textContent=exitTo==="town"?"Map":"Exit";e.onclick=()=>{try{speechSynthesis.cancel()}catch(x){}go(exitTo)}}
-function go(s){screen=s;dropRec();window.scrollTo(0,0);({town,house,menu,l1,l2,l3,lq,quiz,ws,mictest,narrator,casino,hangman})[s]();}
+function go(s){screen=s;dropRec();window.scrollTo(0,0);({town,house,menu,l1,l2,l3,lq,quiz,ws,mictest,narrator,casino,hangman,memory})[s]();}
 app.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b)say(b.dataset.say)});
 
 /* ---------- neighborhood map ---------- */
@@ -3132,8 +3168,8 @@ class HangmanGame extends MiniGame{
   best(n){const H=P.casino&&P.casino.hangman;return H&&H.best&&H.best[n]!=null?H.best[n]:null}
 }
 class Casino{
-  constructor(house,speaker,sfx){this.house=house;this.games=[new HangmanGame(house.allVocabulary(),speaker,sfx)
-    /* later: BingoGame, MissileGame, MemoryGame, GuessWordGame */]}
+  constructor(house,speaker,sfx){this.house=house;const v=house.allVocabulary();this.games=[new HangmanGame(v,speaker,sfx),new MemoryGame(v,speaker,sfx)
+    /* later: BingoGame, MissileGame, GuessWordGame */]}
   isUnlocked(){return CASINO_OPEN||this.house.isComplete()}
 }
 function finalMessage(score,total){const p=score/total;
@@ -3162,10 +3198,11 @@ function casino(){setWhere("Casino","town");CASINO=new Casino(new House(SCENES,P
    <div class="levels">
     <div class="lv${open?"":" off"}"><h3>Hangman</h3><p>Guess the word, letter by letter.</p>${open?`<button class="btn honey" id="hmPlay">Play</button>`:`<span class="st">Locked</span>`}</div>
     <div class="lv off"><h3>Bingo</h3><p>Listen and find the words.</p><span class="st">Coming soon</span></div>
-    <div class="lv off"><h3>Memory</h3><p>Find the pairs of pictures and words.</p><span class="st">Coming soon</span></div>
+    <div class="lv${open?"":" off"}"><h3>Memory</h3><p>Find the pairs of pictures or words.</p>${open?`<button class="btn honey" id="mmPlay">Play</button>`:`<span class="st">Locked</span>`}</div>
    </div></div>`;
   say(open?"The casino. Play review games with the words from your house.":"The casino. Finish all the rooms in the house to open the casino.");
-  const b=$("#hmPlay");if(b)b.onclick=()=>{HM=g;HM.view="options";go("hangman")}}
+  const b=$("#hmPlay");if(b)b.onclick=()=>{HM=g;HM.view="options";go("hangman")};
+  const m=$("#mmPlay");if(m)m.onclick=()=>{MM=CASINO.games[1];MM.view="options";go("memory")}}
 
 function hangman(){if(!HM){if(!CASINO)CASINO=new Casino(new House(SCENES,P),SPEAKER,SFX);HM=CASINO.games[0]}
   setWhere("Casino · Hangman","casino");$("#exit").onclick=()=>hmExit();hmRender(true)}
@@ -3262,6 +3299,141 @@ function hmFinal(){const g=HM,n=g.results.length,msg=finalMessage(g.score,n),pct
 document.addEventListener("keydown",e=>{if(screen!=="hangman"||!HM||HM.view!=="round"||e.ctrlKey||e.metaKey||e.altKey)return;
   const t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"))return;
   const l=(e.key||"").toUpperCase();if(/^[A-Z]$/.test(l)){e.preventDefault();hmPress(l)}});
+/* ---------- casino: picture memory match (second minigame) ----------
+   6 x 6 board = 18 pairs from the house vocabulary, 8-minute timer. Two modes:
+   "pictures" (easy: the pictures must match) and "words" (the written words must match).
+   Every card says its word when it opens. A pair says "Perfect match!" and an example sentence.
+   Wrong tries never take points away. */
+const MEMORY_CONFIG={pairs:18,cols:6,seconds:480,hideAfter:1300};
+class MemoryCard{constructor(id,item){this.id=id;this.item=item;this.open=false;this.matched=false}}
+class MemoryGame extends MiniGame{
+  constructor(vocabulary,speaker,sfx){
+    super("memory","Memory",vocabulary.filter(v=>v.box&&v.img),speaker,sfx);
+    const M=P.casino&&P.casino.memory;this.mode=M&&(M.mode==="pictures"||M.mode==="words")?M.mode:"pictures";this.view="options"}
+  /* 18 different words; in picture mode, skip a word whose picture overlaps another one in the same photo (knife and cutting board) */
+  pick(){const out=[];
+    const overlap=(a,b)=>{if(a.img!==b.img)return 0;const[ax,ay,aw,ah]=a.box,[bx,by,bw,bh]=b.box;
+      const ix=Math.max(0,Math.min(ax+aw,bx+bw)-Math.max(ax,bx)),iy=Math.max(0,Math.min(ay+ah,by+bh)-Math.max(ay,by));
+      return ix*iy/Math.min(aw*ah,bw*bh)};
+    for(const v of shuffle(this.vocabulary)){if(out.length>=MEMORY_CONFIG.pairs)break;
+      if(out.some(o=>o.word.toLowerCase()===v.word.toLowerCase()||overlap(o,v)>0.35))continue;out.push(v)}
+    return out}
+  start(options){if(options&&options.mode)this.mode=options.mode;
+    this.words=this.pick();let n=0;this.cards=shuffle(this.words.flatMap(w=>[new MemoryCard(n++,w),new MemoryCard(n++,w)]));
+    this.score=0;this.tries=0;this.found=[];this.first=null;this.second=null;this.left=MEMORY_CONFIG.seconds;this.startedAt=Date.now();
+    this.endedBy=null;this.view="board";this.save()}
+  restart(){this.start({mode:this.mode})}
+  get total(){return this.words.length}
+  /* returns "open" (first card), "match", "miss" or null (ignored) */
+  flip(card){if(this.view!=="board"||card.open||card.matched)return null;
+    if(this.second)this.hidePair();
+    card.open=true;
+    if(!this.first){this.first=card;return"open"}
+    this.second=card;this.tries++;
+    if(this.first.item.word===card.item.word){this.first.matched=card.matched=true;this.score++;this.found.push(card.item);this.first=this.second=null;
+      if(this.score===this.total)this.end("done");return"match"}
+    return"miss"}
+  hidePair(){if(this.first)this.first.open=false;if(this.second)this.second.open=false;this.first=this.second=null}
+  tick(){if(this.view!=="board")return;this.left=Math.max(0,MEMORY_CONFIG.seconds-Math.floor((Date.now()-this.startedAt)/1000));if(!this.left)this.end("time")}
+  used(){return Math.min(MEMORY_CONFIG.seconds,Math.round(((this.endedAt||Date.now())-this.startedAt)/1000))}
+  end(by){if(this.view!=="board")return this.view;this.endedBy=by||"quit";this.endedAt=Date.now();this.view="final";
+    if(this.endedBy==="done"){const M=this.store(),t=this.used();if(!(M.best[this.mode]<=t))M.best[this.mode]=t;save()}
+    return this.view}
+  store(){P.casino=P.casino||{};const M=P.casino.memory=P.casino.memory||{};M.best=M.best||{};return M}
+  save(){this.store().mode=this.mode;save()}
+  best(mode){const M=P.casino&&P.casino.memory;return M&&M.best&&M.best[mode]!=null?M.best[mode]:null}
+}
+const mmClock=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+const mmClockSay=s=>{const m=Math.floor(s/60),x=s%60;return(m?m+(m===1?" minute":" minutes"):"")+(m&&x?" and ":"")+(x||!m?x+(x===1?" second":" seconds"):"")};
+/* picture that fills its box at any size (percent units) */
+function mmPic(item){const[x,y,w,h]=item.box,W=item.W,H=item.H;const win=Math.min(Math.max(w,h),W,H);
+  const x0=Math.min(Math.max(x+w/2-win/2,0),W-win),y0=Math.min(Math.max(y+h/2-win/2,0),H-win);
+  const px=W>win?x0/(W-win)*100:0,py=H>win?y0/(H-win)*100:0;
+  return`<span class="mm-pic" style="background-image:url(${item.img});background-size:${W/win*100}% ${H/win*100}%;background-position:${px}% ${py}%"></span>`}
+let MM=null,mmTimer=null,mmHideT=null,mmTok=0;
+function memory(){if(!MM){if(!CASINO)CASINO=new Casino(new House(SCENES,P),SPEAKER,SFX);MM=CASINO.games[1]}
+  setWhere("Casino · Memory","casino");$("#exit").onclick=()=>mmExit();mmRender(true)}
+function mmStop(){clearInterval(mmTimer);mmTimer=null;clearTimeout(mmHideT);mmTok++}
+function mmExit(){if(MM&&MM.view==="board")return mmConfirmEnd();mmStop();SPEAKER.stop();go("casino")}
+function mmRender(first){const g=MM;
+  if(g.view==="options"){mmStop();const b=m=>g.best(m)!=null?`<span class="mm-best">Best time: ${mmClock(g.best(m))}</span>`:"";
+    app.innerHTML=`<div class="card mm-opt"><h2>Picture memory match</h2>
+     <p class="big" style="font-size:20px">Find the pairs. Click a card to open it and listen to the word. Two cards that match stay open. You have 8 minutes for 18 pairs. Wrong tries do not take points away.</p>
+     <h3>Choose a game</h3>
+     <div class="mm-modes" role="group">
+      <button type="button" data-m="pictures" aria-pressed="${g.mode==="pictures"}"><span class="mm-ico">${mmPic(g.vocabulary.find(v=>v.word==="apples")||g.vocabulary[0])}</span><b>Pictures</b><small>Easy. Find two cards with the same picture.</small>${b("pictures")}</button>
+      <button type="button" data-m="words" aria-pressed="${g.mode==="words"}"><span class="mm-ico mm-ico-t">apples</span><b>Words and sound</b><small>Read and listen. Find two cards with the same word.</small>${b("words")}</button>
+     </div>
+     <div class="row"><button class="btn honey" id="mmStart" style="font-size:20px;padding:12px 34px">Start</button><button class="btn alt" id="mmBack">Back to the casino</button></div></div>`;
+    app.querySelectorAll(".mm-modes button").forEach(x=>x.onclick=()=>{g.mode=x.dataset.m;app.querySelectorAll(".mm-modes button").forEach(y=>y.setAttribute("aria-pressed",String(y===x)));
+      say(g.mode==="pictures"?"Pictures. Find two cards with the same picture.":"Words and sound. Find two cards with the same word.")});
+    $("#mmStart").onclick=()=>{SFX.ctx();SPEAKER.stop();g.start({mode:g.mode});mmRender(true)};
+    $("#mmBack").onclick=()=>{SPEAKER.stop();go("casino")};
+    if(first)say("Picture memory match. Choose a game: pictures, or words and sound.");return}
+  if(g.view==="final")return mmFinal();
+  const txt=g.mode==="words";
+  app.innerHTML=`<div class="mm"><div class="card mm-main"><div class="mm-board${txt?" txt":""}" role="grid" aria-label="Memory board, 6 by 6">
+    ${g.cards.map((c,i)=>`<button class="mm-card" data-i="${i}" aria-label="Card ${i+1}"><span class="mm-in"><span class="mm-back" aria-hidden="true">?</span><span class="mm-face">${txt?`<span class="mm-word">${esc(c.item.word)}</span>`:mmPic(c.item)}</span></span></button>`).join("")}
+    </div></div>
+    <div class="mm-side">
+     <div class="card mm-stats"><div class="mm-time" id="mmTime" aria-live="off">${mmClock(g.left)}</div>
+      <div class="mm-nums"><span>Pairs <b id="mmScore">${g.score}</b> / ${g.total}</span><span>Tries <b id="mmTries">${g.tries}</b></span></div></div>
+     <div class="card mm-last" id="mmLast"><p class="mm-hint">${txt?"Click a card to read and listen to the word.":"Click a card to see the picture and listen to the word."}</p></div>
+     <button class="btn alt mm-endb" id="mmEnd">End game</button></div></div>`;
+  g.cards.forEach((c,i)=>mmPaint(i));
+  app.querySelectorAll(".mm-card").forEach(b=>b.onclick=()=>mmClick(+b.dataset.i));
+  $("#mmEnd").onclick=mmConfirmEnd;
+  clearInterval(mmTimer);mmTimer=setInterval(mmTick,250);mmTick();
+  if(first)say(txt?"Find two cards with the same word.":"Find two cards with the same picture.")}
+function mmPaint(i){const c=MM.cards[i],b=app.querySelector(`.mm-card[data-i="${i}"]`);if(!b)return;
+  b.classList.toggle("open",c.open||c.matched);b.classList.toggle("matched",c.matched);
+  b.setAttribute("aria-label",c.open||c.matched?c.item.word+(c.matched?", matched":""):"Card "+(i+1)+", hidden");b.disabled=c.matched}
+function mmTick(){const g=MM;if(!g||screen!=="memory"){clearInterval(mmTimer);return}g.tick();
+  const t=$("#mmTime");if(t){t.textContent=mmClock(g.left);t.classList.toggle("low",g.left<=60)}
+  if(g.view==="final"){mmStop();SFX.failure();setTimeout(()=>{if(screen==="memory"){const d=$("#mmAsk");if(d)d.remove();mmRender(true)}},900)}}
+function mmLast(item){const el=$("#mmLast");if(!el)return;const ex=item.example?esc(item.example).replace(new RegExp(item.word.replace(/[-']/g,"\\$&"),"i"),m=>`<b>${m}</b>`):"";
+  el.innerHTML=`<p class="mm-ok">Perfect match!</p><div class="mm-lw">${thumbOf(item,84)}<div><p class="mm-w">${esc(item.word)}</p>${HL&&ES_V[item.word]?`<p class="mm-es" lang="es">${esc(ES_V[item.word])}</p>`:""}</div></div>
+   ${ex?`<p class="mm-ex">${ex}</p>`:""}<button class="spk" id="mmAgain">${SPK}Listen again</button>`;
+  $("#mmAgain").onclick=()=>SPEAKER.wordAndExample(item)}
+function mmClick(i){const g=MM;if(!g||g.view!=="board"||$("#mmAsk"))return;const c=g.cards[i];
+  const hadPair=g.second?[g.first,g.second]:null;const r=g.flip(c);if(!r)return;
+  clearTimeout(mmHideT);if(hadPair)hadPair.forEach(x=>mmPaint(g.cards.indexOf(x)));
+  mmPaint(i);if(r==="match")g.cards.forEach((x,k)=>{if(x.item===c.item)mmPaint(k)});const tok=++mmTok;
+  $("#mmScore").textContent=g.score;$("#mmTries").textContent=g.tries;
+  if(r==="open"||r==="miss"){say(c.item.word);
+    if(r==="miss"){const pair=[g.first,g.second];app.querySelectorAll(".mm-card.open:not(.matched)").forEach(b=>b.classList.add("miss"));
+      mmHideT=setTimeout(()=>{if(tok!==mmTok||g.second!==pair[1])return;g.hidePair();pair.forEach(x=>{const b=app.querySelector(`.mm-card[data-i="${g.cards.indexOf(x)}"]`);if(b)b.classList.remove("miss");mmPaint(g.cards.indexOf(x))})},MEMORY_CONFIG.hideAfter)}
+    else app.querySelectorAll(".mm-card.miss").forEach(b=>b.classList.remove("miss"));
+    return}
+  /* match */
+  app.querySelectorAll(".mm-card.miss").forEach(b=>b.classList.remove("miss"));
+  mmLast(c.item);const it=c.item,done=g.view==="final";
+  if(done)mmStop();
+  say(it.word).then(()=>{if(tok!==mmTok&&!done)return;SFX.success();return new Promise(r=>setTimeout(r,450))})
+   .then(()=>{if(tok!==mmTok&&!done)return;return say("Perfect match!")})
+   .then(()=>{if(tok!==mmTok&&!done)return;return it.example?say(it.example):null})
+   .then(()=>{if(done&&screen==="memory"&&MM===g&&g.view==="final")setTimeout(()=>{if(screen==="memory"&&g.view==="final"&&!app.querySelector(".mm-final"))mmRender(true)},600)})}
+function mmConfirmEnd(){if($("#mmAsk"))return;const d=document.createElement("div");d.className="overlay";d.id="mmAsk";
+  d.innerHTML=`<div class="card" role="dialog" aria-modal="true"><h2>End the game now?</h2><p>The clock keeps running.</p><div class="row" style="justify-content:center;margin-top:14px"><button class="btn" id="mmYes">Yes, end the game</button><button class="btn alt" id="mmNo">No, keep playing</button></div></div>`;
+  document.body.appendChild(d);SPEAKER.stop();say("End the game now?");$("#mmNo").focus();
+  $("#mmNo").onclick=()=>{SPEAKER.stop();d.remove()};
+  $("#mmYes").onclick=()=>{SPEAKER.stop();d.remove();MM.end("quit");mmStop();mmRender(true)}}
+function mmFinal(){const g=MM,n=g.total,msg=finalMessage(g.score,n),t=g.used(),all=g.endedBy==="done",best=g.best(g.mode);
+  const head=all?"You found all the pairs!":g.endedBy==="time"?"Time's up!":"Game over";
+  const missed=g.words.filter(w=>!g.found.includes(w));
+  const li=x=>`<button class="wli" data-say="${esc(x.word)}">${thumbOf(x,48)}<span>${esc(x.word)}${HL&&ES_V[x.word]?`<small lang="es" class="mm-es">${esc(ES_V[x.word])}</small>`:""}</span></button>`;
+  app.innerHTML=`<div class="card hm-final mm-final"><h2>${head}</h2>
+   <p class="big">You found ${g.score} of ${n} pairs.</p><p class="hm-pct">${g.score}<span class="mm-of"> / ${n}</span></p>
+   <p class="hm-msg ${g.score/n>.75?"ok":g.score/n>.5?"mid":"no"}">${msg}</p>
+   <p class="mm-sum">Time: <b>${mmClock(t)}</b> · Tries: <b>${g.tries}</b> · ${g.mode==="pictures"?"Pictures":"Words and sound"}${best!=null?` · Best time: <b>${mmClock(best)}</b>`:""}</p>
+   ${missed.length?`<h3>Pairs you did not find</h3><div class="wsl">${missed.map(li).join("")}</div>`:""}
+   ${g.found.length?`<h3>Pairs you found</h3><div class="wsl">${g.found.map(li).join("")}</div>`:""}
+   <div class="row" style="justify-content:center;margin-top:18px"><button class="btn honey" id="mmPlayAgain">Play again</button><button class="btn alt" id="mmOpts">Change the game</button><button class="btn alt" id="mmBack">Back to the casino</button></div></div>`;
+  app.querySelectorAll(".mm-final .wli").forEach(b=>b.onclick=()=>say(b.dataset.say));
+  say(`${head} You found ${g.score} of ${n} pairs${all?" in "+mmClockSay(t):""}. ${cap(msg.toLowerCase())}.`);
+  $("#mmPlayAgain").onclick=()=>{SPEAKER.stop();g.restart();mmRender(true)};
+  $("#mmOpts").onclick=()=>{SPEAKER.stop();g.view="options";mmRender(true)};
+  $("#mmBack").onclick=()=>{SPEAKER.stop();go("casino")}}
 /* ---------- narrator: welcome to Villa Alta (after the first setup) ---------- */
 const IKEY="englishAtHome.intro";
 function narrator(){setWhere("Villa Alta",null);let run=0;
