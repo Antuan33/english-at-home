@@ -350,7 +350,7 @@ const TW=1448,TH=1086;
 /* [id, label, spoken name, sentence, box, playable] — boxes in map pixels (town.jpg) */
 const TOWN=[
 ["store","Store","The store","Buy food and things for the home. Ask for prices and pay. It is on the corner of 1st Street and Washington Avenue.",[62,82,340,232]],
-["casino","Casino","The casino","Play review games: hangman, bingo and memory. It opens when you finish the house. It is on 1st Street, between Washington Avenue and Lincoln Avenue.",[478,38,494,272],4],
+["casino","Casino","The casino","Play review games: hangman, bingo and memory. It is on 1st Street, between Washington Avenue and Lincoln Avenue.",[478,38,494,272],4],
 ["hospital","Hospital","The hospital","Rocío works here. Make an appointment and buy medicine at the pharmacy. It is on the corner of 1st Street and Lincoln Avenue.",[1040,48,350,262]],
 ["bank","Bank","The bank","Open an account, deposit money and cash a check. It is on the corner of Washington Avenue and 1st Street.",[68,340,326,180]],
 ["police","Police station","The police station","Ask for help and make a report. It is on the corner of Washington Avenue and Main Street.",[58,538,330,160]],
@@ -3027,8 +3027,9 @@ const HM_CATS=["kitchen tools","appliances","food","drinks","furniture","decorat
 const LETTER_NAME={A:"ay",B:"bee",C:"see",D:"dee",E:"ee",F:"eff",G:"gee",H:"aitch",I:"eye",J:"jay",K:"kay",L:"el",M:"em",N:"en",O:"oh",P:"pee",Q:"cue",R:"ar",S:"ess",T:"tee",U:"you",V:"vee",W:"double you",X:"ex",Y:"why",Z:"zee"};
 const HANGMAN_CONFIG={maxWrong:10,image:"on-request",audio:true,hints:true}; /* single level, no timer; picture only after "Show the picture" */
 const HM_COUNTS=[10,20,30];
-/* Testing only: add ?casino=open to the address to open the casino before the house is finished */
-const CASINO_OPEN=/[?&]casino=open\b/.test(location.search);
+/* For now the casino is always open (Luis, 11 Dec 2026). To lock it until all rooms are finished, set CASINO_LOCK to true. */
+const CASINO_LOCK=false;
+const CASINO_OPEN=!CASINO_LOCK||/[?&]casino=open\b/.test(location.search);
 for(const id in SCENES)SCENES[id].INFO=WORD_INFO;
 
 class VocabularyItem{
