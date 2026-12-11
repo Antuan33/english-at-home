@@ -96,7 +96,6 @@ input.type{font:inherit;font-size:22px;padding:10px 14px;border-radius:12px;bord
 .narr .ava{width:44px;height:44px;border-radius:50%;background:var(--bar);color:#fff;display:grid;place-items:center;flex:none}.narr .ava svg{width:26px;height:26px}
 .narr .lines p{margin:0 0 4px;font-size:clamp(17px,2vw,20px);line-height:1.4;color:var(--muted);transition:color .3s}
 .narr .lines p.on{color:var(--ink);font-weight:600}.narr .lines p.on::before{content:"\25B6  ";color:var(--accent)}
-.narr .en{font-size:16px;color:var(--muted);margin:4px 0 12px}
 .me{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5);font-weight:600}
 .mic{background:var(--bad);color:#fff;font-weight:700}
 .mic.on{animation:pulse 1s infinite}
@@ -138,15 +137,15 @@ input.type{font:inherit;font-size:22px;padding:10px 14px;border-radius:12px;bord
 </style>
 </head>
 <body>
-<header><h1>English at Home</h1><span class="where" id="where"></span><button class="me" id="me" hidden title="Change your name / Cambiar tu nombre"></button><button class="exit" id="exit" hidden>Exit</button></header>
+<header><h1>English at Home</h1><span class="where" id="where"></span><button class="me" id="me" hidden title="Change your name"></button><button class="exit" id="exit" hidden>Exit</button></header>
 <main id="app"></main>
-<div class="overlay" id="start"><div class="card"><h2>Welcome to the neighborhood!</h2><p class="big" style="font-size:22px">Look, listen and learn English in your new neighborhood.</p><button class="btn honey" id="go" style="font-size:20px;padding:12px 30px">Start</button><p style="margin:14px 0 0"><button class="btn alt" id="intro" hidden>Introducción · Introduction</button></p></div></div>
+<div class="overlay" id="start"><div class="card"><h2>Welcome to the neighborhood!</h2><p class="big" style="font-size:22px">Look, listen and learn English in your new neighborhood.</p><button class="btn honey" id="go" style="font-size:20px;padding:12px 30px">Start</button><p style="margin:14px 0 0"><button class="btn alt" id="intro" hidden>Introduction</button></p></div></div>
 <div class="overlay setup" id="setup" hidden><form class="card" id="setupForm" novalidate autocomplete="off">
-<h2>Welcome!</h2><p class="sub">Tell us about you. / Cuéntanos sobre ti.</p>
-<label class="fld"><span>What is your name? <small>/ ¿Cómo te llamas?</small></span><input id="suName" maxlength="20" required></label>
-<label class="fld"><span>How old are you? <small>/ ¿Cuántos años tienes?</small></span><input id="suAge" type="number" inputmode="numeric" min="16" max="110" required></label>
-<label class="fld"><span>What is your partner's name? <small>/ ¿Cómo se llama tu pareja?</small></span><input id="suPart" maxlength="20" required></label>
-<div class="fld"><span>Your partner is… <small>/ Tu pareja es…</small></span><div class="seg" role="group"><button type="button" data-pg="he" aria-pressed="false">a man (he) · él</button><button type="button" data-pg="she" aria-pressed="false">a woman (she) · ella</button></div></div>
+<h2>Welcome!</h2><p class="sub">Tell us about you.</p>
+<label class="fld"><span>What is your name?</span><input id="suName" maxlength="20" required></label>
+<label class="fld"><span>How old are you?</span><input id="suAge" type="number" inputmode="numeric" min="16" max="110" required></label>
+<label class="fld"><span>What is your partner's name?</span><input id="suPart" maxlength="20" required></label>
+<div class="fld"><span>Your partner is…</span><div class="seg" role="group"><button type="button" data-pg="he" aria-pressed="false">a man (he)</button><button type="button" data-pg="she" aria-pressed="false">a woman (she)</button></div></div>
 <p class="say" id="suSay" hidden></p>
 <p class="err" id="suErr" role="alert"></p>
 <div class="row" style="justify-content:center"><button type="button" class="btn alt" id="suCancel" hidden>Cancel</button><button class="btn honey" id="suOk" style="font-size:20px;padding:12px 30px">Save</button></div>
@@ -2659,37 +2658,29 @@ function useScene(id){const c=SCENES[id];if(!c)return;SCID=id;SCN=c.name;IMG=c.i
   OBJ={};K.forEach(([n,a,b])=>OBJ[n]={n,a,b});S=initState(id)}
 /* ---------- narrator: welcome to Villa Alta (after the first setup) ---------- */
 const IKEY="englishAtHome.intro";
-let esVoice=null;
-function pickEs(){try{const v=speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang));
-  const rank=x=>/es[-_](MX|US|419)/i.test(x.lang)?0:/es[-_]ES/i.test(x.lang)?2:1;
-  esVoice=v.sort((a,b)=>rank(a)-rank(b)||(/Google|Microsoft/.test(b.name)-/Google|Microsoft/.test(a.name)))[0]||null}catch(e){}}
-if("speechSynthesis" in window){pickEs();speechSynthesis.addEventListener("voiceschanged",pickEs)}
-function sayEs(t){return new Promise(res=>{let done=false;const end=()=>{if(!done){done=true;res()}};
-  try{if(!("speechSynthesis" in window))return setTimeout(end,1500);speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);
-    u.lang=esVoice?esVoice.lang:"es-MX";if(esVoice)u.voice=esVoice;u.rate=.95;u.onend=end;u.onerror=end;setTimeout(end,3000+t.length*120);speechSynthesis.speak(u)}catch(e){setTimeout(end,1500)}})}
 function narrator(){setWhere("Villa Alta",null);let run=0;
-  const N=[["Hola, "+YOU+". Estás en un juego interactivo.","Hi, "+YOU+". You are in an interactive game.","town"],
-   ["Vives en un barrio bonito en el pueblo de Villa Alta.","You live in a nice neighborhood in the town of Villa Alta.","town"],
-   ["El objetivo es que te familiarices con un nuevo idioma.","The goal is to get familiar with a new language.","town"],
-   ["Este es el pueblo. Es muy bonito.","This is the town. It is very pretty.","town"],
-   ["Y vives en esta casa.","And you live in this house.","house"],
-   ["Puedes explorar el pueblo y todo lo que hay en él.","You can explore the town and everything in it.","town"],
-   ["Te recomiendo iniciar en tu propia casa y aprender el vocabulario básico.","I recommend starting in your own home and learning the basic vocabulary.","house"],
-   ["Conocerás personajes interesantes y podrás practicar tu pronunciación y tu escucha en diferentes situaciones.","You will meet interesting characters, and you can practice your pronunciation and listening in different situations.","town"],
-   ["Ahora, ¡iniciemos!","Now, let's start!","house"]];
+  const N=[["Hi, "+YOU+". You are in an interactive game.","town"],
+   ["You live in a nice neighborhood in the town of Villa Alta.","town"],
+   ["The goal is to get familiar with a new language.","town"],
+   ["This is the town. It is very pretty.","town"],
+   ["And you live in this house.","house"],
+   ["You can explore the town and everything in it.","town"],
+   ["I recommend starting in your own home and learning the basic vocabulary.","house"],
+   ["You will meet interesting characters, and you can practice your pronunciation and listening in different situations.","town"],
+   ["Now, let's start!","house"]];
   const AVA='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z"/></svg>';
   app.innerHTML=`<div class="card narr"><div class="pic"><img id="nTown" src="town.jpg" alt="The town of Villa Alta"><img id="nHouse" src="house.jpg" alt="Your house" style="opacity:0"></div>
    <div class="who"><span class="ava">${AVA}</span>Narrator</div>
-   <div class="lines">${N.map((l,i)=>`<p data-i="${i}">${esc(l[1])}</p>`).join("")}</div><p class="en" id="nEn"></p>
-   <div class="row"><button class="spk" id="nAgain">${SPK}Listen again</button><button class="spk" id="nEng">${SPK}Escuchar en español</button><button class="btn honey" id="nGo">Go to my house</button></div></div>`;
+   <div class="lines">${N.map((l,i)=>`<p data-i="${i}">${esc(l[0])}</p>`).join("")}</div>
+   <div class="row"><button class="spk" id="nAgain">${SPK}Listen again</button><button class="btn honey" id="nGo">Go to my house</button></div></div>`;
   const show=i=>{app.querySelectorAll(".narr .lines p").forEach(p=>p.classList.toggle("on",+p.dataset.i===i));
-    const h=N[i]&&N[i][2]==="house";$("#nHouse").style.opacity=h?1:0;$("#nEn").textContent=N[i]?N[i][0]:""};
-  const play=async(eng)=>{const my=++run;for(let i=0;i<N.length;i++){if(my!==run)return;show(i);await (eng?sayEs(N[i][0]):say(N[i][1]));if(my!==run)return;await new Promise(r=>setTimeout(r,350))}
-    if(my!==run)return;try{localStorage.setItem(IKEY,"1")}catch(e){}if(!eng)setTimeout(()=>{if(my===run&&screen==="narrator")go("house")},900)};
+    const h=N[i]&&N[i][1]==="house";$("#nHouse").style.opacity=h?1:0};
+  const play=async()=>{const my=++run;for(let i=0;i<N.length;i++){if(my!==run)return;show(i);await say(N[i][0]);if(my!==run)return;await new Promise(r=>setTimeout(r,350))}
+    if(my!==run)return;try{localStorage.setItem(IKEY,"1")}catch(e){}setTimeout(()=>{if(my===run&&screen==="narrator")go("house")},900)};
   const stop=()=>{run++;try{speechSynthesis.cancel()}catch(e){}};
-  $("#nAgain").onclick=()=>{stop();play(false)};$("#nEng").onclick=()=>{stop();play(true)};
+  $("#nAgain").onclick=()=>{stop();play()};
   $("#nGo").onclick=()=>{stop();try{localStorage.setItem(IKEY,"1")}catch(e){}go("house")};
-  show(0);play(false)}
+  show(0);play()}
 
 /* ---------- start ---------- */
 personalize(TOWN,false);personalize(SCENES,true);personalize(SCX,true);
@@ -2705,10 +2696,10 @@ function setup(first){const f=$("#setupForm"),nm=$("#suName"),ag=$("#suAge"),pt=
   f.onsubmit=e=>{e.preventDefault();
     if(ready){try{localStorage.setItem(PKEY,JSON.stringify(ready));if(first)localStorage.removeItem(IKEY)}catch(x){}location.reload();return}
     const n=up(clean(nm.value)),p=up(clean(pt.value)),a=parseInt(ag.value,10);
-    if(!okName(n)){er.textContent="Write your name, with letters only. / Escribe tu nombre, solo con letras.";return nm.focus()}
-    if(!(a>=16&&a<=110)){er.textContent="Write your age with numbers, for example 35. / Escribe tu edad con números, por ejemplo 35.";return ag.focus()}
-    if(!okName(p)){er.textContent="Write your partner's name, with letters only. / Escribe el nombre de tu pareja, solo con letras.";return pt.focus()}
-    if(!pg){er.textContent="Choose: he or she. / Elige: él o ella.";return}
+    if(!okName(n)){er.textContent="Write your name. Use letters only.";return nm.focus()}
+    if(!(a>=16&&a<=110)){er.textContent="Write your age with numbers. For example: 35.";return ag.focus()}
+    if(!okName(p)){er.textContent="Write your partner's name. Use letters only.";return pt.focus()}
+    if(!pg){er.textContent="Choose: he or she.";return}
     er.textContent="";ready={name:n,age:a,partner:p,pg};
     const txt=`My name is ${n}. I am ${a} years old. My partner's name is ${p}. ${pg==="he"?"He":"She"} lives with me.`;
     sy.innerHTML=`<b>Listen and repeat:</b><br>${esc(txt)}<br>`;const b=document.createElement("button");b.type="button";b.className="spk";b.innerHTML=SPK+"Listen";b.onclick=()=>say(txt);sy.appendChild(b);sy.hidden=false;
