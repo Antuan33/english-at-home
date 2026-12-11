@@ -3300,11 +3300,11 @@ document.addEventListener("keydown",e=>{if(screen!=="hangman"||!HM||HM.view!=="r
   const t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"))return;
   const l=(e.key||"").toUpperCase();if(/^[A-Z]$/.test(l)){e.preventDefault();hmPress(l)}});
 /* ---------- casino: picture memory match (second minigame) ----------
-   6 x 6 board = 18 pairs from the house vocabulary, 8-minute timer. Two modes:
+   6 x 6 board = 18 pairs from the house vocabulary, 7-minute timer. Two modes:
    "pictures" (easy: the pictures must match) and "words" (the written words must match).
    Every card says its word when it opens. A pair says "Perfect match!" and an example sentence.
    Wrong tries never take points away. */
-const MEMORY_CONFIG={pairs:18,cols:6,seconds:480,hideAfter:1300};
+const MEMORY_CONFIG={pairs:18,cols:6,seconds:420,hideAfter:1300};
 class MemoryCard{constructor(id,item){this.id=id;this.item=item;this.open=false;this.matched=false}}
 class MemoryGame extends MiniGame{
   constructor(vocabulary,speaker,sfx){
@@ -3358,7 +3358,7 @@ function mmExit(){if(MM&&MM.view==="board")return mmConfirmEnd();mmStop();SPEAKE
 function mmRender(first){const g=MM;
   if(g.view==="options"){mmStop();const b=m=>g.best(m)!=null?`<span class="mm-best">Best time: ${mmClock(g.best(m))}</span>`:"";
     app.innerHTML=`<div class="card mm-opt"><h2>Picture memory match</h2>
-     <p class="big" style="font-size:20px">Find the pairs. Click a card to open it and listen to the word. Two cards that match stay open. You have 8 minutes for 18 pairs. Wrong tries do not take points away.</p>
+     <p class="big" style="font-size:20px">Find the pairs. Click a card to open it and listen to the word. Two cards that match stay open. You have 7 minutes for 18 pairs. Wrong tries do not take points away.</p>
      <h3>Choose a game</h3>
      <div class="mm-modes" role="group">
       <button type="button" data-m="pictures" aria-pressed="${g.mode==="pictures"}"><span class="mm-ico">${mmPic(g.vocabulary.find(v=>v.word==="apples")||g.vocabulary[0])}</span><b>Pictures</b><small>Easy. Find two cards with the same picture.</small>${b("pictures")}</button>
