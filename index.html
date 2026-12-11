@@ -3209,7 +3209,7 @@ function hmRender(first){const g=HM;hmTok++;const tok=hmTok;clearTimeout(hmFlash
     [$("#hmRetry"),$("#hmRetry2")].forEach(b=>{if(b)b.onclick=retry});
     [$("#hmEnd"),$("#hmEnd2")].forEach(b=>{if(b)b.onclick=hmConfirmEnd});
     const sh=$("#hmShow");if(sh)sh.onclick=()=>{SPEAKER.stop();g.finishWord(false);hmRender(true)};
-    if(first&&!lost)say(it.word);
+    /* the word is NOT spoken at the start (too easy); only with "Listen to the word" */
     return}
   /* result of one word */
   const won=g.results[done-1].won,ex=it.example?esc(it.example).replace(new RegExp(it.word.replace(/[-']/g,"\\$&"),"i"),m=>`<b>${m}</b>`):"";
