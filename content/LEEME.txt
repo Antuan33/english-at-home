@@ -1,0 +1,29 @@
+English at Home · carpeta content (desde la versión 3.61)
+
+Aquí está el contenido del juego: diálogos, frases, vocabulario y traducciones.
+El programa (pantallas, botones, lógica) está en index.html.
+
+Esta carpeta debe estar siempre junto a index.html.
+
+content/es/  = contenido para quien recibe ayuda en español
+  world.js        el mapa del pueblo, la casa y quién vive en cada lugar (se carga al abrir el juego)
+  people.js       las personas de Villa Alta (se carga al abrir el juego)
+  dictionary.js   el español de cada palabra y las descripciones en inglés del Ahorcado y Memoria
+  house/          un archivo por cuarto de la casa (kitchen.js, garage.js...)
+  town/           un archivo por lugar del pueblo (bank.js, hospital.js...)
+  mall/           un archivo por tienda del centro comercial; common.js tiene lo que comparten las seis
+  casino.js       el casino: objetos, preguntas de "Who am I?" y "Peggy's Lost Diamond"
+  town/<lugar>.js también tiene al final READ["<lugar>"]: los textos y preguntas del Nivel 4
+                  (lectura, desde la versión 3.66). Cada texto: título, tipo, texto y preguntas.
+                  En cada pregunta la primera respuesta es la correcta (el juego las mezcla).
+  grammar.js      los tiempos verbales del botón "Grammar" del Nivel 3 (desde la versión 3.65).
+                  Las explicaciones de cada pregunta están al final del archivo de su lugar:
+                  GRAMMAR["kitchen"] en house/kitchen.js, GRAMMAR["pl_bank"] en town/bank.js...
+                  "0.3" = historia 1, paso 4 (se cuenta desde 0). Hay una explicación por opción,
+                  en el mismo orden que las opciones; la primera es la respuesta correcta.
+
+Cada archivo se carga solo cuando se juega ese lugar.
+
+Otro idioma de ayuda (por ejemplo francés): copiar content/es/ como content/fr/,
+traducir los textos en español (el inglés queda igual) y agregar el botón del idioma
+en la pantalla "Do you want help in another language?" de index.html.
