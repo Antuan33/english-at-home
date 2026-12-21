@@ -57,3 +57,22 @@ const PPL_EXTRA={diego:"Diego Córdova",kevin:"Kevin O'Brien",darnell:"Darnell W
 const PPL_SHORT={hale:"Dr. Hale",priya:"Dr. Nair",emily:"Dr. Shaw",holloway:"Captain Holloway",carmen:"Doña Carmen",razor:"Razor",coco:"Coco"};
 
 const HOME_WHO=`This is your home. ${YOU} and ${PART} live here. ${YOU} works at the warehouse. ${PART} is a doctor at the hospital.`;
+
+/* The journey (v3.71): the story of the game in 7 missions, in this order. Each stop is a room ("room:<id>"),
+   a place in town ("place:<id>"), a store in the shopping center ("shop:<id>") or the "Who am I?" game ("who").
+   A stop turns green when its Levels 1, 2 and 3 are done (one star for each). es = the title in Spanish (help). */
+const JOURNEY=[
+ {t:"Arrive home",es:"Llegar a casa",d:"Your first day in your new house. Meet the first rooms.",
+  stops:["room:entry","room:livingroom","room:bedroom"]},
+ {t:"Settle in",es:"Instalarse",d:"Learn the rooms you use every day: cook, eat, wash and get dressed.",
+  stops:["room:kitchen","room:pantry","room:dining","room:bathroom","room:closet","room:laundry"]},
+ {t:"Finish the house",es:"Completar la casa",d:"Visit the last rooms of the house. Prize: the casino games are yours.",
+  stops:["room:office","room:garage","room:gym","room:gameroom"]},
+ {t:"Meet the neighbors",es:"Conocer a los vecinos",d:"Go out on your street. Say hello to your neighbors and learn their names.",
+  stops:["place:street","place:bet","place:sue","place:cordova","place:christina","who"]},
+ {t:"Run errands",es:"Hacer mandados",d:"Go into town. Buy food, open a bank account, ask for help and send a package.",
+  stops:["place:store","place:bank","place:police","place:post"]},
+ {t:"Go to the mall",es:"Ir al mall",d:"Six stores. Buy, ask, return things and solve problems.",
+  stops:["shop:hair","shop:pet","shop:clothing","shop:electronics","shop:dry","shop:hardware"]},
+ {t:"Adult life",es:"Vida adulta",d:"Take care of your health, go out to eat and start your new job.",
+  stops:["place:gym","place:restaurant","place:warehouse","place:hospital"]}];
