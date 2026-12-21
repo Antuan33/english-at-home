@@ -60,7 +60,7 @@ const HOME_WHO=`This is your home. ${YOU} and ${PART} live here. ${YOU} works at
 
 /* The journey (v3.71): the story of the game in 7 missions, in this order. Each stop is a room ("room:<id>"),
    a place in town ("place:<id>"), a store in the shopping center ("shop:<id>") or the "Who am I?" game ("who").
-   A stop turns green when its Level 1 is done. Levels 2 and 3 give the stars. es = the title in Spanish (help). */
+   A stop turns green when its Levels 1, 2 and 3 are done (one star for each). es = the title in Spanish (help). */
 const JOURNEY=[
  {t:"Arrive home",es:"Llegar a casa",d:"Your first day in your new house. Meet the first rooms.",
   stops:["room:entry","room:livingroom","room:bedroom"]},

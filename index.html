@@ -593,7 +593,7 @@ function town(){setWhere("",null);
 
 /* ---------- v3.71: the journey ----------
    The game as a story in 7 missions (JOURNEY in content/es/world.js). The micro map is the town map
-   with a road: one numbered circle per stop. Green = done (Level 1 finished), yellow = started, red = not started.
+   with a road: one numbered circle per stop. Green = done (Levels 1, 2 and 3 finished), yellow = started, red = not started.
    Stars: Levels 1, 2 and 3. Nothing is locked while ALL_OPEN is true. */
 const J_HOUSE=[482,352,994,700];  /* the house loop goes around the houses block */
 function jList(){const out=[];let n=0;JOURNEY.forEach((m,ci)=>m.stops.forEach(s=>out.push({s,ci,n:++n})));
@@ -624,7 +624,7 @@ function jStarted(s){const[k,id]=s.split(":");
   if(s==="who"){const W=P.casino&&P.casino.who;return!!(W&&W.played)}
   const a=(P.places||{})[id]||{},r=P["pl_"+id]||{};
   return!!((a.l1found||[]).length||(r.l2&&(r.l2.i||r.l2.done))||(r.l3&&(r.l3.i||r.l3.m||r.l3.done))||(k==="shop"&&Object.keys(SHP.seen[id]||{}).length))}
-function jState(){const L=jList();L.forEach(o=>{o.st=jStars(o.s);o.c=o.st[0]?"done":jStarted(o.s)?"go":"new"});
+function jState(){const L=jList();L.forEach(o=>{o.st=jStars(o.s);o.c=o.st.every(Boolean)?"done":(o.st.some(Boolean)||jStarted(o.s))?"go":"new"});
   const nx=L.find(o=>o.c!=="done");return{L,next:nx||null,ch:nx?nx.ci:JOURNEY.length-1,done:L.filter(o=>o.c==="done").length}}
 const J_COL={done:"#2f8f5b",go:"#e2a13b",new:"#c0473a"};
 function jSVG(J,big){const L=J.L,R=big?27:30,fs=big?24:28;
@@ -661,7 +661,7 @@ function jCard(){const J=jState(),m=JOURNEY[J.ch],nx=J.next;
 function jCardWire(){const J=jState();$("#jopen").onclick=$("#jbig").onclick=()=>go("journey");const n=$("#jnext");if(n)n.onclick=()=>jGo(J.next.s)}
 /* the big map with the missions and their stops */
 function journey(){setWhere("My journey","town");const J=jState();
-  app.innerHTML=`<p class="hint">Follow the road. <b>Green</b> = done, <b>yellow</b> = started, <b>red</b> = not started. Tap a circle to go there.</p>
+  app.innerHTML=`<p class="hint">Follow the road. <b>Green</b> = all 3 levels done, <b>yellow</b> = started, <b>red</b> = not started. Tap a circle to go there.</p>
    <div class="jlegend"><span><i style="background:${J_COL.done}"></i>Done</span><span><i style="background:${J_COL.go}"></i>Started</span><span><i style="background:${J_COL.new}"></i>Not started</span><span>★ = Level 1, 2, 3</span><span><b>${J.done}</b> of ${J.L.length} done</span></div>
    <div class="jbig">${jSVG(J,true)}</div><div class="caption" id="jcap"></div>
    <div class="jmissions">${JOURNEY.map((m,ci)=>{const S2=J.L.filter(o=>o.ci===ci),all=S2.every(o=>o.c==="done");
