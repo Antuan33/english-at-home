@@ -69,6 +69,7 @@ main{max-width:1280px;margin:0 auto;padding:16px max(3vw,12px) 40px}
 .fb{min-height:30px;margin-top:14px;font-weight:600;font-size:19px}
 .fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
 .prog{color:var(--muted);font-size:15px;margin-bottom:6px}
+.stepnav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}.stepnav .prog{margin:0}.btn.stepbk{padding:6px 14px;font-size:15px;min-height:0}
 .levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:16px}
 .lv{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
 .lv h3{margin:0;font-size:21px}
@@ -523,8 +524,11 @@ let curU=null;
 function say(t,vk){return new Promise(res=>{let done=false;const end=()=>{if(!done){done=true;res()}};
   try{if(!("speechSynthesis" in window))return setTimeout(end,1200);speechSynthesis.cancel();t=PZ(t);const u=new SpeechSynthesisUtterance(t);curU=u;u.lang="en-US";if((vk==="f"||vk==="m")&&!TD_VO.f)tdVoices();const vv=vk==="rocio"?(rocioVoice||voice):vk==="f"||vk==="m"?(TD_VO[vk]||voice):voice;if(vv)u.voice=vv;u.rate=1;u.pitch=vk==="rocio"&&!rocioVoice?(PHE?.8:1.25):vk==="m"&&TD_VO.m===TD_VO.f?.75:1;
     u.onend=end;u.onerror=end;setTimeout(end,2500+t.length*110);speechSynthesis.speak(u)}catch(e){setTimeout(end,1200)}})}
-const sayParts=parts=>parts.reduce((p,[t,vk])=>p.then(()=>say(t,vk)),Promise.resolve());
+const sayParts=parts=>{const g=goTok;return parts.reduce((p,[t,vk])=>p.then(()=>g===goTok?say(t,vk):null),Promise.resolve())};
 const sayThen=(t,f)=>say(t).then(()=>setTimeout(f,500));
+/* v3.72: "Back" button for the steps of Levels 2 and 3. Shows the step label and, if there is a step before, a button to go back to it. */
+function stepHead(label,canBack){return `<div class="stepnav">${canBack?`<button class="btn alt stepbk" id="stepBk" title="Go back to the step before">← Back</button>`:""}<div class="prog">${label}</div></div>`}
+function wireStepBack(fn){const b=$("#stepBk");if(b)b.onclick=()=>{goTok++;try{speechSynthesis.cancel()}catch(e){}dropRec();const h=$("#l2hm");if(h)h.remove();window.scrollTo(0,0);fn()}}
 const SPK='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
 const spkBtn=(t,label="Listen")=>`<button class="spk" data-say="${esc(t)}">${SPK}${label}</button>`;
 
@@ -932,10 +936,11 @@ function l1(){setWhere(SCN+" · Level 1","menu");const f=new Set(S.l1.found);
 /* ---------- level 2 ---------- */
 function l2(){setWhere(SCN+" · Level 2",SCMENU);const i=S.l2.i;
   if(i>=L2.length){S.l2.i=0;S.l2.help=0;S.l2.hs=-1;save();return finish("l2","Great job! You know how to use the objects.","l3")}
-  const st=L2[i],next=()=>{S.l2.i=i+1;save();l2()};
+  const tok=goTok,st=L2[i],next=()=>{if(tok!==goTok)return;S.l2.i=i+1;save();l2()};
+  const back=()=>{S.l2.i=Math.max(0,i-1);save();l2()};
   const used=S.l2.help||0,left=Math.max(0,L2_HELP-used);
-  const head=`<div class="prog">Step ${i+1} of ${L2.length}</div>`+(HL&&st.es?`<div class="row" style="margin:4px 0 8px">${helpBtn("hlp",S.l2.hs===i?null:left)}<span id="hlpo"></span></div>`:"");
-  const wireHelp=()=>{const b=$("#hlp");if(!b)return;const show=()=>{$("#hlpo").innerHTML=helpBox(st.es+(st.t==="learn"?" ("+st.o.map(w=>w+" = "+(ES_V[w]||"")).join(", ")+")":""));b.remove()};
+  const head=stepHead(`Step ${i+1} of ${L2.length}`,i>0)+(HL&&st.es?`<div class="row" style="margin:4px 0 8px">${helpBtn("hlp",S.l2.hs===i?null:left)}<span id="hlpo"></span></div>`:"");
+  const wireHelp=()=>{wireStepBack(back);const b=$("#hlp");if(!b)return;const show=()=>{$("#hlpo").innerHTML=helpBox(st.es+(st.t==="learn"?" ("+st.o.map(w=>w+" = "+(ES_V[w]||"")).join(", ")+")":""));b.remove()};
     if(S.l2.hs===i)return show();b.onclick=()=>{if(S.l2.hs!==i){if(left<=0)return;S.l2.help=used+1;S.l2.hs=i;save()}show()}};
   if(st.t==="learn"){app.innerHTML=`<div class="card">${head}<div class="thumbs">${st.o.map(o=>`<div>${thumb(o,120)}<div style="text-align:center;font-weight:600;margin-top:4px">${esc(o)}</div></div>`).join("")}</div><p class="big">${esc(st.s)}</p><div class="row">${spkBtn(st.s)}<button class="btn" id="nx">Next</button></div></div>`;
     wireHelp();say(st.s);$("#nx").onclick=next;return}
@@ -1004,15 +1009,17 @@ function l3(){l3.busy=false;setWhere(SCN+" · Level 3",SCMENU);const L=S.l3;
   const M=L3[L.m],who=M.who||PART,vk=M.who?(M.g||null):"rocio",PIC_M=M.whoId?picSrc({id:M.whoId}):null;
   const pic=w=>w==="you"?face(PIC_YOU,YOU):M.whoId?face(PIC_M,who):M.who?"":face(PIC_PART,PART);
   const bubble=([w,t])=>{const b=`<div class="bub ${w}"><span class="who">${w==="sam"?esc(who):"You"}</span><span>${esc(t)}</span></div>`,f=pic(w);return f?`<div class="brow ${w}">${f}${b}</div>`:b};
-  const head=`<div class="prog">Story ${L.m+1} of ${L3.length}: ${esc(M.title)}</div>`;
+  /* Back: one step before; from the first step to the story intro; from the intro to the end of the story before. */
+  const canBack=L.seen||L.m>0,back=()=>{if(!L.seen){L.m--;L.i=L3[L.m].steps.length;L.seen=true}else if(L.i>0)L.i--;else L.seen=false;save();l3()};
+  const head=stepHead(`Story ${L.m+1} of ${L3.length}: ${esc(M.title)}`+(L.seen&&L.i<M.steps.length?` · Step ${L.i+1} of ${M.steps.length}`:""),canBack);
   if(!L.seen){app.innerHTML=`<div class="card">${head}<h2>${esc(M.title)}</h2>${(M.whoId?PIC_M:!M.who&&PIC_PART)?`<div class="l3intro">${M.whoId?face(PIC_M,who):face(PIC_PART,PART)}<div class="chat"><div class="bub sam"><span class="who">${esc(who)}</span><span>${esc(M.intro)}</span></div></div></div>`:`<div class="chat">${bubble(["sam",M.intro])}</div>`}<p style="color:var(--muted)">${M.about?esc(M.about):M.who?"Pat is your neighbor. Pat lives next door.":esc(`${PART} is your ${SPOUSE}. ${PSHE} lives with you. Talk with ${PHER} in English.`)}</p><div class="row"><button class="spk" id="vsay">${SPK}Listen</button><button class="btn honey" id="nx">Let's start</button></div></div>`;
-    say(M.intro,vk);$("#vsay").onclick=()=>say(M.intro,vk);$("#nx").onclick=()=>{L.seen=true;save();l3()};return}
+    say(M.intro,vk);wireStepBack(back);$("#vsay").onclick=()=>say(M.intro,vk);$("#nx").onclick=()=>{L.seen=true;save();l3()};return}
   if(L.i>=M.steps.length){app.innerHTML=`<div class="card">${head}<div class="chat">${l3Log(L.m,L.i).map(bubble).join("")}${bubble(["sam",M.end])}</div><div class="row"><button class="spk" id="vsay">${SPK}Listen</button><button class="btn honey" id="nx">${L.m+1<L3.length?"Next story":"Finish"}</button></div></div>`;
-    say(M.end,vk);$("#vsay").onclick=()=>say(M.end,vk);$("#nx").onclick=()=>{L.m++;L.i=0;L.seen=false;save();l3()};const c=app.querySelector(".chat");c.scrollTop=c.scrollHeight;return}
+    say(M.end,vk);wireStepBack(back);$("#vsay").onclick=()=>say(M.end,vk);$("#nx").onclick=()=>{L.m++;L.i=0;L.seen=false;save();l3()};const c=app.querySelector(".chat");c.scrollTop=c.scrollHeight;return}
   const st=M.steps[L.i],log=l3Log(L.m,L.i);
   if(st.you)log.push(["you",st.you]);if(st.sam)log.push(["sam",st.sam]);
   const parts=[...(st.you?[["You ask: "+st.you]]:[]),...(st.sam?[[who+" says:"],[st.sam,vk]]:[]),[st.q.replace("___","blank")]];
-  const next=()=>{L.i++;save();l3()};
+  const tok=goTok,next=()=>{if(tok!==goTok)return;L.i++;save();l3()};
   const lock=()=>app.querySelectorAll(".opt,.chip2,#chk,#clr").forEach(x=>x.disabled=true);
   const ok=(m)=>{if(l3.busy)return;l3.busy=true;const fb=$("#fb");fb.className="fb ok";fb.textContent=m;lock();sayThen(m,next)};
   const no=(m)=>{if(l3.busy)return;const fb=$("#fb");fb.className="fb no";fb.textContent=m;say(m)};
@@ -1042,7 +1049,7 @@ function l3(){l3.busy=false;setWhere(SCN+" · Level 3",SCMENU);const L=S.l3;
     $("#chk").onclick=()=>{if(built.length<st.lines.length)return no("Choose all the steps first.");
       if(built.join("|")===st.lines.join("|"))ok("Correct! "+st.lines.join(" "));else{no("Not yet. Think: what do you do first? Try again.");$("#clr").onclick()}};}
   function render(){app.innerHTML=`<div class="card">${head}<div class="chat">${log.map(bubble).join("")}</div>${st.card?noteCard(st.card):""}${st.img?`<img src="${IMG}" alt="" class="mini">`:""}<p class="big" style="margin:12px 0 8px">${esc(st.q)}</p><button class="spk" id="vsay">${SPK}Listen</button>${task}<div class="fb" id="fb"></div><div id="rep"></div></div>`;
-    const c=app.querySelector(".chat");c.scrollTop=c.scrollHeight;$("#vsay").onclick=()=>sayParts(parts);sayParts(parts);}
+    const c=app.querySelector(".chat");c.scrollTop=c.scrollHeight;wireStepBack(back);$("#vsay").onclick=()=>sayParts(parts);sayParts(parts);}
 }
 /* ---------- Level 4 (v3.66): read and answer. Only the places of the town. ----------
    The player reads a short text (a recipe, a notice, an ad...). Then the text goes away and the questions come,
