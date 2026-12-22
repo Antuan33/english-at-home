@@ -9,7 +9,7 @@ const HOUSE=[
 ["pantry","The pantry is on the first floor, next to the laundry room.",[1030,580,130,232],"room","pantry"],["laundry room","The laundry room is on the first floor, between the pantry and the walk-in closet.",[1182,575,218,237],"room","laundry"],
 ["walk-in closet","The walk-in closet is on the first floor, next to the laundry room.",[1418,575,170,237],"room","closet"],
 ["roof","The roof is on top of the house.",[20,0,1630,92],"part"],["car","The car is in the garage, on the first floor.",[195,645,240,165],"part","garage"],["front door","The front door is in the entrance hall, on the first floor.",[690,595,62,195],"part","entry"],
-["stairs","The stairs are in the entrance hall. They go up to the second floor and the third floor.",[845,570,92,195],"part","entry"],["window","The window is in the home gym, on the third floor.",[960,165,95,75],"part"],
+["stairs","The stairs are in the entrance hall. They go up to the second floor and the third floor.",[845,570,92,195],"part","entry"],["window","The window is in the home gym, on the third floor.",[960,165,95,75],"part","gym"],
 ["garden","The garden is in front of the house.",[890,845,782,96],"part"],["driveway","The driveway is in front of the garage.",[0,835,560,106],"part"]];
 const FLOORS=[
 ["Third floor","The third floor is at the top of the house. It has four rooms: the master bedroom, the bathroom, the home gym and the game room."],
