@@ -47,7 +47,7 @@ const PN_L2=[
 {t:"type",a:"sugar"}];
 const RECEIPT={title:"GROCERY RECEIPT",lines:["6 cans of tuna ........ $9.00","4 bottles of water .... $4.00","1 bag of rice ........... $3.50","Meat for the freezer .. $25.00","TOTAL ..................... $41.50"]};
 const PN_L3=[
-{title:"What do we need?",intro:"Rocío is making a shopping list. Let's check the pantry together.",end:"The shopping list is ready. Let's go to the supermarket!",steps:[
+{title:"What do we need?",intro:"Your partner is making a shopping list. Let's check the pantry together.",end:"The shopping list is ready. Let's go to the supermarket!",steps:[
  {t:"choose",sam:"How much rice do we have?",q:"Look at the pantry. What do you answer?",img:true,o:[
   C("We have two bags of rice."),
   C("We have two rices.","Almost. Rice is uncountable. Say: two bags of rice."),
@@ -64,9 +64,9 @@ const PN_L3=[
  {t:"fill",q:"We are going to fry potatoes. We need ___.",a:"cooking oil",x:{"dish soap":"No! Dish soap is for cleaning. We need cooking oil.",sugar:"No. Sugar is sweet. We need cooking oil."}},
  {t:"choose",sam:"What are you writing on the list?",q:"What do you answer?",o:[
   C("I'm writing mineral water and toilet paper."),
-  C("I wrote mineral water tomorrow.","No. Rocío asks about now: I'm writing."),
+  C("I wrote mineral water tomorrow.","No. Your partner asks about now: I'm writing."),
   C("I am write mineral water.","Almost. Use the -ing form: I'm writing.")]}]},
-{title:"Back from the supermarket",intro:"You came back from the supermarket with a lot of bags. Rocío wants everything in its place!",end:"Everything is in its place. Rocío is proud of you!",steps:[
+{title:"Back from the supermarket",intro:"You came back from the supermarket with a lot of bags. Your partner wants everything in its place!",end:"Everything is in its place. Your partner is proud of you!",steps:[
  {t:"choose",img:true,q:"Where should you put the meat?",o:[
   C("You should put it in the freezer."),
   C("You should putting it in the freezer.","Almost. After should, use the base verb: You should put."),
@@ -82,10 +82,10 @@ const PN_L3=[
   C("I buyed four bottles.","No. Buyed is not a word. The past of buy is bought.")]},
  {t:"choose",sam:"What were you doing when I called you?",q:"What do you answer?",o:[
   C("I was paying at the supermarket."),
-  C("I am paying at the supermarket yesterday.","No. Rocío asks about the past: I was paying."),
+  C("I am paying at the supermarket yesterday.","No. Your partner asks about the past: I was paying."),
   C("I were paying.","Almost. With I, use was: I was paying.")]},
  {t:"order",q:"Put the sentences in time order.",lines:["First, I drove to the supermarket.","Then, I bought meat, tuna and water.","Now, I am putting the meat in the freezer.","Later, I will cook rice with lentils."]}]},
-{title:"Rocío has a cold",intro:"Achoo! Rocío is sick today. She has a bad cold.",end:"Rest, drink water and get well soon, Rocío!",steps:[
+{title:"A bad cold",intro:"Achoo! Your partner is sick today and has a bad cold.",end:"With rest and water, your partner will feel better soon!",steps:[
  {t:"choose",sam:"I feel terrible. Can you help me?",q:"What do you answer?",o:[
   C("Of course. I will bring you some medicine and water."),
   C("Of course. I brought you medicine tomorrow.","No. That is future: I will bring."),
@@ -104,7 +104,7 @@ const PN_L3=[
   C("Yes, I have cooked soup for you many times."),
   C("Yes, I have cook soup for you.","Almost. After have, use the participle: cooked."),
   C("Yes, I cooking soup.","No. Say: Yes, I have cooked soup for you.")]}]},
-{title:"Clean the pantry",intro:"It's Saturday. Rocío feels better and she wants a clean pantry.",end:"The pantry is clean and organized. Rocío says: Perfect!",steps:[
+{title:"Clean the pantry",intro:"It's Saturday. Your partner feels better and wants a clean pantry.",end:"The pantry is clean and organized. Your partner says: Perfect!",steps:[
  {t:"choose",sam:"The light is not working. What should we do?",q:"What do you answer?",o:[
   C("I will stand on the step stool and change the light bulb."),
   C("I will standing on the step stool and change the light bulb.","Almost. After will, use the base verb: I will stand."),
@@ -112,12 +112,12 @@ const PN_L3=[
  {t:"tap",q:"Tap the step stool, then tap the light bulbs.",a:["step stool","light bulbs"]},
  {t:"choose",sam:"What do we use to clean the shelves?",q:"What do you answer?",o:[
   C("We use cleaning cloths and the spray bottle."),
-  C("We used cleaning cloths and the spray bottle yesterday.","Almost. Rocío asks what we always use: We use..."),
+  C("We used cleaning cloths and the spray bottle yesterday.","Almost. Your partner asks what we always use: We use..."),
   C("We using cleaning cloths.","Almost. For habits, say: we use.")]},
  {t:"choose",sam:"Have you cleaned the freezer?",q:"What do you answer?",o:[
   C("Yes, I have cleaned it, and I have organized the meat."),
   C("Yes, I will cleaned it.","Not correct. Say: Yes, I have cleaned it."),
-  C("No, but the freezer doesn't care.","Rocío loves order! Tell her what you have done.")]},
+  C("No, but the freezer doesn't care.","Your partner loves order! Say what you have done.")]},
  {t:"choose",img:true,sam:"Where are the spices?",q:"Look at the pantry. What do you answer?",o:[
   C("They are on the right, next to the small basket."),
   C("They were on the right, next to the small basket.","Almost. Where are they now? They are on the right."),
@@ -128,7 +128,7 @@ const PN_L3=[
   C("I will put it yesterday.","No. Yesterday is past: I put it.")]}]}];
 const PN_LQ=[
 {s:"The meat is in the freezer.",q:"Where is the meat?",o:["In the freezer.","On the shelf.","In the basket."],k:"freezer"},
-{s:"Rocío has bought six cans of tuna.",q:"How many cans of tuna has Rocío bought?",o:["Six.","Four.","Two."],k:"canned tuna"},
+{s:"My partner has bought six cans of tuna.",q:"How many cans of tuna has your partner bought?",o:["Six.","Four.","Two."],k:"canned tuna"},
 {s:"Tomorrow I will cook rice with lentils.",q:"What will the person cook tomorrow?",o:["Rice with lentils.","Pasta.","Soup."],k:"lentils"},
 {s:"Please put the potatoes in the basket.",q:"Where should the potatoes go?",o:["In the basket.","In the freezer.","On the step stool."],k:"potatoes"},
 {s:"I left the medicine on the top shelf.",q:"Where did the person leave the medicine?",o:["On the top shelf.","In the freezer.","On the rug."],k:"medicine"},
@@ -138,12 +138,12 @@ const PN_LQ=[
 {s:"Wear a face mask when you are sick.",q:"When should you wear a face mask?",o:["When you are sick.","When you cook.","When you sleep."],k:"face masks"},
 {s:"We don't need sugar. We have a lot.",q:"Do they need sugar?",o:["No, they don't.","Yes, they do.","They need flour."],k:"sugar"},
 {s:"I have already cleaned the shelves.",q:"Did the person clean the shelves?",o:["Yes, already.","Not yet.","Tomorrow."],k:"cleaning cloths"},
-{s:"I was making soup when Rocío woke up.",q:"What was the person making?",o:["Soup.","A cake.","Coffee."],k:"canned soup"}];
+{s:"I was making soup when my partner woke up.",q:"What was the person making?",o:["Soup.","A cake.","Coffee."],k:"canned soup"}];
 const PN_SQ=[
 {s:"Keep the meat in the freezer.",k:"freezer"},{s:"How much rice do we have?",k:"rice"},{s:"There are six cans of tuna.",k:"canned tuna"},
 {s:"We need cooking oil.",k:"cooking oil"},{s:"I'm going to make some hot soup.",k:"canned soup"},{s:"Where is the medicine?",k:"medicine"},
 {s:"Wear a face mask, please.",k:"face masks"},{s:"I was paying at the supermarket.",k:"mineral water"},{s:"I will change the light bulb.",k:"light bulbs"},
-{s:"I have cleaned the shelves.",k:"cleaning cloths"},{s:"Drink mineral water, not soda.",k:"soda"},{s:"Rocío loves an organized pantry.",k:"boxes"}];
+{s:"I have cleaned the shelves.",k:"cleaning cloths"},{s:"Drink mineral water, not soda.",k:"soda"},{s:"My partner loves an organized pantry.",k:"boxes"}];
 
 /* Spanish for the Level 2 sentences (used with "Ayuda en español") */
 Object.assign(ES_S,{"On the rug":"En la alfombra",
@@ -184,7 +184,7 @@ Object.assign(ES_S,{"On the rug":"En la alfombra",
 "What do you use to dry your hands in the kitchen?":"¿Qué usas para secarte las manos en la cocina?",
 "Use cooking oil to fry the potatoes":"Usa aceite para freír las papas"});
 
-SCENES.pantry={name:"Pantry",img:"pantry.jpg",W:1448,H:1086,K:PN_K,L2:PN_L2,L3:PN_L3,LQ:PN_LQ,SQ:PN_SQ,TB:PN_TB,SING:PN_SING,l3t:"Shopping and storing with Rocío"};
+SCENES.pantry={name:"Pantry",img:"pantry.jpg",W:1448,H:1086,K:PN_K,L2:PN_L2,L3:PN_L3,LQ:PN_LQ,SQ:PN_SQ,TB:PN_TB,SING:PN_SING,l3t:"Shopping and storing with your partner"};
 /* ---------- Grammar (Level 3): see content/es/grammar.js ---------- */
 GRAMMAR["pantry"]={
 "0.0":[["present_simple", "\"How much rice do we have?\" está en presente simple. Respuesta: We have two bags of rice. Rice no se cuenta, por eso se cuenta en bolsas (bags of rice)."], ["error", "Rice es incontable: no lleva -s. Se dice two bags of rice."], ["error", "Having sin are no forma un tiempo, y have (tener) casi nunca va con -ing. Se dice We have."]],

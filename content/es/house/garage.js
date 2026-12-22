@@ -48,7 +48,7 @@ const GR_L2=[
 {t:"type",a:"tire"}];
 const CAR_NOTE={title:"CAR SERVICE REMINDER",lines:["Next oil change:","Saturday, 9 a.m.","Check the tires.","Check the headlights.","Bring your license plate number."]};
 const GR_L3=[
-{title:"Wash the car",intro:"It's a sunny day! Rocío wants a clean car. Let's wash it together.",end:"Look at that! The car is clean and shiny. Rocío is happy.",steps:[
+{title:"Wash the car",intro:"It's a sunny day! Your partner wants a clean car. Let's wash it together.",end:"Look at that! The car is clean and shiny. Your partner is happy.",steps:[
  {t:"choose",q:"What do you need to wash the car?",o:[
   C("I need the hose and the bucket."),
   C("I needed the hose and the bucket.","Almost. The question is about now: I need."),
@@ -56,7 +56,7 @@ const GR_L3=[
  {t:"tap",q:"Find the hose and the bucket. Tap the hose, then tap the bucket.",a:["hose","bucket"]},
  {t:"choose",sam:"What are you doing?",q:"You are washing the car right now. What do you answer?",o:[
   C("I'm washing the car."),
-  C("I washed the car tomorrow.","No. Rocío asks about now: I'm washing the car."),
+  C("I washed the car tomorrow.","No. Your partner asks about now: I'm washing the car."),
   C("I wash the car yesterday.","No. Now, use the -ing form: I'm washing the car.")]},
  {t:"fill",q:"The car is wet. Open the ___ so the sun can dry it.",a:"garage door",x:{window:"Almost! But the car can't go out through the window. Open the garage door.",toolbox:"No. The toolbox has tools. Open the garage door."}},
  {t:"choose",sam:"Have you cleaned the headlights?",q:"What do you answer?",o:[
@@ -64,10 +64,10 @@ const GR_L3=[
   C("Yes, I have clean the headlights.","Almost. After have, use the participle: cleaned."),
   C("Yes, I cleaning the headlights.","No. Say: Yes, I have cleaned the headlights.")]},
  {t:"choose",sam:"Please don't leave the bucket in the middle of the garage!",q:"What do you say?",o:[
-  C("Sorry, Rocío. I'll put it next to the broom."),
-  C("The bucket likes the middle.","Ha ha! Rocío loves order. Say sorry and put it away."),
+  C("Sorry, my love. I'll put it next to the broom."),
+  C("The bucket likes the middle.","Ha ha! Your partner loves order. Say sorry and put it away."),
   C("I put it in the car.","No! A wet bucket in the car? Put it next to the broom.")]}]},
-{title:"Organize the garage",intro:"Rocío says the garage is a disaster. Every tool needs a place!",end:"Wow! A place for everything, and everything in its place.",steps:[
+{title:"Organize the garage",intro:"Your partner says the garage is a disaster. Every tool needs a place!",end:"Wow! A place for everything, and everything in its place.",steps:[
  {t:"choose",img:true,q:"The hammer and the wrench are on the workbench. Where should they go?",o:[
   C("They should go in the toolbox."),
   C("They should went in the toolbox.","Almost. After should, use the base verb: They should go."),
@@ -79,14 +79,14 @@ const GR_L3=[
   C("They will be on the floor yesterday.","No. Yesterday is past: they were.")]},
  {t:"choose",img:true,sam:"Where is the flashlight now?",q:"Look at the garage. What do you answer?",o:[
   C("It's on the shelves, next to the gloves."),
-  C("It was on the shelves, next to the gloves.","Almost. Rocío asks about now: It's on the shelves."),
+  C("It was on the shelves, next to the gloves.","Almost. Your partner asks about now: It's on the shelves."),
   C("It are on the shelves, next to the gloves.","Almost. One flashlight: It's (it is).")]},
  {t:"order",q:"Put the sentences in time order.",lines:["First, I swept the floor with the broom.","Then, I put the tools in the toolbox.","Now, I am organizing the boxes.","Later, I will take out the trash can."]},
  {t:"choose",sam:"Were you working in the garage all morning?",q:"What do you answer?",o:[
   C("Yes, I was working here all morning."),
   C("Yes, I were working here all morning.","Almost. With I, use was: I was working."),
-  C("Yes, I am work here all morning.","No. Rocío asks about the past: I was working here.")]}]},
-{title:"A bike ride",intro:"Tomorrow is Sunday. Rocío wants to go for a bike ride in the park.",end:"Great plan! Tomorrow we will ride in the park. Safety first!",steps:[
+  C("Yes, I am work here all morning.","No. Your partner asks about the past: I was working here.")]}]},
+{title:"A bike ride",intro:"Tomorrow is Sunday. Your partner wants to go for a bike ride in the park.",end:"Great plan! Tomorrow we will ride in the park. Safety first!",steps:[
  {t:"choose",sam:"What are you going to do tomorrow?",q:"What do you answer?",o:[
   C("I'm going to ride my bicycle in the park."),
   C("I rode my bicycle tomorrow.","No. Rode is past. For tomorrow, say: I'm going to ride."),
@@ -107,7 +107,7 @@ const GR_L3=[
  {t:"choose",sam:"Who will clean the bicycle after the ride?",q:"What do you answer?",o:[
   C("I will clean it and hang it on the wall."),
   C("I cleaned it after the ride tomorrow.","No. Cleaned is past. Say: I will clean it."),
-  C("I am cleaning it yesterday and hang it on the wall.","No. Rocío asks about the future (will): I will clean it.")]}]},
+  C("I am cleaning it yesterday and hang it on the wall.","No. Your partner asks about the future (will): I will clean it.")]}]},
 {title:"Car service day",intro:"Look! There is a reminder from the car shop on the workbench.",end:"Everything is ready. The car will be in good hands on Saturday!",steps:[
  {t:"choose",card:CAR_NOTE,q:"Read the reminder. When is the next oil change?",o:[
   C("It is on Saturday at nine a.m."),
@@ -121,7 +121,7 @@ const GR_L3=[
  {t:"choose",sam:"Is the car ready for Saturday?",q:"What do you answer?",o:[
   C("Yes. I have checked the tires and I have cleaned the headlights."),
   C("Yes. I will checked the tires.","Not correct. Say what you have done: I have checked the tires."),
-  C("No, but the car doesn't care.","Rocío loves order! Tell her what you have done.")]},
+  C("No, but the car doesn't care.","Your partner loves order! Say what you have done.")]},
  {t:"fill",q:"The garage is dark. Turn on the ___ to see the car.",a:"lights",x:{tire:"No. A tire doesn't give light. Turn on the lights.",helmet:"No. A helmet protects your head. Turn on the lights."}},
  {t:"choose",sam:"Who usually drives the car to the shop?",q:"What do you answer?",o:[
   C("I usually drive it, but this time you can drive."),
@@ -129,7 +129,7 @@ const GR_L3=[
   C("I usually drove it tomorrow.","No. Say: I usually drive it.")]}]}];
 const GR_LQ=[
 {s:"The car is in the garage.",q:"Where is the car?",o:["In the garage.","In the kitchen.","In the park."],k:"car"},
-{s:"Rocío has washed the car.",q:"What has Rocío washed?",o:["The car.","The bicycle.","The bucket."],k:"car"},
+{s:"My partner has washed the car.",q:"What has your partner washed?",o:["The car.","The bicycle.","The bucket."],k:"car"},
 {s:"Tomorrow we will ride our bicycles.",q:"What will they do tomorrow?",o:["Ride their bicycles.","Wash the car.","Cut the grass."],k:"bicycle"},
 {s:"Please put the hammer in the toolbox.",q:"Where should the hammer go?",o:["In the toolbox.","On the shelves.","In the trash can."],k:"hammer"},
 {s:"I left the gloves on the floor yesterday.",q:"Where did the person leave the gloves?",o:["On the floor.","In the car.","On the workbench."],k:"gloves"},
@@ -144,7 +144,7 @@ const GR_SQ=[
 {s:"Open the garage door, please.",k:"garage door"},{s:"The car is in the garage.",k:"car"},{s:"I have washed the car.",k:"car"},
 {s:"Put the hammer in the toolbox.",k:"toolbox"},{s:"I will fix the tire tonight.",k:"tire"},{s:"Wear a helmet on your bicycle.",k:"helmet"},
 {s:"Sweep the floor with the broom.",k:"broom"},{s:"Where is the flashlight?",k:"flashlight"},{s:"I'm going to cut the grass.",k:"lawn mower"},
-{s:"I was working in the garage all morning.",k:"workbench"},{s:"Use the ladder to reach the shelves.",k:"ladder"},{s:"Rocío loves a clean garage.",k:"garage door"}];
+{s:"I was working in the garage all morning.",k:"workbench"},{s:"Use the ladder to reach the shelves.",k:"ladder"},{s:"My partner loves a clean garage.",k:"garage door"}];
 
 /* Spanish for the Level 2 sentences (used with "Ayuda en español") */
 Object.assign(ES_S,{"Park the car in the garage.":"Estaciona el auto en el garaje.",
@@ -183,7 +183,7 @@ Object.assign(ES_S,{"Park the car in the garage.":"Estaciona el auto en el garaj
 "Wash the car with the hose and the bucket":"Lava el auto con la manguera y el balde",
 "Gloves":"Guantes"});
 
-SCENES.garage={name:"Garage",img:"garage.jpg",W:1448,H:1086,K:GR_K,L2:GR_L2,L3:GR_L3,LQ:GR_LQ,SQ:GR_SQ,TB:GR_TB,SING:GR_SING,l3t:"The garage with Rocío"};
+SCENES.garage={name:"Garage",img:"garage.jpg",W:1448,H:1086,K:GR_K,L2:GR_L2,L3:GR_L3,LQ:GR_LQ,SQ:GR_SQ,TB:GR_TB,SING:GR_SING,l3t:"The garage with your partner"};
 /* ---------- Grammar (Level 3): see content/es/grammar.js ---------- */
 GRAMMAR["garage"]={
 "0.0":[["want_need", "La pregunta usa do you need (presente simple). Respuesta: I need + cosas. Con I el verbo no lleva -s."], ["past_simple", "Needed es pasado. La pregunta usa do you need (presente): I need."], ["error", "Need casi nunca va en presente continuo: I need."]],

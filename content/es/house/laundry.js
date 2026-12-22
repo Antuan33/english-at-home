@@ -45,7 +45,7 @@ const LW_L2=[
 {t:"mc",q:"What do you fold after you dry them?",a:"clean clothes",x:["dirty clothes","bleach"]},
 {t:"order",s:"Iron the shirts on the ironing board"},
 {t:"type",a:"iron"}];
-const LAUNDRY_NOTE={title:"ROCÍO'S LAUNDRY NOTE",lines:["1. White clothes: cold water and bleach.","2. Colors: no bleach!","3. Towels: hot water and fabric softener.","4. Hang the shirts right away.","Love, Rocío"]};
+const LAUNDRY_NOTE={title:"LAUNDRY NOTE",lines:["1. White clothes: cold water and bleach.","2. Colors: no bleach!","3. Towels: hot water and fabric softener.","4. Hang the shirts right away.","Thank you, my love!"]};
 const LW_L3=[
 {title:"Laundry day",intro:"It's Saturday, laundry day! The laundry basket is full of dirty clothes.",end:"Great! The washer is working and the laundry is in good hands.",steps:[
  {t:"choose",sam:"What do we do every Saturday?",q:"What do you answer?",o:[
@@ -55,7 +55,7 @@ const LW_L3=[
  {t:"tap",q:"Find the laundry basket.",a:["laundry basket"]},
  {t:"choose",sam:"What are you doing with the dirty clothes?",q:"What do you answer?",o:[
   C("I'm putting them in the washer."),
-  C("I put them in the dryer tomorrow.","No. Dirty clothes go in the washer first, and Rocío asks about now: I'm putting."),
+  C("I put them in the dryer tomorrow.","No. Dirty clothes go in the washer first, and your partner asks about now: I'm putting."),
   C("I putting them in the washer.","Almost. Say: I'm putting them in the washer.")]},
  {t:"fill",q:"The washer needs soap. Put in the ___.",a:"detergent pods",x:{clothespins:"No. Clothespins hold clothes on a line. Use a detergent pod.",socks:"Ha ha! No. Socks are clothes. Use a detergent pod."}},
  {t:"choose",sam:"Have you added the fabric softener?",q:"What do you answer?",o:[
@@ -66,7 +66,7 @@ const LW_L3=[
   C("It's on the shelf, next to the bleach."),
   C("It was on the shelf, next to the bleach.","Almost. Where is it now? It's on the shelf."),
   C("It being on the shelf, next to the bleach.","Almost. Say: It's on the shelf.")]}]},
-{title:"The pink shirts",intro:"Oh no! Rocío found pink shirts on the clothes rack. They were white last week!",end:"Lesson learned: whites and colors are washed separately!",steps:[
+{title:"The pink shirts",intro:"Oh no! Your partner found pink shirts on the clothes rack. They were white last week!",end:"Lesson learned: whites and colors are washed separately!",steps:[
  {t:"choose",sam:"What happened to your white shirts?",q:"What do you answer?",o:[
   C("I washed them with a red sock."),
   C("I wash them with a red sock yesterday.","Almost. Yesterday is past: I washed them."),
@@ -74,7 +74,7 @@ const LW_L3=[
  {t:"tap",q:"Find the shirts.",a:["shirts"]},
  {t:"choose",sam:"What were you doing when the red sock went in?",q:"What do you answer?",o:[
   C("I was talking on the phone. I didn't see it."),
-  C("I am talking on the phone yesterday.","No. Rocío asks about the past: I was talking."),
+  C("I am talking on the phone yesterday.","No. Your partner asks about the past: I was talking."),
   C("I were talking on the phone.","Almost. With I, use was: I was talking.")]},
  {t:"choose",sam:"What should you use for white clothes?",q:"What do you answer?",o:[
   C("You should use bleach, but only for white clothes."),
@@ -104,7 +104,7 @@ const LW_L3=[
   C("They are on the top shelf, next to the baskets."),
   C("They were on the top shelf, next to the baskets.","Almost. Where are they now? They are on the top shelf."),
   C("They is on the top shelf, next to the baskets.","Almost. They always goes with are.")]}]},
-{title:"Rocío's laundry note",intro:"Rocío is at her marinera class. She left you a note about the laundry.",end:"Rocío came home and said: Everything is perfect. Thank you, my love!",steps:[
+{title:"The laundry note",intro:"Your partner is at a marinera class and left you a note about the laundry.",end:"Your partner came home and said: Everything is perfect. Thank you, my love!",steps:[
  {t:"choose",card:LAUNDRY_NOTE,q:"Read the note. What do you use for white clothes?",o:[
   C("I use cold water and bleach."),
   C("I used cold water and bleach yesterday.","Almost. The note is about always: I use cold water and bleach."),
@@ -117,18 +117,18 @@ const LW_L3=[
  {t:"choose",sam:"I'm home! Have you finished the laundry?",q:"What do you answer?",o:[
   C("Yes. I have washed the towels and I have hung the shirts."),
   C("Yes. I will washed the towels.","Not correct. Say what you have done: I have washed the towels."),
-  C("No, but the washer doesn't care.","Rocío loves order! Tell her what you have done.")]},
+  C("No, but the washer doesn't care.","Your partner loves order! Say what you have done.")]},
  {t:"choose",sam:"Did you put bleach on my colors?",q:"What do you answer?",o:[
   C("No, I didn't. I read your note."),
-  C("No, I didn't read your note.","Uh-oh! Rocío wants to hear: No, I didn't. I read your note."),
+  C("No, I didn't read your note.","Uh-oh! Your partner wants to hear: No, I didn't. I read your note."),
   C("No, I don't put yesterday.","No. Say: No, I didn't. I read your note.")]},
- {t:"choose",sam:"How was your marinera class?",q:"Ask Rocío about her class. What do you say?",o:[
+ {t:"choose",sam:"How was your marinera class?",q:"Ask your partner about the class. What do you say?",o:[
   C("Did you dance a lot today?"),
   C("Do you danced a lot today?","Almost. With did, use the base verb: Did you dance?"),
   C("You will dance yesterday?","No. Ask: Did you dance a lot today?")]}]}];
 const LW_LQ=[
 {s:"The washer is next to the dryer.",q:"Where is the washer?",o:["Next to the dryer.","Under the sink.","Next to the window."],k:"washer"},
-{s:"Rocío has folded the towels.",q:"What has Rocío folded?",o:["The towels.","The shirts.","The socks."],k:"towels"},
+{s:"My partner has folded the towels.",q:"What has your partner folded?",o:["The towels.","The shirts.","The socks."],k:"towels"},
 {s:"Tomorrow I will iron the shirts.",q:"What will the person do tomorrow?",o:["Iron the shirts.","Wash the towels.","Clean the floor."],k:"iron"},
 {s:"Please put the dirty clothes in the laundry basket.",q:"Where should the dirty clothes go?",o:["In the laundry basket.","In the dryer.","On the clothes rack."],k:"laundry basket"},
 {s:"I washed my white shirts with a red sock.",q:"What did the person wash with the white shirts?",o:["A red sock.","A blue towel.","A black jacket."],k:"shirts"},
@@ -138,12 +138,12 @@ const LW_LQ=[
 {s:"Hang the shirts on the clothes rack.",q:"Where should the shirts go?",o:["On the clothes rack.","In the washer.","On the drying rack."],k:"clothes rack"},
 {s:"The iron is above the ironing board.",q:"Where is the iron?",o:["Above the ironing board.","In the sink.","On the washer."],k:"iron"},
 {s:"I have already added the fabric softener.",q:"Did the person add the fabric softener?",o:["Yes, already.","Not yet.","Tomorrow."],k:"fabric softener"},
-{s:"I was ironing when Rocío came home.",q:"What was the person doing?",o:["Ironing.","Sleeping.","Cooking."],k:"ironing board"}];
+{s:"I was ironing when my partner came home.",q:"What was the person doing?",o:["Ironing.","Sleeping.","Cooking."],k:"ironing board"}];
 const LW_SQ=[
 {s:"We do the laundry every Saturday.",k:"washer"},{s:"Put the dirty clothes in the laundry basket.",k:"laundry basket"},{s:"I have added the fabric softener.",k:"fabric softener"},
 {s:"Use bleach only for white clothes.",k:"bleach"},{s:"I'm going to iron my shirts.",k:"iron"},{s:"Where are the clean towels?",k:"towels"},
 {s:"Put the wet clothes in the dryer.",k:"dryer"},{s:"I washed my shirts with a red sock.",k:"shirts"},{s:"I will fold the clean clothes.",k:"clean clothes"},
-{s:"I was ironing when Rocío came home.",k:"ironing board"},{s:"Hang the shirts on the clothes rack.",k:"clothes rack"},{s:"Rocío loves a clean laundry room.",k:"mop"}];
+{s:"I was ironing when my partner came home.",k:"ironing board"},{s:"Hang the shirts on the clothes rack.",k:"clothes rack"},{s:"My partner loves a clean laundry room.",k:"mop"}];
 
 /* Spanish for the Level 2 sentences (used with "Ayuda en español") */
 Object.assign(ES_S,{"in the sink":"en el lavaplatos",
@@ -187,7 +187,7 @@ Object.assign(ES_S,{"in the sink":"en el lavaplatos",
 "What do you fold after you dry them?":"¿Qué doblas después de secarlas?",
 "Iron the shirts on the ironing board":"Plancha las camisas en la tabla de planchar"});
 
-SCENES.laundry={name:"Laundry room",img:"laundry.jpg",W:1448,H:1086,K:LW_K,L2:LW_L2,L3:LW_L3,LQ:LW_LQ,SQ:LW_SQ,TB:LW_TB,SING:LW_SING,l3t:"Laundry day with Rocío"};
+SCENES.laundry={name:"Laundry room",img:"laundry.jpg",W:1448,H:1086,K:LW_K,L2:LW_L2,L3:LW_L3,LQ:LW_LQ,SQ:LW_SQ,TB:LW_TB,SING:LW_SING,l3t:"Laundry day with your partner"};
 /* ---------- Grammar (Level 3): see content/es/grammar.js ---------- */
 GRAMMAR["laundry"]={
 "0.0":[["present_simple", "Every Saturday indica rutina: presente simple. We do the laundry. Do es el verbo principal aquí (hacer)."], ["error", "Falta are: sería We are doing. Pero para una rutina se usa presente simple: we do."], ["error", "Did es pasado y \"every tomorrow\" no existe. Para una rutina: we do the laundry every Saturday."]],

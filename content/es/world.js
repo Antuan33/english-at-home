@@ -20,16 +20,16 @@ const SCFLOOR={bedroom:"third",bathroom:"third",gym:"third",gameroom:"third",off
 const TOWN=[
 ["store","Store","The store","Buy food and things for the home. Ask for prices and pay. It is on the corner of 1st Street and Washington Avenue.",[62,82,340,232],6],
 ["casino","Casino","The casino","Play review games: hangman, memory, who am I and Peggy's lost diamond. It is on 1st Street, between Washington Avenue and Lincoln Avenue.",[478,38,494,272],4],
-["hospital","Hospital","The hospital","Rocío works here. Make an appointment and buy medicine at the pharmacy. It is on the corner of 1st Street and Lincoln Avenue.",[1040,48,350,262],6],
+["hospital","Hospital","The hospital","Your partner works here. Make an appointment and buy medicine at the pharmacy. It is on the corner of 1st Street and Lincoln Avenue.",[1040,48,350,262],6],
 ["bank","Bank","The bank","Open an account, deposit money and cash a check. It is on the corner of Washington Avenue and 1st Street.",[68,340,326,180],6],
 ["police","Police station","The police station","Ask for help and make a report. It is on the corner of Washington Avenue and Main Street.",[58,538,330,160],6],
 ["houses","Houses","The houses","Five houses: your home in the middle and your four neighbors. They are between 1st Street and Main Street. Click your home to play.",[478,350,520,352],2],
-["warehouse","Warehouse","The warehouse","Luis works here. Shifts, boxes, shipping and safety. It is on the corner of Lincoln Avenue and 1st Street.",[1080,352,320,160],6],
+["warehouse","Warehouse","The warehouse","You work here. Shifts, boxes, shipping and safety. It is on the corner of Lincoln Avenue and 1st Street.",[1080,352,320,160],6],
 ["restaurant","Restaurant","The restaurant","Order food, ask for the check and leave a tip. It is on the corner of Lincoln Avenue and Main Street.",[1090,520,320,172],6],
 ["post","Post office","The post office","Send a package, buy stamps and change your address. It is on the corner of Main Street and Washington Avenue.",[46,790,300,240],6],
 ["mall","Shopping center","The shopping center","Six stores: hair salon, pet store, clothing, electronics, dry cleaner and hardware store. It is on Main Street, across from the houses.",[448,770,606,280],5],
 ["gym","Gym","The gym","Work out inside and run on the track outside. It is on the corner of Main Street and Lincoln Avenue.",[1108,780,320,270],6],
-["luis","Luis and Rocío's house","Luis and Rocío's house","This is your home. It is on Main Street, in the middle. Click to go inside.",[630,458,192,150],1],
+["luis","Luis and Rocío's house","Your house","This is your home. It is on Main Street, in the middle. Click to go inside.",[630,458,192,150],1],
 ["sue","Sue's house","Sue's house","Sue lives on the left. She is your neighbor. It is on Main Street, next to your house.",[503,536,128,106],6],
 ["bet","Bet's house","Bet's house","Bet lives on the right. She is your neighbor. It is on Main Street, next to your house.",[826,540,132,106],6],
 ["cordova","The Córdova family's house","The Córdova family's house","The Córdova family lives behind you, on the left. It is behind your house, near 1st Street.",[530,378,124,84],6],
@@ -56,7 +56,7 @@ const PPL_EXTRA={diego:"Diego Córdova",kevin:"Kevin O'Brien",darnell:"Darnell W
  claire:"Claire Dubois",arthur:"Arthur Whitmore",andre:"Andre Thomas",kyle:"Kyle Kowalski",marisol:"Marisol Vega"};
 const PPL_SHORT={hale:"Dr. Hale",priya:"Dr. Nair",emily:"Dr. Shaw",holloway:"Captain Holloway",carmen:"Doña Carmen",razor:"Razor",coco:"Coco"};
 
-const HOME_WHO=`This is your home. ${YOU} and ${PART} live here. ${YOU} works at the warehouse. ${PART} is a doctor at the hospital.`;
+const HOME_WHO="This is your home. You and your partner live here. You work at the warehouse. Your partner is a doctor at the hospital.";
 
 /* The journey (v3.71): the story of the game in 7 missions, in this order. Each stop is a room ("room:<id>"),
    a place in town ("place:<id>"), a store in the shopping center ("shop:<id>") or the "Who am I?" game ("who").

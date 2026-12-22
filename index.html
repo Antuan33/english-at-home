@@ -427,8 +427,9 @@ if(!S.quiz.v){S.quiz={v:2,i:0,done:!!S.quiz.done}}
 if(!S.l3||S.l3.v!==2){S.l3={v:2,m:0,i:0,seen:false,done:!!(S.l3&&S.l3.done)};save()}
 
 /* ---------- player profile (first run): your name, age, partner's name and he/she ----------
-   The texts are written with Luis (you) and Rocío (your partner). At start-up every text is
-   rewritten with the names the player chose, and with he/him/his when the partner is a man. */
+   Since v3.76 the house texts and the examples of the dictionary use no names and no he/she for the partner:
+   "your partner", "my partner", "my love". So every sentence is the same for every player and can be recorded once.
+   Some town and shopping center texts still say Luis (you) and Rocío (your partner): PZ() puts the player's names there. */
 const PKEY="englishAtHome.profile";
 let ME=null;try{ME=JSON.parse(localStorage.getItem(PKEY))}catch(e){}
 if(!ME||!ME.name||!ME.partner)ME=null;
@@ -446,15 +447,9 @@ const L2_HELP=10;
 function helpBtn(id,left){return HL?`<button type="button" class="helpbtn" id="${id}"${left===0?" disabled":""}>${left==null?"Help":left?"Help ("+left+" left)":"No help left"}</button>`:""}
 function helpBox(t){return t?`<span class="helpbox" lang="es">${esc(t)}</span>`:""}
 function PZ(t){return typeof t!=="string"?t:t.replace(/Rocío|ROCÍO|\bLuis\b/g,m=>m==="Luis"?YOU:m==="ROCÍO"?PART.toUpperCase():PART)}
-const KEEPHER=/\b(met|meet|meeted) her\b/; /* "my mother's sister": not your partner */
-function PRON(t){if(!PHE||typeof t!=="string"||KEEPHER.test(t))return t;
-  return t.replace(/\b(She|she)\b/g,m=>m==="She"?"He":"he")
-   .replace(/\bher\b(?=\s+(?:the|what|he|you|in|that|to|and)\b|\s*[.,!?;:]|\s*$)/g,"him")
-   .replace(/\bher\b/g,"his").replace(/\bHer\b/g,"His")
-   .replace("check his dress","check his shirt").replace(/packs his (___|summer dresses)/g,"packs the $1")}
-function personalize(root,pron,seen=new Set()){
+function personalize(root,seen=new Set()){
   (function walk(o){if(!o||typeof o!=="object"||seen.has(o))return;seen.add(o);
-    for(const k of Object.keys(o)){const v=o[k];if(typeof v==="string"){const n=pron?PRON(PZ(v)):PZ(v);if(n!==v)o[k]=n}else walk(v)}})(root)}
+    for(const k of Object.keys(o)){const v=o[k];if(typeof v==="string"){const n=PZ(v);if(n!==v)o[k]=n}else walk(v)}})(root)}
 
 /* ---------- content files (v3.61) ----------
    The texts of the game (dialogues, phrases, vocabulary, translations) are not in this file. They are in
@@ -494,8 +489,8 @@ function packRun(n){return new Promise((res,rej)=>{
 function packAfter(n){const id=n.split("/")[1];
   if(n.startsWith("house/")){const sc=SCENES[id];sc.INFO=WORD_INFO;
     if(HL)for(const st of sc.L2){const e=ES_S[st.t==="mc"||st.t==="tap"?st.q:st.s];if(e)st.es=e;else if(st.t==="type")st.es=ES_V[st.a]||"";}
-    personalize(sc,true,PZ_SCENES)}
-  if(PL23[id]&&(n.startsWith("town/")||n.startsWith("mall/")))personalize(PL23[id],false,PZ_PL23);
+    personalize(sc,PZ_SCENES)}
+  if(PL23[id]&&(n.startsWith("town/")||n.startsWith("mall/")))personalize(PL23[id],PZ_PL23);
   if(n==="casino")validateWordInfo()}
 function loadPack(n){if(PACK_P[n])return PACK_P[n];
   const p=PACK_DEPS(n).reduce((q,d)=>q.then(()=>loadPack(d)),Promise.resolve()).then(()=>packQ=packQ.catch(()=>{}).then(()=>packRun(n)));
@@ -913,7 +908,7 @@ function floorLine(){const f=SCFLOOR[SCID];return f?"The "+SCN.toLowerCase()+" i
 function menu(){setWhere(SCN,"house");say(SCN+". "+floorLine());
   const L=[["l1","Level 1: Find the objects",`Find ${K.length} objects in the ${SCN.toLowerCase()}. Listen to their names.`],
    ["l2","Level 2: Use the objects","Learn what we do with each object."],
-   ["l3","Level 3: "+SCX.l3t,`Talk with ${PART}, your ${SPOUSE}. Choose the right sentences.`],
+   ["l3","Level 3: "+SCX.l3t,`Talk with ${PART}, your partner. Choose the right sentences.`],
    ["lq","Quiz 1: Listen","Listen to sentences. Choose the right answer."],
    ["quiz","Quiz 2: Speak","Record your voice. Compare it with the English voice."],
    ["ws","Level 5: Word search",`Find 15 ${SCN.toLowerCase()} words in a word search.`]];
@@ -1011,7 +1006,9 @@ function mcWire(a,wrongMsg,next){app.querySelectorAll(".opt").forEach(b=>b.oncli
 const C=(o,f)=>[o,f||""];
 let L3=[];
 
-function l3Log(m,i){const M=L3[m],log=[["sam",M.intro]];
+/* v3.76: in the stories with your partner, an intro or an end that says "your partner" is told by the narrator, not by the partner */
+const l3Side=(M,t)=>!M.who&&/\byour partner\b/i.test(t)?"nar":"sam";
+function l3Log(m,i){const M=L3[m],log=[[l3Side(M,M.intro),M.intro]];
   for(let k=0;k<i;k++){const s=M.steps[k];if(s.you)log.push(["you",s.you]);if(s.sam)log.push(["sam",s.sam]);
     if(s.t==="choose"&&(s.sam||s.you||k===0))log.push(["you",s.o[0][0]]);}
   return log}
@@ -1019,18 +1016,19 @@ const noteCard=c=>`<div class="note"><b>${esc(c.title)}</b>${c.lines.map(l=>`<sp
 function l3(){l3.busy=false;setWhere(SCN+" · Level 3",SCMENU);const L=S.l3;
   if(L.m>=L3.length){L.m=0;L.i=0;L.seen=false;save();return finish("l3","Great job! You finished all the stories.",SCMENU==="menu"?"lq":READ[PL]&&READ[PL].length?"l4":null)}
   const M=L3[L.m],who=M.who||PART,vk=M.who?(M.g||null):"rocio",PIC_M=M.whoId?picSrc({id:M.whoId}):null;
-  const pic=w=>w==="you"?face(PIC_YOU,YOU):M.whoId?face(PIC_M,who):M.who?"":face(PIC_PART,PART);
-  const bubble=([w,t])=>{const b=`<div class="bub ${w}"><span class="who">${w==="sam"?esc(who):"You"}</span><span>${esc(t)}</span></div>`,f=pic(w);return f?`<div class="brow ${w}">${f}${b}</div>`:b};
+  const pic=w=>w==="nar"?"":w==="you"?face(PIC_YOU,YOU):M.whoId?face(PIC_M,who):M.who?"":face(PIC_PART,PART);
+  const vkOf=t=>l3Side(M,t)==="nar"?null:vk;
+  const bubble=([w,t])=>{const b=`<div class="bub ${w==="nar"?"sam":w}"><span class="who">${w==="nar"?"The story":w==="sam"?esc(who):"You"}</span><span>${esc(t)}</span></div>`,f=pic(w);return f?`<div class="brow ${w}">${f}${b}</div>`:b};
   /* Back: one step before; from the first step to the story intro; from the intro to the end of the story before. */
   const canBack=L.seen||L.m>0,back=()=>{if(!L.seen){L.m--;L.i=L3[L.m].steps.length;L.seen=true}else if(L.i>0)L.i--;else L.seen=false;save();l3()};
   const head=stepHead(`Story ${L.m+1} of ${L3.length}: ${esc(M.title)}`+(L.seen&&L.i<M.steps.length?` · Step ${L.i+1} of ${M.steps.length}`:""),canBack);
-  if(!L.seen){app.innerHTML=`<div class="card">${head}<h2>${esc(M.title)}</h2>${(M.whoId?PIC_M:!M.who&&PIC_PART)?`<div class="l3intro">${M.whoId?face(PIC_M,who):face(PIC_PART,PART)}<div class="chat"><div class="bub sam"><span class="who">${esc(who)}</span><span>${esc(M.intro)}</span></div></div></div>`:`<div class="chat">${bubble(["sam",M.intro])}</div>`}<p style="color:var(--muted)">${M.about?esc(M.about):M.who?"Pat is your neighbor. Pat lives next door.":esc(`${PART} is your ${SPOUSE}. ${PSHE} lives with you. Talk with ${PHER} in English.`)}</p><div class="row"><button class="spk" id="vsay">${SPK}Listen</button><button class="btn honey" id="nx">Let's start</button></div></div>`;
-    say(M.intro,vk);wireStepBack(back);$("#vsay").onclick=()=>say(M.intro,vk);$("#nx").onclick=()=>{L.seen=true;save();l3()};return}
-  if(L.i>=M.steps.length){app.innerHTML=`<div class="card">${head}<div class="chat">${l3Log(L.m,L.i).map(bubble).join("")}${bubble(["sam",M.end])}</div><div class="row"><button class="spk" id="vsay">${SPK}Listen</button><button class="btn honey" id="nx">${L.m+1<L3.length?"Next story":"Finish"}</button></div></div>`;
-    say(M.end,vk);wireStepBack(back);$("#vsay").onclick=()=>say(M.end,vk);$("#nx").onclick=()=>{L.m++;L.i=0;L.seen=false;save();l3()};const c=app.querySelector(".chat");c.scrollTop=c.scrollHeight;return}
+  if(!L.seen){app.innerHTML=`<div class="card">${head}<h2>${esc(M.title)}</h2>${(M.whoId?PIC_M:!M.who&&PIC_PART)?`<div class="l3intro">${M.whoId?face(PIC_M,who):face(PIC_PART,PART)}<div class="chat"><div class="bub sam"><span class="who">${l3Side(M,M.intro)==="nar"?"The story":esc(who)}</span><span>${esc(M.intro)}</span></div></div></div>`:`<div class="chat">${bubble([l3Side(M,M.intro),M.intro])}</div>`}<p style="color:var(--muted)">${M.about?esc(M.about):M.who?"Pat is your neighbor. Pat lives next door.":esc(`${PART} is your partner. You live together. Talk with ${PART} in English.`)}</p><div class="row"><button class="spk" id="vsay">${SPK}Listen</button><button class="btn honey" id="nx">Let's start</button></div></div>`;
+    say(M.intro,vkOf(M.intro));wireStepBack(back);$("#vsay").onclick=()=>say(M.intro,vkOf(M.intro));$("#nx").onclick=()=>{L.seen=true;save();l3()};return}
+  if(L.i>=M.steps.length){app.innerHTML=`<div class="card">${head}<div class="chat">${l3Log(L.m,L.i).map(bubble).join("")}${bubble([l3Side(M,M.end),M.end])}</div><div class="row"><button class="spk" id="vsay">${SPK}Listen</button><button class="btn honey" id="nx">${L.m+1<L3.length?"Next story":"Finish"}</button></div></div>`;
+    say(M.end,vkOf(M.end));wireStepBack(back);$("#vsay").onclick=()=>say(M.end,vkOf(M.end));$("#nx").onclick=()=>{L.m++;L.i=0;L.seen=false;save();l3()};const c=app.querySelector(".chat");c.scrollTop=c.scrollHeight;return}
   const st=M.steps[L.i],log=l3Log(L.m,L.i);
   if(st.you)log.push(["you",st.you]);if(st.sam)log.push(["sam",st.sam]);
-  const parts=[...(st.you?[["You ask: "+st.you]]:[]),...(st.sam?[[who+" says:"],[st.sam,vk]]:[]),[st.q.replace("___","blank")]];
+  const parts=[...(st.you?[["You ask: "+st.you]]:[]),...(st.sam?[[(M.who||"Your partner")+" says:"],[st.sam,vk]]:[]),[st.q.replace("___","blank")]];
   const tok=goTok,next=()=>{if(tok!==goTok)return;L.i++;save();l3()};
   const lock=()=>app.querySelectorAll(".opt,.chip2,#chk,#clr").forEach(x=>x.disabled=true);
   const ok=(m)=>{if(l3.busy)return;l3.busy=true;const fb=$("#fb");fb.className="fb ok";fb.textContent=m;lock();sayThen(m,next)};
@@ -1051,7 +1049,7 @@ function l3(){l3.busy=false;setWhere(SCN+" · Level 3",SCMENU);const L=S.l3;
     render();app.querySelectorAll(".hs").forEach(h=>h.onclick=()=>{if(l3.busy)return;const o=OBJ[h.dataset.id];showTag(cap(o.n),o.b,KW,KH);
       const want=OBJ[st.a[got]];
       if(o.n===want.n){h.classList.add("found");got++;if(got===st.a.length)ok("Well done!");else{const fb=$("#fb");fb.className="fb ok";fb.textContent="Yes, that's "+want.a+". Now tap "+OBJ[st.a[got]].a+".";say("Yes. Now the "+st.a[got]+".")}}
-      else{addMiss(want.n);no(`That's not ${want.a}, it's ${o.a}. Try again.`)}});}
+      else{addMiss(want.n);no(`No. That is ${o.a}. Try again.`)}});}
   else if(st.t==="order"){const mix=shuffle(st.lines.map((x,k)=>({x,k})));let built=[];
     task=`<div class="chips" id="ans" style="flex-direction:column;align-items:stretch"></div><div class="opts" id="pool">${mix.map((m,k)=>`<button class="opt chip2" data-k="${k}"><span>${esc(m.x)}</span></button>`).join("")}</div><div class="row" style="margin-top:12px"><button class="btn alt" id="clr">Clear</button><button class="btn" id="chk">Check</button></div>`;
     render();const ans=$("#ans");
@@ -1387,6 +1385,8 @@ function lq(){setWhere(SCN+" · Quiz 1","menu");const Q=S.lq;
 /* ---------- quiz 2: speaking ---------- */
 let SQ=[];
 function quiz(){setWhere(SCN+" · Quiz 2","menu");const Q=S.quiz;
+  /* a quiz saved half done with sentences that have changed since then starts again */
+  if(Q.list&&Q.list.some(x=>!SQ.some(y=>y.s===x.s)&&!(OBJ[x.k]&&x.s===cap(OBJ[x.k].a)+".")))Q.list=null;
   if(!Q.list){const base=byMiss(SQ.map((x,i)=>({k:x.k,s:x.s})));
     const extra=missed().filter(w=>!SQ.some(x=>x.k===w)).slice(0,3).map(w=>({k:w,s:cap(OBJ[w].a)+"."}));Q.list=[...base,...extra];Q.i=0;save()}
   if(Q.i>=Q.list.length){const list=Q.list;Q.list=null;Q.i=0;return quizEnd(list)}
@@ -1418,7 +1418,7 @@ function quizEnd(list){fsExit();S.quiz.done=true;save();
   $("#nx").onclick=()=>go("ws");$("#again").onclick=()=>go("quiz");$("#bk").onclick=()=>go(SCMENU)}
 
 /* ---------- scenarios ---------- */
-let SCX={l3t:"Cook with Rocío"},SCMENU="menu";
+let SCX={l3t:"Cook with your partner"},SCMENU="menu";
 const SCENES=packReg("SCENES");
 function initState(id){const d={l1:{found:[]},l2:{i:0},l3:{v:2,m:0,i:0,seen:false},quiz:{v:2,i:0},lq:{i:0},ws:{p:0,puz:null,found:[]},l4:{best:{}},miss:{}};
   P[id]=P[id]||{};for(const k in d)if(!P[id][k])P[id][k]=d[k];save();return P[id]}
@@ -2439,7 +2439,7 @@ function narrator(){setWhere("Villa Alta",null);let run=0;
   show(0);play()}
 
 /* ---------- start ---------- */
-personalize(SCX,true);
+personalize(SCX);
 function setup(first){const f=$("#setupForm"),nm=$("#suName"),ag=$("#suAge"),pt=$("#suPart"),er=$("#suErr"),sy=$("#suSay");let pg=ME?ME.pg:null;
   const old=!ME&&Object.keys(P).some(k=>k!=="kitchen")||(P.kitchen&&P.kitchen.l1.found.length>0);
   nm.value=ME?ME.name:old?"Luis":"";ag.value=ME&&ME.age?ME.age:"";pt.value=ME?ME.partner:old?"Rocío":"";if(!ME&&old)pg="she";
@@ -2467,7 +2467,7 @@ if(ME){const me=$("#me");me.hidden=false;me.innerHTML=face(PIC_YOU,"")+esc(YOU);
 let introDone=true;try{introDone=localStorage.getItem(IKEY)==="1"}catch(e){}
 $("#go").onclick=()=>{$("#start").hidden=true;if(ME&&!introDone){introDone=true;return go("narrator")}say(`Welcome to the neighborhood, ${YOU}! Move the mouse over a place to hear its name. Click your home to play.`)};
 /* start: load the town map and the people first (content/), then show the map */
-const startGame=()=>need(["world","people"]).then(()=>{personalize(TOWN,false);town();if(!ME)setup(true)},e=>packFail(e,startGame));startGame();
+const startGame=()=>need(["world","people"]).then(()=>{personalize(TOWN);town();if(!ME)setup(true)},e=>packFail(e,startGame));startGame();
 function hook(n){if(window.claude&&window.claude.use){window.claude.use("dictation").then(setDict).catch(e=>{dictState="error: "+(e&&e.message);mlog(dictState)})}else if(n<20)setTimeout(()=>hook(n+1),500);else{dictState="not offered in this view";mlog(dictState)}}
 hook(0);
 </script>
