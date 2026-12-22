@@ -429,7 +429,7 @@ if(!S.l3||S.l3.v!==2){S.l3={v:2,m:0,i:0,seen:false,done:!!(S.l3&&S.l3.done)};sav
 /* ---------- player profile (first run): your name, age, partner's name and he/she ----------
    Since v3.76 the house texts and the examples of the dictionary use no names and no he/she for the partner:
    "your partner", "my partner", "my love". So every sentence is the same for every player and can be recorded once.
-   Some town and shopping center texts still say Luis (you) and Rocío (your partner): PZ() puts the player's names there. */
+   Some shopping center texts and town readings still say Luis (you) and Rocío (your partner): PZ() puts the player's names there. */
 const PKEY="englishAtHome.profile";
 let ME=null;try{ME=JSON.parse(localStorage.getItem(PKEY))}catch(e){}
 if(!ME||!ME.name||!ME.partner)ME=null;

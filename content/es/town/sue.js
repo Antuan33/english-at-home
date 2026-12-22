@@ -50,7 +50,7 @@ PL23.sue={who:"Tyler",whoId:"tyler",g:"m",about:"Tyler Miller is Sue's son. He i
    C("I live here since three years.","Almost. Say: I have lived here for three years.")]},
   {t:"fill",q:"At night, Tyler looks at the moon with his ___.",a:"telescope",x:{microscope:"Almost! But a microscope is for very small things. Use the telescope.","lava lamp":"No. The lava lamp is just a light. Use the telescope."}},
   {t:"choose",sam:"What do you do in your free time?",q:"What do you answer?",o:[
-   C("I watch movies, and I cook with Rocío."),
+   C("I watch movies, and I cook with my partner."),
    C("I watches movies.","Almost. With I, no -s: I watch."),
    C("I watching movies.","Almost. Say: I watch movies.")]}]},
  {title:"A fishing trip",intro:"This Saturday I'm going fishing at the lake. Do you want to come?",end:"Awesome! See you Saturday at five!",steps:[
