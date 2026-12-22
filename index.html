@@ -1244,24 +1244,36 @@ function wireRecorder(text){dropRec();
 function mictest(){setWhere("Microphone test","menu");const t="Hello! I am learning English.";
   app.innerHTML=`<div class="card" style="text-align:center"><h2>Test your microphone</h2><p class="big">${esc(t)}</p>${recorderBox(t)}</div>`;wireRecorder(t);}
 /* ---------- level 5: word search ---------- */
-const WS_N=12;
-function wsMake(){const fits=w=>w.replace(/ /g,"").length<=WS_N;const mw=missed().filter(fits).slice(0,8);const pick=()=>[...mw,...shuffle(K.map(k=>k[0]).filter(w=>fits(w)&&!mw.includes(w)))].slice(0,15).sort((a,b)=>b.replace(/ /g,"").length-a.replace(/ /g,"").length);let words=pick();const D=[[0,1],[1,0],[-1,0]];
-  for(let t=0;t<400;t++){if(t&&t%40===0)words=pick();const g=Array.from({length:WS_N},()=>Array(WS_N).fill(""));const pl={};let ok=true;
-    for(const w of words){const L=w.replace(/ /g,"").toUpperCase();const c=[];
-      for(const[dr,dc]of D)for(let r=0;r<WS_N;r++)for(let q=0;q<WS_N;q++){const er=r+dr*(L.length-1),ec=q+dc*(L.length-1);if(er<0||er>=WS_N||ec>=WS_N)continue;
-        let fit=true;for(let k=0;k<L.length;k++){const x=g[r+dr*k][q+dc*k];if(x&&x!==L[k]){fit=false;break}}if(fit)c.push([r,q,dr,dc])}
+const WS_N=12,WS_DIAG=4,WS_V=2; /* WS_V: a saved puzzle made with older rules is replaced by a new one */
+function wsMake(){const fits=w=>w.replace(/ /g,"").length<=WS_N;const mw=missed().filter(fits).slice(0,8);
+  /* a word inside another one (coat in raincoat) can't be in the same puzzle: it would share letters */
+  const up=w=>w.replace(/ /g,"").toUpperCase(),rev=x=>[...x].reverse().join(""),inside=(a,b)=>b.includes(a)||b.includes(rev(a));
+  const pick=()=>{const l=[];for(const w of[...mw,...shuffle(K.map(k=>k[0]).filter(w=>fits(w)&&!mw.includes(w)))])if(l.length<15&&!l.some(x=>inside(up(w),up(x))||inside(up(x),up(w))))l.push(w);return l.sort((a,b)=>b.replace(/ /g,"").length-a.replace(/ /g,"").length)};let words=pick();
+  /* Crossing rule (v3.74): the first and last letter of a word belong to that word only. Middle letters can cross.
+     used: 0 = free, 1 = middle letter, 2 = first or last letter. At least WS_DIAG words go diagonally, from right to left. */
+  const D=[[0,1],[1,0],[-1,0]],DX=[[1,-1],[-1,-1]];
+  for(let t=0;t<1000;t++){if(t&&t%40===0)words=pick();const g=Array.from({length:WS_N},()=>Array(WS_N).fill("")),used=g.map(r=>r.map(()=>0));const pl={};let ok=true;
+    const diag=new Set(shuffle(words).slice(0,WS_DIAG));
+    for(const w of words){const L=up(w),n=L.length;
+      const spots=([dr,dc])=>{const c=[];for(let r=0;r<WS_N;r++)for(let q=0;q<WS_N;q++){const er=r+dr*(n-1),ec=q+dc*(n-1);if(er<0||er>=WS_N||ec<0||ec>=WS_N)continue;
+        let fit=true;for(let k=0;k<n;k++){const u=used[r+dr*k][q+dc*k];if(u&&(u===2||k===0||k===n-1||g[r+dr*k][q+dc*k]!==L[k])){fit=false;break}}if(fit)c.push([r,q,dr,dc])}return c};
+      let c=[];for(const d of diag.has(w)?shuffle(DX):shuffle([...D,...DX])){c=spots(d);if(c.length)break}
       if(!c.length){ok=false;break}
-      const[r,q,dr,dc]=c[Math.floor(Math.random()*c.length)];for(let k=0;k<L.length;k++)g[r+dr*k][q+dc*k]=L[k];pl[w]=[r,q,dr,dc,L.length];}
+      const[r,q,dr,dc]=c[Math.floor(Math.random()*c.length)];for(let k=0;k<n;k++){g[r+dr*k][q+dc*k]=L[k];used[r+dr*k][q+dc*k]=k===0||k===n-1?2:1}pl[w]=[r,q,dr,dc,n];}
     if(!ok)continue;
     const AB="ABCDEFGHIJKLMNOPRSTUWY";for(const row of g)for(let q=0;q<WS_N;q++)if(!row[q])row[q]=AB[Math.floor(Math.random()*AB.length)];
-    return{g:g.map(r=>r.join("")),pl,w:words.slice().sort()}}
+    /* the random letters must not make a second copy of a word */
+    const copies=x=>{let n=0;for(let r=0;r<WS_N;r++)for(let q=0;q<WS_N;q++)for(const[dr,dc]of[[0,1],[1,0],[1,1],[1,-1]]){let a=true,b=true;
+      for(let k=0;k<x.length&&(a||b);k++){const ch=(g[r+dr*k]||"")[q+dc*k];if(ch!==x[k])a=false;if(ch!==x[x.length-1-k])b=false}if(a||b)n++}return n};
+    if(words.some(w=>copies(up(w))!==1))continue;
+    return{v:WS_V,g:g.map(r=>r.join("")),pl,w:words.slice().sort()}}
   return null}
 function ws(){setWhere(SCN+" · Level 5","menu");const W=S.ws;
-  if(!W.puz||!W.puz.w){W.p=0;W.puz=wsMake();W.found=[];save()}
+  if(!W.puz||W.puz.v!==WS_V){W.p=0;W.puz=wsMake();W.found=[];save()}
   const words=W.puz.w;
   const P=W.puz,found=new Set(W.found);
   app.innerHTML=`<p class="hint">Find the 15 ${esc(SCN.toLowerCase())} words. <span class="pill" id="wl">Words left: ${words.length-found.size}</span></p>
-  <p style="margin:-6px 0 12px;color:var(--muted)">Tap the first letter and then the last letter. Or drag across the word. Words go across, down or up.</p>
+  <p style="margin:-6px 0 12px;color:var(--muted)">Tap the first letter and then the last letter. Or drag across the word. Words go across, down, up or diagonally from right to left.</p>
   <div class="wsw"><div class="wsg" id="wsg">${P.g.map((row,r)=>[...row].map((ch,q)=>`<div class="wc" data-r="${r}" data-q="${q}">${ch}</div>`).join("")).join("")}</div>
   <div class="wsl">${words.map(w=>`<button class="wli ${found.has(w)?"got":""}" data-w="${esc(w)}">${thumb(w,40)}<span>${esc(w)}</span></button>`).join("")}</div></div>
   <div class="fb" id="fb"></div>`;
