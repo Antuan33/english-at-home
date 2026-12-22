@@ -493,7 +493,7 @@ function packAfter(n){const id=n.split("/")[1];
   if(PL23[id]&&(n.startsWith("town/")||n.startsWith("mall/")))personalize(PL23[id],PZ_PL23);
   if(n==="casino")validateWordInfo()}
 function loadPack(n){if(PACK_P[n])return PACK_P[n];
-  const p=PACK_DEPS(n).reduce((q,d)=>q.then(()=>loadPack(d)),Promise.resolve()).then(()=>packQ=packQ.catch(()=>{}).then(()=>packRun(n)));
+  const p=PACK_DEPS(n).reduce((q,d)=>q.then(()=>loadPack(d)),Promise.resolve()).then(()=>packQ=packQ.catch(()=>{}).then(()=>packRun(n))).then(()=>loadAudio(n));
   PACK_P[n]=p;p.catch(()=>{delete PACK_P[n]});return p}
 const need=names=>names.reduce((q,n)=>q.then(()=>loadPack(n)),Promise.resolve());
 function packsFor(s){if(s==="memory"||s==="hangman")return["casino",...PL23_IDS.map(x=>"town/"+x),...SHOP_IDS.map(x=>"mall/"+x)];
@@ -521,14 +521,40 @@ function pickVoice(){const v=speechSynthesis.getVoices().filter(v=>/en[-_]US/i.t
 let rocioVoice=null;
 if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
 let curU=null;
-function say(t,vk){return new Promise(res=>{let done=false;const end=()=>{if(!done){done=true;res()}};
-  try{if(!("speechSynthesis" in window))return setTimeout(end,1200);speechSynthesis.cancel();t=PZ(t);const u=new SpeechSynthesisUtterance(t);curU=u;u.lang="en-US";if((vk==="f"||vk==="m")&&!TD_VO.f)tdVoices();const vv=vk==="rocio"?(rocioVoice||voice):vk==="f"||vk==="m"?(TD_VO[vk]||voice):voice;if(vv)u.voice=vv;u.rate=1;u.pitch=vk==="rocio"&&!rocioVoice?(PHE?.8:1.25):vk==="m"&&TD_VO.m===TD_VO.f?.75:1;
+/* Recorded voices (v3.79). content/audio/<room>.js lists the recordings of a room: AUDIO.<room>={n:{text:file},f:{…},m:{…}}
+   (n = narrator, f / m = your partner). The mp3 files are in content/audio/<room>/. Only the kitchen has them for now.
+   say() plays the recordings when it has all the pieces of the text; if not, or if a file fails, the browser voice reads it. */
+const AUDIO={},AUDIO_ROOMS=["kitchen"],AUDIO_SCREENS=["menu","l1","l2","l3","lq","quiz","ws"];
+const audioKey=t=>t.trim().toLowerCase().replace(/\.$/,"");
+let recNow=null;
+function hush(){if(recNow){const r=recNow;recNow=null;r.stop()}try{speechSynthesis.cancel()}catch(e){}}
+/* the list never blocks the game: without it the browser voice is used */
+function loadAudio(n){const id=n.split("/")[1];if(!n.startsWith("house/")||!AUDIO_ROOMS.includes(id)||AUDIO[id])return Promise.resolve();
+  return new Promise(res=>{const s=document.createElement("script");s.src="content/audio/"+id+".js";s.onload=s.onerror=()=>res();document.head.appendChild(s)})}
+/* files for a text: the longest recorded pieces, cut only between sentences ("Correct! " + the sentence). null = something is missing */
+function recFiles(t,vk){const a=AUDIO_SCREENS.includes(screen)&&AUDIO[SCID];if(!a)return null;
+  const L=a[vk==="rocio"?(PHE?"m":"f"):"n"],W=t.trim().split(/(?<=[.!?:]) +/);
+  const cut=i=>{if(i===W.length)return[];
+    for(let j=W.length;j>i;j--){const f=L[audioKey(W.slice(i,j).join(" "))],r=f&&cut(j);if(r)return["content/audio/"+SCID+"/"+f+".mp3",...r]}return null};
+  return cut(0)}
+/* resolves true at the end or when hush() stops it, false if a recording cannot play */
+function playRec(files){return new Promise(res=>{const A=files.map(f=>{const x=new Audio();x.preload="auto";x.src=f;return x});
+  let i=0,timer=0;const me={stop(){fin(true)}};recNow=me;
+  const fin=ok=>{clearTimeout(timer);A.forEach(x=>{x.onended=x.onerror=x.onplaying=null;x.pause()});if(recNow===me)recNow=null;res(ok)};
+  const step=()=>{if(i>=A.length)return fin(true);const x=A[i++];x.onended=step;x.onerror=()=>fin(false);
+    timer=setTimeout(()=>fin(false),5000);x.onplaying=()=>clearTimeout(timer);
+    const p=x.play();if(p)p.catch(()=>{if(recNow===me)fin(false)})};
+  step()})}
+function say(t,vk){const f=recFiles(t,vk);if(!f)return sayTTS(t,vk);
+  hush();return playRec(f).then(ok=>ok?undefined:sayTTS(t,vk))}
+function sayTTS(t,vk){return new Promise(res=>{let done=false;const end=()=>{if(!done){done=true;res()}};
+  try{if(!("speechSynthesis" in window))return setTimeout(end,1200);hush();t=PZ(t);const u=new SpeechSynthesisUtterance(t);curU=u;u.lang="en-US";if((vk==="f"||vk==="m")&&!TD_VO.f)tdVoices();const vv=vk==="rocio"?(rocioVoice||voice):vk==="f"||vk==="m"?(TD_VO[vk]||voice):voice;if(vv)u.voice=vv;u.rate=1;u.pitch=vk==="rocio"&&!rocioVoice?(PHE?.8:1.25):vk==="m"&&TD_VO.m===TD_VO.f?.75:1;
     u.onend=end;u.onerror=end;setTimeout(end,2500+t.length*110);speechSynthesis.speak(u)}catch(e){setTimeout(end,1200)}})}
 const sayParts=parts=>{const g=goTok;return parts.reduce((p,[t,vk])=>p.then(()=>g===goTok?say(t,vk):null),Promise.resolve())};
 const sayThen=(t,f)=>say(t).then(()=>setTimeout(f,500));
 /* v3.72: "Back" button for the steps of Levels 2 and 3. Shows the step label and, if there is a step before, a button to go back to it. */
 function stepHead(label,canBack){return `<div class="stepnav">${canBack?`<button class="btn alt stepbk" id="stepBk" title="Go back to the step before">← Back</button>`:""}<div class="prog">${label}</div></div>`}
-function wireStepBack(fn){const b=$("#stepBk");if(b)b.onclick=()=>{goTok++;try{speechSynthesis.cancel()}catch(e){}dropRec();const h=$("#l2hm");if(h)h.remove();window.scrollTo(0,0);fn()}}
+function wireStepBack(fn){const b=$("#stepBk");if(b)b.onclick=()=>{goTok++;hush();dropRec();const h=$("#l2hm");if(h)h.remove();window.scrollTo(0,0);fn()}}
 const SPK='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
 const spkBtn=(t,label="Listen")=>`<button class="spk" data-say="${esc(t)}">${SPK}${label}</button>`;
 
@@ -558,7 +584,7 @@ function showTag(text,b,W,H){const st=$("#stage");st.querySelectorAll(".tag").fo
   const cx=(b[0]+b[2]/2)/W*100;let ty=b[1]/H*100;if(ty<9)ty=(b[1]+b[3])/H*100+9;
   t.style.left=Math.min(88,Math.max(12,cx))+"%";t.style.top=ty+"%";st.appendChild(t);}
 let screen="town";
-function setWhere(t,exitTo){$("#where").textContent=t;const e=$("#exit");e.hidden=!exitTo;e.textContent=exitTo==="town"?"Map":"Exit";e.onclick=()=>{try{speechSynthesis.cancel()}catch(x){}go(exitTo)}}
+function setWhere(t,exitTo){$("#where").textContent=t;const e=$("#exit");e.hidden=!exitTo;e.textContent=exitTo==="town"?"Map":"Exit";e.onclick=()=>{hush();go(exitTo)}}
 function go(s){const miss=packsFor(s).filter(n=>!PACK_OK[n]);if(miss.length)return withPacks(miss,()=>go(s));goTok++;screen=s;dropRec();window.scrollTo(0,0);({town,journey,house,menu,l1,l2,l3,lq,quiz,ws,mictest,narrator,casino,hangman,memory,whoami,diamond,casinoL1,casinoL2,placeL1,placeMenu,l4,mall,shop,talk,shbook,speak})[s]();}
 app.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b)say(b.dataset.say)});
 
@@ -702,7 +728,7 @@ function shVoices(){try{const v=speechSynthesis.getVoices().filter(v=>/en[-_]US/
 if("speechSynthesis" in window){shVoices();speechSynthesis.addEventListener("voiceschanged",shVoices)}
 const SH_CAST=packReg("SH_CAST"),SH_GREET=packReg("SH_GREET"),SH_RUDE=packReg("SH_RUDE"),SH_ID=packReg("SH_ID");
 function shSay(t,who,lv,m=1){return new Promise(res=>{let done=false;const end=()=>{if(!done){done=true;res()}};
-  try{if(!("speechSynthesis" in window))return setTimeout(end,1000);speechSynthesis.cancel();t=PZ(t);
+  try{if(!("speechSynthesis" in window))return setTimeout(end,1000);hush();t=PZ(t);
    const u=new SpeechSynthesisUtterance(t);u.lang="en-US";const c=SH_CAST[who];
    const vv=c?(c.f?voice:(shMale||voice)):voice;if(vv)u.voice=vv;
    u.rate=(c?c.rate:1)*(lv===1?.85:lv===3?1.05:1)*m;u.pitch=c?(c.f?c.pitch:shMale?c.pitch:.8):1;
@@ -858,7 +884,7 @@ function speak(){const S=SH_STORES[SHOP];setWhere(S.name+" · Speaking practice"
       $("#spkCount").textContent="Practiced: "+L.filter(y=>done[y.en]).length+" of "+L.length}
     $("#spkPrev").onclick=()=>open((i-1+L.length)%L.length);
     $("#spkNext").onclick=()=>open((i+1)%L.length);
-    $("#spkClose").onclick=()=>{try{speechSynthesis.cancel()}catch(e){}dropRec();box.innerHTML="";app.querySelectorAll(".spk-it").forEach(b=>b.classList.remove("on"))}};
+    $("#spkClose").onclick=()=>{hush();dropRec();box.innerHTML="";app.querySelectorAll(".spk-it").forEach(b=>b.classList.remove("on"))}};
   app.querySelectorAll(".spk-it").forEach(b=>b.onclick=()=>open(+b.dataset.i));
   $("#spkBack").onclick=()=>go(SPK_BACK);$("#spkTalk").onclick=()=>go("shop");
   if(!document.getElementById("spkCss")){const st=document.createElement("style");st.id="spkCss";st.textContent=`
@@ -1123,7 +1149,7 @@ function gramWire(st,only){const e=gramEntry();if(!e)return;if(only==null)app.qu
 function repeatAloud(text,next){const box=$("#rep");if(!box)return next();
   box.innerHTML=`<div class="say"><p style="margin:0;color:var(--muted)">Now say it out loud:</p><p class="big" style="margin:6px 0 12px">${esc(text)}</p>${recorderBox(text)}<div class="row" style="justify-content:center;margin-top:10px"><button class="btn honey" id="rnx">Next</button></div></div>`;
   wireRecorder(text);box.scrollIntoView({block:"nearest",behavior:"smooth"});
-  say(text);$("#rnx").onclick=()=>{try{speechSynthesis.cancel()}catch(e){}dropRec();next()};
+  say(text);$("#rnx").onclick=()=>{hush();dropRec();next()};
 }
 /* ---------- record and compare (no speech recognition) ---------- */
 let recUrl=null,recBlocked=null,recKill=null,srTrack=null;
@@ -1201,7 +1227,7 @@ function wireRecorder(text,onScore){dropRec();let attempt=Promise.resolve(),atte
   const stopMeter=()=>{cancelAnimationFrame(raf);meter.hidden=true;if(ctx){ctx.close().catch(()=>{});ctx=null}};
   const release=()=>{stopMeter();if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}};
   recKill=()=>{dead=true;attemptDone();clearTimeout(timer);try{if(mr&&mr.state!=="inactive"){mr.onstop=null;mr.stop()}}catch(e){}release()};
-  const playMine=()=>new Promise(res=>{try{speechSynthesis.cancel()}catch(e){}
+  const playMine=()=>new Promise(res=>{hush()
     if(!aud.src){showErr("There is no recording yet. Press Record first.");return res()}
     aud.onended=res;aud.onerror=()=>{showErr("Your recording cannot play in this browser ("+(aud.error&&aud.error.code)+").");res()};
     aud.currentTime=0;aud.play().catch(e=>{showErr("Your recording cannot play: "+(e.name||e.message));res()})});
@@ -1214,7 +1240,7 @@ function wireRecorder(text,onScore){dropRec();let attempt=Promise.resolve(),atte
   const stop=()=>{clearTimeout(timer);if(mr&&mr.state!=="inactive")mr.stop()};
   btn.onclick=async()=>{
     if(mr&&mr.state==="recording")return stop();
-    try{speechSynthesis.cancel()}catch(e){}aud.pause();msg.classList.remove("err");
+    hush();aud.pause();msg.classList.remove("err");
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return block("no microphone access in this browser");
     if(!window.MediaRecorder)return block("this browser cannot record");
     btn.disabled=true;msg.textContent="Opening the microphone…";
@@ -1330,7 +1356,7 @@ function markWords(heard,target){const words=target.split(" "),m=wordHits(heard,
   return words.map(w=>{const has=norm(w).length>0;const ok=has?m[j++]:true;return `<span class="${ok?"wok":"wno"}">${esc(w)}</span>`}).join(" ")}
 function listenOnce(btn,heard,isMatch,onDone){
   if(btn.classList.contains("on")){btn.stopNow&&btn.stopNow();return}
-  try{speechSynthesis.cancel()}catch(e){}
+  hush()
   let got="",part="",fin=false,timer=null;
   const reset=()=>{btn.classList.remove("on");btn.textContent="Speak"};
   const conclude=()=>{if(fin)return;fin=true;clearTimeout(timer);reset();dictCb=null;mlog("heard: "+(got.trim()||part.trim()||"(nothing)"));onDone(got.trim()||part.trim())};
@@ -1397,7 +1423,7 @@ function quiz(){setWhere(SCN+" · Quiz 2","menu");const Q=S.quiz;
   const note=()=>{const n=$("#q2try");if(n)n.textContent=it.p==null?"Your first recording counts for your final score.":"Your first try is saved. You can record again to practice."};note();
   /* it.p = score of the first try; later recordings of the same sentence do not change it */
   const rec=wireRecorder(it.s,p=>{if(it.p==null){it.p=p;save();note()}});say(it.s);
-  const nx=$("#skip");nx.onclick=async()=>{try{speechSynthesis.cancel()}catch(e){}nx.disabled=true;
+  const nx=$("#skip");nx.onclick=async()=>{hush();nx.disabled=true;
     const w=setTimeout(()=>{$("#q2try").textContent="Checking your pronunciation…"},150);await rec.settle();clearTimeout(w);
     if(!nx.isConnected)return;dropRec();Q.i++;save();quiz()};
 }
@@ -1462,7 +1488,7 @@ class House{
 }
 class Speaker{
   say(t){return say(t)}
-  stop(){try{speechSynthesis.cancel()}catch(e){}}
+  stop(){hush()}
   letter(l,hit){return say(LETTER_NAME[l]+(hit?" is correct.":" is incorrect."))}
   wordAndExample(item){return say(item.word).then(()=>new Promise(r=>setTimeout(r,450))).then(()=>item.example?say(item.example):null)}
 }
@@ -1473,8 +1499,8 @@ class SoundFX{
     o.type=type;o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(endFreq,t+dur);
     g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.001,t+dur);
     o.connect(g).connect(ac.destination);o.start(t);o.stop(t+dur)}catch(e){}}
-  success(){try{speechSynthesis.cancel()}catch(e){}[523,659,784].forEach((f,i)=>this.tone(f,i*0.12,0.18))}
-  failure(){try{speechSynthesis.cancel()}catch(e){}this.tone(392,0,0.35,"sawtooth",330,0.15);this.tone(294,0.35,0.5,"sawtooth",196,0.15)}
+  success(){hush();[523,659,784].forEach((f,i)=>this.tone(f,i*0.12,0.18))}
+  failure(){hush();this.tone(392,0,0.35,"sawtooth",330,0.15);this.tone(294,0.35,0.5,"sawtooth",196,0.15)}
 }
 class MiniGame{
   constructor(id,title,vocabulary,speaker,sfx){this.id=id;this.title=title;this.vocabulary=vocabulary;this.speaker=speaker;this.sfx=sfx;this.score=0}
@@ -1839,7 +1865,7 @@ const whoPlain=t=>t.replace(/[{}]/g,"");
 const whoMark=t=>esc(t).replace(/\{([^}]*)\}/g,"<mark>$1</mark>");
 /* Same voice as the narrator, with a speed control for "Slower". */
 function whoSay(t,rate=1){if(rate===1)return say(t);return new Promise(res=>{let done=false;const end=()=>{if(!done){done=true;res()}};
-  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(PZ(t));u.lang="en-US";if(voice)u.voice=voice;u.rate=rate;u.onend=end;u.onerror=end;
+  try{hush();const u=new SpeechSynthesisUtterance(PZ(t));u.lang="en-US";if(voice)u.voice=voice;u.rate=rate;u.onend=end;u.onerror=end;
     setTimeout(end,3500+t.length*170);speechSynthesis.speak(u)}catch(e){setTimeout(end,1200)}})}
 
 let WHO=null;
@@ -2192,7 +2218,7 @@ function tdVoices(){const v=speechSynthesis.getVoices().filter(v=>/en[-_]US/i.te
   TD_VO.f=fem.map(p=>v.find(x=>x.name.includes(p))).find(Boolean)||voice;TD_VO.m=male.map(p=>v.find(x=>x.name.includes(p))).find(Boolean)||voice}
 /* each person speaks with a man's or a woman's voice; Peggy speaks slowly */
 function tdSay(t,g,rate=1){t=t.replace(/[{}]/g,"");return new Promise(res=>{let done=false;const end=()=>{if(!done){done=true;res()}};
-  try{speechSynthesis.cancel();if(!TD_VO.f)tdVoices();const u=new SpeechSynthesisUtterance(PZ(t));u.lang="en-US";const v=g==="m"?TD_VO.m:g==="f"?TD_VO.f:voice;if(v)u.voice=v;
+  try{hush();if(!TD_VO.f)tdVoices();const u=new SpeechSynthesisUtterance(PZ(t));u.lang="en-US";const v=g==="m"?TD_VO.m:g==="f"?TD_VO.f:voice;if(v)u.voice=v;
     u.rate=g==="peggy"?0.82*rate:rate;u.pitch=g==="peggy"?1.15:(g==="m"&&TD_VO.m===TD_VO.f?0.75:1);if(g==="peggy"&&TD_VO.f)u.voice=TD_VO.f;
     u.onend=end;u.onerror=end;setTimeout(end,3500+t.length*150/rate);speechSynthesis.speak(u)}catch(e){setTimeout(end,1200)}})}
 const tdMark=t=>esc(t).replace(/\{([^}]*)\}/g,"<mark>$1</mark>");
@@ -2433,7 +2459,7 @@ function narrator(){setWhere("Villa Alta",null);let run=0;
     const h=N[i]&&N[i][1]==="house";$("#nHouse").style.opacity=h?1:0};
   const play=async()=>{const my=++run;for(let i=0;i<N.length;i++){if(my!==run)return;show(i);await say(N[i][0]);if(my!==run)return;await new Promise(r=>setTimeout(r,350))}
     if(my!==run)return;try{localStorage.setItem(IKEY,"1")}catch(e){}setTimeout(()=>{if(my===run&&screen==="narrator")go("house")},900)};
-  const stop=()=>{run++;try{speechSynthesis.cancel()}catch(e){}};
+  const stop=()=>{run++;hush()};
   $("#nAgain").onclick=()=>{stop();play()};
   $("#nGo").onclick=()=>{stop();try{localStorage.setItem(IKEY,"1")}catch(e){}go("house")};
   show(0);play()}
