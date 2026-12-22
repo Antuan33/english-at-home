@@ -878,17 +878,24 @@ function shbook(){setWhere("My expressions","shop");const ks=Object.keys(SH_ID).
   $("#shBack").onclick=()=>go("shop");say("My expressions.")}
 /* ---------- house ---------- */
 function house(){setWhere(PZ("Luis and Rocío's house"),"town");
-  app.innerHTML=`<p class="hint">Tap a room. Listen to its name. <b>The house has three floors. Tap a room to start.</b></p>`+
+  app.innerHTML=`<p class="hint">The house has three floors. Move the mouse over a room to hear its name. <b>Click a room to play.</b></p>`+
    stage("house.jpg",HW,HH,HOUSE.map(([n,s,b,k,open])=>({id:n,b,label:n,cls:k==="room"&&!open?"locked":""})))+
-   `<div class="caption" id="cap"><span class="s">Tap the roof, the door, the windows, the stairs, the garden and the rooms.</span></div>`+
+   `<div class="caption" id="cap"><span class="s">Click a room to go inside. Click the roof, the garden or the driveway to hear its name.</span></div>`+
    `<div class="floors">${FLOORS.map(([f,d])=>`<div class="floor"><h3>${f}</h3><p>${esc(d)}</p>${spkBtn(f+". "+d)}</div>`).join("")}</div>`+
    (PIC_YOU&&PIC_PART?`<div class="card home-who"><div><div class="pair">${face(PIC_YOU,YOU)}${face(PIC_PART,PART)}</div><div class="names"><span>${esc(YOU)}</span><span>${esc(PART)}</span></div></div>
     <p class="big" style="font-size:19px">${esc(HOME_WHO)}</p>${spkBtn(HOME_WHO)}</div>`:"");
-  app.querySelectorAll(".hs").forEach(h=>h.onclick=()=>{const r=HOUSE.find(x=>x[0]===h.dataset.id);
-    showTag(cap(r[0]),r[2],HW,HH);say(cap(r[0])+". "+r[1]);
-    $("#cap").innerHTML=`<span class="w">${esc(cap(r[0]))}</span><span class="s">${esc(r[1])}${r[3]==="room"&&!r[4]?" This room is closed for now.":""}</span>`+
-      (r[4]?`<button class="btn honey" id="enter">Go to the ${esc(HOUSE.find(x=>x[3]==="room"&&x[4]===r[4])[0])}</button>`:"")+spkBtn(cap(r[0])+". "+r[1]);
-    const en=$("#enter");if(en)en.onclick=()=>withPacks(["house/"+r[4]],()=>{useScene(r[4]);go("menu")});});
+  /* v3.73: one click on a room (or on something inside it) goes in. The mouse over it shows and says its name. */
+  let last=null,timer=null;
+  const info=r=>{showTag(cap(r[0]),r[2],HW,HH);
+    $("#cap").innerHTML=`<span class="w">${esc(cap(r[0]))}</span><span class="s">${esc(r[1])}${r[3]==="room"&&!r[4]?" This room is closed for now.":""}</span>`+spkBtn(cap(r[0])+". "+r[1])};
+  const hover=r=>{if(last===r)return;last=r;info(r);clearTimeout(timer);timer=setTimeout(()=>{if(screen==="house")say(cap(r[0]))},140)};
+  const pick=r=>{clearTimeout(timer);if(r[4])return withPacks(["house/"+r[4]],()=>{useScene(r[4]);go("menu")});
+    last=r;info(r);say(cap(r[0])+". "+r[1])};
+  app.querySelectorAll("#stage .hs").forEach(h=>{const r=HOUSE.find(x=>x[0]===h.dataset.id);
+    h.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")hover(r)});
+    h.addEventListener("focus",()=>{if(h.matches(":focus-visible"))hover(r)});
+    h.onclick=()=>pick(r)});
+  $("#stage").addEventListener("pointerleave",()=>{last=null;clearTimeout(timer);$("#stage").querySelectorAll(".tag").forEach(t=>t.remove())});
 }
 
 /* ---------- kitchen menu ---------- */
