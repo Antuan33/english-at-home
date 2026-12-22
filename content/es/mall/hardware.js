@@ -221,20 +221,20 @@ const SH_HARD=[
 
 /* 3 ---------- painting the bedroom (long version) ---------- */
 {id:"w_paint",lv:2,who:["miguel"],cast:["miguel"],help:1,title:["A fresh coat of paint","Una mano de pintura"],
- sum:["You and "+PART+" want to paint your bedroom. Choose a color (without a fight!), calculate how much paint you need, pick a finish, buy the tools, and get Miguel's tips for painting like a pro.","Tú y "+PART+" quieren pintar el dormitorio. Elijan un color (¡sin pelear!), calculen cuánta pintura necesitan, elijan el acabado, compren las herramientas y reciban los consejos de Miguel para pintar como profesionales."],idioms:["freshcoat","elbow","diy"],
+ sum:["You and your partner want to paint your bedroom. Choose a color (without a fight!), calculate how much paint you need, pick a finish, buy the tools, and get Miguel's tips for painting like a pro.","Tú y tu pareja quieren pintar el dormitorio. Elijan un color (¡sin pelear!), calculen cuánta pintura necesitan, elijan el acabado, compren las herramientas y reciban los consejos de Miguel para pintar como profesionales."],idioms:["freshcoat","elbow","diy"],
  keys:[["We want to paint our bedroom.","Queremos pintar nuestro dormitorio."],["twelve by fourteen feet","doce por catorce pies"],["How much paint do I need?","¿Cuánta pintura necesito?"],["two coats","dos manos"],["a roller and a brush","un rodillo y una brocha"],["We're going to paint on Saturday.","Vamos a pintar el sábado."]],
- make(c){return{task:["You and "+PART+" want to paint your bedroom. Choose a color, ask how much paint you need, and buy the tools.",PART+" y tú quieren pintar el dormitorio. Elijan un color, pregunta cuánta pintura necesitas y compra las herramientas."],turns:[
+ make(c){return{task:["You and your partner want to paint your bedroom. Choose a color, ask how much paint you need, and buy the tools.","Tu pareja y tú quieren pintar el dormitorio. Elijan un color, pregunta cuánta pintura necesitas y compra las herramientas."],turns:[
   {easy:[["Good morning. How may I help you?","Buenos días. ¿En qué le puedo ayudar?"],["¡Hola, vecino! What are we working on today?","¡Hola, vecino! ¿En qué estamos trabajando hoy?"]],ask:["bedroom","The room where you sleep.","Dormitorio, pieza."],
    nt:"Bedroom = dormitorio. Ojo: dorm (dormitory) es una residencia de estudiantes. Paint = pintar, pintura.",
    npc:[c.g[0]+" What are we working on today?",c.g[1]+" ¿En qué estamos trabajando hoy?"],opts:[
    O("We want to paint our bedroom.","Queremos pintar nuestro dormitorio.","ok",{go:"color"}),
-   O("I need paint. "+PART+" wants a new color in the bedroom.","Necesito pintura. "+PART+" quiere un color nuevo en el dormitorio.","ok",{go:"color"}),
+   O("I need paint. My partner wants a new color in the bedroom.","Necesito pintura. Mi pareja quiere un color nuevo en el dormitorio.","ok",{go:"color"}),
    O("I want to paint my dormitory.","Quiero pintar mi dormitorio.","bad",{fb:["A dormitory is a building for students. At home, say bedroom: I want to paint my bedroom.","Dormitory es una residencia de estudiantes. En casa, di bedroom: I want to paint my bedroom."]})]},
   {id:"color",easy:[["What color would you like?","¿Qué color le gustaría?"],["A fresh coat of paint! Love it. What color are you thinking?","¡Una mano de pintura nueva! Me encanta. ¿Qué color estás pensando?"]],ask:["a fresh coat of paint","New paint that makes something look new.","Una mano de pintura nueva."],
    nt:"A fresh coat of paint = una mano de pintura nueva. Coat = capa, mano. Calm = tranquilo. Samples = muestras.",
    npc:["A fresh coat of paint! Love it. What color are you thinking?","¡Una mano de pintura nueva! Me encanta. ¿Qué color estás pensando?"],opts:[
    O("Light blue. Something calm.","Celeste. Algo tranquilo.","ok",{go:"blue"}),
-   O(PART+" wants yellow. I want gray...",PART+" quiere amarillo. Yo quiero gris...","ok",{go:"fight"}),
+   O("My partner wants yellow. I want gray...","Mi pareja quiere amarillo. Yo quiero gris...","ok",{go:"fight"}),
    O("No idea. Can I see some samples?","Ni idea. ¿Puedo ver algunas muestras?","ok",{go:"samples"})]},
   {id:"blue",nt:"Good for sleeping = bueno para dormir. Relaxing = relajante. Popular = popular.",
    npc:["Blue is good for sleeping. Very relaxing. Look at these.","El azul es bueno para dormir. Muy relajante. Mira estos."],go:"samples",opts:[O("Okay.","Bueno.")]},
@@ -332,7 +332,7 @@ const SH_HARD=[
    nt:"Hang = colgar (pasado: hung). On the wall = en la pared (se usa on, no of ni in). What're = what are.",
    npc:[c.g[0]+" What's the project today?",c.g[1]+" ¿Cuál es el proyecto de hoy?"],opts:[
    O("I want to hang my TV on the wall.","Quiero colgar mi TV en la pared.","ok",{go:"size"}),
-   O("We bought a new TV last weekend. Now "+PART+" wants it on the wall.","Compramos una TV nueva el fin de semana pasado. Ahora "+PART+" la quiere en la pared.","ok",{go:"size"}),
+   O("We bought a new TV last weekend. Now my partner wants it on the wall.","Compramos una TV nueva el fin de semana pasado. Ahora mi pareja la quiere en la pared.","ok",{go:"size"}),
    O("I want to hang the TV of the wall.","Quiero colgar la TV de la pared.","bad",{fb:["Things hang ON the wall. Say: I want to hang my TV on the wall.","Las cosas se cuelgan ON the wall. Di: I want to hang my TV on the wall."]})]},
   {id:"size",easy:[["Congratulations. How large is the television?","Felicitaciones. ¿Qué tamaño tiene el televisor?"],["Nice! How big's the TV?","¡Buena! ¿Qué tan grande es la tele?"]],ask:["inch","A unit to measure length. One inch is about 2.5 centimeters. TVs are measured in inches.","Pulgada. Una pulgada son unos 2,5 cm. Las TV se miden en pulgadas."],
    nt:"How big's = how big is. Inches = pulgadas. Se dice a fifty-five inch TV (sin s, porque es adjetivo).",
@@ -353,7 +353,7 @@ const SH_HARD=[
   {id:"brick",nt:"Over the fireplace = sobre la chimenea. Masonry bit = broca para concreto/ladrillo. Neck = cuello. Too high = muy alto.",
    npc:["Over the fireplace? Hmm. Brick is harder. You need a special masonry bit. And honestly? Your neck will hurt. It's too high.","¿Sobre la chimenea? Mmm. El ladrillo es más difícil. Necesitas una broca especial para ladrillo. ¿Y la verdad? Te va a doler el cuello. Queda muy alto."],opts:[
    O("You're right. We'll put it on the other wall. It's drywall.","Tienes razón. La vamos a poner en la otra pared. Es de yeso.","ok",{go:"studs"}),
-   O("I don't care. "+PART+" loves it there.","No me importa. A "+PART+" le encanta ahí.","ok",{go:"neck"})]},
+   O("I don't care. My partner loves it there.","No me importa. A mi pareja le encanta ahí.","ok",{go:"neck"})]},
   {id:"neck",nt:"Happy wife, happy life = esposa feliz, vida feliz (dicho popular). Use a tilting mount = usa un soporte inclinable. Tilt down = inclinar hacia abajo.",
    npc:["Ha! Happy partner, happy life. Okay, then you need a tilting mount, so the TV looks down at you. But let's talk about the other wall first, for the studs lesson.","¡Ja! Pareja feliz, vida feliz. Bueno, entonces necesitas un soporte inclinable, para que la TV mire hacia abajo. Pero hablemos primero de la otra pared, para la lección de las vigas."],go:"studs",opts:[O("Okay, teach me.","Bueno, enséñame.")]},
   {id:"studs",easy:[["You must screw the mount into the studs.","Debe atornillar el soporte en las vigas."],["Rule number one: ya gotta hit the studs. Or boom! TV on the floor.","Regla número uno: tienes que dar con las vigas. O ¡bum! TV en el piso."]],ask:["stud","The wood pieces inside a drywall wall. Screws must go into them to hold heavy things.","Las piezas de madera dentro de una pared de yeso. Los tornillos deben entrar en ellas para sostener cosas pesadas."],
@@ -418,7 +418,7 @@ const SH_HARD=[
   {id:"earlrent",by:"earl",nt:"Sits in the garage = se queda en el garaje. Like my exercise bike = como mi bicicleta de ejercicio (broma). Earl y Miguel discuten en broma.",
    npc:["Rent it, son. You'll use it once a year. The rest of the time it sits in the garage. Like my exercise bike.","Arriéndalo, hijo. Lo vas a usar una vez al año. El resto del tiempo se queda en el garaje. Como mi bicicleta de ejercicio."],opts:[
    O("Ha! Miguel says buy, Earl says rent. I'll rent it.","¡Ja! Miguel dice compra, Earl dice arrienda. Lo arriendo.","ok",{go:"bit"}),
-   O("Sorry, Earl. I'll buy it. "+PART+" has a lot of projects planned!","Perdón, Earl. Lo voy a comprar. ¡"+PART+" tiene muchos proyectos planeados!","ok",{go:"bit"})]},
+   O("Sorry, Earl. I'll buy it. My partner has a lot of projects planned!","Perdón, Earl. Lo voy a comprar. ¡Mi pareja tiene muchos proyectos planeados!","ok",{go:"bit"})]},
   {id:"bit",easy:[["Please use this drill bit, not that one.","Use esta broca, no esa, por favor."],["Okay, and this bit. Not that one! The right tool for the job.","Bueno, y esta broca. ¡Esa no! La herramienta correcta para el trabajo."]],ask:["bit","The metal part of the drill that makes the hole.","Broca, la parte de metal que hace el hoyo."],
    nt:"Bit = broca. The right tool for the job = la herramienta correcta para cada trabajo. Wood bit = broca para madera. Lag bolts = tirafondos (tornillos grandes).",
    npc:["And this bit, for wood. Not that one, that's for metal! The right tool for the job. Plus four big lag bolts.","Y esta broca, para madera. ¡Esa no, esa es para metal! La herramienta correcta para el trabajo. Y cuatro tirafondos grandes."],opts:[
@@ -545,7 +545,7 @@ const SH_HARD=[
   {id:"phone",nt:"Dies = se muere (la batería). Then what? = ¿y después qué? Power bank = batería portátil. Charge = cargar.",
    npc:["And when your phone dies? Then what? Take a flashlight, and a power bank to charge your phone. Better safe than sorry.","¿Y cuando se te muera el celular? ¿Y después qué? Lleva una linterna, y una batería portátil para cargar el teléfono. Más vale prevenir que lamentar."],go:"snowedin",opts:[O("Better safe than sorry. Both, please.","Más vale prevenir. Las dos cosas, por favor.")]},
   {id:"lantern",nt:"Lantern = farol, lámpara de camping. Whole room = toda la pieza. Board games = juegos de mesa. Cozy = acogedor.",
-   npc:["Yes! A lantern lights the whole room. Play board games with "+PART+". Very cozy.","¡Sí! Un farol ilumina toda la pieza. Juega juegos de mesa con "+PART+". Muy acogedor."],go:"snowedin",opts:[O("That sounds nice, actually.","La verdad, suena lindo.")]},
+   npc:["Yes! A lantern lights the whole room. Play board games with your partner. Very cozy.","¡Sí! Un farol ilumina toda la pieza. Juega juegos de mesa con tu pareja. Muy acogedor."],go:"snowedin",opts:[O("That sounds nice, actually.","La verdad, suena lindo.")]},
   {id:"snowedin",easy:[["You may not be able to leave your house for one or two days. Do you have food?","Puede que no pueda salir de su casa uno o dos días. ¿Tiene comida?"],["Ya might be snowed in for a day or two. Got food? Milk, bread, the usual?","Puede que quedes encerrado por la nieve un día o dos. ¿Tienes comida? ¿Leche, pan, lo de siempre?"]],ask:["snowed in","Not able to leave your home because there is too much snow.","Aislado por la nieve, sin poder salir de casa."],
    nt:"Snowed in = aislado por la nieve. Might = podría (posibilidad). The usual = lo de siempre. Antes de una tormenta, los americanos compran leche, pan y huevos (es un chiste conocido: French toast).",
    npc:["You might be snowed in for a day or two. Do you have food? Milk, bread, the usual?","Puede que quedes aislado por la nieve un día o dos. ¿Tienes comida? ¿Leche, pan, lo de siempre?"],opts:[
@@ -664,15 +664,15 @@ const SH_HARD=[
   {id:"end",easy:[["It was nice talking to you. Good luck with your photos.","Fue un gusto conversar. Suerte con sus fotos."],["Well, son, it was nice jawin' with ya. Go hang those faces on the wall.","Bueno, hijo, fue lindo conversar contigo. Anda a colgar esas caras en la pared."]],ask:["jawing","Old slang for talking or chatting.","Jerga antigua: conversar, charlar."],
    nt:"Jawin' = jawing = charlar (jerga antigua, de jaw = mandíbula). It was nice = fue agradable (pasado).",
    npc:["Well, son, it was nice talking with you. Go hang those faces on the wall.","Bueno, hijo, fue lindo conversar contigo. Anda a colgar esas caras en la pared."],opts:[
-   O("Thank you, Earl. I'll come and see the porch swing someday.","Gracias, Earl. Algún día voy a ir a ver el columpio.","ok",{out:"good",re:["You do that, son. I'm there every evening at six. Bring "+PART+".","Hazlo, hijo. Estoy ahí cada tarde a las seis. Trae a "+PART+"."]}),
+   O("Thank you, Earl. I'll come and see the porch swing someday.","Gracias, Earl. Algún día voy a ir a ver el columpio.","ok",{out:"good",re:["You do that, son. I'm there every evening at six. Bring your sweetheart.","Hazlo, hijo. Estoy ahí cada tarde a las seis. Trae a tu amor."]}),
    O("It was a pleasure. They really don't make them like they used to. Like you!","Fue un placer. De verdad ya no los hacen como antes. ¡Como usted!","ok",{out:"good",re:["(Earl laughs.) Ha! You're a smooth talker, son. Margaret would've liked you.","(Earl se ríe.) ¡Ja! Tienes buena labia, hijo. Le habrías caído bien a Margaret."]}),
    O("Okay. Bye.","Bueno. Chao.","ok",{out:"fair",re:["(Earl nods.) Bye now. (He puts his old hammer back in his jacket.)","(Earl asiente.) Adiós. (Guarda su martillo viejo en la chaqueta.)"]})]}]}}},
 
 /* 7 ---------- locked out (long version) ---------- */
 {id:"w_key",lv:2,who:["miguel"],cast:["miguel"],help:1,title:["Locked out!","¡Me quedé afuera!"],
- sum:["You locked yourself out of the house and your phone is inside. "+PART+" has the other key but works until six. Tell Miguel what happened, decide between a locksmith, a phone call or waiting, and plan a spare key so it never happens again.","Te quedaste afuera de la casa y el celular está adentro. "+PART+" tiene la otra llave pero trabaja hasta las seis. Cuéntale a Miguel qué pasó, decide entre cerrajero, una llamada o esperar, y planea una llave de repuesto para que no vuelva a pasar."],idioms:["lockedout","longface","byheart","armleg","lifesaver","blessing"],
+ sum:["You locked yourself out of the house and your phone is inside. Your partner has the other key but works until six. Tell Miguel what happened, decide between a locksmith, a phone call or waiting, and plan a spare key so it never happens again.","Te quedaste afuera de la casa y el celular está adentro. Tu pareja tiene la otra llave pero trabaja hasta las seis. Cuéntale a Miguel qué pasó, decide entre cerrajero, una llamada o esperar, y planea una llave de repuesto para que no vuelva a pasar."],idioms:["lockedout","longface","byheart","armleg","lifesaver","blessing"],
  keys:[["I locked myself out.","Me quedé afuera sin llave."],["The door closed behind me.","La puerta se cerró detrás de mí."],["Can I use your phone?","¿Puedo usar tu teléfono?"],["a locksmith","un cerrajero"],["a spare key","una llave de repuesto"],["I'll make a copy.","Voy a sacar una copia."]],
- make(c){return{task:["You locked yourself out! Your phone is inside and "+PART+" has the other key, but "+psh+" is at work until six. Ask Miguel for help and make a plan.","¡Te quedaste afuera! El celular está adentro y "+PART+" tiene la otra llave, pero trabaja hasta las seis. Pide ayuda a Miguel y armen un plan."],turns:[
+ make(c){return{task:["You locked yourself out! Your phone is inside and your partner has the other key, but works until six. Ask Miguel for help and make a plan.","¡Te quedaste afuera! El celular está adentro y tu pareja tiene la otra llave, pero trabaja hasta las seis. Pide ayuda a Miguel y armen un plan."],turns:[
   {easy:[["Hello. You look worried. What happened?","Hola. Se ve preocupado. ¿Qué pasó?"],["Vecino! Why the long face?","¡Vecino! ¿Por qué esa cara larga?"]],ask:["long face","A sad or worried face.","Cara larga, cara triste o preocupada."],
    nt:"Why the long face? = ¿por qué esa cara larga? Locked myself out = me quedé afuera sin llave (yo mismo me dejé afuera). Myself = yo mismo.",
    npc:[c.g[0]+" Why the long face?",c.g[1]+" ¿Por qué esa cara larga?"],opts:[
@@ -687,11 +687,11 @@ const SH_HARD=[
    O("I took out the trash and the door closed behind me.","Saqué la basura y la puerta se cerró detrás de mí.","ok",{go:"phone"}),
    O("The wind slammed the door. My keys were on the table.","El viento cerró la puerta de golpe. Mis llaves estaban en la mesa.","ok",{go:"phone"}),
    O("I take out the trash and the door close.","Saco la basura y la puerta se cierra.","bad",{fb:["It already happened, so use the past: I took out the trash and the door closed.","Ya pasó, así que usa el pasado: I took out the trash and the door closed."]})]},
-  {id:"phone",easy:[["Can you call your partner?","¿Puede llamar a su pareja?"],["Classic! Happened to me twice. Can ya call "+PART+"?","¡Clásico! Me pasó dos veces. ¿Puedes llamar a "+PART+"?"]],ask:["classic","Something that happens to everybody, typical.","Clásico, típico."],
+  {id:"phone",easy:[["Can you call your partner?","¿Puede llamar a su pareja?"],["Classic! Happened to me twice. Can ya call your partner?","¡Clásico! Me pasó dos veces. ¿Puedes llamar a tu pareja?"]],ask:["classic","Something that happens to everybody, typical.","Clásico, típico."],
    nt:"Classic = clásico, típico. Happened to me twice = me pasó dos veces. My phone is inside = mi teléfono está adentro.",
-   npc:["Classic! It happened to me twice. Can you call "+PART+"?","¡Clásico! Me pasó dos veces. ¿Puedes llamar a "+PART+"?"],opts:[
+   npc:["Classic! It happened to me twice. Can you call your partner?","¡Clásico! Me pasó dos veces. ¿Puedes llamar a tu pareja?"],opts:[
    O("No, my phone is inside too! Can I use yours?","¡No, mi teléfono también está adentro! ¿Puedo usar el tuyo?","ok",{go:"number"}),
-   O(PART+" is at work until six. "+PSHE+" can't leave.",PART+" está en el trabajo hasta las seis. No puede salir.","ok",{go:"six"})]},
+   O("My partner is at work until six and can't leave.","Mi pareja está en el trabajo hasta las seis y no puede salir.","ok",{go:"six"})]},
   {id:"six",nt:"Six o'clock = las seis. Four hours = cuatro horas. Long time = mucho tiempo. Options = opciones.",
    npc:["Six? It's two o'clock now. That's four hours. Okay, let's think. We have options.","¿A las seis? Son las dos ahora. Son cuatro horas. Bueno, pensemos. Tenemos opciones."],go:"options",opts:[O("What options?","¿Qué opciones?")]},
   {id:"number",easy:[["Of course. Do you know the number?","Claro. ¿Sabe el número?"],["Sure, here. Ya know the number by heart?","Claro, toma. ¿Te sabes el número de memoria?"]],ask:["by heart","From memory, without looking.","De memoria."],
@@ -702,12 +702,12 @@ const SH_HARD=[
   {id:"forget",nt:"Me neither = yo tampoco. My wife's number = el número de mi esposa. Twenty years = veinte años. Embarrassing = vergonzoso.",
    npc:["Me neither! I've been married twenty years and I don't know my wife's number. Embarrassing! Okay, other options.","¡Yo tampoco! Llevo veinte años casado y no me sé el número de mi esposa. ¡Qué vergüenza! Bueno, otras opciones."],go:"options",opts:[O("What other options?","¿Qué otras opciones?")]},
   {id:"call",nt:"Ringing = está sonando. Voicemail = buzón de voz. In a meeting = en una reunión. Leave a message = dejar un mensaje.",
-   npc:["(It rings... and rings.) Voicemail. "+PSHE+"'s probably in a meeting. Leave a message.","(Suena... y suena.) Buzón de voz. Seguro está en una reunión. Deja un mensaje."],opts:[
+   npc:["(It rings... and rings.) Voicemail. Probably in a meeting. Leave a message.","(Suena... y suena.) Buzón de voz. Seguro es por una reunión. Deja un mensaje."],opts:[
    O("Hi, it's me. I locked myself out. I'm at Miguel's store. Call me here, please!","Hola, soy yo. Me quedé afuera. Estoy en la tienda de Miguel. ¡Llámame aquí, por favor!","ok",{go:"options"}),
-   O("I'll text "+PHER.toLowerCase()+" instead. It's faster.","Mejor le mando un mensaje. Es más rápido.","ok",{go:"options"})]},
+   O("I'll send a text instead. It's faster.","Mejor mando un mensaje. Es más rápido.","ok",{go:"options"})]},
   {id:"options",easy:[["You can call a locksmith, check the other doors, or wait here.","Puede llamar a un cerrajero, revisar las otras puertas o esperar aquí."],["Okay, three options. One, a locksmith. Two, check the back door and the windows. Three, chill here till six.","Bueno, tres opciones. Una, un cerrajero. Dos, revisar la puerta de atrás y las ventanas. Tres, relajarte aquí hasta las seis."]],ask:["locksmith","A person whose job is to open and fix locks and make keys.","Cerrajero."],
    nt:"Locksmith = cerrajero. Back door = puerta de atrás. Chill = relajarse (jerga). Till = until = hasta.",
-   npc:["Okay, three options. One, call a locksmith. Two, check the back door and the windows. Three, relax here until "+PART+" finishes work.","Bueno, tres opciones. Una, llamar a un cerrajero. Dos, revisar la puerta de atrás y las ventanas. Tres, relajarte aquí hasta que "+PART+" termine de trabajar."],opts:[
+   npc:["Okay, three options. One, call a locksmith. Two, check the back door and the windows. Three, relax here until your partner finishes work.","Bueno, tres opciones. Una, llamar a un cerrajero. Dos, revisar la puerta de atrás y las ventanas. Tres, relajarte aquí hasta que tu pareja termine de trabajar."],opts:[
    O("How much does a locksmith cost?","¿Cuánto cuesta un cerrajero?","ok",{go:"lock"}),
    O("The back door is locked. But a window upstairs is open!","La puerta de atrás tiene llave. ¡Pero una ventana de arriba está abierta!","ok",{go:"window"}),
    O("I'll wait. Can I stay here?","Voy a esperar. ¿Puedo quedarme aquí?","ok",{go:"wait"})]},
@@ -726,7 +726,7 @@ const SH_HARD=[
    nt:"Charge = cobrar. Cost an arm and a leg = costar un ojo de la cara. Buddy = amigo. He'll do it = lo va a hacer (futuro).",
    npc:["Usually a hundred, a hundred fifty. It costs an arm and a leg. But my buddy Sal? He'll do it for sixty. He owes me a favor.","Normalmente cien, ciento cincuenta. Cuesta un ojo de la cara. ¿Pero mi amigo Sal? Lo hace por sesenta. Me debe un favor."],opts:[
    O("Sixty? Yes, please call Sal!","¿Sesenta? ¡Sí, por favor llama a Sal!","ok",{go:"tony"}),
-   O("Sixty is still a lot. I'll wait for "+PART+".","Sesenta igual es harto. Voy a esperar a "+PART+".","ok",{go:"wait"})]},
+   O("Sixty is still a lot. I'll wait for my partner.","Sesenta igual es harto. Voy a esperar a mi pareja.","ok",{go:"wait"})]},
   {id:"tony",nt:"On his way = en camino. Twenty minutes = veinte minutos. Meanwhile = mientras tanto. You're a lifesaver = me salvaste la vida.",
    npc:["(Miguel calls.) Sal! It's Miguel. My neighbor locked himself out... yeah... Maple Street. Twenty minutes? Great. (He hangs up.) Sal's on his way.","(Miguel llama.) ¡Sal! Soy Miguel. Mi vecino se quedó afuera... sí... calle Maple. ¿Veinte minutos? Genial. (Corta.) Sal va en camino."],opts:[
    O("You're a lifesaver, Miguel!","¡Me salvaste la vida, Miguel!","ok",{go:"spare"}),
@@ -952,7 +952,7 @@ const SH_HARD=[
    O("No dimmer. Just on and off.","Sin regulador. Solo prender y apagar.","ok",{go:"smart"}),
    O("Yes, it has a dimmer! I almost made the same mistake twice.","¡Sí, tiene regulador! Casi cometo el mismo error dos veces.","ok",{go:"smart"})]},
   {id:"smart",by:"miguel",nt:"Smart bulbs = ampolletas inteligentes. Change color = cambian de color. With your phone = con tu teléfono. What will they think of next? = ¿qué inventarán ahora?",
-   npc:["Or... smart bulbs! You change the color with your phone. Red, green, purple. "+PART+" will love it.","O... ¡ampolletas inteligentes! Cambias el color con el teléfono. Rojo, verde, morado. A "+PART+" le va a encantar."],opts:[
+   npc:["Or... smart bulbs! You change the color with your phone. Red, green, purple. Your partner will love it.","O... ¡ampolletas inteligentes! Cambias el color con el teléfono. Rojo, verde, morado. A tu pareja le va a encantar."],opts:[
    O("No, thanks. Just warm white. Simple.","No, gracias. Solo luz cálida. Simple.","ok",{go:"next"}),
    O("Ooh, purple for a party! How much?","¡Uy, morado para una fiesta! ¿Cuánto cuestan?","ok",{go:"smartprice"})]},
   {id:"smartprice",by:"miguel",nt:"Each = cada una. Twenty-five = veinticinco. Pricey = caro. Maybe for my birthday = quizás para mi cumpleaños.",
@@ -1067,9 +1067,9 @@ const SH_HARD=[
    npc:["Good question! Earl on Saturdays, but he's... seventy-one. Ha! Hey, are you interested? Part-time? Just kidding... or maybe not!","¡Buena pregunta! Earl los sábados, pero él tiene... setenta y uno. ¡Ja! Oye, ¿te interesa? ¿Medio tiempo? Es broma... ¡o quizás no!"],opts:[
    O("Really? Maybe on weekends. Let's talk about it!","¿De verdad? Quizás los fines de semana. ¡Hablemos!","ok",{go:"party"}),
    O("Ha! I don't know the difference between a bit and a bolt yet.","¡Ja! Todavía no sé la diferencia entre una broca y un perno.","ok",{go:"party"})]},
-  {id:"party",easy:[["We are having a party for Diego on Saturday. You are invited.","Vamos a hacer una fiesta para Diego el sábado. Está invitado."],["Hey, we're throwin' Diego a party Saturday. Carne asada, music, the whole thing. You and "+PART+" gotta come!","Oye, le vamos a hacer una fiesta a Diego el sábado. Carne asada, música, todo. ¡Tú y "+PART+" tienen que venir!"]],ask:["throw a party","Have or organize a party.","Hacer una fiesta."],
+  {id:"party",easy:[["We are having a party for Diego on Saturday. You are invited.","Vamos a hacer una fiesta para Diego el sábado. Está invitado."],["Hey, we're throwin' Diego a party Saturday. Carne asada, music, the whole thing. You and your partner gotta come!","Oye, le vamos a hacer una fiesta a Diego el sábado. Carne asada, música, todo. ¡Tú y tu pareja tienen que venir!"]],ask:["throw a party","Have or organize a party.","Hacer una fiesta."],
    nt:"Throw a party = hacer una fiesta. We're throwing = vamos a hacer (presente continuo para planes). The whole thing = todo. Gotta come = tienen que venir.",
-   npc:["Hey, we're throwing Diego a party on Saturday. Carne asada, music, the whole thing. You and "+PART+" have to come!","Oye, le vamos a hacer una fiesta a Diego el sábado. Carne asada, música, todo. ¡Tú y "+PART+" tienen que venir!"],opts:[
+   npc:["Hey, we're throwing Diego a party on Saturday. Carne asada, music, the whole thing. You and your partner have to come!","Oye, le vamos a hacer una fiesta a Diego el sábado. Carne asada, música, todo. ¡Tú y tu pareja tienen que venir!"],opts:[
    O("We'd love to! What can we bring?","¡Nos encantaría! ¿Qué podemos llevar?","ok",{go:"bring"}),
    O("I'm working on Saturday, but I'll come after work.","Trabajo el sábado, pero voy después del trabajo.","ok",{go:"late"})]},
   {id:"bring",nt:"Just yourselves = solo ustedes. A card for Diego = una tarjeta para Diego. Advice = consejos. Dessert = postre.",

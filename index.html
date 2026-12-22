@@ -429,7 +429,8 @@ if(!S.l3||S.l3.v!==2){S.l3={v:2,m:0,i:0,seen:false,done:!!(S.l3&&S.l3.done)};sav
 /* ---------- player profile (first run): your name, age, partner's name and he/she ----------
    Since v3.76 the house texts and the examples of the dictionary use no names and no he/she for the partner:
    "your partner", "my partner", "my love". So every sentence is the same for every player and can be recorded once.
-   Some shopping center texts and town readings still say Luis (you) and Rocío (your partner): PZ() puts the player's names there. */
+   Since v3.78 the shopping center does the same ("my partner", "my honey", "my soul mate"), and you introduce yourself as "Player One".
+   Some town readings still say Luis (you) and Rocío (your partner): PZ() puts the player's names there. */
 const PKEY="englishAtHome.profile";
 let ME=null;try{ME=JSON.parse(localStorage.getItem(PKEY))}catch(e){}
 if(!ME||!ME.name||!ME.partner)ME=null;
@@ -438,7 +439,6 @@ const YOU=ME?ME.name:"Luis",PART=ME?ME.partner:"Rocío",PHE=ME?ME.pg==="he":fals
 const NAMEKEY=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim().toLowerCase();
 const PIC_YOU=NAMEKEY(YOU)==="luis"?"luis.webp":null,PIC_PART=NAMEKEY(PART)==="rocio"&&!PHE?"rocio.webp":null;
 const face=(src,alt,cls="face")=>src?`<img class="${cls}" src="${src}" alt="${esc(alt)}">`:"";
-const SPOUSE=PHE?"husband":"wife",PSHE=PHE?"He":"She",PHER=PHE?"him":"her";
 const HL=ME&&ME.help==="es"?"es":"";
 /* Help in Spanish: only when the player chose it, and only when they ask (Level 1 free, Level 2 limited, Level 3 none) */
 const ES_V=packReg("ES_V");
