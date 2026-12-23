@@ -541,32 +541,55 @@ function pickVoice(){const v=speechSynthesis.getVoices().filter(v=>/en[-_]US/i.t
 let rocioVoice=null;
 if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
 let curU=null;
-/* Recorded voices (v3.79). content/audio/<room>.js lists the recordings of a room: AUDIO.<room>={n:{text:file},f:{…},m:{…}}
-   (n = narrator, f / m = your partner). The mp3 files are in content/audio/<room>/. Only the kitchen has them for now.
-   say() plays the recordings when it has all the pieces of the text; if not, or if a file fails, the browser voice reads it. */
-const AUDIO={},AUDIO_ROOMS=["kitchen"],AUDIO_SCREENS=["menu","l1","l2","l3","lq","quiz","ws"];
-const audioKey=t=>t.trim().toLowerCase().replace(/\.$/,"");
-let recNow=null;
-function hush(){if(recNow){const r=recNow;recNow=null;r.stop()}try{speechSynthesis.cancel()}catch(e){}}
+/* Recorded voices (v3.82). content/audio/<part>.js lists the recordings of a part of the game: AUDIO_ADD({voice:{text:file}}).
+   The mp3 files are in content/audio/mp3/<first letter of the file>/. VOX says which voice each person has; n = narrator, f / m = your partner,
+   wf1, wf2, wm1, wm2 = the witnesses of Peggy's Lost Diamond (women and men, younger than 45 or older).
+   The game plays the recordings when it has all the pieces of a text; if not, or if a file is missing, the browser voice reads it. */
+const VOX={n:"Kore",f:"Aoede",m:"Iapetus",pat:"Autonoe",tony:"Algenib",owen:"Achird",ethan:"Puck",lily:"Leda",raj:"Sadaltager",mark:"Orus",danny:"Fenrir",miguel:"Charon",earl:"Rasalgethi",jasmine:"Leda",sue:"Aoede",emily:"Callirrhoe",kayla:"Zephyr",vanessa:"Despina",bet:"Vindemiatrix",soonja:"Erinome",maria:"Autonoe",angela:"Pulcherrima",sofia:"Despina",carlos:"Alnilam",frank:"Schedar",megan:"Callirrhoe",leo:"Achird",jake:"Fenrir",tyler:"Puck",christina:"Laomedeia",henry:"Rasalgethi",peggy:"Gacrux",wf1:"Leda",wf2:"Pulcherrima",wm1:"Achird",wm2:"Charon"};
+const AUDIO={},AUDIO_P={};
+function AUDIO_ADD(o){for(const v in o)Object.assign(AUDIO[v]=AUDIO[v]||{},o[v])}
+const audioClean=t=>t.replace(/[{}]/g,"").replace(/\s+/g," ").replace(/ \.(?= |$)/g,".").replace(/([?!])\./g,"$1").trim();
+const audioKey=t=>t.toLowerCase().replace(/\.$/,"");
+const audioCut=t=>t.split(/(?<=[.!?])(?<!\b(?:Mrs|Mr|Dr|Ms|St)\.) +(?![a-z])|(?<=:) +/);
+/* the mp3 files: next to the game or, if the folder is not there, from the internet (GitHub). REC_BI = the place that works */
+const REC_BASES=["content/audio/mp3/","https://raw.githubusercontent.com/Antuan33/english-at-home/main/content/audio/mp3/","https://raw.githubusercontent.com/Antuan33/english-at-home/refs/heads/claude/project-thread-7tlfnq/content/audio/mp3/"];
+let recNow=null,REC_BI=0,recOk=false,recTok=0,recDown=0;
+function hush(){recTok++;if(recNow){const r=recNow;recNow=null;r.stop()}try{speechSynthesis.cancel()}catch(e){}}
 /* the list never blocks the game: without it the browser voice is used */
-function loadAudio(n){const id=n.split("/")[1];if(!n.startsWith("house/")||!AUDIO_ROOMS.includes(id)||AUDIO[id])return Promise.resolve();
-  return new Promise(res=>{const s=document.createElement("script");s.src="content/audio/"+id+".js";s.onload=s.onerror=()=>res();document.head.appendChild(s)})}
+function loadAudio(n){if(!/^(common$|casino$|house\/|town\/|mall\/)/.test(n))return Promise.resolve();return AUDIO_P[n]=AUDIO_P[n]||new Promise(res=>{const s=document.createElement("script");s.src="content/audio/"+n+".js";s.onload=s.onerror=()=>res();document.head.appendChild(s)})}
+loadAudio("common");
 /* files for a text: the longest recorded pieces, cut only between sentences ("Correct! " + the sentence). null = something is missing */
-function recFiles(t,vk){const a=AUDIO_SCREENS.includes(screen)&&AUDIO[SCID];if(!a)return null;
-  const L=a[vk==="rocio"?(PHE?"m":"f"):"n"],W=t.trim().split(/(?<=[.!?:]) +/);
-  const cut=i=>{if(i===W.length)return[];
-    for(let j=W.length;j>i;j--){const f=L[audioKey(W.slice(i,j).join(" "))],r=f&&cut(j);if(r)return["content/audio/"+SCID+"/"+f+".mp3",...r]}return null};
+function recFiles(t,who){const L=AUDIO[VOX[who||"n"]];if(!L)return null;
+  const W=audioCut(audioClean(t)),bad=new Set();
+  const cut=i=>{if(i===W.length)return[];if(bad.has(i))return null;
+    for(let j=W.length;j>i;j--){const f=L[audioKey(W.slice(i,j).join(" "))],r=f&&cut(j);if(r)return[f[0]+"/"+f+".mp3",...r]}bad.add(i);return null};
   return cut(0)}
-/* resolves true at the end or when hush() stops it, false if a recording cannot play */
-function playRec(files){return new Promise(res=>{const A=files.map(f=>{const x=new Audio();x.preload="auto";x.src=f;return x});
+/* play the recordings of a text (rate: slower or faster), or let tts() read it */
+function recSay(t,who,rate,tts){return playList(recFiles(t,who),rate,tts)}
+function playList(f,rate,tts){if(!f||!f.length)return tts();
+  hush();if(Date.now()<recDown)return tts();const tok=recTok;
+  const go=()=>playRec(f,rate).then(ok=>{if(ok===true)return;
+    if(tok!==recTok)return;
+    if(ok!=="blocked"&&!recOk){if(REC_BI<REC_BASES.length-1){REC_BI++;return go()}
+      REC_BI=0;recDown=Date.now()+60000}  /* no files anywhere (no internet): the browser voice for one minute, then try again */
+    return tts()});
+  return go()}
+/* Two players, used in turns (one plays, the other one loads the next piece). The first tap on the page wakes them up,
+   because phones and tablets only let a page play sound with a player that the person has started. */
+const REC_P=[new Audio(),new Audio()];
+const REC_NONE="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
+document.addEventListener("click",()=>{if(!recNow)REC_P.forEach(x=>{x.src=REC_NONE;const p=x.play();if(p)p.catch(()=>{})})},{once:true,capture:true});
+/* resolves true at the end or when hush() stops it, false if a recording cannot play, "blocked" if the browser needs a tap first */
+function playRec(files,rate=1){return new Promise(res=>{
   let i=0,timer=0;const me={stop(){fin(true)}};recNow=me;
-  const fin=ok=>{clearTimeout(timer);A.forEach(x=>{x.onended=x.onerror=x.onplaying=null;x.pause()});if(recNow===me)recNow=null;res(ok)};
-  const step=()=>{if(i>=A.length)return fin(true);const x=A[i++];x.onended=step;x.onerror=()=>fin(false);
-    timer=setTimeout(()=>fin(false),5000);x.onplaying=()=>clearTimeout(timer);
-    const p=x.play();if(p)p.catch(()=>{if(recNow===me)fin(false)})};
-  step()})}
-function say(t,vk){const f=recFiles(t,vk);if(!f)return sayTTS(t,vk);
-  hush();return playRec(f).then(ok=>ok?undefined:sayTTS(t,vk))}
+  const load=k=>{const x=REC_P[k%2];if(k<files.length){x.preload="auto";x.src=REC_BASES[REC_BI]+files[k];x.defaultPlaybackRate=x.playbackRate=rate}return x};
+  const fin=ok=>{clearTimeout(timer);REC_P.forEach(x=>{x.onended=x.onerror=x.onplaying=null;x.pause()});if(recNow===me)recNow=null;res(ok)};
+  const step=()=>{if(i>=files.length)return fin(true);const x=REC_P[i%2],k=i++;x.onended=()=>{x.onended=x.onerror=x.onplaying=null;step()};x.onerror=()=>fin(false);
+    timer=setTimeout(()=>fin(false),6000);x.onplaying=()=>{clearTimeout(timer);recOk=true;load(k+1)};
+    const p=x.play();if(p)p.catch(e=>{if(recNow===me)fin(e&&e.name==="NotAllowedError"?"blocked":false)})};
+  load(0);step()})}
+/* vk: nothing = narrator, "rocio" = your partner, "maria:f" = a person and man's (m) or woman's (f) voice for the browser */
+function say(t,vk){const[id,g]=(vk||"").split(":");return recSay(t,id==="rocio"?(PHE?"m":"f"):id,1,()=>sayTTS(t,g===undefined?vk:g))}
 function sayTTS(t,vk){return new Promise(res=>{let done=false;const end=()=>{if(!done){done=true;res()}};
   try{if(!("speechSynthesis" in window))return setTimeout(end,1200);hush();const u=new SpeechSynthesisUtterance(t);curU=u;u.lang="en-US";if((vk==="f"||vk==="m")&&!TD_VO.f)tdVoices();const vv=vk==="rocio"?(rocioVoice||voice):vk==="f"||vk==="m"?(TD_VO[vk]||voice):voice;if(vv)u.voice=vv;u.rate=1;u.pitch=vk==="rocio"&&!rocioVoice?(PHE?.8:1.25):vk==="m"&&TD_VO.m===TD_VO.f?.75:1;
     u.onend=end;u.onerror=end;setTimeout(end,2500+t.length*110);speechSynthesis.speak(u)}catch(e){setTimeout(end,1200)}})}
@@ -748,7 +771,18 @@ function shVoices(){try{const v=speechSynthesis.getVoices().filter(v=>/en[-_]US/
   shMale=male.map(p=>v.find(x=>x.name.includes(p))).find(Boolean)||null}catch(e){}}
 if("speechSynthesis" in window){shVoices();speechSynthesis.addEventListener("voiceschanged",shVoices)}
 const SH_CAST=packReg("SH_CAST"),SH_GREET=packReg("SH_GREET"),SH_RUDE=packReg("SH_RUDE"),SH_ID=packReg("SH_ID");
-function shSay(t,who,lv,m=1){return new Promise(res=>{let done=false;const end=()=>{if(!done){done=true;res()}};
+/* who says each part of a line: "(Danny) Smart!" = Danny speaks, "(Mrs. Kim smiles.) Okay." = the narrator, then the person of the line */
+const SH_NAMES={"Mrs. Kim":"soonja","Dr. Shaw":"emily","Lily":"lily","Christina":"christina"};
+function shWho(n){return SH_NAMES[n]||Object.keys(SH_CAST).find(k=>SH_CAST[k].name.split(" ")[0]===n)||(n==="You"?"n":"")}
+function shParts(t,who){const out=[];let w=who;const add=(x,by)=>{x=x.trim();if(/[a-z0-9]/i.test(x))out.push([x,by])};
+  t.split(/(\([^()]*\))/).forEach(s=>{if(s[0]!=="("){add(s,w);return}
+    const x=s.slice(1,-1),n=x.match(/^((?:Mrs?\.|Dr\.) \w+|\w+)(?:,[^.]*)?$/),q=x.match(/^((?:Dr\. )?\w+): “(.*)”$/);
+    if(n&&shWho(n[1]))w=shWho(n[1]);else if(q&&shWho(q[1]))add(q[2],shWho(q[1]));else add(x,"n")});
+  return out}
+function shSay(t,who,lv,m=1){const rate=(lv===1?.85:lv===3?1.05:1)*m,tts=()=>shTTS(t,who,lv,m);let f=recFiles(t,who);
+  if(!f&&who&&t.includes("(")){f=[];for(const[x,w]of shParts(t,who)){const g=recFiles(x,w);if(!g){f=null;break}f.push(...g)}}
+  return playList(f,rate,tts)}
+function shTTS(t,who,lv,m){return new Promise(res=>{let done=false;const end=()=>{if(!done){done=true;res()}};
   try{if(!("speechSynthesis" in window))return setTimeout(end,1000);hush();
    const u=new SpeechSynthesisUtterance(t);u.lang="en-US";const c=SH_CAST[who];
    const vv=c?(c.f?voice:(shMale||voice)):voice;if(vv)u.voice=vv;
@@ -957,7 +991,7 @@ function shEnd(){const V=SHV,S=SH_STORES[SHOP],st=SHOP,R=SH_OUT[V.out]||SH_OUT.g
   $("#shAgainLv").onclick=()=>go("shop");$("#shBack").onclick=()=>go("shop");
   const r=$("#shRetry");if(r)r.onclick=()=>shStart(V.lv,V.sit);
   (V.re?shSay(V.re[0],by,V.lv):Promise.resolve()).then(()=>{if(screen==="talk")say(R[0])})}
-function shIdiomCard(k){const d=SH_ID[k];return`<div class="sh-idiom"><div class="row"><b class="sh-ien">${esc(d[0])}</b>${spkBtn(d[0]+". "+d[1]+" For example: "+d[2])}</div>
+function shIdiomCard(k){const d=SH_ID[k];return`<div class="sh-idiom"><div class="row"><b class="sh-ien">${esc(d[0])}</b>${spkBtn(d[0]+". "+d[1]+(/\)$/.test(d[1])?". ":" ")+"For example: "+d[2])}</div>
   <p>${esc(d[1])}</p><p class="sh-ex">“${esc(d[2])}”</p>${tdTx(d[0],d[3],false)}</div>`}
 
 /* ---------- Speaking practice: about 30 sentences from the store's 10 situations. Pick one, record it, compare. ---------- */
@@ -1156,7 +1190,7 @@ function l3Log(m,i){const M=L3[m],log=[[l3Side(M,M.intro),M.intro]];
 const noteCard=c=>`<div class="note"><b>${esc(c.title)}</b>${c.lines.map(l=>`<span>${esc(l)}</span>`).join("")}</div>`;
 function l3(){l3.busy=false;setWhere(SCN+" · Level 3",SCMENU);const L=S.l3;
   if(L.m>=L3.length){L.m=0;L.i=0;L.seen=false;save();return finish("l3","Great job! You finished all the stories.",SCMENU==="menu"?"lq":READ[PL]&&READ[PL].length?"l4":null)}
-  const M=L3[L.m],who=M.who||PARTNER,vk=M.who?(M.g||null):"rocio",PIC_M=M.whoId?picSrc({id:M.whoId}):null;
+  const M=L3[L.m],who=M.who||PARTNER,vk=M.who?(M.whoId||"pat")+":"+(M.g||""):"rocio",PIC_M=M.whoId?picSrc({id:M.whoId}):null;
   const pic=w=>w==="nar"?"":w==="you"?face(PIC_YOU,YOU):M.whoId?face(PIC_M,who):M.who?"":face(PIC_PART,PARTNER);
   const vkOf=t=>l3Side(M,t)==="nar"?null:vk;
   const bubble=([w,t])=>{const b=`<div class="bub ${w==="nar"?"sam":w}"><span class="who">${w==="nar"?"The story":w==="sam"?esc(who):"You"}</span><span>${esc(t)}</span></div>`,f=pic(w);return f?`<div class="brow ${w}">${f}${b}</div>`:b};
@@ -1979,7 +2013,8 @@ function whoPic(c){const src=picSrc(c);return src?`<img class="who-av" src="${sr
 const whoPlain=t=>t.replace(/[{}]/g,"");
 const whoMark=t=>esc(t).replace(/\{([^}]*)\}/g,"<mark>$1</mark>");
 /* Same voice as the narrator, with a speed control for "Slower". */
-function whoSay(t,rate=1){if(rate===1)return say(t);return new Promise(res=>{let done=false;const end=()=>{if(!done){done=true;res()}};
+function whoSay(t,rate=1){return recSay(t,"n",rate,()=>whoTTS(t,rate))}
+function whoTTS(t,rate){if(rate===1)return sayTTS(t);return new Promise(res=>{let done=false;const end=()=>{if(!done){done=true;res()}};
   try{hush();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";if(voice)u.voice=voice;u.rate=rate;u.onend=end;u.onerror=end;
     setTimeout(end,3500+t.length*170);speechSynthesis.speak(u)}catch(e){setTimeout(end,1200)}})}
 
@@ -2200,7 +2235,7 @@ function mmFinal(){const g=MM,n=g.total,msg=finalMessage(g.score,n),t=g.used(),a
    ${g.found.length?`<h3>Pairs you found</h3><div class="wsl">${g.found.map(li).join("")}</div>`:""}
    <div class="row" style="justify-content:center;margin-top:18px">${g.endedBy==="time"?`<button class="btn honey" id="mmSame">Play the same game again</button><button class="btn honey" id="mmPlayAgain">Play a new game</button>`:`<button class="btn honey" id="mmPlayAgain">Play again</button>`}<button class="btn alt" id="mmOpts">Change the game</button><button class="btn alt" id="mmBack">Back to the casino</button></div></div>`;
   app.querySelectorAll(".mm-final .wli").forEach(b=>b.onclick=()=>say(b.dataset.say));
-  say(`${head} You found ${g.score} of ${n} pairs${all?" in "+mmClockSay(t):""}. ${cap(msg.toLowerCase())}.`+(g.endedBy==="time"?" Play the same game again, or play a new game.":""));
+  say(`${head}${/!$/.test(head)?"":"."} You found ${g.score} of ${n} pairs. ${cap(msg.toLowerCase())}.`+(g.endedBy==="time"?" Play the same game again, or play a new game.":""));
   const same=$("#mmSame");if(same)same.onclick=()=>{SPEAKER.stop();g.replay();mmRender(true)};
   $("#mmPlayAgain").onclick=()=>{SPEAKER.stop();g.restart();mmRender(true)};
   $("#mmOpts").onclick=()=>{SPEAKER.stop();g.view="options";mmRender(true)};
@@ -2332,7 +2367,9 @@ function tdVoices(){const v=speechSynthesis.getVoices().filter(v=>/en[-_]US/i.te
   const male=["Microsoft Guy","Microsoft Christopher","Microsoft Eric","Microsoft Roger","Microsoft David","Microsoft Mark","Google US English Male","Alex","Aaron","Fred","Tom"];
   TD_VO.f=fem.map(p=>v.find(x=>x.name.includes(p))).find(Boolean)||voice;TD_VO.m=male.map(p=>v.find(x=>x.name.includes(p))).find(Boolean)||voice}
 /* each person speaks with a man's or a woman's voice; Peggy speaks slowly */
-function tdSay(t,g,rate=1){t=t.replace(/[{}]/g,"");return new Promise(res=>{let done=false;const end=()=>{if(!done){done=true;res()}};
+const tdVox=c=>{const w=WHO_CHARS.find(x=>x.id===c.id);return"w"+c.g+((c.age||w&&w.age||40)<45?1:2)+":"+c.g};
+function tdSay(t,vk,rate=1){const[id,g]=vk.split(":");return recSay(t,id,rate,()=>tdTTS(t,g||id,rate))}
+function tdTTS(t,g,rate){t=t.replace(/[{}]/g,"");return new Promise(res=>{let done=false;const end=()=>{if(!done){done=true;res()}};
   try{hush();if(!TD_VO.f)tdVoices();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";const v=g==="m"?TD_VO.m:g==="f"?TD_VO.f:voice;if(v)u.voice=v;
     u.rate=g==="peggy"?0.82*rate:rate;u.pitch=g==="peggy"?1.15:(g==="m"&&TD_VO.m===TD_VO.f?0.75:1);if(g==="peggy"&&TD_VO.f)u.voice=TD_VO.f;
     u.onend=end;u.onerror=end;setTimeout(end,3500+t.length*150/rate);speechSynthesis.speak(u)}catch(e){setTimeout(end,1200)}})}
@@ -2442,7 +2479,7 @@ function tdPlace(){const p=TD_P[TD.at],h=TD.h,st=h.stopOf(p.id);
    ${TD.canSearch&&TD.canSearch===p.id?`<button class="btn honey" id="tdSearch">🔍 Search the house</button>`:""}</div>`;
   tdWire();
   app.querySelectorAll(".who-face").forEach(f=>f.onclick=()=>{const c=tdWho(f.dataset.id),fn=c.name.replace(/ .*/,"");TD.sel=c.id;const rep=`Hi! I'm ${fn}. ${TD_ROLE[c.id]||""} How can I help you?`,repEs=`¡Hola! Soy ${fn}. ${TD_ES.roles[c.id]||""} ¿En qué le puedo ayudar?`;
-    TD.hi={name:c.name,en:`You: ${TD_HELLO} ${fn}: ${rep}`,es:`Tú: ${TD_HELLO_ES} ${fn}: ${repEs}`};tdRender();say(TD_HELLO).then(()=>tdSay(rep,c.g))});
+    TD.hi={name:c.name,en:`You: ${TD_HELLO} ${fn}: ${rep}`,es:`Tú: ${TD_HELLO_ES} ${fn}: ${repEs}`};tdRender();say(TD_HELLO).then(()=>tdSay(rep,tdVox(c)))});
   app.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>tdAsk(p.id,TD.sel,b.dataset.q));
   const ds=app.querySelector(".td-say");if(ds)ds.onclick=()=>say(TD_DESC[p.id][0]);
   $("#tdBack").onclick=()=>{TD.view="map";tdRender()};
@@ -2466,8 +2503,8 @@ function tdAnswer(){const{pid,wid,q,a}=TD.cur,c=tdWho(wid),key=pid+"|"+wid+"|"+q
    <p class="muted" style="margin-top:10px">${["before","did","ring"].includes(a.info)?"📓 Saved in your notebook.":""}</p>
    <button class="btn honey" id="tdOk">OK</button></div>`;
   tdWire();
-  const once=rate=>{if(TD.replayed.has(key))return;TD.replayed.add(key);$("#tdRep").disabled=true;$("#tdSlow").disabled=true;tdSay(a.t,c.g,rate)};
-  sayThenAnswer();function sayThenAnswer(){say(TD_ASK.find(x=>x.k===q).q).then(()=>tdSay(a.t,c.g))}
+  const once=rate=>{if(TD.replayed.has(key))return;TD.replayed.add(key);$("#tdRep").disabled=true;$("#tdSlow").disabled=true;tdSay(a.t,tdVox(c),rate)};
+  sayThenAnswer();function sayThenAnswer(){say(TD_ASK.find(x=>x.k===q).q).then(()=>tdSay(a.t,tdVox(c)))}
   $("#tdRep").onclick=()=>once(1);$("#tdSlow").onclick=()=>once(.7);
   $("#tdOk").onclick=()=>{TD.view="place";tdRender()}}
 

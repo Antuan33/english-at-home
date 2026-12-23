@@ -66,7 +66,7 @@ const OF_L3=[
   C("Yes, I have sent it. I printed a copy too."),
   C("Yes, I have send it.","Almost. After have, use the participle: sent."),
   C("Yes, I sended it.","No. Sended is not a word. The past of send is sent.")]}]},
-{title:"Tidy the desk",intro:"Your partner looks at your desk and says: Oh no! There are papers everywhere. Let's organize it!",end:"Wow! A clean desk and a happy your partner.",steps:[
+{title:"Tidy the desk",intro:"Your partner looks at your desk and says: Oh no! There are papers everywhere. Let's organize it!",end:"Wow! A clean desk and a happy partner.",steps:[
  {t:"choose",img:true,q:"There are old papers on the desk. What should you do?",o:[
   C("Throw them in the trash can, next to the file cabinet."),
   C("Threw them in the trash can, next to the file cabinet.","Almost. For an instruction, use the base verb: Throw them."),

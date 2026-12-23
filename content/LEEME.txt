@@ -26,6 +26,10 @@ content/es/  = contenido para quien recibe ayuda en español
 
 Cada archivo se carga solo cuando se juega ese lugar.
 
+audio/  las voces grabadas (desde la versión 3.82). common.js, casino.js, house/, town/ y mall/ dicen
+        qué archivo suena para cada frase; los MP3 están en audio/mp3/. Si cambias una frase en inglés,
+        hay que grabarla de nuevo: mientras tanto la lee la voz del navegador.
+
 Otro idioma de ayuda (por ejemplo francés): copiar content/es/ como content/fr/,
 traducir los textos en español (el inglés queda igual) y agregar el botón del idioma
 en la pantalla "Do you want help in another language?" de index.html.
