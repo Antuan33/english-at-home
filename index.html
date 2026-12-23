@@ -69,6 +69,7 @@ main{max-width:1280px;margin:0 auto;padding:16px max(3vw,12px) 40px}
 .fb{min-height:30px;margin-top:14px;font-weight:600;font-size:19px}
 .fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
 .prog{color:var(--muted);font-size:15px;margin-bottom:6px}
+.stepnav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}.stepnav .prog{margin:0}.btn.stepbk{padding:6px 14px;font-size:15px;min-height:0}
 .levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:16px}
 .lv{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
 .lv h3{margin:0;font-size:21px}
@@ -150,6 +151,11 @@ input.type{font:inherit;font-size:22px;padding:10px 14px;border-radius:12px;bord
 .l4score{display:flex;flex-direction:column;align-items:center;gap:4px;margin:10px 0 16px;font-size:20px}.l4big{font-size:54px;font-weight:800}
 .l4rev{margin-top:16px}.l4rev summary{cursor:pointer;font-weight:700;font-size:18px}.l4rev ol{padding-left:24px}.l4rev li{margin:0 0 10px;font-size:17px}.l4rev li span{display:block}
 .l4rev li.ok span{color:var(--ok)}.l4rev li.no span{color:#b33a2b}.l4rev li .l4right{color:var(--ok)!important}
+.q2sum{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.q2sum div{flex:1 1 130px;max-width:200px;text-align:center;border:2px solid var(--line);border-radius:14px;padding:10px;background:var(--bg)}
+.q2sum b{display:block;font-size:34px;line-height:1.1}.q2sum .ok{border-color:var(--ok)}.q2sum .ok b{color:var(--ok)}.q2sum .no{border-color:var(--bad)}.q2sum .no b{color:var(--bad)}
+.q2list{list-style:none;padding:0;margin:8px 0 18px;display:grid;gap:8px}.q2list li{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:8px 12px}.q2list .th{flex:none}
+.q2s{flex:1;font-size:18px;font-weight:600}.q2p{font-size:20px;min-width:56px;text-align:right}.q2list .ok .q2p{color:var(--ok)}.q2list .no .q2p{color:var(--bad)}
+@media(max-width:600px){.q2list li{gap:8px;padding:8px}.q2s{font-size:16px}.q2p{font-size:17px;min-width:0}.q2list .spk{font-size:0;gap:0;padding:10px}}
 .say{margin-top:16px;padding:14px;border-radius:14px;background:color-mix(in srgb,var(--accent) 14%,var(--card));border:1px solid var(--line)}
 .wok{color:var(--ok)}.wno{color:var(--bad);text-decoration:underline}
 .diag{margin-top:18px;text-align:left;font-size:13px;color:var(--muted)}.diag pre{white-space:pre-wrap;font-size:12px}
@@ -357,11 +363,63 @@ body.fs main{max-width:none;padding-top:6px}body.fs .stage{max-width:min(100%,ca
 
 .mall-bg{background:linear-gradient(rgba(255,255,255,.62),rgba(255,255,255,.74)),url(bg_mall.jpg) center/cover no-repeat}
 .mall-bg>h2,.mall-bg>p{text-shadow:0 1px 3px #fff,0 0 10px #fff}
+/* v3.80 audio mode */
+.am h2 small{display:block;font-size:16px;font-weight:400;color:var(--muted)}
+.am-places{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scroll-snap-type:x mandatory}
+.am-places button{flex:none;scroll-snap-align:start;width:150px;min-height:78px;border-radius:12px;border:3px solid transparent;color:#fff;text-align:left;padding:8px 10px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(transparent 20%,rgba(0,0,0,.72)),var(--bg) center/cover;cursor:pointer}
+.am-places button b{font-size:15px}.am-places button small{font-size:12px;opacity:.9}
+.am-places button[aria-pressed=true]{border-color:var(--accent)}
+.am-top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:4px 0 10px}
+.am-top select{flex:1 1 320px;min-height:48px;font-size:17px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:6px 10px}
+.am-modes,.am-speed{display:flex;border:2px solid var(--line);border-radius:12px;overflow:hidden}
+.am-modes button,.am-speed button{border:0;background:transparent;color:var(--ink);padding:8px 14px;min-height:46px;font-weight:600;cursor:pointer}
+.am-modes button small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.am-modes button[aria-pressed=true],.am-speed button[aria-pressed=true]{background:var(--accent);color:#1b1b1b}.am-modes button[aria-pressed=true] small{color:#1b1b1b}
+.am-player{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.am-b{min-width:52px;min-height:48px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);font-size:18px;font-weight:700;cursor:pointer}
+.am-play{width:64px;height:64px;border-radius:50%;border:0;background:var(--bar);color:#fff;font-size:24px;cursor:pointer}
+.am-time{flex:1 1 150px;display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums;color:var(--muted);font-size:15px}
+.am-bar{flex:1;height:12px;border-radius:6px;background:var(--line);cursor:pointer;overflow:hidden;margin-right:6px}.am-bar i{display:block;height:100%;width:0;background:var(--accent)}
+.am-esb{min-height:48px;font-size:15px}.am-esb small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.am-ph{margin:10px 2px;font-weight:600;color:var(--muted)}
+.am-task{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--accent) 12%,var(--card));margin-bottom:10px;font-size:16px;line-height:1.45}.am-task i{display:block;color:var(--muted)}
+.am-tx{display:flex;flex-direction:column;gap:6px}
+.am-ln{display:grid;grid-template-columns:110px 1fr 1fr;gap:4px 16px;text-align:left;width:100%;padding:10px 12px;border-radius:12px;border:2px solid transparent;background:transparent;color:var(--ink);font-size:19px;line-height:1.4;cursor:pointer;transition:background .2s}
+.am-ln:hover{background:color-mix(in srgb,var(--line) 40%,transparent)}
+.am-ln.you{background:color-mix(in srgb,var(--bar) 6%,transparent)}
+.am-ln.on{background:color-mix(in srgb,var(--accent) 26%,var(--card));border-color:var(--accent)}
+.am-who{font-size:15px;color:var(--muted);padding-top:3px}.am-es{color:var(--muted);font-style:italic}
+.am-tx.noes .am-ln{grid-template-columns:110px 1fr}.am-tx.noes .am-es,.am-tx.noes .am-task i{display:none}
+.am-cap{margin:16px 0 4px;font-size:18px;color:var(--bar);border-bottom:2px solid var(--line);padding-bottom:4px}
+.am-note{color:var(--muted);font-size:14px;margin-top:14px}
+@media(max-width:760px){.am-ln{grid-template-columns:1fr;font-size:18px}.am-tx.noes .am-ln{grid-template-columns:1fr}.am-who{padding:0}.am-time{flex-basis:100%;order:9}}
+.am-entry{display:flex;justify-content:center;margin:0 0 12px}.am-entry .btn{font-size:20px;padding:12px 22px}.am-entry .btn small{font-weight:400;font-size:14px;margin-left:8px}
 .lv-bg{background:linear-gradient(rgba(255,255,255,.58),rgba(255,255,255,.82)),var(--bg) center/cover no-repeat;box-shadow:0 4px 14px rgba(0,0,0,.10)}
 .lv-bg h3,.lv-bg p{text-shadow:0 1px 2px #fff,0 0 8px #fff}.lv-bg p{color:var(--ink)}
 .lv-bg .btn.alt{background:rgba(255,255,255,.92)}
 
 .l1-reset{margin-left:10px;padding:4px 14px;min-height:0;font-size:15px;vertical-align:middle;background:#fff}
+.jcard{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:0 0 14px;padding:14px}
+.jmini{flex:1 1 300px;max-width:440px;padding:0;border:0;background:none;border-radius:12px;overflow:hidden;min-height:0;cursor:pointer}
+.jmini:hover,.jmini:focus-visible{outline:3px solid var(--accent)}
+.jsvg{display:block;width:100%;height:auto}.jsvg text{fill:#fff;font-weight:800;font-family:inherit;pointer-events:none}
+.jtxt{flex:1 1 280px}.jtxt h2{margin:6px 0 4px;font-size:clamp(24px,3vw,32px);line-height:1.1}.jtxt p{margin:0 0 8px;font-size:17px}
+.jes{color:var(--muted);font-style:italic}.jcount{color:var(--muted)}
+.jbig{border-radius:14px;overflow:hidden;max-width:min(100%,calc((100vh - 200px) * 1.333));margin:0 auto}
+.jstop{cursor:pointer}.jstop:focus{outline:none}.jstop:focus-visible circle{stroke:#ffd678;stroke-width:8}
+.jstop:hover circle:not(.jpulse){stroke:#ffd678}
+.jpulse{animation:jpulse 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes jpulse{0%,100%{opacity:.9;transform:scale(1)}50%{opacity:.25;transform:scale(1.18)}}
+@media (prefers-reduced-motion:reduce){.jpulse{animation:none}}
+.jflag text{font-size:22px}
+.jlegend{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:0 0 10px;font-size:16px}
+.jlegend i{display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:6px;vertical-align:-2px;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.jmissions{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:14px}
+.jm p{flex:none}.jm ul{list-style:none;margin:6px 0 0;padding:0}.jm.now{outline:3px solid var(--accent)}
+.jli{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;color:var(--ink);padding:5px 2px;min-height:0;font-size:16px;text-align:left;cursor:pointer;border-radius:8px}
+.jli:hover{background:color-mix(in srgb,var(--accent) 18%,transparent)}
+.jli i{flex:none;width:28px;height:28px;border-radius:50%;color:#fff;font-style:normal;font-weight:800;font-size:13px;display:grid;place-items:center}
+.jli span{flex:1}.jli em{font-style:normal;color:#c98a1c;letter-spacing:1px}
 </style>
 </head>
 <body>
@@ -400,8 +458,10 @@ if(!S.quiz.v){S.quiz={v:2,i:0,done:!!S.quiz.done}}
 if(!S.l3||S.l3.v!==2){S.l3={v:2,m:0,i:0,seen:false,done:!!(S.l3&&S.l3.done)};save()}
 
 /* ---------- player profile (first run): your name, age, partner's name and he/she ----------
-   The texts are written with Luis (you) and Rocío (your partner). At start-up every text is
-   rewritten with the names the player chose, and with he/him/his when the partner is a man. */
+   Since v3.76 the house texts and the examples of the dictionary use no names and no he/she for the partner:
+   "your partner", "my partner", "my love". So every sentence is the same for every player and can be recorded once.
+   Since v3.78 the shopping center does the same ("my partner", "my honey", "my soul mate"), and you introduce yourself as "Player One".
+   Some town readings still say Luis (you) and Rocío (your partner): PZ() puts the player's names there. */
 const PKEY="englishAtHome.profile";
 let ME=null;try{ME=JSON.parse(localStorage.getItem(PKEY))}catch(e){}
 if(!ME||!ME.name||!ME.partner)ME=null;
@@ -410,7 +470,6 @@ const YOU=ME?ME.name:"Luis",PART=ME?ME.partner:"Rocío",PHE=ME?ME.pg==="he":fals
 const NAMEKEY=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim().toLowerCase();
 const PIC_YOU=NAMEKEY(YOU)==="luis"?"luis.webp":null,PIC_PART=NAMEKEY(PART)==="rocio"&&!PHE?"rocio.webp":null;
 const face=(src,alt,cls="face")=>src?`<img class="${cls}" src="${src}" alt="${esc(alt)}">`:"";
-const SPOUSE=PHE?"husband":"wife",PSHE=PHE?"He":"She",PHER=PHE?"him":"her";
 const HL=ME&&ME.help==="es"?"es":"";
 /* Help in Spanish: only when the player chose it, and only when they ask (Level 1 free, Level 2 limited, Level 3 none) */
 const ES_V=packReg("ES_V");
@@ -419,15 +478,9 @@ const L2_HELP=10;
 function helpBtn(id,left){return HL?`<button type="button" class="helpbtn" id="${id}"${left===0?" disabled":""}>${left==null?"Help":left?"Help ("+left+" left)":"No help left"}</button>`:""}
 function helpBox(t){return t?`<span class="helpbox" lang="es">${esc(t)}</span>`:""}
 function PZ(t){return typeof t!=="string"?t:t.replace(/Rocío|ROCÍO|\bLuis\b/g,m=>m==="Luis"?YOU:m==="ROCÍO"?PART.toUpperCase():PART)}
-const KEEPHER=/\b(met|meet|meeted) her\b/; /* "my mother's sister": not your partner */
-function PRON(t){if(!PHE||typeof t!=="string"||KEEPHER.test(t))return t;
-  return t.replace(/\b(She|she)\b/g,m=>m==="She"?"He":"he")
-   .replace(/\bher\b(?=\s+(?:the|what|he|you|in|that|to|and)\b|\s*[.,!?;:]|\s*$)/g,"him")
-   .replace(/\bher\b/g,"his").replace(/\bHer\b/g,"His")
-   .replace("check his dress","check his shirt").replace(/packs his (___|summer dresses)/g,"packs the $1")}
-function personalize(root,pron,seen=new Set()){
+function personalize(root,seen=new Set()){
   (function walk(o){if(!o||typeof o!=="object"||seen.has(o))return;seen.add(o);
-    for(const k of Object.keys(o)){const v=o[k];if(typeof v==="string"){const n=pron?PRON(PZ(v)):PZ(v);if(n!==v)o[k]=n}else walk(v)}})(root)}
+    for(const k of Object.keys(o)){const v=o[k];if(typeof v==="string"){const n=PZ(v);if(n!==v)o[k]=n}else walk(v)}})(root)}
 
 /* ---------- content files (v3.61) ----------
    The texts of the game (dialogues, phrases, vocabulary, translations) are not in this file. They are in
@@ -467,11 +520,11 @@ function packRun(n){return new Promise((res,rej)=>{
 function packAfter(n){const id=n.split("/")[1];
   if(n.startsWith("house/")){const sc=SCENES[id];sc.INFO=WORD_INFO;
     if(HL)for(const st of sc.L2){const e=ES_S[st.t==="mc"||st.t==="tap"?st.q:st.s];if(e)st.es=e;else if(st.t==="type")st.es=ES_V[st.a]||"";}
-    personalize(sc,true,PZ_SCENES)}
-  if(PL23[id]&&(n.startsWith("town/")||n.startsWith("mall/")))personalize(PL23[id],false,PZ_PL23);
+    personalize(sc,PZ_SCENES)}
+  if(PL23[id]&&(n.startsWith("town/")||n.startsWith("mall/")))personalize(PL23[id],PZ_PL23);
   if(n==="casino")validateWordInfo()}
 function loadPack(n){if(PACK_P[n])return PACK_P[n];
-  const p=PACK_DEPS(n).reduce((q,d)=>q.then(()=>loadPack(d)),Promise.resolve()).then(()=>packQ=packQ.catch(()=>{}).then(()=>packRun(n)));
+  const p=PACK_DEPS(n).reduce((q,d)=>q.then(()=>loadPack(d)),Promise.resolve()).then(()=>packQ=packQ.catch(()=>{}).then(()=>packRun(n))).then(()=>loadAudio(n));
   PACK_P[n]=p;p.catch(()=>{delete PACK_P[n]});return p}
 const need=names=>names.reduce((q,n)=>q.then(()=>loadPack(n)),Promise.resolve());
 function packsFor(s){if(s==="memory"||s==="hangman")return["casino",...PL23_IDS.map(x=>"town/"+x),...SHOP_IDS.map(x=>"mall/"+x)];
@@ -479,6 +532,7 @@ function packsFor(s){if(s==="memory"||s==="hangman")return["casino",...PL23_IDS.
   if(s==="placeL1"||s==="placeMenu"||s==="l4")return[(SHOP_IDS.includes(PL)?"mall/":"town/")+PL];
   if(s==="shop"||s==="talk"||s==="speak")return["mall/"+SHOP];
   if(s==="shbook")return SHOP_IDS.map(x=>"mall/"+x);
+  if(s==="audiomode")return["audiomode"];
   return[]}
 /* run fn when the files are here; the screen changes only if the player did not go somewhere else meanwhile */
 function withPacks(names,fn){const miss=names.filter(n=>!PACK_OK[n]),t=++goTok;if(!miss.length)return fn();
@@ -499,11 +553,40 @@ function pickVoice(){const v=speechSynthesis.getVoices().filter(v=>/en[-_]US/i.t
 let rocioVoice=null;
 if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
 let curU=null;
-function say(t,vk){return new Promise(res=>{let done=false;const end=()=>{if(!done){done=true;res()}};
-  try{if(!("speechSynthesis" in window))return setTimeout(end,1200);speechSynthesis.cancel();t=PZ(t);const u=new SpeechSynthesisUtterance(t);curU=u;u.lang="en-US";if((vk==="f"||vk==="m")&&!TD_VO.f)tdVoices();const vv=vk==="rocio"?(rocioVoice||voice):vk==="f"||vk==="m"?(TD_VO[vk]||voice):voice;if(vv)u.voice=vv;u.rate=1;u.pitch=vk==="rocio"&&!rocioVoice?(PHE?.8:1.25):vk==="m"&&TD_VO.m===TD_VO.f?.75:1;
+/* Recorded voices (v3.79). content/audio/<room>.js lists the recordings of a room: AUDIO.<room>={n:{text:file},f:{…},m:{…}}
+   (n = narrator, f / m = your partner). The mp3 files are in content/audio/<room>/. Only the kitchen has them for now.
+   say() plays the recordings when it has all the pieces of the text; if not, or if a file fails, the browser voice reads it. */
+const AUDIO={},AUDIO_ROOMS=["kitchen"],AUDIO_SCREENS=["menu","l1","l2","l3","lq","quiz","ws"];
+const audioKey=t=>t.trim().toLowerCase().replace(/\.$/,"");
+let recNow=null;
+function hush(){if(recNow){const r=recNow;recNow=null;r.stop()}try{speechSynthesis.cancel()}catch(e){}}
+/* the list never blocks the game: without it the browser voice is used */
+function loadAudio(n){const id=n.split("/")[1];if(!n.startsWith("house/")||!AUDIO_ROOMS.includes(id)||AUDIO[id])return Promise.resolve();
+  return new Promise(res=>{const s=document.createElement("script");s.src="content/audio/"+id+".js";s.onload=s.onerror=()=>res();document.head.appendChild(s)})}
+/* files for a text: the longest recorded pieces, cut only between sentences ("Correct! " + the sentence). null = something is missing */
+function recFiles(t,vk){const a=AUDIO_SCREENS.includes(screen)&&AUDIO[SCID];if(!a)return null;
+  const L=a[vk==="rocio"?(PHE?"m":"f"):"n"],W=t.trim().split(/(?<=[.!?:]) +/);
+  const cut=i=>{if(i===W.length)return[];
+    for(let j=W.length;j>i;j--){const f=L[audioKey(W.slice(i,j).join(" "))],r=f&&cut(j);if(r)return["content/audio/"+SCID+"/"+f+".mp3",...r]}return null};
+  return cut(0)}
+/* resolves true at the end or when hush() stops it, false if a recording cannot play */
+function playRec(files){return new Promise(res=>{const A=files.map(f=>{const x=new Audio();x.preload="auto";x.src=f;return x});
+  let i=0,timer=0;const me={stop(){fin(true)}};recNow=me;
+  const fin=ok=>{clearTimeout(timer);A.forEach(x=>{x.onended=x.onerror=x.onplaying=null;x.pause()});if(recNow===me)recNow=null;res(ok)};
+  const step=()=>{if(i>=A.length)return fin(true);const x=A[i++];x.onended=step;x.onerror=()=>fin(false);
+    timer=setTimeout(()=>fin(false),5000);x.onplaying=()=>clearTimeout(timer);
+    const p=x.play();if(p)p.catch(()=>{if(recNow===me)fin(false)})};
+  step()})}
+function say(t,vk){const f=recFiles(t,vk);if(!f)return sayTTS(t,vk);
+  hush();return playRec(f).then(ok=>ok?undefined:sayTTS(t,vk))}
+function sayTTS(t,vk){return new Promise(res=>{let done=false;const end=()=>{if(!done){done=true;res()}};
+  try{if(!("speechSynthesis" in window))return setTimeout(end,1200);hush();t=PZ(t);const u=new SpeechSynthesisUtterance(t);curU=u;u.lang="en-US";if((vk==="f"||vk==="m")&&!TD_VO.f)tdVoices();const vv=vk==="rocio"?(rocioVoice||voice):vk==="f"||vk==="m"?(TD_VO[vk]||voice):voice;if(vv)u.voice=vv;u.rate=1;u.pitch=vk==="rocio"&&!rocioVoice?(PHE?.8:1.25):vk==="m"&&TD_VO.m===TD_VO.f?.75:1;
     u.onend=end;u.onerror=end;setTimeout(end,2500+t.length*110);speechSynthesis.speak(u)}catch(e){setTimeout(end,1200)}})}
-const sayParts=parts=>parts.reduce((p,[t,vk])=>p.then(()=>say(t,vk)),Promise.resolve());
+const sayParts=parts=>{const g=goTok;return parts.reduce((p,[t,vk])=>p.then(()=>g===goTok?say(t,vk):null),Promise.resolve())};
 const sayThen=(t,f)=>say(t).then(()=>setTimeout(f,500));
+/* v3.72: "Back" button for the steps of Levels 2 and 3. Shows the step label and, if there is a step before, a button to go back to it. */
+function stepHead(label,canBack){return `<div class="stepnav">${canBack?`<button class="btn alt stepbk" id="stepBk" title="Go back to the step before">← Back</button>`:""}<div class="prog">${label}</div></div>`}
+function wireStepBack(fn){const b=$("#stepBk");if(b)b.onclick=()=>{goTok++;hush();dropRec();const h=$("#l2hm");if(h)h.remove();window.scrollTo(0,0);fn()}}
 const SPK='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
 const spkBtn=(t,label="Listen")=>`<button class="spk" data-say="${esc(t)}">${SPK}${label}</button>`;
 
@@ -533,8 +616,8 @@ function showTag(text,b,W,H){const st=$("#stage");st.querySelectorAll(".tag").fo
   const cx=(b[0]+b[2]/2)/W*100;let ty=b[1]/H*100;if(ty<9)ty=(b[1]+b[3])/H*100+9;
   t.style.left=Math.min(88,Math.max(12,cx))+"%";t.style.top=ty+"%";st.appendChild(t);}
 let screen="town";
-function setWhere(t,exitTo){$("#where").textContent=t;const e=$("#exit");e.hidden=!exitTo;e.textContent=exitTo==="town"?"Map":"Exit";e.onclick=()=>{try{speechSynthesis.cancel()}catch(x){}go(exitTo)}}
-function go(s){const miss=packsFor(s).filter(n=>!PACK_OK[n]);if(miss.length)return withPacks(miss,()=>go(s));goTok++;screen=s;dropRec();window.scrollTo(0,0);({town,house,menu,l1,l2,l3,lq,quiz,ws,mictest,narrator,casino,hangman,memory,whoami,diamond,casinoL1,casinoL2,placeL1,placeMenu,l4,mall,shop,talk,shbook,speak})[s]();}
+function setWhere(t,exitTo){$("#where").textContent=t;const e=$("#exit");e.hidden=!exitTo;e.textContent=exitTo==="town"?"Map":"Exit";e.onclick=()=>{hush();go(exitTo)}}
+function go(s){if(s!=="audiomode")amStop();const miss=packsFor(s).filter(n=>!PACK_OK[n]);if(miss.length)return withPacks(miss,()=>go(s));goTok++;screen=s;dropRec();window.scrollTo(0,0);({town,journey,house,menu,l1,l2,l3,lq,quiz,ws,mictest,narrator,casino,hangman,memory,whoami,diamond,casinoL1,casinoL2,placeL1,placeMenu,l4,mall,shop,talk,shbook,speak,audiomode})[s]();}
 app.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b)say(b.dataset.say)});
 
 /* ---------- neighborhood map ---------- */
@@ -547,7 +630,7 @@ function townPeople(zid){const L=TOWN_PPL[zid];if(!L)return"";
   return`<div class="town-ppl">${L.map(id=>{const n=personName(id);return`<button class="town-p" data-say="${esc(n)}" title="${esc(n)}"><img src="${picSrc({id})}" alt="" loading="lazy" decoding="async"><span>${esc(PPL_SHORT[id]||n.split(" ")[0])}</span></button>`}).join("")}</div>`}
 function town(){setWhere("",null);
   const ZB=TOWN.filter(z=>!isStreet(z)||z[0].endsWith("a"));
-  app.innerHTML=`<p class="hint">This is your neighborhood. Move the mouse over a place to hear its name. <b>Click your home to play.</b></p>`+
+  app.innerHTML=jCard()+`<div class="am-entry"><button class="btn honey" id="amGo">🎧 Audio mode<small lang="es">Modo audio</small></button></div><p class="hint">This is your neighborhood. Move the mouse over a place to hear its name. <b>Click your home to play.</b></p>`+
    stage("town.jpg",TW,TH,TOWN.map(z=>({id:z[0],b:z[4],label:z[1],cls:z[5]===1?"home":"soon"})))+
    `<div class="caption" id="cap"><span class="s">Your home is in the middle: ${esc(PZ("Luis and Rocío's house"))}. Every place is open. Click a place to go inside.</span></div>`+
    `<div class="zones">${ZB.map(z=>`<button data-z="${z[0]}" class="${z[5]===1||z[5]>=4?"open":""}">${esc(z[1])}</button>`).join("")}</div>`;
@@ -566,7 +649,95 @@ function town(){setWhere("",null);
     h.onclick=()=>pick(z)});
   $("#stage").addEventListener("pointerleave",()=>{last=null;clearTimeout(timer);$("#stage").querySelectorAll(".tag").forEach(t=>t.remove())});
   app.querySelectorAll(".zones button").forEach(b=>b.onclick=()=>{const z=TOWN.find(x=>x[0]===b.dataset.z);if(z[5]===1)return go("house");tag(z);info(z);say(z[2]+". "+z[3]+soon(z))});
+
+  $("#amGo").onclick=()=>amOpen(null,"town");
+  jCardWire();
 }
+
+/* ---------- v3.71: the journey ----------
+   The game as a story in 7 missions (JOURNEY in content/es/world.js). The micro map is the town map
+   with a road: one numbered circle per stop. Green = done (Levels 1, 2 and 3 finished), yellow = started, red = not started.
+   Stars: Levels 1, 2 and 3. Nothing is locked while ALL_OPEN is true. */
+const J_HOUSE=[482,352,994,700];  /* the house loop goes around the houses block */
+function jList(){const out=[];let n=0;JOURNEY.forEach((m,ci)=>m.stops.forEach(s=>out.push({s,ci,n:++n})));
+  const rooms=out.filter(o=>o.s.startsWith("room:")),[x0,y0,x1,y1]=J_HOUSE,w=x1-x0,h=y1-y0,per=2*(w+h),step=per/(rooms.length+1);
+  const mid=(x0+x1)/2;
+  /* clockwise from the middle of the bottom side (the front door, on Main Street) */
+  const along=d=>{d=d%per;const a=mid-x0;if(d<=a)return[mid-d,y1];d-=a;if(d<=h)return[x0,y1-d];d-=h;if(d<=w)return[x0+d,y0];d-=w;if(d<=h)return[x1,y0+d];d-=h;return[x1-d,y1]};
+  rooms.forEach((o,i)=>[o.x,o.y]=along(i*step));
+  const SHOPS=["hair","pet","clothing","electronics","dry","hardware"],mb=TOWN.find(z=>z[0]==="mall")[4];
+  out.forEach(o=>{if(o.x!=null)return;const[k,id]=o.s.split(":");
+    if(k==="shop"){const i=SHOPS.indexOf(id),sw=mb[2]/6;o.x=mb[0]+sw*(i+.5);o.y=mb[1]+mb[3]*.55;return}
+    if(o.s==="who"){const b=TOWN.find(z=>z[0]==="casino")[4];o.x=b[0]+b[2]/2;o.y=b[1]+b[3]*.62;return}
+    if(id==="street"){o.x=1092;o.y=734;return}
+    const b=TOWN.find(z=>z[0]===id)[4];o.x=b[0]+b[2]/2;o.y=b[1]+b[3]/2});
+  return out}
+function jName(s){const[k,id]=s.split(":");
+  if(k==="room"){const h=HOUSE.find(x=>x[3]==="room"&&x[4]===id);return cap(h?h[0]:id)}
+  if(k==="shop"){const m=SH_MALL.find(x=>x[0]===id);return m?m[1]:id}
+  if(s==="who")return"Who am I? (casino)";if(id==="street")return"Main Street";
+  const z=TOWN.find(x=>x[0]===id);return z?z[1]:id}
+function jStars(s){const[k,id]=s.split(":"),d=o=>!!(o&&o.done);
+  if(k==="room"){const r=P[id]||{};return[d(r.l1),d(r.l2),d(r.l3)]}
+  if(k==="place"){const a=(P.places||{})[id]||{},r=P["pl_"+id]||{};return[!!a.l1done,d(r.l2),d(r.l3)]}
+  if(k==="shop"){const a=(P.places||{})[id]||{},n=Object.keys(SHP.seen[id]||{}).length;return[!!a.l1done,n>=1,n>=3]}
+  const W=P.casino&&P.casino.who||{won:0};return[W.won>=1,W.won>=3,W.won>=5]}
+function jStarted(s){const[k,id]=s.split(":");
+  if(k==="room"){const r=P[id];return!!r&&!!((r.l1&&r.l1.found&&r.l1.found.length)||(r.l2&&r.l2.i)||(r.l3&&(r.l3.i||r.l3.m))||(r.l2&&r.l2.done)||(r.l3&&r.l3.done))}
+  if(s==="who"){const W=P.casino&&P.casino.who;return!!(W&&W.played)}
+  const a=(P.places||{})[id]||{},r=P["pl_"+id]||{};
+  return!!((a.l1found||[]).length||(r.l2&&(r.l2.i||r.l2.done))||(r.l3&&(r.l3.i||r.l3.m||r.l3.done))||(k==="shop"&&Object.keys(SHP.seen[id]||{}).length))}
+function jState(){const L=jList();L.forEach(o=>{o.st=jStars(o.s);o.c=o.st.every(Boolean)?"done":(o.st.some(Boolean)||jStarted(o.s))?"go":"new"});
+  const nx=L.find(o=>o.c!=="done");return{L,next:nx||null,ch:nx?nx.ci:JOURNEY.length-1,done:L.filter(o=>o.c==="done").length}}
+const J_COL={done:"#2f8f5b",go:"#e2a13b",new:"#c0473a"};
+function jSVG(J,big){const L=J.L,R=big?27:30,fs=big?24:28;
+  const d=L.map((o,i)=>(i?"L":"M")+o.x.toFixed(0)+" "+o.y.toFixed(0)).join(" ");
+  let green="";for(let i=1;i<L.length;i++)if(L[i-1].c==="done"&&L[i].c==="done")green+=`M${L[i-1].x.toFixed(0)} ${L[i-1].y.toFixed(0)}L${L[i].x.toFixed(0)} ${L[i].y.toFixed(0)}`;
+  const flags=big?JOURNEY.map((m,ci)=>{const o=L.find(x=>x.ci===ci);return`<g class="jflag" transform="translate(${o.x.toFixed(0)} ${(o.y-R-12).toFixed(0)})"><path d="M0 0V-58" stroke="#fff" stroke-width="4"/><path d="M0 -58h44l-10 14 10 14H0z" fill="${J_COL[J.L.filter(x=>x.ci===ci).every(x=>x.c==="done")?"done":ci===J.ch?"go":"new"]}" stroke="#fff" stroke-width="3"/><text x="17" y="-36" text-anchor="middle">${ci+1}</text></g>`}).join(""):"";
+  return`<svg class="jsvg" viewBox="0 0 ${TW} ${TH}" role="img" aria-label="Your journey: ${J.done} of ${L.length} stops done">
+   <image href="town.jpg" width="${TW}" height="${TH}" opacity="${big?.75:.6}"/><rect width="${TW}" height="${TH}" fill="rgba(10,20,16,${big?.25:.35})"/>
+   <path d="${d}" fill="none" stroke="rgba(255,255,255,.92)" stroke-width="${big?20:24}" stroke-linejoin="round" stroke-linecap="round"/>
+   <path d="${d}" fill="none" stroke="#c9b48a" stroke-width="${big?12:14}" stroke-linejoin="round" stroke-linecap="round"/>
+   ${green?`<path d="${green}" fill="none" stroke="${J_COL.done}" stroke-width="${big?12:14}" stroke-linecap="round"/>`:""}
+   <path d="${d}" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="3" stroke-dasharray="10 12"/>
+   ${flags}
+   ${L.map(o=>`<g class="jstop${J.next===o?" jnext":""}" data-js="${o.s}" tabindex="${big?0:-1}" role="${big?"button":"presentation"}" aria-label="${o.n}. ${esc(jName(o.s))}: ${o.c==="done"?"done":o.c==="go"?"started":"not started"}">
+     ${J.next===o?`<circle class="jpulse" cx="${o.x.toFixed(0)}" cy="${o.y.toFixed(0)}" r="${R+8}" fill="none" stroke="#fff" stroke-width="6"/>`:""}
+     <circle cx="${o.x.toFixed(0)}" cy="${o.y.toFixed(0)}" r="${R}" fill="${J_COL[o.c]}" stroke="#fff" stroke-width="5"/>
+     <text x="${o.x.toFixed(0)}" y="${(o.y+fs*.36).toFixed(0)}" text-anchor="middle" font-size="${fs}">${o.n}</text></g>`).join("")}
+  </svg>`}
+const jStarTxt=st=>st.map(x=>x?"★":"☆").join("");
+function jGo(s,talk){const[k,id]=s.split(":");
+  if(k==="room")return withPacks(["house/"+id],()=>{useScene(id);go("menu")});
+  if(s==="who")return go("whoami");
+  if(k==="shop"&&talk){SHOP=id;return go("shop")}
+  PL=id;go(k==="shop"?"placeL1":"placeMenu")}
+function jMission(J){const m=JOURNEY[J.ch];return"Mission "+(J.ch+1)+": "+m.t+". "+m.d}
+/* the small card on the map screen */
+function jCard(){const J=jState(),m=JOURNEY[J.ch],nx=J.next;
+  return`<div class="card jcard"><button type="button" class="jmini" id="jopen" title="Open my journey">${jSVG(J,false)}</button>
+   <div class="jtxt"><span class="pill">Mission ${J.ch+1} of ${JOURNEY.length}</span>
+    <h2>${esc(m.t)}</h2>${HL?`<p class="jes" lang="es">${esc(m.es)}</p>`:""}<p>${esc(m.d)}</p>
+    <p class="jcount"><b>${J.done}</b> of ${J.L.length} stops done</p>
+    <div class="row">${nx?`<button class="btn honey" id="jnext">Next: ${nx.n}. ${esc(jName(nx.s))} ▶</button>`:`<b>You finished the journey!</b>`}
+    <button class="btn alt" id="jbig">My journey</button>${spkBtn(jMission(J)+(nx?" Next: "+jName(nx.s)+".":""))}</div></div></div>`}
+function jCardWire(){const J=jState();$("#jopen").onclick=$("#jbig").onclick=()=>go("journey");const n=$("#jnext");if(n)n.onclick=()=>jGo(J.next.s)}
+/* the big map with the missions and their stops */
+function journey(){setWhere("My journey","town");const J=jState();
+  app.innerHTML=`<p class="hint">Follow the road. <b>Green</b> = all 3 levels done, <b>yellow</b> = started, <b>red</b> = not started. Tap a circle to go there.</p>
+   <div class="jlegend"><span><i style="background:${J_COL.done}"></i>Done</span><span><i style="background:${J_COL.go}"></i>Started</span><span><i style="background:${J_COL.new}"></i>Not started</span><span>★ = Level 1, 2, 3</span><span><b>${J.done}</b> of ${J.L.length} done</span></div>
+   <div class="jbig">${jSVG(J,true)}</div><div class="caption" id="jcap"></div>
+   <div class="jmissions">${JOURNEY.map((m,ci)=>{const S2=J.L.filter(o=>o.ci===ci),all=S2.every(o=>o.c==="done");
+    return`<div class="lv jm ${all?"done":""} ${ci===J.ch?"now":""}"><span class="st">${all?"Done":ci===J.ch?"Now":S2.some(o=>o.c!=="new")?"Started":"Mission "+(ci+1)}</span>
+     <h3>${ci+1}. ${esc(m.t)}</h3>${HL?`<p class="jes" lang="es">${esc(m.es)}</p>`:""}<p>${esc(m.d)}</p>
+     <ul>${S2.map(o=>`<li><button type="button" class="jli" data-js="${o.s}"><i style="background:${J_COL[o.c]}">${o.n}</i><span>${esc(jName(o.s))}</span><em>${jStarTxt(o.st)}</em></button></li>`).join("")}</ul></div>`}).join("")}</div>`;
+  const show=s=>{const o=J.L.find(x=>x.s===s),shop=s.startsWith("shop:");
+    $("#jcap").innerHTML=`<span class="w">${o.n}. ${esc(jName(s))}</span><span class="s">Mission ${o.ci+1}: ${esc(JOURNEY[o.ci].t)} · ${o.c==="done"?"Done":o.c==="go"?"Started":"Not started"} · ${jStarTxt(o.st)}</span>`+
+     `<button class="btn honey" id="jgo">${shop?"Find the objects":"Go"}</button>${shop?`<button class="btn alt" id="jtalk">Talk to the people</button>`:""}`;
+    $("#jgo").onclick=()=>jGo(s);const t=$("#jtalk");if(t)t.onclick=()=>jGo(s,true);say(jName(s).replace(/\(casino\)/,""))};
+  app.querySelectorAll("[data-js]").forEach(g=>{g.onclick=()=>show(g.dataset.js);g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();show(g.dataset.js)}}});
+  if(J.next)show(J.next.s);
+  say(jMission(J)+(J.next?" Next: "+jName(J.next.s).replace(/\(casino\)/,"")+".":" You finished the journey!"))}
 
 /* ---------- v3.33: the shopping center and varied dialogues ----------
    Each visit to a store builds a new conversation: the situation the player has seen least,
@@ -590,7 +761,7 @@ function shVoices(){try{const v=speechSynthesis.getVoices().filter(v=>/en[-_]US/
 if("speechSynthesis" in window){shVoices();speechSynthesis.addEventListener("voiceschanged",shVoices)}
 const SH_CAST=packReg("SH_CAST"),SH_GREET=packReg("SH_GREET"),SH_RUDE=packReg("SH_RUDE"),SH_ID=packReg("SH_ID");
 function shSay(t,who,lv,m=1){return new Promise(res=>{let done=false;const end=()=>{if(!done){done=true;res()}};
-  try{if(!("speechSynthesis" in window))return setTimeout(end,1000);speechSynthesis.cancel();t=PZ(t);
+  try{if(!("speechSynthesis" in window))return setTimeout(end,1000);hush();t=PZ(t);
    const u=new SpeechSynthesisUtterance(t);u.lang="en-US";const c=SH_CAST[who];
    const vv=c?(c.f?voice:(shMale||voice)):voice;if(vv)u.voice=vv;
    u.rate=(c?c.rate:1)*(lv===1?.85:lv===3?1.05:1)*m;u.pitch=c?(c.f?c.pitch:shMale?c.pitch:.8):1;
@@ -602,11 +773,105 @@ const SH_LV=[["Level 1","Short and easy: ask, pay, say thank you. Two answers, s
 let SHOP="electronics",SHV=null;
 function mall(){setWhere("Shopping center","town");
   app.innerHTML=`<div class="card mall-bg"><h2>The shopping center</h2><p class="big" style="font-size:20px">Six stores, across from the houses on Main Street.</p>${spkBtn("The shopping center. Six stores, across from the houses on Main Street.")}
-   <div class="levels">${SH_MALL.map(s=>`<div class="lv lv-bg" style="--bg:url(bg_${s[0]}.jpg)"><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p><button class="btn honey" data-pl="${s[0]}">Find the objects</button>${SHOP_IDS.includes(s[0])?`<button class="btn alt" data-shop="${s[0]}">Talk to the people</button><button class="btn alt" data-spk="${s[0]}">Speaking practice</button>`:""}</div>`).join("")}</div></div>`;
+   <div class="levels">${SH_MALL.map(s=>`<div class="lv lv-bg" style="--bg:url(bg_${s[0]}.jpg)"><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p><button class="btn honey" data-pl="${s[0]}">Find the objects</button>${SHOP_IDS.includes(s[0])?`<button class="btn alt" data-shop="${s[0]}">Talk to the people</button><button class="btn alt" data-spk="${s[0]}">Speaking practice</button><button class="btn alt" data-am="${s[0]}">🎧 Audio mode</button>`:""}</div>`).join("")}</div></div>`;
   app.querySelectorAll("[data-shop]").forEach(b=>b.onclick=()=>{SHOP=b.dataset.shop;go("shop")});
   app.querySelectorAll("[data-spk]").forEach(b=>b.onclick=()=>{SHOP=b.dataset.spk;SPK_BACK="mall";go("speak")});
   app.querySelectorAll("[data-pl]").forEach(b=>b.onclick=()=>{PL=b.dataset.pl;go("placeL1")});
+  app.querySelectorAll("[data-am]").forEach(b=>b.onclick=()=>amOpen(b.dataset.am,"mall"));
   say("The shopping center. Six stores. Find the objects in each store.")}
+/* ---------- v3.80: audio mode ----------
+   The 60 recorded conversations (content/es/audiomode.js, mp3 in audio_mode/). Guided = each line in English, Spanish,
+   then English slower; after it the same conversation plays straight through in English (radio), on its own.
+   Radio = only the conversation. The text follows the voice: English and Spanish side by side, the line that is
+   playing is highlighted; touching a line plays it again. The mp3 files are big, so the game zip does not carry them:
+   if audio_mode/ is not next to index.html they come from GitHub (internet needed). */
+const AM_BASES=["audio_mode/","https://raw.githubusercontent.com/Antuan33/english-at-home/main/audio_mode/","https://raw.githubusercontent.com/Antuan33/english-at-home/refs/heads/claude/project-thread-93qu9f/audio_mode/"];
+const AM_PLACES=[["warehouse","Warehouse","Almacén: entrevista","warehouse.jpg"],["hair","Hair salon","Peluquería","bg_hair.jpg"],["pet","Pet store & vet","Mascotas y veterinaria","bg_pet.jpg"],["clothing","Clothing store","Tienda de ropa","bg_clothing.jpg"],["electronics","Electronics","Electrónica","bg_electronics.jpg"],["dry","Dry cleaner","Tintorería","bg_dry.jpg"],["hardware","Hardware store","Ferretería","bg_hardware.jpg"]];
+let AM_FOLLOW=0;["wheel","touchmove"].forEach(t=>addEventListener(t,()=>{if(screen==="audiomode")AM_FOLLOW=Date.now()+6000},{passive:true}));
+let AMA=null,AM_BACK="town",AM_WANT=null,AM_BI=0;
+const AM={store:"hair",key:null,mode:"guiada",ph:"main",t:0,rate:1,es:true};
+try{Object.assign(AM,JSON.parse(localStorage.getItem("eah.am")||"{}"))}catch(e){}
+const amSave=()=>{try{localStorage.setItem("eah.am",JSON.stringify(AM))}catch(e){}};
+const amFmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+function amOpen(store,back){AM_WANT=store||null;AM_BACK=back||"town";go("audiomode")}
+function amStop(){if(AMA&&!AMA.paused)AMA.pause()}
+function audiomode(){hush();
+  const EPS=window.AUDIO_MODE||[];
+  if(AM_WANT&&AM_WANT!==AM.store){AM.store=AM_WANT;AM.key=null;AM.ph="main";AM.t=0}AM_WANT=null;
+  setWhere("Audio mode",AM_BACK);
+  if(!AMA){AMA=new Audio();AMA.preload="metadata"}
+  const au=AMA,list=()=>EPS.filter(e=>e.store===AM.store),cur=()=>list().find(e=>e.file===AM.key)||list()[0];
+  const who=(w,e)=>w==="you"?(e.store==="warehouse"?"Luis":"You"):(e.cast[e.castIds.indexOf(w)]||w).split(" ")[0];
+  app.innerHTML=`<div class="card am">
+   <h2>🎧 Audio mode <small lang="es">Modo audio: escucha las conversaciones y lee la traducción</small></h2>
+   <div class="am-places">${AM_PLACES.map(p=>`<button data-st="${p[0]}" aria-pressed="${p[0]===AM.store}" style="--bg:url(${p[3]})"><b>${esc(p[1])}</b><small lang="es">${esc(p[2])}</small></button>`).join("")}</div>
+   <div class="am-top"><select id="amEp" aria-label="Conversation"></select>
+    <div class="am-modes" role="group"><button data-m="guiada">Guided <small lang="es">Guiada</small></button><button data-m="radio">Radio <small lang="es">Solo inglés</small></button></div><button class="btn alt am-esb" id="amEs"></button></div>
+   <div class="am-player">
+    <button class="am-b" id="amPrev" aria-label="Previous line">⏮</button>
+    <button class="am-b" id="amBack" aria-label="Back 10 seconds">−10</button>
+    <button class="am-play" id="amPlay" aria-label="Play">▶</button>
+    <button class="am-b" id="amFwd" aria-label="Forward 10 seconds">+10</button>
+    <button class="am-b" id="amNext" aria-label="Next line">⏭</button>
+    <div class="am-time"><div class="am-bar" id="amBar"><i id="amFill"></i></div><span id="amCur">0:00</span> / <span id="amDur">0:00</span></div>
+    <div class="am-speed" role="group">${[0.8,1,1.2].map(r=>`<button data-r="${r}">${r}×</button>`).join("")}</div>
+   </div>
+   <p class="am-ph" id="amPh" aria-live="polite"></p>
+   <div class="am-tx" id="amTx"></div>
+   <p class="am-note" lang="es">Toca una frase para escucharla otra vez. En modo guiado, al terminar sigue sola la misma conversación en modo radio, y después la siguiente. Los audios se cargan por internet.</p></div>`;
+  const hd=document.querySelector("header");app.querySelector(".am-player").style.top=((hd?hd.offsetHeight:0)+6)+"px";
+  const tx=$("#amTx");let rows=[],onI=-1;
+  const drawTop=()=>{app.querySelectorAll(".am-places button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.st===AM.store));
+    app.querySelectorAll(".am-modes button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===AM.mode));
+    app.querySelectorAll(".am-speed button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.r===AM.rate));
+    $("#amEs").textContent=AM.es?"Ocultar español":"Mostrar español";
+    tx.classList.toggle("noes",!AM.es);
+    const L=list(),c=cur();$("#amEp").innerHTML=L.map(e=>`<option value="${esc(e.file)}"${e===c?" selected":""}>${e.n}. ${esc(e.title[0])} · ${esc(e.title[1])} (${amFmt(e.dur[AM.mode]+(AM.mode==="guiada"?e.dur.radio+4:0))})</option>`).join("")};
+  const drawPh=()=>{const e=cur();if(!e)return;$("#amPh").textContent=AM.mode==="radio"?"Radio: the conversation in English · Solo en inglés":AM.ph==="main"?"Guided, part 1 of 2: English, Spanish, English slower · Guiada (1 de 2)":AM.ph==="cue"?"…":"Guided, part 2 of 2: now straight through, only English · Ahora seguida, solo en inglés (2 de 2)"};
+  const drawTx=()=>{const e=cur();if(!e){tx.innerHTML="";return}
+    tx.innerHTML=`<div class="am-task"><b>${esc(e.storeName)}</b> · ${esc(e.task[0])}<i lang="es">${esc(e.task[1])}</i></div>`+e.lines.map((l,i)=>l.who==="cap"?`<h3 class="am-cap" data-i="${i}" lang="es">${esc(l.es)}</h3>`:
+      `<button class="am-ln${l.who==="you"?" you":""}" data-i="${i}"><b class="am-who">${esc(who(l.who,e))}</b><span class="am-en">${esc(l.en)}</span><span class="am-es" lang="es">${esc(l.es)}</span></button>`).join("");
+    rows=[...tx.querySelectorAll("[data-i]")];onI=-1};
+  const times=()=>{const e=cur();return e&&e.t?e.t[AM.ph==="radio"||AM.mode==="radio"?"radio":"guiada"]:null};
+  const src=e=>AM.ph==="cue"?"cue_radio.mp3":(AM.ph==="radio"?"radio":AM.mode)+"/"+e.file;
+  const meta=e=>{if(!("mediaSession" in navigator))return;try{navigator.mediaSession.metadata=new MediaMetadata({title:e.title[0],artist:e.storeName+" · "+(AM.mode==="radio"?"Radio":"Guided"),album:"English at Home · Audio mode"})}catch(x){}};
+  const load=(e,t,play,ph)=>{AM.key=e.file;AM.ph=ph||"main";AM.t=t||0;amSave();
+    au.dataset.k=src(e);au.src=AM_BASES[AM_BI]+src(e);au.playbackRate=AM.rate;
+    au.onloadedmetadata=()=>{if(AM.t)try{au.currentTime=AM.t}catch(x){}au.playbackRate=AM.rate;if(play)au.play().catch(()=>{})};
+    au.dataset.play=play?"1":"";drawTop();drawPh();meta(e)};
+  const seekLine=i=>{const e=cur();if(!e)return;if(AM.mode==="guiada"&&AM.ph==="cue"){load(e,e.t.radio[i],true,"radio");return}
+    const T=times();if(!T)return;if(!au.src||au.dataset.k!==src(e)){load(e,T[i],true,AM.ph);return}au.currentTime=T[i];au.play().catch(()=>{})};
+  const hi=()=>{const T=times();let i=-1;if(T&&AM.ph!=="cue"){const c=au.currentTime+.15;for(let k=0;k<T.length;k++){if(T[k]<=c)i=k;else break}}
+    if(i===onI)return;if(rows[onI])rows[onI].classList.remove("on");onI=i;const r=rows.find(x=>+x.dataset.i===i);
+    if(r){r.classList.add("on");if(Date.now()>AM_FOLLOW)r.scrollIntoView({block:"center",behavior:"smooth"})}};
+  const pic=()=>{if(screen!=="audiomode"||!$("#amPlay"))return;$("#amPlay").textContent=au.paused?"▶":"❚❚";$("#amPlay").setAttribute("aria-label",au.paused?"Play":"Pause")};
+  const nextEp=()=>{const L=list(),i=L.indexOf(cur()),n=L[i+1];if(n){load(n,0,true,"main");drawTx()}else{AM.t=0;AM.ph="main";amSave();pic()}};
+  au.onplay=au.onpause=()=>{pic();if(au.paused){AM.t=au.currentTime;amSave()}};
+  au.onended=()=>{const e=cur();if(AM.mode==="guiada"&&AM.ph==="main")load(e,0,true,"cue");else if(AM.mode==="guiada"&&AM.ph==="cue")load(e,0,true,"radio");else nextEp()};
+  au.onerror=()=>{if(screen!=="audiomode"||!au.dataset.k)return;if(AM_BI<AM_BASES.length-1){AM_BI++;const t=AM.t,p=au.dataset.play;au.src=AM_BASES[AM_BI]+au.dataset.k;au.onloadedmetadata=()=>{if(t)try{au.currentTime=t}catch(x){}au.playbackRate=AM.rate;if(p)au.play().catch(()=>{})}}
+    else $("#amPh").textContent="The audio did not load. Check the internet connection. · No se pudo cargar el audio: revisa la conexión a internet."};
+  let lastSave=0;au.ontimeupdate=()=>{if(screen!=="audiomode")return;const d=au.duration||0;$("#amFill").style.width=(d?au.currentTime/d*100:0)+"%";$("#amCur").textContent=amFmt(au.currentTime);$("#amDur").textContent=amFmt(d);hi();
+    if(Math.abs(au.currentTime-lastSave)>5){lastSave=au.currentTime;AM.t=au.currentTime;amSave()}
+    if("mediaSession" in navigator&&d&&navigator.mediaSession.setPositionState){try{navigator.mediaSession.setPositionState({duration:d,playbackRate:au.playbackRate,position:Math.min(au.currentTime,d)})}catch(x){}}};
+  if("mediaSession" in navigator){const m=navigator.mediaSession,h=(a,f)=>{try{m.setActionHandler(a,f)}catch(x){}};
+    h("play",()=>au.play());h("pause",()=>au.pause());h("seekbackward",()=>au.currentTime=Math.max(0,au.currentTime-10));h("seekforward",()=>au.currentTime+=10);h("nexttrack",nextEp)}
+  const toggle=()=>{const e=cur();if(!e)return;if(!au.src||au.dataset.k!==src(e)){load(e,AM.t,true,AM.ph);return}au.paused?au.play().catch(()=>{}):au.pause()};
+  const lineStep=d=>{const T=times();if(!T){au.currentTime=Math.max(0,au.currentTime+d*10);return}const c=au.currentTime;let i=0;for(let k=0;k<T.length;k++)if(T[k]<=c+.15)i=k;
+    i=d<0?(c-T[i]>2?i:i-1):i+1;if(i<0){au.currentTime=0;return}if(i>=T.length)return;const e=cur();if(e.lines[i]&&e.lines[i].who==="cap"&&d>0&&i+1<T.length)i++;seekLine(i)};
+  $("#amPlay").onclick=toggle;$("#amBack").onclick=()=>au.currentTime=Math.max(0,au.currentTime-10);$("#amFwd").onclick=()=>au.currentTime=Math.min(au.duration||0,au.currentTime+10);
+  $("#amPrev").onclick=()=>lineStep(-1);$("#amNext").onclick=()=>lineStep(1);
+  $("#amBar").onclick=ev=>{const r=$("#amBar").getBoundingClientRect();if(au.duration)au.currentTime=au.duration*(ev.clientX-r.left)/r.width};
+  $("#amEs").onclick=()=>{AM.es=!AM.es;amSave();drawTop()};
+  app.querySelector(".am-speed").onclick=ev=>{const b=ev.target.closest("button");if(!b)return;AM.rate=+b.dataset.r;au.playbackRate=AM.rate;amSave();drawTop()};
+  app.querySelector(".am-modes").onclick=ev=>{const b=ev.target.closest("button");if(!b||b.dataset.m===AM.mode)return;const was=!au.paused;AM.mode=b.dataset.m;load(cur(),0,was,"main")};
+  app.querySelector(".am-places").onclick=ev=>{const b=ev.target.closest("button");if(!b||b.dataset.st===AM.store)return;const was=!au.paused;AM.store=b.dataset.st;au.pause();
+    const e=list()[0];AM.key=e.file;AM.ph="main";AM.t=0;amSave();au.removeAttribute("src");au.dataset.k="";drawTop();drawPh();drawTx();$("#amFill").style.width="0";$("#amCur").textContent="0:00";$("#amDur").textContent=amFmt(e.dur[AM.mode]);pic()};
+  $("#amEp").onchange=ev=>{const e=EPS.find(x=>x.file===ev.target.value);load(e,0,true,"main");drawTx()};
+  tx.onclick=ev=>{const r=ev.target.closest(".am-ln");if(r)seekLine(+r.dataset.i)};
+  const e=cur();if(!e){tx.innerHTML="<p>No conversations.</p>";return}
+  AM.key=e.file;drawTop();drawPh();drawTx();pic();
+  if(au.src&&au.dataset.k===src(e)){const d=au.duration||0;$("#amDur").textContent=amFmt(d);$("#amCur").textContent=amFmt(au.currentTime);$("#amFill").style.width=(d?au.currentTime/d*100:0)+"%";hi()}
+  else $("#amDur").textContent=amFmt(AM.ph==="radio"?e.dur.radio:e.dur[AM.mode])}
 function shSeen(st,id){return(SHP.seen[st]||{})[id]||0}
 function shop(){const S=SH_STORES[SHOP];setWhere(S.name,"mall");
   const nId=Object.keys(SHP.idioms).length;
@@ -617,9 +882,9 @@ function shop(){const S=SH_STORES[SHOP];setWhere(S.name,"mall");
      <span class="sh-n">${done?"✓":i+1}</span><span class="sh-faces">${(x.cast||x.who).map(id=>`<img src="${picSrc({id})}" alt="">`).join("")}</span>
      <span class="sh-tx"><b>${esc(x.title[0])}</b><small>${esc(x.sum?x.sum[0]:"")}</small><small class="sh-es" lang="es">${esc(x.title[1])}${x.sum?" · "+esc(x.sum[1]):""}</small></span>
      <span class="sh-st">${done?`Done${r==="good"?" ★":""}<br><u>Play again</u>`:"Start"}</span></button></li>`}).join("")}</ol>
-   <div class="row" style="margin-top:16px"><button class="btn alt" id="shBook">My expressions (${nId})</button><button class="btn alt" id="shSpk">Speaking practice</button></div></div>`;
+   <div class="row" style="margin-top:16px"><button class="btn alt" id="shBook">My expressions (${nId})</button><button class="btn alt" id="shSpk">Speaking practice</button><button class="btn alt" id="shAm">🎧 Audio mode</button></div></div>`;
   app.querySelectorAll("[data-sit]").forEach(b=>b.onclick=()=>{const x=S.list().find(y=>y.id===b.dataset.sit);shStart(x.lv,x)});
-  $("#shBook").onclick=()=>go("shbook");$("#shSpk").onclick=()=>{SPK_BACK="shop";go("speak")};
+  $("#shBook").onclick=()=>go("shbook");$("#shAm").onclick=()=>amOpen(SHOP,"shop");$("#shSpk").onclick=()=>{SPK_BACK="shop";go("speak")};
   say("Welcome to "+S.name+". Choose a situation.")}
 /* choose the situation seen least (never the same one twice in a row), then a person, a mood and the details */
 function shStart(lv,force){const S=SH_STORES[SHOP],L=S.sit.filter(s=>s.lv===lv);
@@ -746,7 +1011,7 @@ function speak(){const S=SH_STORES[SHOP];setWhere(S.name+" · Speaking practice"
       $("#spkCount").textContent="Practiced: "+L.filter(y=>done[y.en]).length+" of "+L.length}
     $("#spkPrev").onclick=()=>open((i-1+L.length)%L.length);
     $("#spkNext").onclick=()=>open((i+1)%L.length);
-    $("#spkClose").onclick=()=>{try{speechSynthesis.cancel()}catch(e){}dropRec();box.innerHTML="";app.querySelectorAll(".spk-it").forEach(b=>b.classList.remove("on"))}};
+    $("#spkClose").onclick=()=>{hush();dropRec();box.innerHTML="";app.querySelectorAll(".spk-it").forEach(b=>b.classList.remove("on"))}};
   app.querySelectorAll(".spk-it").forEach(b=>b.onclick=()=>open(+b.dataset.i));
   $("#spkBack").onclick=()=>go(SPK_BACK);$("#spkTalk").onclick=()=>go("shop");
   if(!document.getElementById("spkCss")){const st=document.createElement("style");st.id="spkCss";st.textContent=`
@@ -766,17 +1031,24 @@ function shbook(){setWhere("My expressions","shop");const ks=Object.keys(SH_ID).
   $("#shBack").onclick=()=>go("shop");say("My expressions.")}
 /* ---------- house ---------- */
 function house(){setWhere(PZ("Luis and Rocío's house"),"town");
-  app.innerHTML=`<p class="hint">Tap a room. Listen to its name. <b>The house has three floors. Tap a room to start.</b></p>`+
+  app.innerHTML=`<p class="hint">The house has three floors. Move the mouse over a room to hear its name. <b>Click a room to play.</b></p>`+
    stage("house.jpg",HW,HH,HOUSE.map(([n,s,b,k,open])=>({id:n,b,label:n,cls:k==="room"&&!open?"locked":""})))+
-   `<div class="caption" id="cap"><span class="s">Tap the roof, the door, the windows, the stairs, the garden and the rooms.</span></div>`+
+   `<div class="caption" id="cap"><span class="s">Click a room to go inside. Click the roof, the garden or the driveway to hear its name.</span></div>`+
    `<div class="floors">${FLOORS.map(([f,d])=>`<div class="floor"><h3>${f}</h3><p>${esc(d)}</p>${spkBtn(f+". "+d)}</div>`).join("")}</div>`+
    (PIC_YOU&&PIC_PART?`<div class="card home-who"><div><div class="pair">${face(PIC_YOU,YOU)}${face(PIC_PART,PART)}</div><div class="names"><span>${esc(YOU)}</span><span>${esc(PART)}</span></div></div>
     <p class="big" style="font-size:19px">${esc(HOME_WHO)}</p>${spkBtn(HOME_WHO)}</div>`:"");
-  app.querySelectorAll(".hs").forEach(h=>h.onclick=()=>{const r=HOUSE.find(x=>x[0]===h.dataset.id);
-    showTag(cap(r[0]),r[2],HW,HH);say(cap(r[0])+". "+r[1]);
-    $("#cap").innerHTML=`<span class="w">${esc(cap(r[0]))}</span><span class="s">${esc(r[1])}${r[3]==="room"&&!r[4]?" This room is closed for now.":""}</span>`+
-      (r[4]?`<button class="btn honey" id="enter">Go to the ${esc(HOUSE.find(x=>x[3]==="room"&&x[4]===r[4])[0])}</button>`:"")+spkBtn(cap(r[0])+". "+r[1]);
-    const en=$("#enter");if(en)en.onclick=()=>withPacks(["house/"+r[4]],()=>{useScene(r[4]);go("menu")});});
+  /* v3.73: one click on a room (or on something inside it) goes in. The mouse over it shows and says its name. */
+  let last=null,timer=null;
+  const info=r=>{showTag(cap(r[0]),r[2],HW,HH);
+    $("#cap").innerHTML=`<span class="w">${esc(cap(r[0]))}</span><span class="s">${esc(r[1])}${r[3]==="room"&&!r[4]?" This room is closed for now.":""}</span>`+spkBtn(cap(r[0])+". "+r[1])};
+  const hover=r=>{if(last===r)return;last=r;info(r);clearTimeout(timer);timer=setTimeout(()=>{if(screen==="house")say(cap(r[0]))},140)};
+  const pick=r=>{clearTimeout(timer);if(r[4])return withPacks(["house/"+r[4]],()=>{useScene(r[4]);go("menu")});
+    last=r;info(r);say(cap(r[0])+". "+r[1])};
+  app.querySelectorAll("#stage .hs").forEach(h=>{const r=HOUSE.find(x=>x[0]===h.dataset.id);
+    h.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")hover(r)});
+    h.addEventListener("focus",()=>{if(h.matches(":focus-visible"))hover(r)});
+    h.onclick=()=>pick(r)});
+  $("#stage").addEventListener("pointerleave",()=>{last=null;clearTimeout(timer);$("#stage").querySelectorAll(".tag").forEach(t=>t.remove())});
 }
 
 /* ---------- kitchen menu ---------- */
@@ -789,7 +1061,7 @@ function floorLine(){const f=SCFLOOR[SCID];return f?"The "+SCN.toLowerCase()+" i
 function menu(){setWhere(SCN,"house");say(SCN+". "+floorLine());
   const L=[["l1","Level 1: Find the objects",`Find ${K.length} objects in the ${SCN.toLowerCase()}. Listen to their names.`],
    ["l2","Level 2: Use the objects","Learn what we do with each object."],
-   ["l3","Level 3: "+SCX.l3t,`Talk with ${PART}, your ${SPOUSE}. Choose the right sentences.`],
+   ["l3","Level 3: "+SCX.l3t,`Talk with ${PART}, your partner. Choose the right sentences.`],
    ["lq","Quiz 1: Listen","Listen to sentences. Choose the right answer."],
    ["quiz","Quiz 2: Speak","Record your voice. Compare it with the English voice."],
    ["ws","Level 5: Word search",`Find 15 ${SCN.toLowerCase()} words in a word search.`]];
@@ -824,10 +1096,11 @@ function l1(){setWhere(SCN+" · Level 1","menu");const f=new Set(S.l1.found);
 /* ---------- level 2 ---------- */
 function l2(){setWhere(SCN+" · Level 2",SCMENU);const i=S.l2.i;
   if(i>=L2.length){S.l2.i=0;S.l2.help=0;S.l2.hs=-1;save();return finish("l2","Great job! You know how to use the objects.","l3")}
-  const st=L2[i],next=()=>{S.l2.i=i+1;save();l2()};
+  const tok=goTok,st=L2[i],next=()=>{if(tok!==goTok)return;S.l2.i=i+1;save();l2()};
+  const back=()=>{S.l2.i=Math.max(0,i-1);save();l2()};
   const used=S.l2.help||0,left=Math.max(0,L2_HELP-used);
-  const head=`<div class="prog">Step ${i+1} of ${L2.length}</div>`+(HL&&st.es?`<div class="row" style="margin:4px 0 8px">${helpBtn("hlp",S.l2.hs===i?null:left)}<span id="hlpo"></span></div>`:"");
-  const wireHelp=()=>{const b=$("#hlp");if(!b)return;const show=()=>{$("#hlpo").innerHTML=helpBox(st.es+(st.t==="learn"?" ("+st.o.map(w=>w+" = "+(ES_V[w]||"")).join(", ")+")":""));b.remove()};
+  const head=stepHead(`Step ${i+1} of ${L2.length}`,i>0)+(HL&&st.es?`<div class="row" style="margin:4px 0 8px">${helpBtn("hlp",S.l2.hs===i?null:left)}<span id="hlpo"></span></div>`:"");
+  const wireHelp=()=>{wireStepBack(back);const b=$("#hlp");if(!b)return;const show=()=>{$("#hlpo").innerHTML=helpBox(st.es+(st.t==="learn"?" ("+st.o.map(w=>w+" = "+(ES_V[w]||"")).join(", ")+")":""));b.remove()};
     if(S.l2.hs===i)return show();b.onclick=()=>{if(S.l2.hs!==i){if(left<=0)return;S.l2.help=used+1;S.l2.hs=i;save()}show()}};
   if(st.t==="learn"){app.innerHTML=`<div class="card">${head}<div class="thumbs">${st.o.map(o=>`<div>${thumb(o,120)}<div style="text-align:center;font-weight:600;margin-top:4px">${esc(o)}</div></div>`).join("")}</div><p class="big">${esc(st.s)}</p><div class="row">${spkBtn(st.s)}<button class="btn" id="nx">Next</button></div></div>`;
     wireHelp();say(st.s);$("#nx").onclick=next;return}
@@ -886,7 +1159,9 @@ function mcWire(a,wrongMsg,next){app.querySelectorAll(".opt").forEach(b=>b.oncli
 const C=(o,f)=>[o,f||""];
 let L3=[];
 
-function l3Log(m,i){const M=L3[m],log=[["sam",M.intro]];
+/* v3.76: in the stories with your partner, an intro or an end that says "your partner" is told by the narrator, not by the partner */
+const l3Side=(M,t)=>!M.who&&/\byour partner\b/i.test(t)?"nar":"sam";
+function l3Log(m,i){const M=L3[m],log=[[l3Side(M,M.intro),M.intro]];
   for(let k=0;k<i;k++){const s=M.steps[k];if(s.you)log.push(["you",s.you]);if(s.sam)log.push(["sam",s.sam]);
     if(s.t==="choose"&&(s.sam||s.you||k===0))log.push(["you",s.o[0][0]]);}
   return log}
@@ -894,17 +1169,20 @@ const noteCard=c=>`<div class="note"><b>${esc(c.title)}</b>${c.lines.map(l=>`<sp
 function l3(){l3.busy=false;setWhere(SCN+" · Level 3",SCMENU);const L=S.l3;
   if(L.m>=L3.length){L.m=0;L.i=0;L.seen=false;save();return finish("l3","Great job! You finished all the stories.",SCMENU==="menu"?"lq":READ[PL]&&READ[PL].length?"l4":null)}
   const M=L3[L.m],who=M.who||PART,vk=M.who?(M.g||null):"rocio",PIC_M=M.whoId?picSrc({id:M.whoId}):null;
-  const pic=w=>w==="you"?face(PIC_YOU,YOU):M.whoId?face(PIC_M,who):M.who?"":face(PIC_PART,PART);
-  const bubble=([w,t])=>{const b=`<div class="bub ${w}"><span class="who">${w==="sam"?esc(who):"You"}</span><span>${esc(t)}</span></div>`,f=pic(w);return f?`<div class="brow ${w}">${f}${b}</div>`:b};
-  const head=`<div class="prog">Story ${L.m+1} of ${L3.length}: ${esc(M.title)}</div>`;
-  if(!L.seen){app.innerHTML=`<div class="card">${head}<h2>${esc(M.title)}</h2>${(M.whoId?PIC_M:!M.who&&PIC_PART)?`<div class="l3intro">${M.whoId?face(PIC_M,who):face(PIC_PART,PART)}<div class="chat"><div class="bub sam"><span class="who">${esc(who)}</span><span>${esc(M.intro)}</span></div></div></div>`:`<div class="chat">${bubble(["sam",M.intro])}</div>`}<p style="color:var(--muted)">${M.about?esc(M.about):M.who?"Pat is your neighbor. Pat lives next door.":esc(`${PART} is your ${SPOUSE}. ${PSHE} lives with you. Talk with ${PHER} in English.`)}</p><div class="row"><button class="spk" id="vsay">${SPK}Listen</button><button class="btn honey" id="nx">Let's start</button></div></div>`;
-    say(M.intro,vk);$("#vsay").onclick=()=>say(M.intro,vk);$("#nx").onclick=()=>{L.seen=true;save();l3()};return}
-  if(L.i>=M.steps.length){app.innerHTML=`<div class="card">${head}<div class="chat">${l3Log(L.m,L.i).map(bubble).join("")}${bubble(["sam",M.end])}</div><div class="row"><button class="spk" id="vsay">${SPK}Listen</button><button class="btn honey" id="nx">${L.m+1<L3.length?"Next story":"Finish"}</button></div></div>`;
-    say(M.end,vk);$("#vsay").onclick=()=>say(M.end,vk);$("#nx").onclick=()=>{L.m++;L.i=0;L.seen=false;save();l3()};const c=app.querySelector(".chat");c.scrollTop=c.scrollHeight;return}
+  const pic=w=>w==="nar"?"":w==="you"?face(PIC_YOU,YOU):M.whoId?face(PIC_M,who):M.who?"":face(PIC_PART,PART);
+  const vkOf=t=>l3Side(M,t)==="nar"?null:vk;
+  const bubble=([w,t])=>{const b=`<div class="bub ${w==="nar"?"sam":w}"><span class="who">${w==="nar"?"The story":w==="sam"?esc(who):"You"}</span><span>${esc(t)}</span></div>`,f=pic(w);return f?`<div class="brow ${w}">${f}${b}</div>`:b};
+  /* Back: one step before; from the first step to the story intro; from the intro to the end of the story before. */
+  const canBack=L.seen||L.m>0,back=()=>{if(!L.seen){L.m--;L.i=L3[L.m].steps.length;L.seen=true}else if(L.i>0)L.i--;else L.seen=false;save();l3()};
+  const head=stepHead(`Story ${L.m+1} of ${L3.length}: ${esc(M.title)}`+(L.seen&&L.i<M.steps.length?` · Step ${L.i+1} of ${M.steps.length}`:""),canBack);
+  if(!L.seen){app.innerHTML=`<div class="card">${head}<h2>${esc(M.title)}</h2>${(M.whoId?PIC_M:!M.who&&PIC_PART)?`<div class="l3intro">${M.whoId?face(PIC_M,who):face(PIC_PART,PART)}<div class="chat"><div class="bub sam"><span class="who">${l3Side(M,M.intro)==="nar"?"The story":esc(who)}</span><span>${esc(M.intro)}</span></div></div></div>`:`<div class="chat">${bubble([l3Side(M,M.intro),M.intro])}</div>`}<p style="color:var(--muted)">${M.about?esc(M.about):M.who?"Pat is your neighbor. Pat lives next door.":esc(`${PART} is your partner. You live together. Talk with ${PART} in English.`)}</p><div class="row"><button class="spk" id="vsay">${SPK}Listen</button><button class="btn honey" id="nx">Let's start</button></div></div>`;
+    say(M.intro,vkOf(M.intro));wireStepBack(back);$("#vsay").onclick=()=>say(M.intro,vkOf(M.intro));$("#nx").onclick=()=>{L.seen=true;save();l3()};return}
+  if(L.i>=M.steps.length){app.innerHTML=`<div class="card">${head}<div class="chat">${l3Log(L.m,L.i).map(bubble).join("")}${bubble([l3Side(M,M.end),M.end])}</div><div class="row"><button class="spk" id="vsay">${SPK}Listen</button><button class="btn honey" id="nx">${L.m+1<L3.length?"Next story":"Finish"}</button></div></div>`;
+    say(M.end,vkOf(M.end));wireStepBack(back);$("#vsay").onclick=()=>say(M.end,vkOf(M.end));$("#nx").onclick=()=>{L.m++;L.i=0;L.seen=false;save();l3()};const c=app.querySelector(".chat");c.scrollTop=c.scrollHeight;return}
   const st=M.steps[L.i],log=l3Log(L.m,L.i);
   if(st.you)log.push(["you",st.you]);if(st.sam)log.push(["sam",st.sam]);
-  const parts=[...(st.you?[["You ask: "+st.you]]:[]),...(st.sam?[[who+" says:"],[st.sam,vk]]:[]),[st.q.replace("___","blank")]];
-  const next=()=>{L.i++;save();l3()};
+  const parts=[...(st.you?[["You ask: "+st.you]]:[]),...(st.sam?[[(M.who||"Your partner")+" says:"],[st.sam,vk]]:[]),[st.q.replace("___","blank")]];
+  const tok=goTok,next=()=>{if(tok!==goTok)return;L.i++;save();l3()};
   const lock=()=>app.querySelectorAll(".opt,.chip2,#chk,#clr").forEach(x=>x.disabled=true);
   const ok=(m)=>{if(l3.busy)return;l3.busy=true;const fb=$("#fb");fb.className="fb ok";fb.textContent=m;lock();sayThen(m,next)};
   const no=(m)=>{if(l3.busy)return;const fb=$("#fb");fb.className="fb no";fb.textContent=m;say(m)};
@@ -924,7 +1202,7 @@ function l3(){l3.busy=false;setWhere(SCN+" · Level 3",SCMENU);const L=S.l3;
     render();app.querySelectorAll(".hs").forEach(h=>h.onclick=()=>{if(l3.busy)return;const o=OBJ[h.dataset.id];showTag(cap(o.n),o.b,KW,KH);
       const want=OBJ[st.a[got]];
       if(o.n===want.n){h.classList.add("found");got++;if(got===st.a.length)ok("Well done!");else{const fb=$("#fb");fb.className="fb ok";fb.textContent="Yes, that's "+want.a+". Now tap "+OBJ[st.a[got]].a+".";say("Yes. Now the "+st.a[got]+".")}}
-      else{addMiss(want.n);no(`That's not ${want.a}, it's ${o.a}. Try again.`)}});}
+      else{addMiss(want.n);no(`No. That is ${o.a}. Try again.`)}});}
   else if(st.t==="order"){const mix=shuffle(st.lines.map((x,k)=>({x,k})));let built=[];
     task=`<div class="chips" id="ans" style="flex-direction:column;align-items:stretch"></div><div class="opts" id="pool">${mix.map((m,k)=>`<button class="opt chip2" data-k="${k}"><span>${esc(m.x)}</span></button>`).join("")}</div><div class="row" style="margin-top:12px"><button class="btn alt" id="clr">Clear</button><button class="btn" id="chk">Check</button></div>`;
     render();const ans=$("#ans");
@@ -934,7 +1212,7 @@ function l3(){l3.busy=false;setWhere(SCN+" · Level 3",SCMENU);const L=S.l3;
     $("#chk").onclick=()=>{if(built.length<st.lines.length)return no("Choose all the steps first.");
       if(built.join("|")===st.lines.join("|"))ok("Correct! "+st.lines.join(" "));else{no("Not yet. Think: what do you do first? Try again.");$("#clr").onclick()}};}
   function render(){app.innerHTML=`<div class="card">${head}<div class="chat">${log.map(bubble).join("")}</div>${st.card?noteCard(st.card):""}${st.img?`<img src="${IMG}" alt="" class="mini">`:""}<p class="big" style="margin:12px 0 8px">${esc(st.q)}</p><button class="spk" id="vsay">${SPK}Listen</button>${task}<div class="fb" id="fb"></div><div id="rep"></div></div>`;
-    const c=app.querySelector(".chat");c.scrollTop=c.scrollHeight;$("#vsay").onclick=()=>sayParts(parts);sayParts(parts);}
+    const c=app.querySelector(".chat");c.scrollTop=c.scrollHeight;wireStepBack(back);$("#vsay").onclick=()=>sayParts(parts);sayParts(parts);}
 }
 /* ---------- Level 4 (v3.66): read and answer. Only the places of the town. ----------
    The player reads a short text (a recipe, a notice, an ad...). Then the text goes away and the questions come,
@@ -998,7 +1276,7 @@ function gramWire(st,only){const e=gramEntry();if(!e)return;if(only==null)app.qu
 function repeatAloud(text,next){const box=$("#rep");if(!box)return next();
   box.innerHTML=`<div class="say"><p style="margin:0;color:var(--muted)">Now say it out loud:</p><p class="big" style="margin:6px 0 12px">${esc(text)}</p>${recorderBox(text)}<div class="row" style="justify-content:center;margin-top:10px"><button class="btn honey" id="rnx">Next</button></div></div>`;
   wireRecorder(text);box.scrollIntoView({block:"nearest",behavior:"smooth"});
-  say(text);$("#rnx").onclick=()=>{try{speechSynthesis.cancel()}catch(e){}dropRec();next()};
+  say(text);$("#rnx").onclick=()=>{hush();dropRec();next()};
 }
 /* ---------- record and compare (no speech recognition) ---------- */
 let recUrl=null,recBlocked=null,recKill=null,srTrack=null;
@@ -1021,7 +1299,8 @@ function recorderBox(text){return `<div class="rec">
   <p class="rinfo" id="rinfo"></p></div>`}
 function pickMime(){if(!window.MediaRecorder||!MediaRecorder.isTypeSupported)return"";
   return["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg;codecs=opus","audio/ogg"].find(t=>MediaRecorder.isTypeSupported(t))||""}
-function wireRecorder(text){dropRec();
+/* onScore (v3.75, Quiz 2): called with the score of each recording. Returns settle(), which waits for the score of the last recording. */
+function wireRecorder(text,onScore){dropRec();let attempt=Promise.resolve(),attemptDone=()=>{},leaving=false,dead=false;
   const btn=$("#rbtn"),play=$("#rplay"),cmp=$("#rcmp"),msg=$("#rmsg"),aud=$("#raud"),info=$("#rinfo"),meter=$("#rmeter"),lvl=$("#rlvl");
   if(recBlocked)btn.disabled=true;
   const sel=$("#rdev"),row=$("#rdevrow"),warn=$("#rwarn");
@@ -1074,8 +1353,8 @@ function wireRecorder(text){dropRec();
   const showErr=t=>{msg.textContent=t;msg.classList.add("err")};
   const stopMeter=()=>{cancelAnimationFrame(raf);meter.hidden=true;if(ctx){ctx.close().catch(()=>{});ctx=null}};
   const release=()=>{stopMeter();if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}};
-  recKill=()=>{clearTimeout(timer);try{if(mr&&mr.state!=="inactive"){mr.onstop=null;mr.stop()}}catch(e){}release()};
-  const playMine=()=>new Promise(res=>{try{speechSynthesis.cancel()}catch(e){}
+  recKill=()=>{dead=true;attemptDone();clearTimeout(timer);try{if(mr&&mr.state!=="inactive"){mr.onstop=null;mr.stop()}}catch(e){}release()};
+  const playMine=()=>new Promise(res=>{hush()
     if(!aud.src){showErr("There is no recording yet. Press Record first.");return res()}
     aud.onended=res;aud.onerror=()=>{showErr("Your recording cannot play in this browser ("+(aud.error&&aud.error.code)+").");res()};
     aud.currentTime=0;aud.play().catch(e=>{showErr("Your recording cannot play: "+(e.name||e.message));res()})});
@@ -1088,7 +1367,7 @@ function wireRecorder(text){dropRec();
   const stop=()=>{clearTimeout(timer);if(mr&&mr.state!=="inactive")mr.stop()};
   btn.onclick=async()=>{
     if(mr&&mr.state==="recording")return stop();
-    try{speechSynthesis.cancel()}catch(e){}aud.pause();msg.classList.remove("err");
+    hush();aud.pause();msg.classList.remove("err");
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return block("no microphone access in this browser");
     if(!window.MediaRecorder)return block("this browser cannot record");
     btn.disabled=true;msg.textContent="Opening the microphone…";
@@ -1097,49 +1376,65 @@ function wireRecorder(text){dropRec();
       const curId=cur&&cur.getSettings?cur.getSettings().deviceId:"";
       if(b&&b.deviceId!==curId){stream.getTracks().forEach(t=>t.stop());try{stream=await open(b.deviceId)}catch(e){stream=await open(null)}}
       const now=stream.getAudioTracks()[0];fill(mics,now&&now.getSettings?now.getSettings().deviceId:(b&&b.deviceId))}
-    btn.disabled=false;
+    btn.disabled=false;if(dead)return release();
     const tr=stream.getAudioTracks()[0];dev=tr?tr.label:"";
     if(tr&&tr.muted)info.textContent="Warning: the microphone is muted by the system.";
     const mime=pickMime();chunks=[];peak=0;
     try{mr=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream)}catch(e){release();return block("recorder error: "+e.message)}
     mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
     mr.onerror=e=>{showErr("Recording error: "+((e.error&&e.error.name)||"unknown"))};
-    mr.onstop=async()=>{const liveMode=!!(live&&live.r);await stopLive();const secs=((performance.now()-t0)/1000).toFixed(1);release();btn.classList.remove("on");btn.textContent="Record again";
+    mr.onstop=async()=>{if(onScore)btn.disabled=true;const liveMode=!!(live&&live.r);await stopLive();const secs=((performance.now()-t0)/1000).toFixed(1);release();btn.classList.remove("on");btn.textContent="Record again";
       const type=(mr.mimeType||mime||"audio/webm").split(";")[0];const blob=new Blob(chunks,{type});
       info.textContent=`Microphone: ${dev||"unknown"} · ${secs} s · ${Math.round(blob.size/1024)} KB · ${type}`;
-      if(!blob.size){showErr("Nothing was recorded. Try again.");return}
+      if(dead)return;
+      if(!blob.size){showErr("Nothing was recorded. Try again.");btn.disabled=false;attemptDone();return}
       if(recUrl)URL.revokeObjectURL(recUrl);recUrl=URL.createObjectURL(blob);aud.src=recUrl;aud.hidden=false;aud.load();
       play.disabled=false;cmp.disabled=false;
       scoreP=(liveMode||!SRC)?Promise.resolve(result=build(heardTxt,live?live.ev:[],"live")):recognizeBlob(recUrl,+secs).then(o=>result=build(o.txt,o.ev,"replay"));
+      if(onScore){const silent=peak<0.04; /* a silent recording is a microphone problem, not a try */
+        Promise.race([scoreP,new Promise(x=>setTimeout(()=>x({na:"timeout"}),(+secs+12)*1000))]).then(o=>{if(!dead){if(!silent&&o.na===undefined)onScore(o.pct);btn.disabled=false}attemptDone()})}
       if(peak<0.04){showErr("Your recording is silent. Check that the right microphone is selected (click the microphone icon in the address bar) and that it is not muted. Then press Record again.");return}
-      msg.textContent="Listen to your voice. Press Compare to see your pronunciation score.";playMine()};
+      msg.textContent="Listen to your voice. Press Compare to see your pronunciation score.";if(!leaving)playMine()};
     try{mr.start(250)}catch(e){release();return block("recorder error: "+e.message)}
-    t0=performance.now();meterOn();scoreBox.hidden=true;result=null;scoreP=null;startLive();
+    attempt=new Promise(r=>attemptDone=r);t0=performance.now();meterOn();scoreBox.hidden=true;result=null;scoreP=null;startLive();
     btn.classList.add("on");btn.textContent="Stop";msg.textContent="Recording… Say the sentence. Press Stop when you finish.";
     timer=setTimeout(stop,10000)};
+  return{settle:()=>{leaving=true;aud.pause();stop();return attempt}};
 }
 
 function mictest(){setWhere("Microphone test","menu");const t="Hello! I am learning English.";
   app.innerHTML=`<div class="card" style="text-align:center"><h2>Test your microphone</h2><p class="big">${esc(t)}</p>${recorderBox(t)}</div>`;wireRecorder(t);}
 /* ---------- level 5: word search ---------- */
-const WS_N=12;
-function wsMake(){const fits=w=>w.replace(/ /g,"").length<=WS_N;const mw=missed().filter(fits).slice(0,8);const pick=()=>[...mw,...shuffle(K.map(k=>k[0]).filter(w=>fits(w)&&!mw.includes(w)))].slice(0,15).sort((a,b)=>b.replace(/ /g,"").length-a.replace(/ /g,"").length);let words=pick();const D=[[0,1],[1,0],[-1,0]];
-  for(let t=0;t<400;t++){if(t&&t%40===0)words=pick();const g=Array.from({length:WS_N},()=>Array(WS_N).fill(""));const pl={};let ok=true;
-    for(const w of words){const L=w.replace(/ /g,"").toUpperCase();const c=[];
-      for(const[dr,dc]of D)for(let r=0;r<WS_N;r++)for(let q=0;q<WS_N;q++){const er=r+dr*(L.length-1),ec=q+dc*(L.length-1);if(er<0||er>=WS_N||ec>=WS_N)continue;
-        let fit=true;for(let k=0;k<L.length;k++){const x=g[r+dr*k][q+dc*k];if(x&&x!==L[k]){fit=false;break}}if(fit)c.push([r,q,dr,dc])}
+const WS_N=12,WS_DIAG=4,WS_V=2; /* WS_V: a saved puzzle made with older rules is replaced by a new one */
+function wsMake(){const fits=w=>w.replace(/ /g,"").length<=WS_N;const mw=missed().filter(fits).slice(0,8);
+  /* a word inside another one (coat in raincoat) can't be in the same puzzle: it would share letters */
+  const up=w=>w.replace(/ /g,"").toUpperCase(),rev=x=>[...x].reverse().join(""),inside=(a,b)=>b.includes(a)||b.includes(rev(a));
+  const pick=()=>{const l=[];for(const w of[...mw,...shuffle(K.map(k=>k[0]).filter(w=>fits(w)&&!mw.includes(w)))])if(l.length<15&&!l.some(x=>inside(up(w),up(x))||inside(up(x),up(w))))l.push(w);return l.sort((a,b)=>b.replace(/ /g,"").length-a.replace(/ /g,"").length)};let words=pick();
+  /* Crossing rule (v3.74): the first and last letter of a word belong to that word only. Middle letters can cross.
+     used: 0 = free, 1 = middle letter, 2 = first or last letter. At least WS_DIAG words go diagonally, from right to left. */
+  const D=[[0,1],[1,0],[-1,0]],DX=[[1,-1],[-1,-1]];
+  for(let t=0;t<1000;t++){if(t&&t%40===0)words=pick();const g=Array.from({length:WS_N},()=>Array(WS_N).fill("")),used=g.map(r=>r.map(()=>0));const pl={};let ok=true;
+    const diag=new Set(shuffle(words).slice(0,WS_DIAG));
+    for(const w of words){const L=up(w),n=L.length;
+      const spots=([dr,dc])=>{const c=[];for(let r=0;r<WS_N;r++)for(let q=0;q<WS_N;q++){const er=r+dr*(n-1),ec=q+dc*(n-1);if(er<0||er>=WS_N||ec<0||ec>=WS_N)continue;
+        let fit=true;for(let k=0;k<n;k++){const u=used[r+dr*k][q+dc*k];if(u&&(u===2||k===0||k===n-1||g[r+dr*k][q+dc*k]!==L[k])){fit=false;break}}if(fit)c.push([r,q,dr,dc])}return c};
+      let c=[];for(const d of diag.has(w)?shuffle(DX):shuffle([...D,...DX])){c=spots(d);if(c.length)break}
       if(!c.length){ok=false;break}
-      const[r,q,dr,dc]=c[Math.floor(Math.random()*c.length)];for(let k=0;k<L.length;k++)g[r+dr*k][q+dc*k]=L[k];pl[w]=[r,q,dr,dc,L.length];}
+      const[r,q,dr,dc]=c[Math.floor(Math.random()*c.length)];for(let k=0;k<n;k++){g[r+dr*k][q+dc*k]=L[k];used[r+dr*k][q+dc*k]=k===0||k===n-1?2:1}pl[w]=[r,q,dr,dc,n];}
     if(!ok)continue;
     const AB="ABCDEFGHIJKLMNOPRSTUWY";for(const row of g)for(let q=0;q<WS_N;q++)if(!row[q])row[q]=AB[Math.floor(Math.random()*AB.length)];
-    return{g:g.map(r=>r.join("")),pl,w:words.slice().sort()}}
+    /* the random letters must not make a second copy of a word */
+    const copies=x=>{let n=0;for(let r=0;r<WS_N;r++)for(let q=0;q<WS_N;q++)for(const[dr,dc]of[[0,1],[1,0],[1,1],[1,-1]]){let a=true,b=true;
+      for(let k=0;k<x.length&&(a||b);k++){const ch=(g[r+dr*k]||"")[q+dc*k];if(ch!==x[k])a=false;if(ch!==x[x.length-1-k])b=false}if(a||b)n++}return n};
+    if(words.some(w=>copies(up(w))!==1))continue;
+    return{v:WS_V,g:g.map(r=>r.join("")),pl,w:words.slice().sort()}}
   return null}
 function ws(){setWhere(SCN+" · Level 5","menu");const W=S.ws;
-  if(!W.puz||!W.puz.w){W.p=0;W.puz=wsMake();W.found=[];save()}
+  if(!W.puz||W.puz.v!==WS_V){W.p=0;W.puz=wsMake();W.found=[];save()}
   const words=W.puz.w;
   const P=W.puz,found=new Set(W.found);
   app.innerHTML=`<p class="hint">Find the 15 ${esc(SCN.toLowerCase())} words. <span class="pill" id="wl">Words left: ${words.length-found.size}</span></p>
-  <p style="margin:-6px 0 12px;color:var(--muted)">Tap the first letter and then the last letter. Or drag across the word. Words go across, down or up.</p>
+  <p style="margin:-6px 0 12px;color:var(--muted)">Tap the first letter and then the last letter. Or drag across the word. Words go across, down, up or diagonally from right to left.</p>
   <div class="wsw"><div class="wsg" id="wsg">${P.g.map((row,r)=>[...row].map((ch,q)=>`<div class="wc" data-r="${r}" data-q="${q}">${ch}</div>`).join("")).join("")}</div>
   <div class="wsl">${words.map(w=>`<button class="wli ${found.has(w)?"got":""}" data-w="${esc(w)}">${thumb(w,40)}<span>${esc(w)}</span></button>`).join("")}</div></div>
   <div class="fb" id="fb"></div>`;
@@ -1188,7 +1483,7 @@ function markWords(heard,target){const words=target.split(" "),m=wordHits(heard,
   return words.map(w=>{const has=norm(w).length>0;const ok=has?m[j++]:true;return `<span class="${ok?"wok":"wno"}">${esc(w)}</span>`}).join(" ")}
 function listenOnce(btn,heard,isMatch,onDone){
   if(btn.classList.contains("on")){btn.stopNow&&btn.stopNow();return}
-  try{speechSynthesis.cancel()}catch(e){}
+  hush()
   let got="",part="",fin=false,timer=null;
   const reset=()=>{btn.classList.remove("on");btn.textContent="Speak"};
   const conclude=()=>{if(fin)return;fin=true;clearTimeout(timer);reset();dictCb=null;mlog("heard: "+(got.trim()||part.trim()||"(nothing)"));onDone(got.trim()||part.trim())};
@@ -1243,19 +1538,40 @@ function lq(){setWhere(SCN+" · Quiz 1","menu");const Q=S.lq;
 /* ---------- quiz 2: speaking ---------- */
 let SQ=[];
 function quiz(){setWhere(SCN+" · Quiz 2","menu");const Q=S.quiz;
+  /* a quiz saved half done with sentences that have changed since then starts again */
+  if(Q.list&&Q.list.some(x=>!SQ.some(y=>y.s===x.s)&&!(OBJ[x.k]&&x.s===cap(OBJ[x.k].a)+".")))Q.list=null;
   if(!Q.list){const base=byMiss(SQ.map((x,i)=>({k:x.k,s:x.s})));
     const extra=missed().filter(w=>!SQ.some(x=>x.k===w)).slice(0,3).map(w=>({k:w,s:cap(OBJ[w].a)+"."}));Q.list=[...base,...extra];Q.i=0;save()}
-  if(Q.i>=Q.list.length){Q.list=null;Q.i=0;save();return finish("quiz","Excellent! You finished the speaking quiz.","ws")}
+  if(Q.i>=Q.list.length){const list=Q.list;Q.list=null;Q.i=0;return quizEnd(list)}
   const it=Q.list[Q.i];
   app.innerHTML=`<div class="card" style="text-align:center"><div class="prog">Sentence ${Q.i+1} of ${Q.list.length}</div><div style="display:flex;justify-content:center">${thumb(it.k,140)}</div>
    <p class="big" style="font-size:clamp(26px,4.4vw,40px);margin:12px 0">${esc(it.s)}</p>
-   ${recorderBox(it.s)}<div class="row" style="justify-content:center;margin-top:12px"><button class="btn honey" id="skip">Next</button></div></div>`;
-  wireRecorder(it.s);say(it.s);
-  $("#skip").onclick=()=>{try{speechSynthesis.cancel()}catch(e){}dropRec();Q.i++;save();quiz()};
+   ${recorderBox(it.s)}<div class="row" style="justify-content:center;margin-top:12px"><button class="btn honey" id="skip">${Q.i+1<Q.list.length?"Next":"See my score"}</button></div><p class="rinfo" id="q2try"></p></div>`;
+  const note=()=>{const n=$("#q2try");if(n)n.textContent=it.p==null?"Your first recording counts for your final score.":"Your first try is saved. You can record again to practice."};note();
+  /* it.p = score of the first try; later recordings of the same sentence do not change it */
+  const rec=wireRecorder(it.s,p=>{if(it.p==null){it.p=p;save();note()}});say(it.s);
+  const nx=$("#skip");nx.onclick=async()=>{hush();nx.disabled=true;
+    const w=setTimeout(()=>{$("#q2try").textContent="Checking your pronunciation…"},150);await rec.settle();clearTimeout(w);
+    if(!nx.isConnected)return;dropRec();Q.i++;save();quiz()};
 }
+/* v3.75: final result of Quiz 2. 100% on the first try = correct; less = to practice; no recording (or no score available) = no score. */
+function quizEnd(list){fsExit();S.quiz.done=true;save();
+  const good=list.filter(x=>x.p===100),low=list.filter(x=>x.p!=null&&x.p<100).sort((a,b)=>a.p-b.p),none=list.filter(x=>x.p==null),n=list.length;
+  const the=SCX.the||"the "+SCN.toLowerCase(),pc=good.length/n;
+  const msg=none.length===n?"You finished the quiz. Record your voice next time to get a score.":pc>=.9?"Excellent!":pc>=.7?"Very good!":pc>=.5?"Good. You can do better.":"Keep practicing. Try again.";
+  const group=(t,l,c)=>l.length?`<h3>${t} (${l.length})</h3><ul class="q2list">${l.map(x=>`<li class="${c}">${thumb(x.k,52)}<span class="q2s">${esc(x.s)}</span><b class="q2p">${x.p==null?"—":x.p+"%"}</b>${spkBtn(x.s)}</li>`).join("")}</ul>`:"";
+  app.innerHTML=`<div class="card"><div class="prog">Quiz 2: Speak · Your result</div>
+   <div class="l4score"><span class="l4big">${good.length} / ${n}</span><span>${esc(msg)}</span></div>
+   <div class="q2sum"><div class="ok"><b>${good.length}</b><span>Correct<br>100%</span></div><div class="no"><b>${low.length}</b><span>Not correct<br>less than 100%</span></div>${none.length?`<div><b>${none.length}</b><span>No score<br>not checked</span></div>`:""}</div>
+   <p class="rinfo" style="text-align:center">This is the score of your first try for each sentence.</p>
+   <div class="row" style="justify-content:center;margin-top:12px"><button class="btn honey" id="nx">Next level</button><button class="btn alt" id="again">Try again</button><button class="btn alt" id="bk">Back to ${esc(the)}</button></div>
+   ${group("Not correct: practice these",low,"no")}${group("Correct",good,"ok")}${group("No score",none,"")}</div>`;
+  window.scrollTo(0,0);
+  say(none.length===n?msg:`You said ${good.length} of ${n} sentences correctly. ${msg}`);
+  $("#nx").onclick=()=>go("ws");$("#again").onclick=()=>go("quiz");$("#bk").onclick=()=>go(SCMENU)}
 
 /* ---------- scenarios ---------- */
-let SCX={l3t:"Cook with Rocío"},SCMENU="menu";
+let SCX={l3t:"Cook with your partner"},SCMENU="menu";
 const SCENES=packReg("SCENES");
 function initState(id){const d={l1:{found:[]},l2:{i:0},l3:{v:2,m:0,i:0,seen:false},quiz:{v:2,i:0},lq:{i:0},ws:{p:0,puz:null,found:[]},l4:{best:{}},miss:{}};
   P[id]=P[id]||{};for(const k in d)if(!P[id][k])P[id][k]=d[k];save();return P[id]}
@@ -1299,7 +1615,7 @@ class House{
 }
 class Speaker{
   say(t){return say(t)}
-  stop(){try{speechSynthesis.cancel()}catch(e){}}
+  stop(){hush()}
   letter(l,hit){return say(LETTER_NAME[l]+(hit?" is correct.":" is incorrect."))}
   wordAndExample(item){return say(item.word).then(()=>new Promise(r=>setTimeout(r,450))).then(()=>item.example?say(item.example):null)}
 }
@@ -1310,8 +1626,8 @@ class SoundFX{
     o.type=type;o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(endFreq,t+dur);
     g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.001,t+dur);
     o.connect(g).connect(ac.destination);o.start(t);o.stop(t+dur)}catch(e){}}
-  success(){try{speechSynthesis.cancel()}catch(e){}[523,659,784].forEach((f,i)=>this.tone(f,i*0.12,0.18))}
-  failure(){try{speechSynthesis.cancel()}catch(e){}this.tone(392,0,0.35,"sawtooth",330,0.15);this.tone(294,0.35,0.5,"sawtooth",196,0.15)}
+  success(){hush();[523,659,784].forEach((f,i)=>this.tone(f,i*0.12,0.18))}
+  failure(){hush();this.tone(392,0,0.35,"sawtooth",330,0.15);this.tone(294,0.35,0.5,"sawtooth",196,0.15)}
 }
 class MiniGame{
   constructor(id,title,vocabulary,speaker,sfx){this.id=id;this.title=title;this.vocabulary=vocabulary;this.speaker=speaker;this.sfx=sfx;this.score=0}
@@ -1676,7 +1992,7 @@ const whoPlain=t=>t.replace(/[{}]/g,"");
 const whoMark=t=>esc(t).replace(/\{([^}]*)\}/g,"<mark>$1</mark>");
 /* Same voice as the narrator, with a speed control for "Slower". */
 function whoSay(t,rate=1){if(rate===1)return say(t);return new Promise(res=>{let done=false;const end=()=>{if(!done){done=true;res()}};
-  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(PZ(t));u.lang="en-US";if(voice)u.voice=voice;u.rate=rate;u.onend=end;u.onerror=end;
+  try{hush();const u=new SpeechSynthesisUtterance(PZ(t));u.lang="en-US";if(voice)u.voice=voice;u.rate=rate;u.onend=end;u.onerror=end;
     setTimeout(end,3500+t.length*170);speechSynthesis.speak(u)}catch(e){setTimeout(end,1200)}})}
 
 let WHO=null;
@@ -2029,7 +2345,7 @@ function tdVoices(){const v=speechSynthesis.getVoices().filter(v=>/en[-_]US/i.te
   TD_VO.f=fem.map(p=>v.find(x=>x.name.includes(p))).find(Boolean)||voice;TD_VO.m=male.map(p=>v.find(x=>x.name.includes(p))).find(Boolean)||voice}
 /* each person speaks with a man's or a woman's voice; Peggy speaks slowly */
 function tdSay(t,g,rate=1){t=t.replace(/[{}]/g,"");return new Promise(res=>{let done=false;const end=()=>{if(!done){done=true;res()}};
-  try{speechSynthesis.cancel();if(!TD_VO.f)tdVoices();const u=new SpeechSynthesisUtterance(PZ(t));u.lang="en-US";const v=g==="m"?TD_VO.m:g==="f"?TD_VO.f:voice;if(v)u.voice=v;
+  try{hush();if(!TD_VO.f)tdVoices();const u=new SpeechSynthesisUtterance(PZ(t));u.lang="en-US";const v=g==="m"?TD_VO.m:g==="f"?TD_VO.f:voice;if(v)u.voice=v;
     u.rate=g==="peggy"?0.82*rate:rate;u.pitch=g==="peggy"?1.15:(g==="m"&&TD_VO.m===TD_VO.f?0.75:1);if(g==="peggy"&&TD_VO.f)u.voice=TD_VO.f;
     u.onend=end;u.onerror=end;setTimeout(end,3500+t.length*150/rate);speechSynthesis.speak(u)}catch(e){setTimeout(end,1200)}})}
 const tdMark=t=>esc(t).replace(/\{([^}]*)\}/g,"<mark>$1</mark>");
@@ -2270,13 +2586,13 @@ function narrator(){setWhere("Villa Alta",null);let run=0;
     const h=N[i]&&N[i][1]==="house";$("#nHouse").style.opacity=h?1:0};
   const play=async()=>{const my=++run;for(let i=0;i<N.length;i++){if(my!==run)return;show(i);await say(N[i][0]);if(my!==run)return;await new Promise(r=>setTimeout(r,350))}
     if(my!==run)return;try{localStorage.setItem(IKEY,"1")}catch(e){}setTimeout(()=>{if(my===run&&screen==="narrator")go("house")},900)};
-  const stop=()=>{run++;try{speechSynthesis.cancel()}catch(e){}};
+  const stop=()=>{run++;hush()};
   $("#nAgain").onclick=()=>{stop();play()};
   $("#nGo").onclick=()=>{stop();try{localStorage.setItem(IKEY,"1")}catch(e){}go("house")};
   show(0);play()}
 
 /* ---------- start ---------- */
-personalize(SCX,true);
+personalize(SCX);
 function setup(first){const f=$("#setupForm"),nm=$("#suName"),ag=$("#suAge"),pt=$("#suPart"),er=$("#suErr"),sy=$("#suSay");let pg=ME?ME.pg:null;
   const old=!ME&&Object.keys(P).some(k=>k!=="kitchen")||(P.kitchen&&P.kitchen.l1.found.length>0);
   nm.value=ME?ME.name:old?"Luis":"";ag.value=ME&&ME.age?ME.age:"";pt.value=ME?ME.partner:old?"Rocío":"";if(!ME&&old)pg="she";
@@ -2304,7 +2620,7 @@ if(ME){const me=$("#me");me.hidden=false;me.innerHTML=face(PIC_YOU,"")+esc(YOU);
 let introDone=true;try{introDone=localStorage.getItem(IKEY)==="1"}catch(e){}
 $("#go").onclick=()=>{$("#start").hidden=true;if(ME&&!introDone){introDone=true;return go("narrator")}say(`Welcome to the neighborhood, ${YOU}! Move the mouse over a place to hear its name. Click your home to play.`)};
 /* start: load the town map and the people first (content/), then show the map */
-const startGame=()=>need(["world","people"]).then(()=>{personalize(TOWN,false);town();if(!ME)setup(true)},e=>packFail(e,startGame));startGame();
+const startGame=()=>need(["world","people"]).then(()=>{personalize(TOWN);town();if(!ME)setup(true)},e=>packFail(e,startGame));startGame();
 function hook(n){if(window.claude&&window.claude.use){window.claude.use("dictation").then(setDict).catch(e=>{dictState="error: "+(e&&e.message);mlog(dictState)})}else if(n<20)setTimeout(()=>hook(n+1),500);else{dictState="not offered in this view";mlog(dictState)}}
 hook(0);
 </script>

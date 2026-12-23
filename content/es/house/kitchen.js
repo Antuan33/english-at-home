@@ -68,10 +68,10 @@ const KI_L3=[
   C("Put water and coffee in the coffee maker, and turn it on."),
   C("Put water and coffee in the coffee maker, and turned it on.","Almost. Both verbs are instructions: put... and turn it on."),
   C("Putting water and coffee in the coffee maker, and turning it on.","Almost. For instructions, use the base verb: Put... and turn...")]},
- {t:"choose",you:"How do you like your coffee?",sam:"With milk, please. No sugar.",q:"What does Rocío want in the coffee?",o:[
-  C("Rocío wants milk in the coffee."),
-  C("Rocío want milk in the coffee.","Almost. With Rocío (she), add -s: Rocío wants."),
-  C("Rocío is wanting milk in the coffee.","Almost. Want doesn't use -ing: Rocío wants milk.")]},
+ {t:"choose",you:"How do you like your coffee?",sam:"With milk, please. No sugar.",q:"What does your partner want in the coffee?",o:[
+  C("My partner wants milk in the coffee."),
+  C("My partner want milk in the coffee.","Almost. With one person (my partner), add -s: My partner wants."),
+  C("My partner is wanting milk in the coffee.","Almost. Want doesn't use -ing: My partner wants milk.")]},
  {t:"tap",q:"Take the mug and the milk.",a:["mug","milk"]},
  {t:"fill",q:"Put two slices of bread in the ___.",a:"toaster",x:{refrigerator:"No. The refrigerator keeps bread cold. The toaster makes toast.",sink:"No. Bread in the sink is wet bread! Use the toaster."}},
  {t:"choose",sam:"Can I have cheese on my toast?",q:"What do you answer?",o:[
@@ -100,7 +100,7 @@ const KI_L3=[
  {t:"order",q:"Put the steps in order.",lines:["Put the food in the refrigerator.","Wash the plates with the sponge.","Wash the frying pan and the pot.","Put the clean plates on the shelf."]},
  {t:"choose",sam:"Thank you for your help! What did we do today?",q:"What do you answer?",o:[
   C("We washed the plates and we cleaned the kitchen."),
-  C("We wash the plates and we clean the kitchen.","Almost. Rocío asks about today, and it's finished: We washed... we cleaned."),
+  C("We wash the plates and we clean the kitchen.","Almost. Your partner asks about today, and it's finished: We washed... we cleaned."),
   C("We are washing the plates and cleaning the kitchen.","Almost. It's finished. Use the past: We washed the plates.")]}]},
 {title:"Read the label",intro:"I bought milk at the store. Can you read the label for me? I can't find my glasses.",end:"Thank you! Now I know where everything is.",steps:[
  {t:"choose",card:MILK_LABEL,q:"Read the label. Where do you keep this milk?",o:[
@@ -113,7 +113,7 @@ const KI_L3=[
   C("Yes. Milk is always good.","No. Milk gets old. Look at the date on the label.")]},
  {t:"choose",img:true,sam:"OK. Where is the other milk?",q:"Look at the kitchen. Where is the milk?",o:[
   C("The milk is on the table, behind the bread."),
-  C("The milk was on the table, behind the bread.","Almost. Rocío asks where it is now: The milk is on the table."),
+  C("The milk was on the table, behind the bread.","Almost. Your partner asks where it is now: The milk is on the table."),
   C("The milk are on the table, behind the bread.","Almost. Milk is one thing: The milk is.")]},
  {t:"choose",img:true,q:"Where are the eggs?",o:[
   C("The eggs are on the table, next to the bowl."),
@@ -157,7 +157,7 @@ const KI_L3=[
   C("Of course. Here was a bowl.","Almost. You give it now: Here is a bowl.")]},
  {t:"choose",you:"How long do you bake the cookies?",sam:"I bake them in the oven for twelve minutes.",q:"How long does Pat bake the cookies?",o:[
   C("Pat bakes them for twelve minutes."),
-  C("Pat bake them for twelve minutes.","Almost. With Pat (he or she), add -s: Pat bakes."),
+  C("Pat bake them for twelve minutes.","Almost. With one person (Pat), add -s: Pat bakes."),
   C("Pat is baking them for twelve minutes now.","Almost. Pat always does it this way: Pat bakes them.")]},
  {t:"choose",sam:"Hi again! Yesterday I baked cookies with your eggs. These cookies are for you!",q:"What did Pat do yesterday?",o:[
   C("Pat baked cookies."),
@@ -170,7 +170,7 @@ const KI_L3=[
 {title:"Plan a dinner",intro:"Our friends are coming for dinner tomorrow. Let's make a plan!",end:"Great plan! I'm sure the dinner will be delicious.",steps:[
  {t:"choose",sam:"What are you going to cook tomorrow?",q:"What do you answer?",o:[
   C("I'm going to cook carrots and bake cookies."),
-  C("I cooked carrots and baked cookies.","No. That is the past. Rocío asked about tomorrow. Say: I'm going to cook..."),
+  C("I cooked carrots and baked cookies.","No. That is the past. Your partner asked about tomorrow. Say: I'm going to cook..."),
   C("I am cooking carrots right now.","No. That is now. The dinner is tomorrow. Say: I'm going to cook...")]},
  {t:"choose",q:"Choose the correct sentence about tomorrow.",o:[
   C("Tomorrow I will clean the table."),
@@ -191,7 +191,7 @@ const KI_L3=[
  {t:"order",q:"Put the sentences in time order: yesterday, today, tomorrow.",lines:["Yesterday I bought the eggs.","Today I have cleaned the kitchen.","Tomorrow I will cook dinner."]},
  {t:"choose",sam:"And what will you do after dinner?",q:"What do you answer?",o:[
   C("I will wash the plates and the pot."),
-  C("I washed the plates and the pot.","No. That is the past. Rocío asked about after dinner. Say: I will wash..."),
+  C("I washed the plates and the pot.","No. That is the past. Your partner asked about after dinner. Say: I will wash..."),
   C("I have wash the plates and the pot.","No. For the future, use will: I will wash the plates.")]}]}];
 const KI_LQ=[
 {s:"Put the milk in the refrigerator.",q:"What did you hear?",o:["Put the milk in the refrigerator.","Put the milk in the microwave.","Put the bread in the refrigerator."],k:"milk"},
@@ -249,14 +249,14 @@ Object.assign(ES_S,{"Use the frying pan to fry the eggs.":"Usa la sartén para f
 "Heat the milk in the microwave":"Calienta la leche en el microondas",
 "In the sink":"En el lavamanos"});
 
-SCENES.kitchen={name:"Kitchen",img:"kitchen.jpg",W:1448,H:1086,K:KI_K,L2:KI_L2,L3:KI_L3,LQ:KI_LQ,SQ:KI_SQ,TB:KI_TB,SING:KI_SING,l3t:"Cook with Rocío"};
+SCENES.kitchen={name:"Kitchen",img:"kitchen.jpg",W:1448,H:1086,K:KI_K,L2:KI_L2,L3:KI_L3,LQ:KI_LQ,SQ:KI_SQ,TB:KI_TB,SING:KI_SING,l3t:"Cook with your partner"};
 /* ---------- Grammar (Level 3): see content/es/grammar.js ---------- */
 GRAMMAR["kitchen"]={
 "0.0":[["imperative", "La pregunta es \"What should you do?\", así que la respuesta es una instrucción. Se usa el imperativo: el verbo en su forma base, sin sujeto (Take, fry). Las dos acciones van unidas con and y las dos en imperativo."], ["error", "Took y fried son pasado. Para dar instrucciones se usa el imperativo, con el verbo en forma base: Take... and fry..."], ["error", "Con -ing no se dan instrucciones. El imperativo usa el verbo en forma base: Take, fry."], ["error", "Después de will nunca va el pasado (took). Y para una instrucción basta el imperativo: Take the eggs."]],
 "0.3":[["be_present", "Para decir dónde está algo se usa to be en presente: The cheese is on the table. Cheese es singular (no se cuenta), por eso va is. Yes, sure acepta la petición."], ["be_past", "Was es pasado: dónde estaba antes. Tu pareja pregunta ahora, y el queso está ahí ahora: is."], ["error", "Being sin is no forma un verbo. Para decir dónde está algo: The cheese is on the table."]],
 "0.6":[["want_need", "Need va en presente simple porque habla de lo que hace falta ahora: We need two plates. Con we el verbo no lleva -s."], ["past_simple", "Needed es pasado. Hablas de lo que hace falta ahora: We need."], ["error", "Needing sin are no forma un tiempo, y need casi nunca va con -ing. Se dice We need."]],
 "1.0":[["imperative", "\"How do you make coffee?\" pide los pasos, y los pasos se dan en imperativo: Put... and turn it on. Verbo en forma base y sin sujeto."], ["error", "Turned es pasado. En una instrucción los dos verbos van en forma base: Put... and turn it on."], ["error", "Con -ing no se dan instrucciones. Para explicar los pasos: Put... and turn it on."]],
-"1.1":[["present_simple", "La pregunta es \"What does Rocío want?\", en presente simple. Con una persona (she / he o un nombre) el verbo lleva -s: Rocío wants. Fíjate que en la pregunta va does + want, y en la respuesta la -s pasa al verbo."], ["error", "Con una persona (she / he) el verbo en presente lleva -s: Rocío wants."], ["error", "Want casi nunca va en presente continuo. Para lo que alguien quiere se usa presente simple: Rocío wants."]],
+"1.1":[["present_simple", "La pregunta es \"What does your partner want?\", en presente simple. Con una persona (she, he, un nombre o my partner) el verbo lleva -s: My partner wants. Fíjate que en la pregunta va does + want, y en la respuesta la -s pasa al verbo."], ["error", "Con una persona (she / he) el verbo en presente lleva -s: My partner wants."], ["error", "Want casi nunca va en presente continuo. Para lo que alguien quiere se usa presente simple: My partner wants."]],
 "1.4":[["future_will", "Cuando ofreces hacer algo en el momento, se usa will: I'll cut the cheese. Después de will el verbo va en su forma base (cut, sin -s ni -ed)."], ["past_simple", "Cut con yesterday es pasado. Te piden algo ahora, y para ofrecer ayuda se usa will: I'll cut."], ["error", "Después de will va la forma base: I'll cut, no I'll cutting."]],
 "1.5":[["future_will", "Te piden un favor y aceptas en ese momento: eso es will. I'll heat the milk. Will + verbo en forma base (heat)."], ["error", "Heated es pasado y tomorrow es futuro. Para ofrecer ayuda ahora: I'll heat."], ["error", "Heating sin am no forma un tiempo. Para ofrecer ayuda: I'll (I will) heat."]],
 "1.6":[["past_simple", "La pregunta usa did (What did you make?), que es pasado simple. En la respuesta did desaparece y el verbo va en pasado: make es irregular y su pasado es made."], ["present_simple", "Make es presente. La pregunta usa did (pasado), así que la respuesta va en pasado: I made."], ["present_continuous", "Am making es presente continuo: algo que haces ahora. El café ya está hecho: I made."]],

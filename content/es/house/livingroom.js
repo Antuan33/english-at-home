@@ -61,12 +61,12 @@ const LR_L3=[
   C("It being on the coffee table, next to the mug.","Almost. Say: It's on the coffee table.")]},
  {t:"choose",sam:"It's a little cold. Can you give me the blanket?",q:"What do you answer?",o:[
   C("Sure. Here is the blanket. It was on the sofa."),
-  C("Sure. Here is the newspaper.","No. Rocío is cold. She needs the blanket."),
-  C("Sure. Here is the laptop.","No. A laptop doesn't keep you warm. Give her the blanket.")]},
+  C("Sure. Here is the newspaper.","No. Your partner is cold and needs the blanket."),
+  C("Sure. Here is the laptop.","No. A laptop doesn't keep you warm. Bring the blanket.")]},
  {t:"fill",q:"It's dark in here. Turn on the ___.",a:"floor lamp",x:{mirror:"No. A mirror doesn't give light. Turn on the floor lamp.",painting:"No. A painting is art. A lamp gives light."}},
  {t:"choose",sam:"Please don't put your feet on the coffee table!",q:"What do you say?",o:[
-  C("Sorry, Rocío. I'll keep the coffee table clean."),
-  C("I like my feet on the table.","Rocío loves order. Say sorry!"),
+  C("Sorry, my love. I'll keep the coffee table clean."),
+  C("I like my feet on the table.","Your partner loves order. Say sorry!"),
   C("The coffee table is in the kitchen.","No. The coffee table is here, in the living room. Say sorry!")]}]},
 {title:"Tidy the living room",intro:"Our living room is a mess! Let's put everything in its place.",end:"Wow! Everything is in its place. I love it!",steps:[
  {t:"choose",img:true,q:"Your glasses and your cell phone are on the sofa. What should you do?",o:[
@@ -85,7 +85,7 @@ const LR_L3=[
  {t:"order",q:"Put the sentences in time order.",lines:["First, I picked up the books.","Then, I folded the blanket.","Now, I am cleaning the coffee table.","Later, I will vacuum the rug."]},
  {t:"choose",img:true,sam:"Where did you put the keys?",q:"Look at the living room. What do you answer?",o:[
   C("I put the keys on the coffee table, next to the newspaper."),
-  C("I am putting the keys on the coffee table, next to the newspaper.","Almost. Rocío asks about the past (did): I put the keys..."),
+  C("I am putting the keys on the coffee table, next to the newspaper.","Almost. Your partner asks about the past (did): I put the keys..."),
   C("I will put the keys on the coffee table, next to the newspaper.","Almost. It already happened: I put the keys...")]}]},
 {title:"Spring cleaning",intro:"Tomorrow is Saturday. We are going to clean the living room. Let's make a plan!",end:"It's a deal! Saturday will be a clean and happy day.",steps:[
  {t:"choose",sam:"What are you going to clean first?",q:"What do you answer?",o:[
@@ -107,11 +107,11 @@ const LR_L3=[
  {t:"choose",sam:"Who will dust the bookshelf and the books?",q:"What do you answer?",o:[
   C("I will dust the bookshelf and the books."),
   C("I dusted the bookshelf tomorrow.","No. Dusted is past. For tomorrow, say: I will dust."),
-  C("I am dusting the bookshelf and the books yesterday.","No. Rocío asks about the future (will): I will dust...")]},
+  C("I am dusting the bookshelf and the books yesterday.","No. Your partner asks about the future (will): I will dust...")]},
  {t:"choose",sam:"And when we finish, what are we going to do?",q:"What do you answer?",o:[
   C("We are going to sit on the sofa and watch TV."),
   C("We sat on the sofa and watched TV.","No. That is the past. Say: We are going to sit..."),
-  C("We have sit on the sofa.","No. Rocío asked about the future: We are going to sit on the sofa.")]}]},
+  C("We have sit on the sofa.","No. Your partner asked about the future: We are going to sit on the sofa.")]}]},
 {title:"A visit from Pat",intro:"Look! Pat, our neighbor, left a note for us.",end:"What a nice afternoon! And the living room is still clean.",steps:[
  {t:"choose",card:PAT_NOTE,q:"Read the note. What time will Pat come?",o:[
   C("Pat will come at five p.m."),
@@ -124,7 +124,7 @@ const LR_L3=[
  {t:"choose",sam:"Pat is coming at five! Is the living room clean?",q:"What do you answer?",o:[
   C("Yes. I have cleaned the coffee table and I have vacuumed the rug."),
   C("Yes. I will cleaned everything.","Not correct. Say what you have cleaned: I have cleaned the coffee table."),
-  C("No, but Pat doesn't care.","Rocío loves order! Tell her what you have cleaned.")]},
+  C("No, but Pat doesn't care.","Your partner loves order! Say what you have cleaned.")]},
  {t:"tap",q:"Turn on the television for the game. Tap the remote control, then tap the television.",a:["remote control","television"]},
  {t:"choose",img:true,q:"Pat asks: Where can I sit? What do you answer?",o:[
   C("You can sit in the armchair, next to the side table."),
@@ -132,7 +132,7 @@ const LR_L3=[
   C("You can sitting in the armchair, next to the side table.","Almost. After can, use the base verb: You can sit.")]}]}];
 const LR_LQ=[
 {s:"The remote control is on the coffee table.",q:"Where is the remote control?",o:["On the coffee table.","Under the sofa.","On the bookshelf."],k:"remote control"},
-{s:"Rocío has cleaned the mirror.",q:"What has Rocío cleaned?",o:["The mirror.","The window.","The television."],k:"mirror"},
+{s:"My partner has cleaned the mirror.",q:"What has your partner cleaned?",o:["The mirror.","The window.","The television."],k:"mirror"},
 {s:"Tomorrow we will vacuum the rug.",q:"What will they do tomorrow?",o:["Vacuum the rug.","Clean the window.","Watch TV."],k:"rug"},
 {s:"Please turn on the floor lamp. It's dark.",q:"What should you turn on?",o:["The floor lamp.","The television.","The speaker."],k:"floor lamp"},
 {s:"I put my glasses on the sofa yesterday.",q:"Where did the person put the glasses?",o:["On the sofa.","On the side table.","In the fireplace."],k:"glasses"},
@@ -147,7 +147,7 @@ const LR_SQ=[
 {s:"Turn on the television, please.",k:"television"},{s:"The remote control is on the coffee table.",k:"remote control"},{s:"I have folded the blanket.",k:"blanket"},
 {s:"Put the books on the bookshelf.",k:"bookshelf"},{s:"I will water the plant.",k:"plant"},{s:"The clock is above the television.",k:"clock"},
 {s:"Sit on the sofa and relax.",k:"sofa"},{s:"Where are my keys?",k:"keys"},{s:"Light the candles, please.",k:"candles"},
-{s:"I'm going to clean the mirror.",k:"mirror"},{s:"The painting is above the fireplace.",k:"painting"},{s:"Rocío loves a clean living room.",k:"coffee table"}];
+{s:"I'm going to clean the mirror.",k:"mirror"},{s:"The painting is above the fireplace.",k:"painting"},{s:"My partner loves a clean living room.",k:"coffee table"}];
 
 /* Spanish for the Level 2 sentences (used with "Ayuda en español") */
 Object.assign(ES_S,{"Sit on the sofa. Put the cushions on the sofa.":"Siéntate en el sofá. Pon los cojines en el sofá.",
@@ -189,7 +189,7 @@ Object.assign(ES_S,{"Sit on the sofa. Put the cushions on the sofa.":"Siéntate 
 "On the bookshelf":"En el librero",
 "On the rug":"En la alfombra"});
 
-SCENES.livingroom={name:"Living room",img:"living.jpg",W:1448,H:1086,K:LR_K,L2:LR_L2,L3:LR_L3,LQ:LR_LQ,SQ:LR_SQ,TB:LR_TB,SING:LR_SING,l3t:"A tidy home with Rocío"};
+SCENES.livingroom={name:"Living room",img:"living.jpg",W:1448,H:1086,K:LR_K,L2:LR_L2,L3:LR_L3,LQ:LR_LQ,SQ:LR_SQ,TB:LR_TB,SING:LR_SING,l3t:"A tidy home with your partner"};
 /* ---------- Grammar (Level 3): see content/es/grammar.js ---------- */
 GRAMMAR["livingroom"]={
 "0.0":[["want_need", "La pregunta usa do you need, presente simple. Se contesta igual: I need + cosa. Con I el verbo no lleva -s."], ["past_simple", "Needed es pasado. La pregunta usa do you need (presente): I need."], ["error", "Need casi nunca va en presente continuo: I need."]],

@@ -45,9 +45,9 @@ const OF_L2=[
 {t:"mc",q:"Where do you throw old papers?",a:"trash can",x:["file cabinet","bookshelf"],lab:{"trash can":"In the trash can","file cabinet":"In the file cabinet",bookshelf:"On the bookshelf"}},
 {t:"order",s:"Put the important documents in the file cabinet"},
 {t:"type",a:"mouse"}];
-const DANCE_EMAIL={title:"EMAIL FROM THE DANCE SCHOOL",lines:["Hi Rocío,","Your marinera class is on Tuesday at 6 p.m.","Please print the form and bring it.","Thank you!","Peru Dance School"]};
+const DANCE_EMAIL={title:"EMAIL FROM THE DANCE SCHOOL",lines:["Hello!","Your marinera class is on Tuesday at 6 p.m.","Please print the form and bring it.","Thank you!","Peru Dance School"]};
 const OF_L3=[
-{title:"Working from home",intro:"It's Monday morning. You are working from home today. Rocío brings you a coffee.",end:"Good work today! Now it's time to rest.",steps:[
+{title:"Working from home",intro:"It's Monday morning. You are working from home today. Your partner brings you a coffee.",end:"Good work today! Now it's time to rest.",steps:[
  {t:"choose",sam:"Here is your coffee. Where do you want the mug?",q:"What do you answer?",o:[
   C("Please put it on the desk, next to the mouse."),
   C("Please put it on the desk, next to the mouse, yesterday.","No. Yesterday is past. It's a request for now: Please put it on the desk."),
@@ -55,7 +55,7 @@ const OF_L3=[
  {t:"tap",q:"Find the mug.",a:["mug"]},
  {t:"choose",sam:"What are you doing?",q:"You are in a video call. What do you answer?",o:[
   C("I'm talking with my boss on a video call."),
-  C("I talked with my boss tomorrow.","No. Rocío asks about now: I'm talking."),
+  C("I talked with my boss tomorrow.","No. Your partner asks about now: I'm talking."),
   C("I talk with my boss yesterday.","No. For now, use the -ing form: I'm talking.")]},
  {t:"fill",q:"The video call is starting. Put on your ___.",a:"headphones",x:{"tape dispenser":"No. Tape is for envelopes. Put on your headphones.",globe:"No. A globe shows the world. Put on your headphones."}},
  {t:"choose",sam:"What time do you usually start work?",q:"What do you answer?",o:[
@@ -66,7 +66,7 @@ const OF_L3=[
   C("Yes, I have sent it. I printed a copy too."),
   C("Yes, I have send it.","Almost. After have, use the participle: sent."),
   C("Yes, I sended it.","No. Sended is not a word. The past of send is sent.")]}]},
-{title:"Tidy the desk",intro:"Rocío looks at your desk and says: Oh no! There are papers everywhere. Let's organize it!",end:"Wow! A clean desk and a happy Rocío.",steps:[
+{title:"Tidy the desk",intro:"Your partner looks at your desk and says: Oh no! There are papers everywhere. Let's organize it!",end:"Wow! A clean desk and a happy your partner.",steps:[
  {t:"choose",img:true,q:"There are old papers on the desk. What should you do?",o:[
   C("Throw them in the trash can, next to the file cabinet."),
   C("Threw them in the trash can, next to the file cabinet.","Almost. For an instruction, use the base verb: Throw them."),
@@ -78,14 +78,14 @@ const OF_L3=[
   C("I will put them yesterday.","No. Yesterday is past: I put them.")]},
  {t:"choose",sam:"What were you doing when I came in?",q:"What do you answer?",o:[
   C("I was putting the binders on the bookshelf."),
-  C("I am putting the binders yesterday.","No. Rocío asks about the past: I was putting."),
+  C("I am putting the binders yesterday.","No. Your partner asks about the past: I was putting."),
   C("I were putting the binders.","Almost. With I, use was: I was putting.")]},
  {t:"order",q:"Put the sentences in time order.",lines:["First, I threw the old papers in the trash can.","Then, I put the documents in the folders.","Now, I am cleaning the keyboard.","Later, I will dust the bookshelf."]},
  {t:"choose",img:true,sam:"Where is the calculator?",q:"Look at the office. What do you answer?",o:[
   C("It's on the desk, in front of the headphones."),
   C("It was on the desk, in front of the headphones.","Almost. Where is it now? It's on the desk."),
   C("It being on the desk, in front of the headphones.","Almost. Say: It's on the desk.")]}]},
-{title:"A chess game",intro:"The work day is over. Rocío says: Let's play chess at the glass table!",end:"Good game! Tomorrow you will play again.",steps:[
+{title:"A chess game",intro:"The work day is over. Your partner says: Let's play chess at the glass table!",end:"Good game! Tomorrow you will play again.",steps:[
  {t:"choose",sam:"Do you want to play chess with me?",q:"What do you answer?",o:[
   C("Yes! I love to play chess with you."),
   C("Yes! I loved to play chess tomorrow.","No. Say: Yes! I love to play chess with you."),
@@ -104,15 +104,15 @@ const OF_L3=[
   C("I turned off the monitors after the game tomorrow.","No. After the game is future: I'm going to turn off."),
   C("I am turn off the monitors.","Almost. Say: I'm going to turn off the monitors.")]},
  {t:"fill",q:"It's dark. Turn on the ___ to read.",a:"desk lamp",x:{"ceiling fan":"No. A ceiling fan moves the air. Turn on the desk lamp.",calculator:"No. A calculator adds numbers. Turn on the desk lamp."}}]},
-{title:"The marinera class",intro:"Rocío got an email from her dance school. She needs your help.",end:"Everything is ready. Rocío is going to dance beautifully on Tuesday!",steps:[
+{title:"The marinera class",intro:"Your partner got an email from the dance school and needs your help.",end:"Everything is ready. Your partner is going to dance beautifully on Tuesday!",steps:[
  {t:"choose",card:DANCE_EMAIL,q:"Read the email. When is the marinera class?",o:[
   C("It is on Tuesday at 6 p.m."),
   C("It was on Tuesday at 6 p.m.","Almost. The class is in the future: It is on Tuesday."),
   C("It is being on Tuesday at 6 p.m.","Almost. Say: It is on Tuesday.")]},
- {t:"choose",card:DANCE_EMAIL,q:"What does Rocío need to bring?",o:[
-  C("Rocío needs to bring the printed form."),
-  C("Rocío need to bring the printed form.","Almost. With Rocío (she), add -s: Rocío needs."),
-  C("Rocío needed to bring the printed form yesterday.","Almost. The class is in the future: Rocío needs to bring the form.")]},
+ {t:"choose",card:DANCE_EMAIL,q:"What does your partner need to bring?",o:[
+  C("My partner needs to bring the printed form."),
+  C("My partner need to bring the printed form.","Almost. With one person (my partner), add -s: My partner needs."),
+  C("My partner needed to bring the printed form yesterday.","Almost. The class is in the future: My partner needs to bring the form.")]},
  {t:"tap",q:"Print the form. Tap the laptop, then tap the printer.",a:["laptop","printer"]},
  {t:"choose",sam:"Have you printed my form?",q:"What do you answer?",o:[
   C("Yes, I have printed it. Here it is."),
@@ -134,16 +134,16 @@ const OF_LQ=[
 {s:"I left my phone on the phone charger.",q:"Where did the person leave the phone?",o:["On the phone charger.","On the chessboard.","In the drawer."],k:"phone charger"},
 {s:"The painting is above the desk.",q:"Where is the painting?",o:["Above the desk.","Next to the window.","On the floor."],k:"painting"},
 {s:"There are two monitors on the desk.",q:"How many monitors are there?",o:["Two.","One.","Three."],k:"monitors"},
-{s:"I'm going to play chess with Rocío.",q:"What is the person going to do?",o:["Play chess.","Print a form.","Clean the desk."],k:"chessboard"},
+{s:"I'm going to play chess with my partner.",q:"What is the person going to do?",o:["Play chess.","Print a form.","Clean the desk."],k:"chessboard"},
 {s:"The globe is on the bookshelf, next to the books.",q:"Where is the globe?",o:["On the bookshelf.","On the desk.","On the glass table."],k:"globe"},
-{s:"Rocío's marinera class is on Tuesday.",q:"When is Rocío's class?",o:["On Tuesday.","On Friday.","On Sunday."],k:"printer"},
+{s:"My partner's marinera class is on Tuesday.",q:"When is your partner's class?",o:["On Tuesday.","On Friday.","On Sunday."],k:"printer"},
 {s:"I have already cleaned the keyboard.",q:"Did the person clean the keyboard?",o:["Yes, already.","Not yet.","Tomorrow."],k:"keyboard"},
-{s:"I was working at my desk when Rocío called me.",q:"What was the person doing?",o:["Working at the desk.","Playing chess.","Sleeping."],k:"desk"}];
+{s:"I was working at my desk when my partner called me.",q:"What was the person doing?",o:["Working at the desk.","Playing chess.","Sleeping."],k:"desk"}];
 const OF_SQ=[
 {s:"I usually start work at eight.",k:"desk"},{s:"Put on your headphones, please.",k:"headphones"},{s:"I have printed the form.",k:"printer"},
 {s:"Throw the old papers in the trash can.",k:"trash can"},{s:"Let's play chess at the glass table.",k:"chessboard"},{s:"Where is my calculator?",k:"calculator"},
 {s:"I'm going to turn off the monitors.",k:"monitors"},{s:"Keep the pens in the pencil holder.",k:"pencil holder"},{s:"I will organize the binders tomorrow.",k:"binders"},
-{s:"I was working at my desk.",k:"desk"},{s:"Put the documents in the file cabinet.",k:"file cabinet"},{s:"Rocío's marinera class is on Tuesday.",k:"printer"}];
+{s:"I was working at my desk.",k:"desk"},{s:"Put the documents in the file cabinet.",k:"file cabinet"},{s:"My partner's marinera class is on Tuesday.",k:"printer"}];
 
 /* Spanish for the Level 2 sentences (used with "Ayuda en español") */
 Object.assign(ES_S,{"In the trash can":"En el basurero",
@@ -191,7 +191,7 @@ Object.assign(ES_S,{"In the trash can":"En el basurero",
 "Where do you throw old papers?":"¿Dónde botas los papeles viejos?",
 "Put the important documents in the file cabinet":"Pon los documentos importantes en el archivador"});
 
-SCENES.office={name:"Home office",img:"office.jpg",W:1448,H:1086,K:OF_K,L2:OF_L2,L3:OF_L3,LQ:OF_LQ,SQ:OF_SQ,TB:OF_TB,SING:OF_SING,l3t:"Work and play with Rocío"};
+SCENES.office={name:"Home office",img:"office.jpg",W:1448,H:1086,K:OF_K,L2:OF_L2,L3:OF_L3,LQ:OF_LQ,SQ:OF_SQ,TB:OF_TB,SING:OF_SING,l3t:"Work and play with your partner"};
 /* ---------- Grammar (Level 3): see content/es/grammar.js ---------- */
 GRAMMAR["office"]={
 "0.0":[["imperative", "Para pedir algo con amabilidad: Please + imperativo (put). It reemplaza a the mug."], ["error", "Yesterday no va con una petición para ahora. Imperativo: Please put it on the desk."], ["error", "Con -ing no se piden cosas. Imperativo: Please put it."]],
@@ -207,7 +207,7 @@ GRAMMAR["office"]={
 "2.3":[["past_simple", "\"Who won... yesterday?\" está en pasado simple: You won. Luego You played very well también va en pasado (play es regular: played)."], ["error", "Yesterday pide pasado: won. Win es la forma base."], ["error", "Will win es futuro y yesterday es pasado. No combinan."]],
 "2.4":[["going_to", "La pregunta usa going to (What are you going to do?). Respuesta: I'm going to + turn off."], ["error", "Turned es pasado, pero after the game tomorrow es futuro. No combinan."], ["error", "Am + turn no existe. Falta going to: I'm going to turn off."]],
 "3.0":[["be_present", "\"When is the marinera class?\" Respuesta con to be en presente: It is on Tuesday at 6 p.m."], ["be_past", "Was es pasado. La clase todavía no pasa. La pregunta usa is: It is."], ["error", "Para decir cuándo es algo no se usa being: It is on Tuesday."]],
-"3.1":[["want_need", "\"What does Rocío need to bring?\" Con una persona (she / he) el verbo lleva -s: Rocío needs to bring. Después de need va to + verbo."], ["error", "Con una persona el verbo en presente lleva -s: Rocío needs."], ["past_simple", "Needed y yesterday son pasado. La pregunta usa does (presente): Rocío needs."]],
+"3.1":[["want_need", "\"What does your partner need to bring?\" Con una persona (she, he, un nombre o my partner) el verbo lleva -s: My partner needs to bring. Después de need va to + verbo."], ["error", "Con una persona el verbo en presente lleva -s: My partner needs."], ["past_simple", "Needed y yesterday son pasado. La pregunta usa does (presente): My partner needs."]],
 "3.3":[["present_perfect", "\"Have you printed...?\" es presente perfecto: I have printed it. Print es regular: printed. Here it is entrega el formulario."], ["error", "Will va con la forma base (will print), nunca con -ed. Y la pregunta pide have + participio."], ["error", "Después de have va el participio: printed, no print."]],
 "3.4":[["can", "\"Where can I keep...?\" pide un consejo o permiso con can. Respuesta: You can keep it... Can + verbo en forma base."], ["error", "Después de can va la forma base: keep. Kept es pasado."], ["error", "Después de can va la forma base, no -ing: keep."]],
 "3.5":[["future_will", "\"Will you take me...?\" usa will. Respuesta: I will drive you... Una promesa con will + verbo en forma base."], ["past_simple", "Drove es pasado (drive, drove) y está bien formado, pero el martes todavía no llega."], ["error", "Am + drive no existe. Para el futuro: I will drive you."]]};
