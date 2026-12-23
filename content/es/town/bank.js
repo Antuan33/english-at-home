@@ -55,11 +55,11 @@ PL23.bank={who:"Sofia",whoId:"sofia",g:"f",about:"Sofia Herrera is a teller at t
    C("I want to deposit three hundreds dollars.","Almost. Say: three hundred dollars, without -s."),
    C("I deposit three hundred dollars yesterday.","No. Say: I want to deposit three hundred dollars.")]}]},
  {title:"Cash a check",intro:"Good morning! Do you have a check today?",end:"Here is your cash and your receipt. Have a nice day!",steps:[
-  {t:"choose",card:{title:"CHECK No. 1042",lines:["Pay to: Luis","Amount: $250.00","Two hundred fifty and 00/100 dollars","From: Town Warehouse","Date: December 15"]},q:"Read the check. How much is it for?",o:[
+  {t:"choose",card:{title:"CHECK No. 1042",lines:["Pay to: "+YOU,"Amount: $250.00","Two hundred fifty and 00/100 dollars","From: Town Warehouse","Date: December 15"]},q:"Read the check. How much is it for?",o:[
    C("It is for two hundred fifty dollars."),
    C("It was for two hundred fifty dollars.","Almost. The check is here now: It is for two hundred fifty dollars."),
    C("It are for two hundred fifty dollars.","Almost. With it, use is.")]},
-  {t:"choose",card:{title:"CHECK No. 1042",lines:["Pay to: Luis","Amount: $250.00","Two hundred fifty and 00/100 dollars","From: Town Warehouse","Date: December 15"]},q:"Who is the check from?",o:[
+  {t:"choose",card:{title:"CHECK No. 1042",lines:["Pay to: "+YOU,"Amount: $250.00","Two hundred fifty and 00/100 dollars","From: Town Warehouse","Date: December 15"]},q:"Who is the check from?",o:[
    C("It is from the warehouse."),
    C("It was from the warehouse.","Almost. The question uses is: It is from the warehouse."),
    C("It being from the warehouse.","Almost. Say: It is from the warehouse.")]},

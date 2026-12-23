@@ -99,7 +99,6 @@ input.type{font:inherit;font-size:22px;padding:10px 14px;border-radius:12px;bord
 .seg{display:flex;gap:10px}.seg button{flex:1;background:transparent;color:var(--ink);border:2px solid var(--line);font-weight:600}
 .seg button[aria-pressed=true]{background:var(--bar);border-color:var(--bar);color:#fff}
 .setup .err{color:#c0392b;font-weight:600;min-height:1.5em;margin:0 0 8px}
-.setup .say{background:color-mix(in srgb,var(--accent) 18%,var(--card));border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:18px}
 .narr{max-width:900px}.narr .pic{position:relative;border-radius:14px;overflow:hidden;height:min(32vh,360px);background:#000;margin:0 0 12px}
 .narr .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .9s}
 .narr .who{display:flex;align-items:center;gap:10px;font-weight:700;margin:0 0 8px}
@@ -423,17 +422,14 @@ body.fs main{max-width:none;padding-top:6px}body.fs .stage{max-width:min(100%,ca
 </style>
 </head>
 <body>
-<header><h1>English at Home</h1><span class="where" id="where"></span><button class="me" id="me" hidden title="Change your name"></button><button class="exit" id="exit" hidden>Exit</button><button class="fsbtn hdr" type="button">⛶ Full screen</button></header>
+<header><h1>English at Home</h1><span class="where" id="where"></span><button class="me" id="me" hidden title="Change your name, your partner's voice or the help language"></button><button class="exit" id="exit" hidden>Exit</button><button class="fsbtn hdr" type="button">⛶ Full screen</button></header>
 <main id="app"></main>
 <div class="overlay" id="start"><div class="card"><h2>Welcome to the neighborhood!</h2><p class="big" style="font-size:22px">Look, listen and learn English in your new neighborhood.</p><button class="btn honey" id="go" style="font-size:20px;padding:12px 30px">Start</button><p style="margin:14px 0 0"><button class="btn alt" id="intro" hidden>Introduction</button></p></div></div>
 <div class="overlay setup" id="setup" hidden><form class="card" id="setupForm" novalidate autocomplete="off">
 <h2>Welcome!</h2><p class="sub">Tell us about you.</p>
-<label class="fld"><span>What is your name?</span><input id="suName" maxlength="20" required></label>
-<label class="fld"><span>How old are you?</span><input id="suAge" type="number" inputmode="numeric" min="16" max="110" required></label>
-<label class="fld"><span>What is your partner's name?</span><input id="suPart" maxlength="20" required></label>
-<div class="fld"><span>Your partner is…</span><div class="seg" role="group"><button type="button" data-pg="he" aria-pressed="false">a man (he)</button><button type="button" data-pg="she" aria-pressed="false">a woman (she)</button></div></div>
+<label class="fld"><span>What is your name? (optional)</span><input id="suName" maxlength="20" placeholder="Player One"></label>
+<div class="fld"><span>Your partner's voice in the game</span><div class="seg" role="group"><button type="button" data-pg="he" aria-pressed="false">Man</button><button type="button" data-pg="she" aria-pressed="false">Woman</button></div></div>
 <div class="fld"><span>Do you want help in another language?</span><div class="seg" role="group"><button type="button" data-hl="" aria-pressed="true">No help</button><button type="button" data-hl="es" aria-pressed="false" lang="es">Español</button></div></div>
-<p class="say" id="suSay" hidden></p>
 <p class="err" id="suErr" role="alert"></p>
 <div class="row" style="justify-content:center"><button type="button" class="btn alt" id="suCancel" hidden>Cancel</button><button class="btn honey" id="suOk" style="font-size:20px;padding:12px 30px">Save</button></div>
 </form></div>
@@ -457,18 +453,17 @@ S.lq=S.lq||{i:0};
 if(!S.quiz.v){S.quiz={v:2,i:0,done:!!S.quiz.done}}
 if(!S.l3||S.l3.v!==2){S.l3={v:2,m:0,i:0,seen:false,done:!!(S.l3&&S.l3.done)};save()}
 
-/* ---------- player profile (first run): your name, age, partner's name and he/she ----------
-   Since v3.76 the house texts and the examples of the dictionary use no names and no he/she for the partner:
-   "your partner", "my partner", "my love". So every sentence is the same for every player and can be recorded once.
-   Since v3.78 the shopping center does the same ("my partner", "my honey", "my soul mate"), and you introduce yourself as "Player One".
-   Some town readings still say Luis (you) and Rocío (your partner): PZ() puts the player's names there. */
+/* ---------- player profile (first run): your name (optional), your partner's voice and the help language ----------
+   Since v3.81 the game does not ask for your age or your partner's name, because the recorded sentences are the same for
+   every player. The name is only shown on the screen, never spoken; without a name you are "Player One".
+   Profiles saved before v3.81 also have age and partner: they still work, and those two are not used.
+   Luis Ramos in the town readings is a neighbor, not the player. */
 const PKEY="englishAtHome.profile";
 let ME=null;try{ME=JSON.parse(localStorage.getItem(PKEY))}catch(e){}
-if(!ME||!ME.name||!ME.partner)ME=null;
-const YOU=ME?ME.name:"Luis",PART=ME?ME.partner:"Rocío",PHE=ME?ME.pg==="he":false;
-/* Portraits of Luis and Rocío (v3.25). They are shown only while the player and the partner keep those names. */
-const NAMEKEY=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim().toLowerCase();
-const PIC_YOU=NAMEKEY(YOU)==="luis"?"luis.webp":null,PIC_PART=NAMEKEY(PART)==="rocio"&&!PHE?"rocio.webp":null;
+if(!ME||typeof ME!=="object")ME=null;
+const YOU=ME&&ME.name||"Player One",PARTNER="Your partner",PHE=ME?ME.pg==="he":false;
+/* Portraits of Luis and Rocío (v3.25): only for a player called Luis whose partner is a woman. */
+const PIC_YOU=YOU.normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim().toLowerCase()==="luis"?"luis.webp":null,PIC_PART=PIC_YOU&&!PHE?"rocio.webp":null;
 const face=(src,alt,cls="face")=>src?`<img class="${cls}" src="${src}" alt="${esc(alt)}">`:"";
 const HL=ME&&ME.help==="es"?"es":"";
 /* Help in Spanish: only when the player chose it, and only when they ask (Level 1 free, Level 2 limited, Level 3 none) */
@@ -477,11 +472,6 @@ const ES_S=packReg("ES_S");
 const L2_HELP=10;
 function helpBtn(id,left){return HL?`<button type="button" class="helpbtn" id="${id}"${left===0?" disabled":""}>${left==null?"Help":left?"Help ("+left+" left)":"No help left"}</button>`:""}
 function helpBox(t){return t?`<span class="helpbox" lang="es">${esc(t)}</span>`:""}
-function PZ(t){return typeof t!=="string"?t:t.replace(/Rocío|ROCÍO|\bLuis\b/g,m=>m==="Luis"?YOU:m==="ROCÍO"?PART.toUpperCase():PART)}
-function personalize(root,seen=new Set()){
-  (function walk(o){if(!o||typeof o!=="object"||seen.has(o))return;seen.add(o);
-    for(const k of Object.keys(o)){const v=o[k];if(typeof v==="string"){const n=PZ(v);if(n!==v)o[k]=n}else walk(v)}})(root)}
-
 /* ---------- content files (v3.61) ----------
    The texts of the game (dialogues, phrases, vocabulary, translations) are not in this file. They are in
    content/<help language>/, one file per place: content/es/house/kitchen.js, content/es/town/bank.js,
@@ -497,7 +487,7 @@ const CASINO_SCREENS=["casino","casinoL1","casinoL2","hangman","memory","whoami"
 /* Files in the order they had inside the old single file: when two files define the same entry, the later one wins, as before. */
 const PACK_ORDER=["world","people","dictionary","grammar","mall/common",...SHOP_IDS.map(x=>"mall/"+x),...ROOM_IDS.map(x=>"house/"+x),...PL23_IDS.map(x=>"town/"+x),"casino"];
 const PACK_DEPS=n=>n==="casino"?["dictionary",...ROOM_IDS.map(x=>"house/"+x)]:/^(house|town)\//.test(n)?["dictionary","grammar"]:/^mall\/(?!common)/.test(n)?["dictionary","mall/common"]:[];
-const PACK_OK={},PACK_P={},PACK_DEF={},PZ_SCENES=new Set(),PZ_PL23=new Set();
+const PACK_OK={},PACK_P={},PACK_DEF={};
 let goTok=0,packQ=Promise.resolve();
 /* Shared tables that several files fill in (SCENES, PL1, SH_ID...). Each file's entries are noted, and the table is
    rebuilt in PACK_ORDER, so the result is the same whatever order the places are played in. */
@@ -519,9 +509,7 @@ function packRun(n){return new Promise((res,rej)=>{
 /* what the old single file did with the content at start-up, now done when the file arrives */
 function packAfter(n){const id=n.split("/")[1];
   if(n.startsWith("house/")){const sc=SCENES[id];sc.INFO=WORD_INFO;
-    if(HL)for(const st of sc.L2){const e=ES_S[st.t==="mc"||st.t==="tap"?st.q:st.s];if(e)st.es=e;else if(st.t==="type")st.es=ES_V[st.a]||"";}
-    personalize(sc,PZ_SCENES)}
-  if(PL23[id]&&(n.startsWith("town/")||n.startsWith("mall/")))personalize(PL23[id],PZ_PL23);
+    if(HL)for(const st of sc.L2){const e=ES_S[st.t==="mc"||st.t==="tap"?st.q:st.s];if(e)st.es=e;else if(st.t==="type")st.es=ES_V[st.a]||"";}}
   if(n==="casino")validateWordInfo()}
 function loadPack(n){if(PACK_P[n])return PACK_P[n];
   const p=PACK_DEPS(n).reduce((q,d)=>q.then(()=>loadPack(d)),Promise.resolve()).then(()=>packQ=packQ.catch(()=>{}).then(()=>packRun(n))).then(()=>loadAudio(n));
@@ -580,7 +568,7 @@ function playRec(files){return new Promise(res=>{const A=files.map(f=>{const x=n
 function say(t,vk){const f=recFiles(t,vk);if(!f)return sayTTS(t,vk);
   hush();return playRec(f).then(ok=>ok?undefined:sayTTS(t,vk))}
 function sayTTS(t,vk){return new Promise(res=>{let done=false;const end=()=>{if(!done){done=true;res()}};
-  try{if(!("speechSynthesis" in window))return setTimeout(end,1200);hush();t=PZ(t);const u=new SpeechSynthesisUtterance(t);curU=u;u.lang="en-US";if((vk==="f"||vk==="m")&&!TD_VO.f)tdVoices();const vv=vk==="rocio"?(rocioVoice||voice):vk==="f"||vk==="m"?(TD_VO[vk]||voice):voice;if(vv)u.voice=vv;u.rate=1;u.pitch=vk==="rocio"&&!rocioVoice?(PHE?.8:1.25):vk==="m"&&TD_VO.m===TD_VO.f?.75:1;
+  try{if(!("speechSynthesis" in window))return setTimeout(end,1200);hush();const u=new SpeechSynthesisUtterance(t);curU=u;u.lang="en-US";if((vk==="f"||vk==="m")&&!TD_VO.f)tdVoices();const vv=vk==="rocio"?(rocioVoice||voice):vk==="f"||vk==="m"?(TD_VO[vk]||voice):voice;if(vv)u.voice=vv;u.rate=1;u.pitch=vk==="rocio"&&!rocioVoice?(PHE?.8:1.25):vk==="m"&&TD_VO.m===TD_VO.f?.75:1;
     u.onend=end;u.onerror=end;setTimeout(end,2500+t.length*110);speechSynthesis.speak(u)}catch(e){setTimeout(end,1200)}})}
 const sayParts=parts=>{const g=goTok;return parts.reduce((p,[t,vk])=>p.then(()=>g===goTok?say(t,vk):null),Promise.resolve())};
 const sayThen=(t,f)=>say(t).then(()=>setTimeout(f,500));
@@ -632,7 +620,7 @@ function town(){setWhere("",null);
   const ZB=TOWN.filter(z=>!isStreet(z)||z[0].endsWith("a"));
   app.innerHTML=jCard()+`<div class="am-entry"><button class="btn honey" id="amGo">🎧 Audio mode<small lang="es">Modo audio</small></button></div><p class="hint">This is your neighborhood. Move the mouse over a place to hear its name. <b>Click your home to play.</b></p>`+
    stage("town.jpg",TW,TH,TOWN.map(z=>({id:z[0],b:z[4],label:z[1],cls:z[5]===1?"home":"soon"})))+
-   `<div class="caption" id="cap"><span class="s">Your home is in the middle: ${esc(PZ("Luis and Rocío's house"))}. Every place is open. Click a place to go inside.</span></div>`+
+   `<div class="caption" id="cap"><span class="s">Your home is in the middle. Every place is open. Click a place to go inside.</span></div>`+
    `<div class="zones">${ZB.map(z=>`<button data-z="${z[0]}" class="${z[5]===1||z[5]>=4?"open":""}">${esc(z[1])}</button>`).join("")}</div>`;
   let last=null,timer=null;
   const tag=z=>{const[x,y,w,h]=z[4];showTag(z[1],y<110?[x,110,w,h]:z[4],TW,TH);const t=$("#stage .tag");if(t&&z[5]!==2&&z[5]!==3)t.classList.add(z[5]?"play":"soon")};
@@ -761,7 +749,7 @@ function shVoices(){try{const v=speechSynthesis.getVoices().filter(v=>/en[-_]US/
 if("speechSynthesis" in window){shVoices();speechSynthesis.addEventListener("voiceschanged",shVoices)}
 const SH_CAST=packReg("SH_CAST"),SH_GREET=packReg("SH_GREET"),SH_RUDE=packReg("SH_RUDE"),SH_ID=packReg("SH_ID");
 function shSay(t,who,lv,m=1){return new Promise(res=>{let done=false;const end=()=>{if(!done){done=true;res()}};
-  try{if(!("speechSynthesis" in window))return setTimeout(end,1000);hush();t=PZ(t);
+  try{if(!("speechSynthesis" in window))return setTimeout(end,1000);hush();
    const u=new SpeechSynthesisUtterance(t);u.lang="en-US";const c=SH_CAST[who];
    const vv=c?(c.f?voice:(shMale||voice)):voice;if(vv)u.voice=vv;
    u.rate=(c?c.rate:1)*(lv===1?.85:lv===3?1.05:1)*m;u.pitch=c?(c.f?c.pitch:shMale?c.pitch:.8):1;
@@ -1030,12 +1018,12 @@ function shbook(){setWhere("My expressions","shop");const ks=Object.keys(SH_ID).
    <div class="row" style="margin-top:16px"><button class="btn alt" id="shBack">Back to the store</button></div></div>`;
   $("#shBack").onclick=()=>go("shop");say("My expressions.")}
 /* ---------- house ---------- */
-function house(){setWhere(PZ("Luis and Rocío's house"),"town");
+function house(){setWhere("Your house","town");
   app.innerHTML=`<p class="hint">The house has three floors. Move the mouse over a room to hear its name. <b>Click a room to play.</b></p>`+
    stage("house.jpg",HW,HH,HOUSE.map(([n,s,b,k,open])=>({id:n,b,label:n,cls:k==="room"&&!open?"locked":""})))+
    `<div class="caption" id="cap"><span class="s">Click a room to go inside. Click the roof, the garden or the driveway to hear its name.</span></div>`+
    `<div class="floors">${FLOORS.map(([f,d])=>`<div class="floor"><h3>${f}</h3><p>${esc(d)}</p>${spkBtn(f+". "+d)}</div>`).join("")}</div>`+
-   (PIC_YOU&&PIC_PART?`<div class="card home-who"><div><div class="pair">${face(PIC_YOU,YOU)}${face(PIC_PART,PART)}</div><div class="names"><span>${esc(YOU)}</span><span>${esc(PART)}</span></div></div>
+   (PIC_YOU&&PIC_PART?`<div class="card home-who"><div><div class="pair">${face(PIC_YOU,YOU)}${face(PIC_PART,PARTNER)}</div><div class="names"><span>${esc(YOU)}</span><span>${PARTNER}</span></div></div>
     <p class="big" style="font-size:19px">${esc(HOME_WHO)}</p>${spkBtn(HOME_WHO)}</div>`:"");
   /* v3.73: one click on a room (or on something inside it) goes in. The mouse over it shows and says its name. */
   let last=null,timer=null;
@@ -1061,7 +1049,7 @@ function floorLine(){const f=SCFLOOR[SCID];return f?"The "+SCN.toLowerCase()+" i
 function menu(){setWhere(SCN,"house");say(SCN+". "+floorLine());
   const L=[["l1","Level 1: Find the objects",`Find ${K.length} objects in the ${SCN.toLowerCase()}. Listen to their names.`],
    ["l2","Level 2: Use the objects","Learn what we do with each object."],
-   ["l3","Level 3: "+SCX.l3t,`Talk with ${PART}, your partner. Choose the right sentences.`],
+   ["l3","Level 3: "+SCX.l3t,"Talk with your partner. Choose the right sentences."],
    ["lq","Quiz 1: Listen","Listen to sentences. Choose the right answer."],
    ["quiz","Quiz 2: Speak","Record your voice. Compare it with the English voice."],
    ["ws","Level 5: Word search",`Find 15 ${SCN.toLowerCase()} words in a word search.`]];
@@ -1155,7 +1143,7 @@ function mcWire(a,wrongMsg,next){app.querySelectorAll(".opt").forEach(b=>b.oncli
   else{b.classList.add("no");addMiss(a);const m=wrongMsg(o);fb.className="fb no";fb.textContent=m;say(m)}})}
 
 /* ---------- level 3 ---------- */
-/* Level 3: stories with Rocío and Pat. Dialogue, full sentences, real-life reading, actions */
+/* Level 3: stories with your partner and Pat. Dialogue, full sentences, real-life reading, actions */
 const C=(o,f)=>[o,f||""];
 let L3=[];
 
@@ -1168,14 +1156,14 @@ function l3Log(m,i){const M=L3[m],log=[[l3Side(M,M.intro),M.intro]];
 const noteCard=c=>`<div class="note"><b>${esc(c.title)}</b>${c.lines.map(l=>`<span>${esc(l)}</span>`).join("")}</div>`;
 function l3(){l3.busy=false;setWhere(SCN+" · Level 3",SCMENU);const L=S.l3;
   if(L.m>=L3.length){L.m=0;L.i=0;L.seen=false;save();return finish("l3","Great job! You finished all the stories.",SCMENU==="menu"?"lq":READ[PL]&&READ[PL].length?"l4":null)}
-  const M=L3[L.m],who=M.who||PART,vk=M.who?(M.g||null):"rocio",PIC_M=M.whoId?picSrc({id:M.whoId}):null;
-  const pic=w=>w==="nar"?"":w==="you"?face(PIC_YOU,YOU):M.whoId?face(PIC_M,who):M.who?"":face(PIC_PART,PART);
+  const M=L3[L.m],who=M.who||PARTNER,vk=M.who?(M.g||null):"rocio",PIC_M=M.whoId?picSrc({id:M.whoId}):null;
+  const pic=w=>w==="nar"?"":w==="you"?face(PIC_YOU,YOU):M.whoId?face(PIC_M,who):M.who?"":face(PIC_PART,PARTNER);
   const vkOf=t=>l3Side(M,t)==="nar"?null:vk;
   const bubble=([w,t])=>{const b=`<div class="bub ${w==="nar"?"sam":w}"><span class="who">${w==="nar"?"The story":w==="sam"?esc(who):"You"}</span><span>${esc(t)}</span></div>`,f=pic(w);return f?`<div class="brow ${w}">${f}${b}</div>`:b};
   /* Back: one step before; from the first step to the story intro; from the intro to the end of the story before. */
   const canBack=L.seen||L.m>0,back=()=>{if(!L.seen){L.m--;L.i=L3[L.m].steps.length;L.seen=true}else if(L.i>0)L.i--;else L.seen=false;save();l3()};
   const head=stepHead(`Story ${L.m+1} of ${L3.length}: ${esc(M.title)}`+(L.seen&&L.i<M.steps.length?` · Step ${L.i+1} of ${M.steps.length}`:""),canBack);
-  if(!L.seen){app.innerHTML=`<div class="card">${head}<h2>${esc(M.title)}</h2>${(M.whoId?PIC_M:!M.who&&PIC_PART)?`<div class="l3intro">${M.whoId?face(PIC_M,who):face(PIC_PART,PART)}<div class="chat"><div class="bub sam"><span class="who">${l3Side(M,M.intro)==="nar"?"The story":esc(who)}</span><span>${esc(M.intro)}</span></div></div></div>`:`<div class="chat">${bubble([l3Side(M,M.intro),M.intro])}</div>`}<p style="color:var(--muted)">${M.about?esc(M.about):M.who?"Pat is your neighbor. Pat lives next door.":esc(`${PART} is your partner. You live together. Talk with ${PART} in English.`)}</p><div class="row"><button class="spk" id="vsay">${SPK}Listen</button><button class="btn honey" id="nx">Let's start</button></div></div>`;
+  if(!L.seen){app.innerHTML=`<div class="card">${head}<h2>${esc(M.title)}</h2>${(M.whoId?PIC_M:!M.who&&PIC_PART)?`<div class="l3intro">${M.whoId?face(PIC_M,who):face(PIC_PART,PARTNER)}<div class="chat"><div class="bub sam"><span class="who">${l3Side(M,M.intro)==="nar"?"The story":esc(who)}</span><span>${esc(M.intro)}</span></div></div></div>`:`<div class="chat">${bubble([l3Side(M,M.intro),M.intro])}</div>`}<p style="color:var(--muted)">${M.about?esc(M.about):M.who?"Pat is your neighbor. Pat lives next door.":"You and your partner live together. Talk with your partner in English."}</p><div class="row"><button class="spk" id="vsay">${SPK}Listen</button><button class="btn honey" id="nx">Let's start</button></div></div>`;
     say(M.intro,vkOf(M.intro));wireStepBack(back);$("#vsay").onclick=()=>say(M.intro,vkOf(M.intro));$("#nx").onclick=()=>{L.seen=true;save();l3()};return}
   if(L.i>=M.steps.length){app.innerHTML=`<div class="card">${head}<div class="chat">${l3Log(L.m,L.i).map(bubble).join("")}${bubble([l3Side(M,M.end),M.end])}</div><div class="row"><button class="spk" id="vsay">${SPK}Listen</button><button class="btn honey" id="nx">${L.m+1<L3.length?"Next story":"Finish"}</button></div></div>`;
     say(M.end,vkOf(M.end));wireStepBack(back);$("#vsay").onclick=()=>say(M.end,vkOf(M.end));$("#nx").onclick=()=>{L.m++;L.i=0;L.seen=false;save();l3()};const c=app.querySelector(".chat");c.scrollTop=c.scrollHeight;return}
@@ -1262,7 +1250,7 @@ const GRAMMAR={};
 function gramEntry(){const g=GRAMMAR[SCID];return g&&g[S.l3.m+"."+S.l3.i]||null}
 function gramHtml(st,e,only){const T=k=>typeof TENSES!=="undefined"&&TENSES[k]||null;
   const item=(k,ok)=>{const [t,x]=e[k]||["",""],tt=T(t);
-    return `<div class="gr-i ${ok?"ok":"no"}"><p class="gr-s"><span class="gr-m">${ok?"✓":"✗"}</span> ${esc(st.o[k][0])}</p>${tt?`<span class="gr-t">${esc(tt.n)} · <i lang="en">${esc(tt.en)}</i></span>`:""}<p class="gr-x" lang="es">${esc(PZ(x))}</p></div>`};
+    return `<div class="gr-i ${ok?"ok":"no"}"><p class="gr-s"><span class="gr-m">${ok?"✓":"✗"}</span> ${esc(st.o[k][0])}</p>${tt?`<span class="gr-t">${esc(tt.n)} · <i lang="en">${esc(tt.en)}</i></span>`:""}<p class="gr-x" lang="es">${esc(x)}</p></div>`};
   const more=t=>{const tt=T(t);return tt?`<details class="gr-more"><summary>Más sobre: ${esc(tt.n)}</summary><p><b>Forma:</b> ${esc(tt.f)}</p><p><b>Cuándo se usa:</b> ${esc(tt.u)}</p>${tt.w?`<p><b>Palabras que lo anuncian:</b> <span lang="en">${esc(tt.w)}</span></p>`:""}<ul>${tt.x.map(x=>`<li lang="en">${esc(x)}</li>`).join("")}</ul></details>`:""};
   if(only!=null)return `<h3>Grammar</h3>${item(only,false)}<p class="gr-tip" lang="es">Esta no es. Mira la pregunta otra vez y elige otra respuesta.</p>`;
   return `<h3>Grammar</h3>${item(0,true)}${more(e[0]&&e[0][0])}${st.o.slice(1).length?`<p class="gr-h" lang="es">¿Por qué no las otras?</p>`:""}${st.o.map((o,k)=>k?item(k,false):"").join("")}`}
@@ -1992,7 +1980,7 @@ const whoPlain=t=>t.replace(/[{}]/g,"");
 const whoMark=t=>esc(t).replace(/\{([^}]*)\}/g,"<mark>$1</mark>");
 /* Same voice as the narrator, with a speed control for "Slower". */
 function whoSay(t,rate=1){if(rate===1)return say(t);return new Promise(res=>{let done=false;const end=()=>{if(!done){done=true;res()}};
-  try{hush();const u=new SpeechSynthesisUtterance(PZ(t));u.lang="en-US";if(voice)u.voice=voice;u.rate=rate;u.onend=end;u.onerror=end;
+  try{hush();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";if(voice)u.voice=voice;u.rate=rate;u.onend=end;u.onerror=end;
     setTimeout(end,3500+t.length*170);speechSynthesis.speak(u)}catch(e){setTimeout(end,1200)}})}
 
 let WHO=null;
@@ -2345,7 +2333,7 @@ function tdVoices(){const v=speechSynthesis.getVoices().filter(v=>/en[-_]US/i.te
   TD_VO.f=fem.map(p=>v.find(x=>x.name.includes(p))).find(Boolean)||voice;TD_VO.m=male.map(p=>v.find(x=>x.name.includes(p))).find(Boolean)||voice}
 /* each person speaks with a man's or a woman's voice; Peggy speaks slowly */
 function tdSay(t,g,rate=1){t=t.replace(/[{}]/g,"");return new Promise(res=>{let done=false;const end=()=>{if(!done){done=true;res()}};
-  try{hush();if(!TD_VO.f)tdVoices();const u=new SpeechSynthesisUtterance(PZ(t));u.lang="en-US";const v=g==="m"?TD_VO.m:g==="f"?TD_VO.f:voice;if(v)u.voice=v;
+  try{hush();if(!TD_VO.f)tdVoices();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";const v=g==="m"?TD_VO.m:g==="f"?TD_VO.f:voice;if(v)u.voice=v;
     u.rate=g==="peggy"?0.82*rate:rate;u.pitch=g==="peggy"?1.15:(g==="m"&&TD_VO.m===TD_VO.f?0.75:1);if(g==="peggy"&&TD_VO.f)u.voice=TD_VO.f;
     u.onend=end;u.onerror=end;setTimeout(end,3500+t.length*150/rate);speechSynthesis.speak(u)}catch(e){setTimeout(end,1200)}})}
 const tdMark=t=>esc(t).replace(/\{([^}]*)\}/g,"<mark>$1</mark>");
@@ -2568,7 +2556,7 @@ window.__TD={get TD_PLACES(){return TD_PLACES},DiamondHunt,tdWho,tdTime,get TD()
 /* ---------- narrator: welcome to Villa Alta (after the first setup) ---------- */
 const IKEY="englishAtHome.intro";
 function narrator(){setWhere("Villa Alta",null);let run=0;
-  const N=[["Hi, "+YOU+". You are in an interactive game.","town"],
+  const N=[["Hi! You are in an interactive game.","town"],
    ["You live in a nice neighborhood in the town of Villa Alta.","town"],
    ["The goal is to get familiar with a new language.","town"],
    ["This is the town. It is very pretty.","town"],
@@ -2592,35 +2580,24 @@ function narrator(){setWhere("Villa Alta",null);let run=0;
   show(0);play()}
 
 /* ---------- start ---------- */
-personalize(SCX);
-function setup(first){const f=$("#setupForm"),nm=$("#suName"),ag=$("#suAge"),pt=$("#suPart"),er=$("#suErr"),sy=$("#suSay");let pg=ME?ME.pg:null;
-  const old=!ME&&Object.keys(P).some(k=>k!=="kitchen")||(P.kitchen&&P.kitchen.l1.found.length>0);
-  nm.value=ME?ME.name:old?"Luis":"";ag.value=ME&&ME.age?ME.age:"";pt.value=ME?ME.partner:old?"Rocío":"";if(!ME&&old)pg="she";
-  let hl=ME&&ME.help||"";const hls=f.querySelectorAll("[data-hl]");const markH=()=>hls.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.hl===hl)));markH();hls.forEach(b=>b.onclick=()=>{hl=b.dataset.hl;markH()});
-  const segs=f.querySelectorAll("[data-pg]");const mark=()=>segs.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.pg===pg)));mark();
-  segs.forEach(b=>b.onclick=()=>{pg=b.dataset.pg;mark()});
+function setup(first){const f=$("#setupForm"),nm=$("#suName"),er=$("#suErr");let pg=ME?ME.pg:null,hl=ME&&ME.help||"";
+  nm.value=ME&&ME.name||"";
+  const hls=f.querySelectorAll("[data-hl]"),segs=f.querySelectorAll("[data-pg]");
+  const mark=()=>{hls.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.hl===hl)));segs.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.pg===pg)))};mark();
+  hls.forEach(b=>b.onclick=()=>{hl=b.dataset.hl;mark()});segs.forEach(b=>b.onclick=()=>{pg=b.dataset.pg;er.textContent="";mark()});
   $("#suCancel").hidden=first;$("#suCancel").onclick=()=>{$("#setup").hidden=true};
-  er.textContent="";sy.hidden=true;$("#suOk").textContent="Save";$("#start").hidden=true;$("#setup").hidden=false;setTimeout(()=>nm.focus(),50);
+  er.textContent="";$("#start").hidden=true;$("#setup").hidden=false;setTimeout(()=>nm.focus(),50);
   const clean=v=>v.trim().replace(/\s+/g," "),okName=v=>/^\p{L}[\p{L}\p{M} .-]{0,19}$/u.test(v),up=v=>v.replace(/(^|[ -])(\p{L})/gu,(m,a,c)=>a+c.toUpperCase());
-  let ready=null;
-  f.onsubmit=e=>{e.preventDefault();
-    if(ready){try{localStorage.setItem(PKEY,JSON.stringify(ready));if(first)localStorage.removeItem(IKEY)}catch(x){}location.reload();return}
-    const n=up(clean(nm.value)),p=up(clean(pt.value)),a=parseInt(ag.value,10);
-    if(!okName(n)){er.textContent="Write your name. Use letters only.";return nm.focus()}
-    if(!(a>=16&&a<=110)){er.textContent="Write your age with numbers. For example: 35.";return ag.focus()}
-    if(!okName(p)){er.textContent="Write your partner's name. Use letters only.";return pt.focus()}
-    if(!pg){er.textContent="Choose: he or she.";return}
-    er.textContent="";ready={name:n,age:a,partner:p,pg,help:hl};
-    const txt=`My name is ${n}. I am ${a} years old. My partner's name is ${p}. ${pg==="he"?"He":"She"} lives with me.`;
-    sy.innerHTML=`<b>Listen and repeat:</b><br>${esc(txt)}<br>`;const b=document.createElement("button");b.type="button";b.className="spk";b.innerHTML=SPK+"Listen";b.onclick=()=>say(txt);sy.appendChild(b);sy.hidden=false;
-    $("#suOk").textContent="Let's go!";say(txt);
-    [nm,ag,pt].forEach(i=>i.oninput=()=>{ready=null;sy.hidden=true;$("#suOk").textContent="Save"});segs.forEach(s=>s.addEventListener("click",()=>{ready=null;sy.hidden=true;$("#suOk").textContent="Save"}))}}
+  f.onsubmit=e=>{e.preventDefault();const n=up(clean(nm.value));
+    if(n&&!okName(n)){er.textContent="Use letters only in your name, or leave it empty.";return nm.focus()}
+    if(!pg){er.textContent="Choose a voice for your partner.";return}
+    try{localStorage.setItem(PKEY,JSON.stringify({name:n,pg,help:hl}));if(first)localStorage.removeItem(IKEY)}catch(x){}location.reload()}}
 if(ME){const me=$("#me");me.hidden=false;me.innerHTML=face(PIC_YOU,"")+esc(YOU);me.onclick=()=>setup(false);
   $("#start h2").textContent=`Welcome to the neighborhood, ${YOU}!`;const ib=$("#intro");ib.hidden=false;ib.onclick=()=>{$("#start").hidden=true;go("narrator")}}
 let introDone=true;try{introDone=localStorage.getItem(IKEY)==="1"}catch(e){}
-$("#go").onclick=()=>{$("#start").hidden=true;if(ME&&!introDone){introDone=true;return go("narrator")}say(`Welcome to the neighborhood, ${YOU}! Move the mouse over a place to hear its name. Click your home to play.`)};
+$("#go").onclick=()=>{$("#start").hidden=true;if(ME&&!introDone){introDone=true;return go("narrator")}say("Welcome to the neighborhood! Move the mouse over a place to hear its name. Click your home to play.")};
 /* start: load the town map and the people first (content/), then show the map */
-const startGame=()=>need(["world","people"]).then(()=>{personalize(TOWN);town();if(!ME)setup(true)},e=>packFail(e,startGame));startGame();
+const startGame=()=>need(["world","people"]).then(()=>{town();if(!ME)setup(true)},e=>packFail(e,startGame));startGame();
 function hook(n){if(window.claude&&window.claude.use){window.claude.use("dictation").then(setDict).catch(e=>{dictState="error: "+(e&&e.message);mlog(dictState)})}else if(n<20)setTimeout(()=>hook(n+1),500);else{dictState="not offered in this view";mlog(dictState)}}
 hook(0);
 </script>

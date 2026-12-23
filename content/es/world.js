@@ -29,7 +29,7 @@ const TOWN=[
 ["post","Post office","The post office","Send a package, buy stamps and change your address. It is on the corner of Main Street and Washington Avenue.",[46,790,300,240],6],
 ["mall","Shopping center","The shopping center","Six stores: hair salon, pet store, clothing, electronics, dry cleaner and hardware store. It is on Main Street, across from the houses.",[448,770,606,280],5],
 ["gym","Gym","The gym","Work out inside and run on the track outside. It is on the corner of Main Street and Lincoln Avenue.",[1108,780,320,270],6],
-["luis","Luis and Rocío's house","Your house","This is your home. It is on Main Street, in the middle. Click to go inside.",[630,458,192,150],1],
+["luis","Your house","Your house","This is your home. It is on Main Street, in the middle. Click to go inside.",[630,458,192,150],1],
 ["sue","Sue's house","Sue's house","Sue lives on the left. She is your neighbor. It is on Main Street, next to your house.",[503,536,128,106],6],
 ["bet","Bet's house","Bet's house","Bet lives on the right. She is your neighbor. It is on Main Street, next to your house.",[826,540,132,106],6],
 ["cordova","The Córdova family's house","The Córdova family's house","The Córdova family lives behind you, on the left. It is behind your house, near 1st Street.",[530,378,124,84],6],
