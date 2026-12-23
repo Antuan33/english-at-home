@@ -363,6 +363,37 @@ body.fs main{max-width:none;padding-top:6px}body.fs .stage{max-width:min(100%,ca
 
 .mall-bg{background:linear-gradient(rgba(255,255,255,.62),rgba(255,255,255,.74)),url(bg_mall.jpg) center/cover no-repeat}
 .mall-bg>h2,.mall-bg>p{text-shadow:0 1px 3px #fff,0 0 10px #fff}
+/* v3.80 audio mode */
+.am h2 small{display:block;font-size:16px;font-weight:400;color:var(--muted)}
+.am-places{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scroll-snap-type:x mandatory}
+.am-places button{flex:none;scroll-snap-align:start;width:150px;min-height:78px;border-radius:12px;border:3px solid transparent;color:#fff;text-align:left;padding:8px 10px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(transparent 20%,rgba(0,0,0,.72)),var(--bg) center/cover;cursor:pointer}
+.am-places button b{font-size:15px}.am-places button small{font-size:12px;opacity:.9}
+.am-places button[aria-pressed=true]{border-color:var(--accent)}
+.am-top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:4px 0 10px}
+.am-top select{flex:1 1 320px;min-height:48px;font-size:17px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:6px 10px}
+.am-modes,.am-speed{display:flex;border:2px solid var(--line);border-radius:12px;overflow:hidden}
+.am-modes button,.am-speed button{border:0;background:transparent;color:var(--ink);padding:8px 14px;min-height:46px;font-weight:600;cursor:pointer}
+.am-modes button small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.am-modes button[aria-pressed=true],.am-speed button[aria-pressed=true]{background:var(--accent);color:#1b1b1b}.am-modes button[aria-pressed=true] small{color:#1b1b1b}
+.am-player{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.am-b{min-width:52px;min-height:48px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);font-size:18px;font-weight:700;cursor:pointer}
+.am-play{width:64px;height:64px;border-radius:50%;border:0;background:var(--bar);color:#fff;font-size:24px;cursor:pointer}
+.am-time{flex:1 1 150px;display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums;color:var(--muted);font-size:15px}
+.am-bar{flex:1;height:12px;border-radius:6px;background:var(--line);cursor:pointer;overflow:hidden;margin-right:6px}.am-bar i{display:block;height:100%;width:0;background:var(--accent)}
+.am-esb{min-height:48px;font-size:15px}.am-esb small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.am-ph{margin:10px 2px;font-weight:600;color:var(--muted)}
+.am-task{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--accent) 12%,var(--card));margin-bottom:10px;font-size:16px;line-height:1.45}.am-task i{display:block;color:var(--muted)}
+.am-tx{display:flex;flex-direction:column;gap:6px}
+.am-ln{display:grid;grid-template-columns:110px 1fr 1fr;gap:4px 16px;text-align:left;width:100%;padding:10px 12px;border-radius:12px;border:2px solid transparent;background:transparent;color:var(--ink);font-size:19px;line-height:1.4;cursor:pointer;transition:background .2s}
+.am-ln:hover{background:color-mix(in srgb,var(--line) 40%,transparent)}
+.am-ln.you{background:color-mix(in srgb,var(--bar) 6%,transparent)}
+.am-ln.on{background:color-mix(in srgb,var(--accent) 26%,var(--card));border-color:var(--accent)}
+.am-who{font-size:15px;color:var(--muted);padding-top:3px}.am-es{color:var(--muted);font-style:italic}
+.am-tx.noes .am-ln{grid-template-columns:110px 1fr}.am-tx.noes .am-es,.am-tx.noes .am-task i{display:none}
+.am-cap{margin:16px 0 4px;font-size:18px;color:var(--bar);border-bottom:2px solid var(--line);padding-bottom:4px}
+.am-note{color:var(--muted);font-size:14px;margin-top:14px}
+@media(max-width:760px){.am-ln{grid-template-columns:1fr;font-size:18px}.am-tx.noes .am-ln{grid-template-columns:1fr}.am-who{padding:0}.am-time{flex-basis:100%;order:9}}
+.am-entry{display:flex;justify-content:center;margin:0 0 12px}.am-entry .btn{font-size:20px;padding:12px 22px}.am-entry .btn small{font-weight:400;font-size:14px;margin-left:8px}
 .lv-bg{background:linear-gradient(rgba(255,255,255,.58),rgba(255,255,255,.82)),var(--bg) center/cover no-repeat;box-shadow:0 4px 14px rgba(0,0,0,.10)}
 .lv-bg h3,.lv-bg p{text-shadow:0 1px 2px #fff,0 0 8px #fff}.lv-bg p{color:var(--ink)}
 .lv-bg .btn.alt{background:rgba(255,255,255,.92)}
@@ -501,6 +532,7 @@ function packsFor(s){if(s==="memory"||s==="hangman")return["casino",...PL23_IDS.
   if(s==="placeL1"||s==="placeMenu"||s==="l4")return[(SHOP_IDS.includes(PL)?"mall/":"town/")+PL];
   if(s==="shop"||s==="talk"||s==="speak")return["mall/"+SHOP];
   if(s==="shbook")return SHOP_IDS.map(x=>"mall/"+x);
+  if(s==="audiomode")return["audiomode"];
   return[]}
 /* run fn when the files are here; the screen changes only if the player did not go somewhere else meanwhile */
 function withPacks(names,fn){const miss=names.filter(n=>!PACK_OK[n]),t=++goTok;if(!miss.length)return fn();
@@ -585,7 +617,7 @@ function showTag(text,b,W,H){const st=$("#stage");st.querySelectorAll(".tag").fo
   t.style.left=Math.min(88,Math.max(12,cx))+"%";t.style.top=ty+"%";st.appendChild(t);}
 let screen="town";
 function setWhere(t,exitTo){$("#where").textContent=t;const e=$("#exit");e.hidden=!exitTo;e.textContent=exitTo==="town"?"Map":"Exit";e.onclick=()=>{hush();go(exitTo)}}
-function go(s){const miss=packsFor(s).filter(n=>!PACK_OK[n]);if(miss.length)return withPacks(miss,()=>go(s));goTok++;screen=s;dropRec();window.scrollTo(0,0);({town,journey,house,menu,l1,l2,l3,lq,quiz,ws,mictest,narrator,casino,hangman,memory,whoami,diamond,casinoL1,casinoL2,placeL1,placeMenu,l4,mall,shop,talk,shbook,speak})[s]();}
+function go(s){if(s!=="audiomode")amStop();const miss=packsFor(s).filter(n=>!PACK_OK[n]);if(miss.length)return withPacks(miss,()=>go(s));goTok++;screen=s;dropRec();window.scrollTo(0,0);({town,journey,house,menu,l1,l2,l3,lq,quiz,ws,mictest,narrator,casino,hangman,memory,whoami,diamond,casinoL1,casinoL2,placeL1,placeMenu,l4,mall,shop,talk,shbook,speak,audiomode})[s]();}
 app.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b)say(b.dataset.say)});
 
 /* ---------- neighborhood map ---------- */
@@ -598,7 +630,7 @@ function townPeople(zid){const L=TOWN_PPL[zid];if(!L)return"";
   return`<div class="town-ppl">${L.map(id=>{const n=personName(id);return`<button class="town-p" data-say="${esc(n)}" title="${esc(n)}"><img src="${picSrc({id})}" alt="" loading="lazy" decoding="async"><span>${esc(PPL_SHORT[id]||n.split(" ")[0])}</span></button>`}).join("")}</div>`}
 function town(){setWhere("",null);
   const ZB=TOWN.filter(z=>!isStreet(z)||z[0].endsWith("a"));
-  app.innerHTML=jCard()+`<p class="hint">This is your neighborhood. Move the mouse over a place to hear its name. <b>Click your home to play.</b></p>`+
+  app.innerHTML=jCard()+`<div class="am-entry"><button class="btn honey" id="amGo">🎧 Audio mode<small lang="es">Modo audio</small></button></div><p class="hint">This is your neighborhood. Move the mouse over a place to hear its name. <b>Click your home to play.</b></p>`+
    stage("town.jpg",TW,TH,TOWN.map(z=>({id:z[0],b:z[4],label:z[1],cls:z[5]===1?"home":"soon"})))+
    `<div class="caption" id="cap"><span class="s">Your home is in the middle: ${esc(PZ("Luis and Rocío's house"))}. Every place is open. Click a place to go inside.</span></div>`+
    `<div class="zones">${ZB.map(z=>`<button data-z="${z[0]}" class="${z[5]===1||z[5]>=4?"open":""}">${esc(z[1])}</button>`).join("")}</div>`;
@@ -618,6 +650,7 @@ function town(){setWhere("",null);
   $("#stage").addEventListener("pointerleave",()=>{last=null;clearTimeout(timer);$("#stage").querySelectorAll(".tag").forEach(t=>t.remove())});
   app.querySelectorAll(".zones button").forEach(b=>b.onclick=()=>{const z=TOWN.find(x=>x[0]===b.dataset.z);if(z[5]===1)return go("house");tag(z);info(z);say(z[2]+". "+z[3]+soon(z))});
 
+  $("#amGo").onclick=()=>amOpen(null,"town");
   jCardWire();
 }
 
@@ -740,11 +773,105 @@ const SH_LV=[["Level 1","Short and easy: ask, pay, say thank you. Two answers, s
 let SHOP="electronics",SHV=null;
 function mall(){setWhere("Shopping center","town");
   app.innerHTML=`<div class="card mall-bg"><h2>The shopping center</h2><p class="big" style="font-size:20px">Six stores, across from the houses on Main Street.</p>${spkBtn("The shopping center. Six stores, across from the houses on Main Street.")}
-   <div class="levels">${SH_MALL.map(s=>`<div class="lv lv-bg" style="--bg:url(bg_${s[0]}.jpg)"><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p><button class="btn honey" data-pl="${s[0]}">Find the objects</button>${SHOP_IDS.includes(s[0])?`<button class="btn alt" data-shop="${s[0]}">Talk to the people</button><button class="btn alt" data-spk="${s[0]}">Speaking practice</button>`:""}</div>`).join("")}</div></div>`;
+   <div class="levels">${SH_MALL.map(s=>`<div class="lv lv-bg" style="--bg:url(bg_${s[0]}.jpg)"><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p><button class="btn honey" data-pl="${s[0]}">Find the objects</button>${SHOP_IDS.includes(s[0])?`<button class="btn alt" data-shop="${s[0]}">Talk to the people</button><button class="btn alt" data-spk="${s[0]}">Speaking practice</button><button class="btn alt" data-am="${s[0]}">🎧 Audio mode</button>`:""}</div>`).join("")}</div></div>`;
   app.querySelectorAll("[data-shop]").forEach(b=>b.onclick=()=>{SHOP=b.dataset.shop;go("shop")});
   app.querySelectorAll("[data-spk]").forEach(b=>b.onclick=()=>{SHOP=b.dataset.spk;SPK_BACK="mall";go("speak")});
   app.querySelectorAll("[data-pl]").forEach(b=>b.onclick=()=>{PL=b.dataset.pl;go("placeL1")});
+  app.querySelectorAll("[data-am]").forEach(b=>b.onclick=()=>amOpen(b.dataset.am,"mall"));
   say("The shopping center. Six stores. Find the objects in each store.")}
+/* ---------- v3.80: audio mode ----------
+   The 60 recorded conversations (content/es/audiomode.js, mp3 in audio_mode/). Guided = each line in English, Spanish,
+   then English slower; after it the same conversation plays straight through in English (radio), on its own.
+   Radio = only the conversation. The text follows the voice: English and Spanish side by side, the line that is
+   playing is highlighted; touching a line plays it again. The mp3 files are big, so the game zip does not carry them:
+   if audio_mode/ is not next to index.html they come from GitHub (internet needed). */
+const AM_BASES=["audio_mode/","https://raw.githubusercontent.com/Antuan33/english-at-home/main/audio_mode/","https://raw.githubusercontent.com/Antuan33/english-at-home/refs/heads/claude/project-thread-93qu9f/audio_mode/"];
+const AM_PLACES=[["warehouse","Warehouse","Almacén: entrevista","warehouse.jpg"],["hair","Hair salon","Peluquería","bg_hair.jpg"],["pet","Pet store & vet","Mascotas y veterinaria","bg_pet.jpg"],["clothing","Clothing store","Tienda de ropa","bg_clothing.jpg"],["electronics","Electronics","Electrónica","bg_electronics.jpg"],["dry","Dry cleaner","Tintorería","bg_dry.jpg"],["hardware","Hardware store","Ferretería","bg_hardware.jpg"]];
+let AM_FOLLOW=0;["wheel","touchmove"].forEach(t=>addEventListener(t,()=>{if(screen==="audiomode")AM_FOLLOW=Date.now()+6000},{passive:true}));
+let AMA=null,AM_BACK="town",AM_WANT=null,AM_BI=0;
+const AM={store:"hair",key:null,mode:"guiada",ph:"main",t:0,rate:1,es:true};
+try{Object.assign(AM,JSON.parse(localStorage.getItem("eah.am")||"{}"))}catch(e){}
+const amSave=()=>{try{localStorage.setItem("eah.am",JSON.stringify(AM))}catch(e){}};
+const amFmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+function amOpen(store,back){AM_WANT=store||null;AM_BACK=back||"town";go("audiomode")}
+function amStop(){if(AMA&&!AMA.paused)AMA.pause()}
+function audiomode(){hush();
+  const EPS=window.AUDIO_MODE||[];
+  if(AM_WANT&&AM_WANT!==AM.store){AM.store=AM_WANT;AM.key=null;AM.ph="main";AM.t=0}AM_WANT=null;
+  setWhere("Audio mode",AM_BACK);
+  if(!AMA){AMA=new Audio();AMA.preload="metadata"}
+  const au=AMA,list=()=>EPS.filter(e=>e.store===AM.store),cur=()=>list().find(e=>e.file===AM.key)||list()[0];
+  const who=(w,e)=>w==="you"?(e.store==="warehouse"?"Luis":"You"):(e.cast[e.castIds.indexOf(w)]||w).split(" ")[0];
+  app.innerHTML=`<div class="card am">
+   <h2>🎧 Audio mode <small lang="es">Modo audio: escucha las conversaciones y lee la traducción</small></h2>
+   <div class="am-places">${AM_PLACES.map(p=>`<button data-st="${p[0]}" aria-pressed="${p[0]===AM.store}" style="--bg:url(${p[3]})"><b>${esc(p[1])}</b><small lang="es">${esc(p[2])}</small></button>`).join("")}</div>
+   <div class="am-top"><select id="amEp" aria-label="Conversation"></select>
+    <div class="am-modes" role="group"><button data-m="guiada">Guided <small lang="es">Guiada</small></button><button data-m="radio">Radio <small lang="es">Solo inglés</small></button></div><button class="btn alt am-esb" id="amEs"></button></div>
+   <div class="am-player">
+    <button class="am-b" id="amPrev" aria-label="Previous line">⏮</button>
+    <button class="am-b" id="amBack" aria-label="Back 10 seconds">−10</button>
+    <button class="am-play" id="amPlay" aria-label="Play">▶</button>
+    <button class="am-b" id="amFwd" aria-label="Forward 10 seconds">+10</button>
+    <button class="am-b" id="amNext" aria-label="Next line">⏭</button>
+    <div class="am-time"><div class="am-bar" id="amBar"><i id="amFill"></i></div><span id="amCur">0:00</span> / <span id="amDur">0:00</span></div>
+    <div class="am-speed" role="group">${[0.8,1,1.2].map(r=>`<button data-r="${r}">${r}×</button>`).join("")}</div>
+   </div>
+   <p class="am-ph" id="amPh" aria-live="polite"></p>
+   <div class="am-tx" id="amTx"></div>
+   <p class="am-note" lang="es">Toca una frase para escucharla otra vez. En modo guiado, al terminar sigue sola la misma conversación en modo radio, y después la siguiente. Los audios se cargan por internet.</p></div>`;
+  const hd=document.querySelector("header");app.querySelector(".am-player").style.top=((hd?hd.offsetHeight:0)+6)+"px";
+  const tx=$("#amTx");let rows=[],onI=-1;
+  const drawTop=()=>{app.querySelectorAll(".am-places button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.st===AM.store));
+    app.querySelectorAll(".am-modes button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===AM.mode));
+    app.querySelectorAll(".am-speed button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.r===AM.rate));
+    $("#amEs").textContent=AM.es?"Ocultar español":"Mostrar español";
+    tx.classList.toggle("noes",!AM.es);
+    const L=list(),c=cur();$("#amEp").innerHTML=L.map(e=>`<option value="${esc(e.file)}"${e===c?" selected":""}>${e.n}. ${esc(e.title[0])} · ${esc(e.title[1])} (${amFmt(e.dur[AM.mode]+(AM.mode==="guiada"?e.dur.radio+4:0))})</option>`).join("")};
+  const drawPh=()=>{const e=cur();if(!e)return;$("#amPh").textContent=AM.mode==="radio"?"Radio: the conversation in English · Solo en inglés":AM.ph==="main"?"Guided, part 1 of 2: English, Spanish, English slower · Guiada (1 de 2)":AM.ph==="cue"?"…":"Guided, part 2 of 2: now straight through, only English · Ahora seguida, solo en inglés (2 de 2)"};
+  const drawTx=()=>{const e=cur();if(!e){tx.innerHTML="";return}
+    tx.innerHTML=`<div class="am-task"><b>${esc(e.storeName)}</b> · ${esc(e.task[0])}<i lang="es">${esc(e.task[1])}</i></div>`+e.lines.map((l,i)=>l.who==="cap"?`<h3 class="am-cap" data-i="${i}" lang="es">${esc(l.es)}</h3>`:
+      `<button class="am-ln${l.who==="you"?" you":""}" data-i="${i}"><b class="am-who">${esc(who(l.who,e))}</b><span class="am-en">${esc(l.en)}</span><span class="am-es" lang="es">${esc(l.es)}</span></button>`).join("");
+    rows=[...tx.querySelectorAll("[data-i]")];onI=-1};
+  const times=()=>{const e=cur();return e&&e.t?e.t[AM.ph==="radio"||AM.mode==="radio"?"radio":"guiada"]:null};
+  const src=e=>AM.ph==="cue"?"cue_radio.mp3":(AM.ph==="radio"?"radio":AM.mode)+"/"+e.file;
+  const meta=e=>{if(!("mediaSession" in navigator))return;try{navigator.mediaSession.metadata=new MediaMetadata({title:e.title[0],artist:e.storeName+" · "+(AM.mode==="radio"?"Radio":"Guided"),album:"English at Home · Audio mode"})}catch(x){}};
+  const load=(e,t,play,ph)=>{AM.key=e.file;AM.ph=ph||"main";AM.t=t||0;amSave();
+    au.dataset.k=src(e);au.src=AM_BASES[AM_BI]+src(e);au.playbackRate=AM.rate;
+    au.onloadedmetadata=()=>{if(AM.t)try{au.currentTime=AM.t}catch(x){}au.playbackRate=AM.rate;if(play)au.play().catch(()=>{})};
+    au.dataset.play=play?"1":"";drawTop();drawPh();meta(e)};
+  const seekLine=i=>{const e=cur();if(!e)return;if(AM.mode==="guiada"&&AM.ph==="cue"){load(e,e.t.radio[i],true,"radio");return}
+    const T=times();if(!T)return;if(!au.src||au.dataset.k!==src(e)){load(e,T[i],true,AM.ph);return}au.currentTime=T[i];au.play().catch(()=>{})};
+  const hi=()=>{const T=times();let i=-1;if(T&&AM.ph!=="cue"){const c=au.currentTime+.15;for(let k=0;k<T.length;k++){if(T[k]<=c)i=k;else break}}
+    if(i===onI)return;if(rows[onI])rows[onI].classList.remove("on");onI=i;const r=rows.find(x=>+x.dataset.i===i);
+    if(r){r.classList.add("on");if(Date.now()>AM_FOLLOW)r.scrollIntoView({block:"center",behavior:"smooth"})}};
+  const pic=()=>{if(screen!=="audiomode"||!$("#amPlay"))return;$("#amPlay").textContent=au.paused?"▶":"❚❚";$("#amPlay").setAttribute("aria-label",au.paused?"Play":"Pause")};
+  const nextEp=()=>{const L=list(),i=L.indexOf(cur()),n=L[i+1];if(n){load(n,0,true,"main");drawTx()}else{AM.t=0;AM.ph="main";amSave();pic()}};
+  au.onplay=au.onpause=()=>{pic();if(au.paused){AM.t=au.currentTime;amSave()}};
+  au.onended=()=>{const e=cur();if(AM.mode==="guiada"&&AM.ph==="main")load(e,0,true,"cue");else if(AM.mode==="guiada"&&AM.ph==="cue")load(e,0,true,"radio");else nextEp()};
+  au.onerror=()=>{if(screen!=="audiomode"||!au.dataset.k)return;if(AM_BI<AM_BASES.length-1){AM_BI++;const t=AM.t,p=au.dataset.play;au.src=AM_BASES[AM_BI]+au.dataset.k;au.onloadedmetadata=()=>{if(t)try{au.currentTime=t}catch(x){}au.playbackRate=AM.rate;if(p)au.play().catch(()=>{})}}
+    else $("#amPh").textContent="The audio did not load. Check the internet connection. · No se pudo cargar el audio: revisa la conexión a internet."};
+  let lastSave=0;au.ontimeupdate=()=>{if(screen!=="audiomode")return;const d=au.duration||0;$("#amFill").style.width=(d?au.currentTime/d*100:0)+"%";$("#amCur").textContent=amFmt(au.currentTime);$("#amDur").textContent=amFmt(d);hi();
+    if(Math.abs(au.currentTime-lastSave)>5){lastSave=au.currentTime;AM.t=au.currentTime;amSave()}
+    if("mediaSession" in navigator&&d&&navigator.mediaSession.setPositionState){try{navigator.mediaSession.setPositionState({duration:d,playbackRate:au.playbackRate,position:Math.min(au.currentTime,d)})}catch(x){}}};
+  if("mediaSession" in navigator){const m=navigator.mediaSession,h=(a,f)=>{try{m.setActionHandler(a,f)}catch(x){}};
+    h("play",()=>au.play());h("pause",()=>au.pause());h("seekbackward",()=>au.currentTime=Math.max(0,au.currentTime-10));h("seekforward",()=>au.currentTime+=10);h("nexttrack",nextEp)}
+  const toggle=()=>{const e=cur();if(!e)return;if(!au.src||au.dataset.k!==src(e)){load(e,AM.t,true,AM.ph);return}au.paused?au.play().catch(()=>{}):au.pause()};
+  const lineStep=d=>{const T=times();if(!T){au.currentTime=Math.max(0,au.currentTime+d*10);return}const c=au.currentTime;let i=0;for(let k=0;k<T.length;k++)if(T[k]<=c+.15)i=k;
+    i=d<0?(c-T[i]>2?i:i-1):i+1;if(i<0){au.currentTime=0;return}if(i>=T.length)return;const e=cur();if(e.lines[i]&&e.lines[i].who==="cap"&&d>0&&i+1<T.length)i++;seekLine(i)};
+  $("#amPlay").onclick=toggle;$("#amBack").onclick=()=>au.currentTime=Math.max(0,au.currentTime-10);$("#amFwd").onclick=()=>au.currentTime=Math.min(au.duration||0,au.currentTime+10);
+  $("#amPrev").onclick=()=>lineStep(-1);$("#amNext").onclick=()=>lineStep(1);
+  $("#amBar").onclick=ev=>{const r=$("#amBar").getBoundingClientRect();if(au.duration)au.currentTime=au.duration*(ev.clientX-r.left)/r.width};
+  $("#amEs").onclick=()=>{AM.es=!AM.es;amSave();drawTop()};
+  app.querySelector(".am-speed").onclick=ev=>{const b=ev.target.closest("button");if(!b)return;AM.rate=+b.dataset.r;au.playbackRate=AM.rate;amSave();drawTop()};
+  app.querySelector(".am-modes").onclick=ev=>{const b=ev.target.closest("button");if(!b||b.dataset.m===AM.mode)return;const was=!au.paused;AM.mode=b.dataset.m;load(cur(),0,was,"main")};
+  app.querySelector(".am-places").onclick=ev=>{const b=ev.target.closest("button");if(!b||b.dataset.st===AM.store)return;const was=!au.paused;AM.store=b.dataset.st;au.pause();
+    const e=list()[0];AM.key=e.file;AM.ph="main";AM.t=0;amSave();au.removeAttribute("src");au.dataset.k="";drawTop();drawPh();drawTx();$("#amFill").style.width="0";$("#amCur").textContent="0:00";$("#amDur").textContent=amFmt(e.dur[AM.mode]);pic()};
+  $("#amEp").onchange=ev=>{const e=EPS.find(x=>x.file===ev.target.value);load(e,0,true,"main");drawTx()};
+  tx.onclick=ev=>{const r=ev.target.closest(".am-ln");if(r)seekLine(+r.dataset.i)};
+  const e=cur();if(!e){tx.innerHTML="<p>No conversations.</p>";return}
+  AM.key=e.file;drawTop();drawPh();drawTx();pic();
+  if(au.src&&au.dataset.k===src(e)){const d=au.duration||0;$("#amDur").textContent=amFmt(d);$("#amCur").textContent=amFmt(au.currentTime);$("#amFill").style.width=(d?au.currentTime/d*100:0)+"%";hi()}
+  else $("#amDur").textContent=amFmt(AM.ph==="radio"?e.dur.radio:e.dur[AM.mode])}
 function shSeen(st,id){return(SHP.seen[st]||{})[id]||0}
 function shop(){const S=SH_STORES[SHOP];setWhere(S.name,"mall");
   const nId=Object.keys(SHP.idioms).length;
@@ -755,9 +882,9 @@ function shop(){const S=SH_STORES[SHOP];setWhere(S.name,"mall");
      <span class="sh-n">${done?"✓":i+1}</span><span class="sh-faces">${(x.cast||x.who).map(id=>`<img src="${picSrc({id})}" alt="">`).join("")}</span>
      <span class="sh-tx"><b>${esc(x.title[0])}</b><small>${esc(x.sum?x.sum[0]:"")}</small><small class="sh-es" lang="es">${esc(x.title[1])}${x.sum?" · "+esc(x.sum[1]):""}</small></span>
      <span class="sh-st">${done?`Done${r==="good"?" ★":""}<br><u>Play again</u>`:"Start"}</span></button></li>`}).join("")}</ol>
-   <div class="row" style="margin-top:16px"><button class="btn alt" id="shBook">My expressions (${nId})</button><button class="btn alt" id="shSpk">Speaking practice</button></div></div>`;
+   <div class="row" style="margin-top:16px"><button class="btn alt" id="shBook">My expressions (${nId})</button><button class="btn alt" id="shSpk">Speaking practice</button><button class="btn alt" id="shAm">🎧 Audio mode</button></div></div>`;
   app.querySelectorAll("[data-sit]").forEach(b=>b.onclick=()=>{const x=S.list().find(y=>y.id===b.dataset.sit);shStart(x.lv,x)});
-  $("#shBook").onclick=()=>go("shbook");$("#shSpk").onclick=()=>{SPK_BACK="shop";go("speak")};
+  $("#shBook").onclick=()=>go("shbook");$("#shAm").onclick=()=>amOpen(SHOP,"shop");$("#shSpk").onclick=()=>{SPK_BACK="shop";go("speak")};
   say("Welcome to "+S.name+". Choose a situation.")}
 /* choose the situation seen least (never the same one twice in a row), then a person, a mood and the details */
 function shStart(lv,force){const S=SH_STORES[SHOP],L=S.sit.filter(s=>s.lv===lv);

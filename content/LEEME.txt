@@ -12,6 +12,8 @@ content/es/  = contenido para quien recibe ayuda en español
   house/          un archivo por cuarto de la casa (kitchen.js, garage.js...)
   town/           un archivo por lugar del pueblo (bank.js, hospital.js...)
   mall/           un archivo por tienda del centro comercial; common.js tiene lo que comparten las seis
+  audiomode.js    el modo audio (desde la versión 3.80): las 60 conversaciones grabadas, con el texto en inglés
+                  y en español y el segundo en que empieza cada frase. Los MP3 están en ../audio_mode/.
   casino.js       el casino: objetos, preguntas de "Who am I?" y "Peggy's Lost Diamond"
   town/<lugar>.js también tiene al final READ["<lugar>"]: los textos y preguntas del Nivel 4
                   (lectura, desde la versión 3.66). Cada texto: título, tipo, texto y preguntas.
