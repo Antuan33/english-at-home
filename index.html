@@ -249,6 +249,7 @@ input.type{font:inherit;font-size:22px;padding:10px 14px;border-radius:12px;bord
 .mm-lw{display:flex;gap:12px;align-items:center;margin-bottom:8px}.mm-w{font-size:24px;font-weight:700;margin:0}.mm-es{color:var(--muted);margin:0;font-style:italic}
 .mm-ex{font-size:18px;margin:0 0 10px}
 .mm-of{font-size:.45em;color:var(--muted)}.mm-sum{font-size:18px;color:var(--muted)}.mm-sum b{color:var(--ink)}
+.btn .mm-es{display:block;color:inherit;font-weight:400;line-height:1.2}
 .mm-final .mm-es{display:block;font-size:14px}.mm-final h3{margin:18px 0 6px;text-align:left}
 @media(max-width:900px){.mm{grid-template-columns:1fr;gap:10px}.mm-side{order:-1;display:grid;grid-template-columns:1fr auto;gap:10px}.mm-last{grid-column:1/-1;order:3;min-height:0;padding:10px}.mm-stats{padding:8px}.mm-time{font-size:38px}.mm-board{width:100%;gap:5px}.mm-endb{align-self:center}}
 @media(max-width:560px){.mm-modes{grid-template-columns:1fr}}
@@ -515,7 +516,8 @@ function loadPack(n){if(PACK_P[n])return PACK_P[n];
   const p=PACK_DEPS(n).reduce((q,d)=>q.then(()=>loadPack(d)),Promise.resolve()).then(()=>packQ=packQ.catch(()=>{}).then(()=>packRun(n))).then(()=>loadAudio(n));
   PACK_P[n]=p;p.catch(()=>{delete PACK_P[n]});return p}
 const need=names=>names.reduce((q,n)=>q.then(()=>loadPack(n)),Promise.resolve());
-function packsFor(s){if(s==="memory"||s==="hangman")return["casino",...PL23_IDS.map(x=>"town/"+x),...SHOP_IDS.map(x=>"mall/"+x)];
+function packsFor(s){if(s==="memory"&&MM_AT)return[(MM_AT.house?"house/":SHOP_IDS.includes(MM_AT.id)?"mall/":"town/")+MM_AT.id];
+  if(s==="memory"||s==="hangman")return["casino",...PL23_IDS.map(x=>"town/"+x),...SHOP_IDS.map(x=>"mall/"+x)];
   if(CASINO_SCREENS.includes(s))return["casino"];
   if(s==="placeL1"||s==="placeMenu"||s==="l4")return[(SHOP_IDS.includes(PL)?"mall/":"town/")+PL];
   if(s==="shop"||s==="talk"||s==="speak")return["mall/"+SHOP];
@@ -795,10 +797,11 @@ const SH_LV=[["Level 1","Short and easy: ask, pay, say thank you. Two answers, s
 let SHOP="electronics",SHV=null;
 function mall(){setWhere("Shopping center","town");
   app.innerHTML=`<div class="card mall-bg"><h2>The shopping center</h2><p class="big" style="font-size:20px">Six stores, across from the houses on Main Street.</p>${spkBtn("The shopping center. Six stores, across from the houses on Main Street.")}
-   <div class="levels">${SH_MALL.map(s=>`<div class="lv lv-bg" style="--bg:url(bg_${s[0]}.jpg)"><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p><button class="btn honey" data-pl="${s[0]}">Find the objects</button>${SHOP_IDS.includes(s[0])?`<button class="btn alt" data-shop="${s[0]}">Talk to the people</button><button class="btn alt" data-spk="${s[0]}">Speaking practice</button><button class="btn alt" data-am="${s[0]}">🎧 Audio mode</button>`:""}</div>`).join("")}</div></div>`;
+   <div class="levels">${SH_MALL.map(s=>`<div class="lv lv-bg" style="--bg:url(bg_${s[0]}.jpg)"><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p><button class="btn honey" data-pl="${s[0]}">Find the objects</button><button class="btn honey" data-mm="${s[0]}">Memory ${mmEs()}</button>${SHOP_IDS.includes(s[0])?`<button class="btn alt" data-shop="${s[0]}">Talk to the people</button><button class="btn alt" data-spk="${s[0]}">Speaking practice</button><button class="btn alt" data-am="${s[0]}">🎧 Audio mode</button>`:""}</div>`).join("")}</div></div>`;
   app.querySelectorAll("[data-shop]").forEach(b=>b.onclick=()=>{SHOP=b.dataset.shop;go("shop")});
   app.querySelectorAll("[data-spk]").forEach(b=>b.onclick=()=>{SHOP=b.dataset.spk;SPK_BACK="mall";go("speak")});
   app.querySelectorAll("[data-pl]").forEach(b=>b.onclick=()=>{PL=b.dataset.pl;go("placeL1")});
+  app.querySelectorAll("[data-mm]").forEach(b=>b.onclick=()=>memoryOpen(false,b.dataset.mm,"mall"));
   app.querySelectorAll("[data-am]").forEach(b=>b.onclick=()=>amOpen(b.dataset.am,"mall"));
   say("The shopping center. Six stores. Find the objects in each store.")}
 /* ---------- v3.80: audio mode ----------
@@ -904,9 +907,9 @@ function shop(){const S=SH_STORES[SHOP];setWhere(S.name,"mall");
      <span class="sh-n">${done?"✓":i+1}</span><span class="sh-faces">${(x.cast||x.who).map(id=>`<img src="${picSrc({id})}" alt="">`).join("")}</span>
      <span class="sh-tx"><b>${esc(x.title[0])}</b><small>${esc(x.sum?x.sum[0]:"")}</small><small class="sh-es" lang="es">${esc(x.title[1])}${x.sum?" · "+esc(x.sum[1]):""}</small></span>
      <span class="sh-st">${done?`Done${r==="good"?" ★":""}<br><u>Play again</u>`:"Start"}</span></button></li>`}).join("")}</ol>
-   <div class="row" style="margin-top:16px"><button class="btn alt" id="shBook">My expressions (${nId})</button><button class="btn alt" id="shSpk">Speaking practice</button><button class="btn alt" id="shAm">🎧 Audio mode</button></div></div>`;
+   <div class="row" style="margin-top:16px"><button class="btn alt" id="shBook">My expressions (${nId})</button><button class="btn alt" id="shSpk">Speaking practice</button><button class="btn alt" id="shMm">Memory ${mmEs()}</button><button class="btn alt" id="shAm">🎧 Audio mode</button></div></div>`;
   app.querySelectorAll("[data-sit]").forEach(b=>b.onclick=()=>{const x=S.list().find(y=>y.id===b.dataset.sit);shStart(x.lv,x)});
-  $("#shBook").onclick=()=>go("shbook");$("#shAm").onclick=()=>amOpen(SHOP,"shop");$("#shSpk").onclick=()=>{SPK_BACK="shop";go("speak")};
+  $("#shBook").onclick=()=>go("shbook");$("#shMm").onclick=()=>memoryOpen(false,SHOP,"shop");$("#shAm").onclick=()=>amOpen(SHOP,"shop");$("#shSpk").onclick=()=>{SPK_BACK="shop";go("speak")};
   say("Welcome to "+S.name+". Choose a situation.")}
 /* choose the situation seen least (never the same one twice in a row), then a person, a mood and the details */
 function shStart(lv,force){const S=SH_STORES[SHOP],L=S.sit.filter(s=>s.lv===lv);
@@ -1089,7 +1092,8 @@ function menu(){setWhere(SCN,"house");say(SCN+". "+floorLine());
    ["ws","Level 5: Word search",`Find 15 ${SCN.toLowerCase()} words in a word search.`]];
   app.innerHTML=`<div class="hero"><img src="${IMG}" alt=""><div><h2 style="font-size:clamp(30px,4vw,46px);margin:0 0 6px;line-height:1.05">${SCN}</h2><p class="big" style="margin:0 0 6px">${esc(floorLine())}</p><p class="big" style="margin:0 0 12px">Choose a level.</p>${spkBtn(SCN+". "+floorLine()+" Choose a level.")}<p style="margin:12px 0 0"><button class="btn alt" id="mtest">Test my microphone</button></p>${missed().length?`<p style="margin:14px 0 0"><b>Words to practice:</b> ${missed().slice(0,6).map(esc).join(", ")}</p>`:""}</div></div>
    <div class="levels">${L.map(([k,t,d])=>{const u=unlocked(k),st=u?status(k):"Locked";
-   return `<div class="lv ${S[k].done?"done":""} ${u?"":"off"}"><span class="st">${st}</span><h3>${t}</h3><p>${d}</p><button class="btn ${u?"honey":""}" data-lv="${k}" ${u?"":"disabled"}>${u?(st==="Done"?"Play again":st):"Locked"}</button></div>`}).join("")}</div>`;
+   return `<div class="lv ${S[k].done?"done":""} ${u?"":"off"}"><span class="st">${st}</span><h3>${t}</h3><p>${d}</p><button class="btn ${u?"honey":""}" data-lv="${k}" ${u?"":"disabled"}>${u?(st==="Done"?"Play again":st):"Locked"}</button></div>`}).join("")}${memoryCard(true,SCID)}</div>`;
+  $("#mmOpen").onclick=()=>memoryOpen(true,SCID,"menu");
   $("#mtest").onclick=()=>go("mictest");
   app.querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>{const k=b.dataset.lv;
     if(S[k].done){if(k==="l1")S.l1.found=[];else if(k==="ws"){S.ws.p=0;S.ws.puz=null;S.ws.found=[]}else{S[k].i=0;S[k].m=0;S[k].seen=false;S[k].list=null}save()}go(k)});
@@ -1786,7 +1790,8 @@ function placeMenu(){const c=PL1[PL],x=PL23[PL];usePlace(PL);setWhere(c.name,c.b
   app.innerHTML=`<div class="hero"><img src="${c.img}" alt=""><div><h2 style="font-size:clamp(30px,4vw,46px);margin:0 0 6px;line-height:1.05">${esc(c.name)}</h2><p class="big" style="margin:0 0 12px">Choose a level.</p>${spkBtn(intro)}
    <div class="l3intro" style="margin-top:14px">${face(picSrc({id:x.whoId}),x.who)}<p style="margin:0;color:var(--muted)">${esc(x.about)}</p></div></div></div>
    <div class="levels">${L.map(([k,t,d,u,s])=>{const done=s==="Done",lab=u?s:"Locked";
-   return `<div class="lv ${done?"done":""} ${u?"":"off"}"><span class="st">${lab}</span><h3>${esc(t)}</h3><p>${esc(d)}</p><button class="btn ${u?"honey":""}" data-lv="${k}" ${u?"":"disabled"}>${u?(done?"Play again":s):"Locked"}</button></div>`}).join("")}</div>`;
+   return `<div class="lv ${done?"done":""} ${u?"":"off"}"><span class="st">${lab}</span><h3>${esc(t)}</h3><p>${esc(d)}</p><button class="btn ${u?"honey":""}" data-lv="${k}" ${u?"":"disabled"}>${u?(done?"Play again":s):"Locked"}</button></div>`}).join("")}${memoryCard(false,PL)}</div>`;
+  $("#mmOpen").onclick=()=>memoryOpen(false,PL,"placeMenu");
   app.querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>{const k=b.dataset.lv;if(k==="l1")return go("placeL1");if(k==="l4")return go("l4");
     if(S[k].done){S[k].i=0;S[k].m=0;S[k].seen=false;save()}go(k)});
   say(intro)}
@@ -1816,7 +1821,7 @@ function casinoL2(){setWhere("Casino · Level 2","casino");if(!CASINO)CASINO=new
     h.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"&&last!==id){last=id;showTag(n,[b[0],150,b[2],b[3]],1448,1086);say(n)}});
     h.onclick=()=>{SPEAKER.stop();
       if(id==="hangman"){HM=CASINO.games[0];HM.view="options";go("hangman")}
-      else if(id==="memory"){MM=CASINO.games[1];MM.view="options";go("memory")}
+      else if(id==="memory"){MM_AT=null;MM=CASINO.games[1];MM.view="options";go("memory")}
       else if(id==="whoami"){if(!WHO)WHO=new WhoAmIGame(WHO_CHARS);WHO.view="options";go("whoami")}
       else{TD_MENU=true;go("diamond")}}})}
 function hangman(){if(!HM){if(!CASINO)CASINO=new Casino(new House(SCENES,P),SPEAKER,SFX);HM=CASINO.games[0]}
@@ -2098,16 +2103,20 @@ function whoResult(first){const g=WHO,s=g.secret;
 const MEMORY_CONFIG={pairs:18,cols:6,seconds:150,hideAfter:1300};  /* 2 minutes 30 seconds (Luis, 18 Dec 2026) */
 class MemoryCard{constructor(id,item){this.id=id;this.item=item;this.open=false;this.matched=false}}
 class MemoryGame extends MiniGame{
-  constructor(vocabulary,speaker,sfx){
-    super("memory","Memory",vocabulary.filter(v=>v.box&&v.img),speaker,sfx);
+  /* place: the room, town place or store of the game (v3.84); without it, the casino game with all the words */
+  constructor(vocabulary,speaker,sfx,place=null){
+    super("memory","Memory",vocabulary.filter(v=>v.box&&v.img),speaker,sfx);this.place=place;
     const M=P.casino&&P.casino.memory;this.mode=M&&(M.mode==="pictures"||M.mode==="words")?M.mode:"pictures";this.view="options"}
   /* 18 different words; in picture mode, skip a word whose picture overlaps another one in the same photo (knife and cutting board) */
-  pick(){const out=[];
+  pick(){let best=[];  /* a place has only 30 words and many share a part of the photo: try again until there are 18 */
+    for(let i=0;i<500&&best.length<MEMORY_CONFIG.pairs;i++){const w=this.pickOnce();if(w.length>best.length)best=w}
+    return best}
+  pickOnce(){const out=[],pics=!this.place||this.mode==="pictures";
     const overlap=(a,b)=>{if(a.img!==b.img)return 0;const[ax,ay,aw,ah]=a.box,[bx,by,bw,bh]=b.box;
       const ix=Math.max(0,Math.min(ax+aw,bx+bw)-Math.max(ax,bx)),iy=Math.max(0,Math.min(ay+ah,by+bh)-Math.max(ay,by));
       return ix*iy/Math.min(aw*ah,bw*bh)};
     for(const v of shuffle(this.vocabulary)){if(out.length>=MEMORY_CONFIG.pairs)break;
-      if(out.some(o=>o.word.toLowerCase()===v.word.toLowerCase()||overlap(o,v)>0.35))continue;out.push(v)}
+      if(out.some(o=>o.word.toLowerCase()===v.word.toLowerCase()||(pics&&(overlap(o,v)>0.35||(this.place&&mmLook(o,v)>0.3)))))continue;out.push(v)}
     return out}
   start(options){if(options&&options.mode)this.mode=options.mode;
     this.words=this.pick();let n=0;this.cards=shuffle(this.words.flatMap(w=>[new MemoryCard(n++,w),new MemoryCard(n++,w)]));
@@ -2134,9 +2143,10 @@ class MemoryGame extends MiniGame{
   end(by){if(this.view!=="board")return this.view;this.endedBy=by||"quit";this.endedAt=Date.now();this.view="final";
     if(this.endedBy==="done"){const M=this.store(),t=this.used();if(!(M.best[this.mode]<=t))M.best[this.mode]=t;save()}
     return this.view}
-  store(){P.casino=P.casino||{};const M=P.casino.memory=P.casino.memory||{};M.best=M.best||{};return M}
-  save(){this.store().mode=this.mode;save()}
-  best(mode){const M=P.casino&&P.casino.memory;return M&&M.best&&M.best[mode]!=null?M.best[mode]:null}
+  store(){P.casino=P.casino||{};const C=P.casino.memory=P.casino.memory||{};C.best=C.best||{};if(!this.place)return C;
+    C.places=C.places||{};const M=C.places[this.place.key]=C.places[this.place.key]||{};M.best=M.best||{};return M}
+  save(){this.store();P.casino.memory.mode=this.mode;save()}
+  best(mode){const C=P.casino&&P.casino.memory,M=this.place?C&&C.places&&C.places[this.place.key]:C;return M&&M.best&&M.best[mode]!=null?M.best[mode]:null}
 }
 const mmClock=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
 const mmClockSay=s=>{const m=Math.floor(s/60),x=s%60;return(m?m+(m===1?" minute":" minutes"):"")+(m&&x?" and ":"")+(x||!m?x+(x===1?" second":" seconds"):"")};
@@ -2145,36 +2155,59 @@ function mmPic(item){const[x,y,w,h]=item.box,W=item.W,H=item.H;const win=Math.mi
   const x0=Math.min(Math.max(x+w/2-win/2,0),W-win),y0=Math.min(Math.max(y+h/2-win/2,0),H-win);
   const px=W>win?x0/(W-win)*100:0,py=H>win?y0/(H-win)*100:0;
   return`<span class="mm-pic" style="background-image:url(${item.img});background-size:${W/win*100}% ${H/win*100}%;background-position:${px}% ${py}%"></span>`}
+/* how much two card pictures show the same part of a photo (0 to 1): the glasses and the cell phone look like one card */
+function mmLook(a,b){if(a.img!==b.img)return 0;
+  const win=({box:[x,y,w,h],W,H})=>{const s=Math.min(Math.max(w,h),W,H);return[Math.min(Math.max(x+w/2-s/2,0),W-s),Math.min(Math.max(y+h/2-s/2,0),H-s),s]};
+  const[ax,ay,as]=win(a),[bx,by,bs]=win(b),i=Math.max(0,Math.min(ax+as,bx+bs)-Math.max(ax,bx))*Math.max(0,Math.min(ay+as,by+bs)-Math.max(ay,by));
+  return i/(as*as+bs*bs-i)}
 let MM=null,mmTimer=null,mmHideT=null,mmTok=0;
 /* v3.62: Memory also uses the pictures of the town, the six stores and the casino, not only the house */
 /* v3.63: Hangman too. Description, category and example come from WORD_INFO (dictionary.js). */
-function memoryExtraVocabulary(){const out=[];
-  const item=(word,withArticle,box,roomId,img,W,H,SING,card)=>{const i=WORD_INFO[word]||{};
+function placeItem(word,withArticle,box,roomId,img,W,H,SING,card){const i=WORD_INFO[word]||{};
     return new VocabularyItem({word,roomId,img,W,H,box,withArticle,description:i.d,category:i.c,
-      wordType:i.t||(SING&&SING[word]?"plural noun":"noun"),example:card?card.s:i.e||null})};
-  for(const id in PL1){const c=PL1[id],x=PL23[id];
-    for(const[word,withArticle,box]of c.K)out.push(item(word,withArticle,box,"pl_"+id,c.img,c.W,c.H,c.SING,x&&x.L2.find(s=>s.t==="learn"&&s.o.includes(word))))}
-  for(const[word,withArticle,box]of CS_K)out.push(item(word,withArticle,box,"pl_casino",CS_IMG,CS_W,CS_H,CS_SING,null));
+      wordType:i.t||(SING&&SING[word]?"plural noun":"noun"),example:card?card.s:i.e||null})}
+function placeVocabulary(id){const c=PL1[id],x=PL23[id];
+  return c.K.map(([word,withArticle,box])=>placeItem(word,withArticle,box,"pl_"+id,c.img,c.W,c.H,c.SING,x&&x.L2.find(s=>s.t==="learn"&&s.o.includes(word))))}
+function memoryExtraVocabulary(){const out=[];
+  for(const id in PL1)out.push(...placeVocabulary(id));
+  for(const[word,withArticle,box]of CS_K)out.push(placeItem(word,withArticle,box,"pl_casino",CS_IMG,CS_W,CS_H,CS_SING,null));
   return out}
-function memory(){if(!MM){if(!CASINO)CASINO=new Casino(new House(SCENES,P),SPEAKER,SFX);MM=CASINO.games[1]}
+/* ---------- v3.84: Memory in every room, town place and store, only with the words and pictures of that place ----------
+   MM_AT = the place that opened the game (null = the casino). back = the screen to go back to. */
+let MM_AT=null;
+const mmKey=(house,id)=>house?id:"pl_"+id;
+/* the recorded sentences of the game (Perfect match!...) are in the casino list */
+function memoryOpen(house,id,back){hush();const t=goTok;loadAudio("casino").then(()=>{if(t!==goTok)return;MM_AT={house,id,back};MM=null;go("memory")})}
+function memoryPlace(){const{house,id,back}=MM_AT,c=house?SCENES[id]:PL1[id],the=c.the||"the "+c.name.toLowerCase();
+  return new MemoryGame(house?new Room(id,c,P[id]).vocabulary():placeVocabulary(id),SPEAKER,SFX,
+    {key:mmKey(house,id),name:c.name,the,back,backTo:back==="mall"?"the shopping center":the})}
+const MM_TEXT="Find two cards with the same picture. Listen to the words.";
+const mmEs=()=>HL?`<small lang="es" class="mm-es">Buscar la imagen</small>`:"";
+function memoryCard(house,id){const M=P.casino&&P.casino.memory,B=M&&M.places&&M.places[mmKey(house,id)],t=B&&Object.values(B.best||{});
+  const done=!!(t&&t.length);
+  return`<div class="lv ${done?"done":""}"><span class="st">${done?"Best time: "+mmClock(Math.min(...t)):"Game"}</span><h3>Memory ${mmEs()}</h3><p>${MM_TEXT}</p><button class="btn honey" id="mmOpen">${done?"Play again":"Play"}</button></div>`}
+function memory(){if(MM_AT){if(!MM)MM=memoryPlace();
+    setWhere(MM.place.name+" · Memory",MM.place.back);$("#exit").onclick=()=>mmExit();return mmRender(true)}
+  if(!MM){if(!CASINO)CASINO=new Casino(new House(SCENES,P),SPEAKER,SFX);MM=CASINO.games[1]}
   if(!MM.allPlaces){MM.allPlaces=true;MM.vocabulary=MM.vocabulary.concat(memoryExtraVocabulary())}
   setWhere("Casino · Memory","casinoL2");$("#exit").onclick=()=>mmExit();mmRender(true)}
 function mmStop(){clearInterval(mmTimer);mmTimer=null;clearTimeout(mmHideT);mmTok++}
-function mmExit(){if(MM&&MM.view==="board")return mmConfirmEnd();mmStop();SPEAKER.stop();go("casinoL2")}
+function mmExit(){if(MM&&MM.view==="board")return mmConfirmEnd();mmStop();SPEAKER.stop();mmLeave()}
+function mmLeave(){go(MM&&MM.place?MM.place.back:"casinoL2")}
 function mmRender(first){const g=MM;
-  if(g.view==="options"){mmStop();const b=m=>g.best(m)!=null?`<span class="mm-best">Best time: ${mmClock(g.best(m))}</span>`:"";
-    app.innerHTML=`<div class="card mm-opt"><h2>Picture memory match</h2>
+  if(g.view==="options"){mmStop();const ico=!g.place&&g.vocabulary.find(v=>v.word==="apples")||g.vocabulary.find(v=>v.word.length<9)||g.vocabulary[0];const b=m=>g.best(m)!=null?`<span class="mm-best">Best time: ${mmClock(g.best(m))}</span>`:"";
+    app.innerHTML=`<div class="card mm-opt"><h2>Picture memory match${g.place?" · "+esc(g.place.name):""}</h2>
      <p class="big" style="font-size:20px">Find the pairs. Click a card to open it and listen to the word. Two cards that match stay open. You have ${mmClockSay(MEMORY_CONFIG.seconds)} for ${MEMORY_CONFIG.pairs} pairs. Wrong tries do not take points away.</p>
      <h3>Choose a game</h3>
      <div class="mm-modes" role="group">
-      <button type="button" data-m="pictures" aria-pressed="${g.mode==="pictures"}"><span class="mm-ico">${mmPic(g.vocabulary.find(v=>v.word==="apples")||g.vocabulary[0])}</span><b>Pictures</b><small>Easy. Find two cards with the same picture.</small>${b("pictures")}</button>
-      <button type="button" data-m="words" aria-pressed="${g.mode==="words"}"><span class="mm-ico mm-ico-t">apples</span><b>Words and sound</b><small>Read and listen. Find two cards with the same word.</small>${b("words")}</button>
+      <button type="button" data-m="pictures" aria-pressed="${g.mode==="pictures"}"><span class="mm-ico">${mmPic(ico)}</span><b>Pictures</b><small>Easy. Find two cards with the same picture.</small>${b("pictures")}</button>
+      <button type="button" data-m="words" aria-pressed="${g.mode==="words"}"><span class="mm-ico mm-ico-t">${esc(ico.word)}</span><b>Words and sound</b><small>Read and listen. Find two cards with the same word.</small>${b("words")}</button>
      </div>
-     <div class="row"><button class="btn honey" id="mmStart" style="font-size:20px;padding:12px 34px">Start</button><button class="btn alt" id="mmBack">Back to the casino</button></div></div>`;
+     <div class="row"><button class="btn honey" id="mmStart" style="font-size:20px;padding:12px 34px">Start</button><button class="btn alt" id="mmBack">Back to ${g.place?esc(g.place.backTo):"the casino"}</button></div></div>`;
     app.querySelectorAll(".mm-modes button").forEach(x=>x.onclick=()=>{g.mode=x.dataset.m;app.querySelectorAll(".mm-modes button").forEach(y=>y.setAttribute("aria-pressed",String(y===x)));
       say(g.mode==="pictures"?"Pictures. Find two cards with the same picture.":"Words and sound. Find two cards with the same word.")});
     $("#mmStart").onclick=()=>{SFX.ctx();SPEAKER.stop();g.start({mode:g.mode});mmRender(true)};
-    $("#mmBack").onclick=()=>{SPEAKER.stop();go("casinoL2")};
+    $("#mmBack").onclick=()=>{SPEAKER.stop();mmLeave()};
     if(first)say("Picture memory match. Choose a game: pictures, or words and sound.");return}
   if(g.view==="final")return mmFinal();
   const txt=g.mode==="words";
@@ -2234,13 +2267,13 @@ function mmFinal(){const g=MM,n=g.total,msg=finalMessage(g.score,n),t=g.used(),a
    <p class="mm-sum">Time: <b>${mmClock(t)}</b> · Tries: <b>${g.tries}</b> · ${g.mode==="pictures"?"Pictures":"Words and sound"}${best!=null?` · Best time: <b>${mmClock(best)}</b>`:""}</p>
    ${missed.length?`<h3>Pairs you did not find</h3><div class="wsl">${missed.map(li).join("")}</div>`:""}
    ${g.found.length?`<h3>Pairs you found</h3><div class="wsl">${g.found.map(li).join("")}</div>`:""}
-   <div class="row" style="justify-content:center;margin-top:18px">${g.endedBy==="time"?`<button class="btn honey" id="mmSame">Play the same game again</button><button class="btn honey" id="mmPlayAgain">Play a new game</button>`:`<button class="btn honey" id="mmPlayAgain">Play again</button>`}<button class="btn alt" id="mmOpts">Change the game</button><button class="btn alt" id="mmBack">Back to the casino</button></div></div>`;
+   <div class="row" style="justify-content:center;margin-top:18px">${g.endedBy==="time"?`<button class="btn honey" id="mmSame">Play the same game again</button><button class="btn honey" id="mmPlayAgain">Play a new game</button>`:`<button class="btn honey" id="mmPlayAgain">Play again</button>`}<button class="btn alt" id="mmOpts">Change the game</button><button class="btn alt" id="mmBack">Back to ${g.place?esc(g.place.backTo):"the casino"}</button></div></div>`;
   app.querySelectorAll(".mm-final .wli").forEach(b=>b.onclick=()=>say(b.dataset.say));
   say(`${head}${/!$/.test(head)?"":"."} You found ${g.score} of ${n} pairs. ${cap(msg.toLowerCase())}.`+(g.endedBy==="time"?" Play the same game again, or play a new game.":""));
   const same=$("#mmSame");if(same)same.onclick=()=>{SPEAKER.stop();g.replay();mmRender(true)};
   $("#mmPlayAgain").onclick=()=>{SPEAKER.stop();g.restart();mmRender(true)};
   $("#mmOpts").onclick=()=>{SPEAKER.stop();g.view="options";mmRender(true)};
-  $("#mmBack").onclick=()=>{SPEAKER.stop();go("casinoL2")}}
+  $("#mmBack").onclick=()=>{SPEAKER.stop();mmLeave()}}
 /* ---------- casino: Peggy's Lost Diamond (fourth minigame, replaces Bingo; Level 3 test) ----------
    Design: Mecanica_Encuentra_el_Tesoro_Juego_Ingles.docx (v1.0). Only Level 3 for now.
    Every game is generated: Peggy's day yesterday (14 places), the house, room and object where the diamond is,
