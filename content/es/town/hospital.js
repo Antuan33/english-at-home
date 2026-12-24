@@ -73,11 +73,11 @@ PL23.hospital={who:"Angela",whoId:"angela",g:"f",about:"Angela Price is the head
    C("Yes, he are my friend.","Almost. With he, use is."),
    C("Yes, she is my friend.","Almost. Mr. Becker is a man: he is.")]}]},
  {title:"At the pharmacy",intro:"The doctor gave you a prescription. Let's read the label together.",end:"Perfect. Feel better soon!",steps:[
-  {t:"choose",card:{title:"PRESCRIPTION",lines:["Patient: Luis","Amoxicillin 500 mg","Take 1 pill 3 times a day","Take with food","For 7 days"]},q:"Read the label. How many pills do you take every day?",o:[
+  {t:"choose",card:{title:"PRESCRIPTION",lines:["Patient: "+YOU,"Amoxicillin 500 mg","Take 1 pill 3 times a day","Take with food","For 7 days"]},q:"Read the label. How many pills do you take every day?",o:[
    C("I take three pills a day."),
    C("I took three pills a day yesterday.","Almost. Every day is a habit: I take three pills a day."),
    C("I taking three pills a day.","Almost. Say: I take three pills a day.")]},
-  {t:"choose",card:{title:"PRESCRIPTION",lines:["Patient: Luis","Amoxicillin 500 mg","Take 1 pill 3 times a day","Take with food","For 7 days"]},q:"How long do you take the pills?",o:[
+  {t:"choose",card:{title:"PRESCRIPTION",lines:["Patient: "+YOU,"Amoxicillin 500 mg","Take 1 pill 3 times a day","Take with food","For 7 days"]},q:"How long do you take the pills?",o:[
    C("I take them for seven days."),
    C("I took them for seven days.","Almost. You are starting the medicine now: I take them for seven days."),
    C("I am take them for seven days.","Almost. Say: I take them for seven days.")]},

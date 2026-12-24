@@ -348,17 +348,17 @@ const SH_PET=[
 
 /* 4 ---------- adopting a puppy (long version) ---------- */
 {id:"p_puppy",lv:2,who:["owen"],cast:["owen","emily"],help:1,title:["A puppy is a handful","Un cachorro es un torbellino"],
- sum:["You and "+PART+" are thinking about a dog. Owen tells you about adoption day, Dr. Shaw gives advice, and on Saturday you meet the dogs. Puppy or older dog? Sign today or sleep on it?","Tú y "+PART+" piensan tener un perro. Owen te cuenta del día de adopción, la Dra. Shaw da consejos y el sábado conoces a los perros. ¿Cachorro o perro mayor? ¿Firmar hoy o pensarlo?"],idioms:["adopt","handful","puppyeyes","lovefirst","sleepon"],
+ sum:["You and your partner are thinking about a dog. Owen tells you about adoption day, Dr. Shaw gives advice, and on Saturday you meet the dogs. Puppy or older dog? Sign today or sleep on it?","Tú y tu pareja piensan tener un perro. Owen te cuenta del día de adopción, la Dra. Shaw da consejos y el sábado conoces a los perros. ¿Cachorro o perro mayor? ¿Firmar hoy o pensarlo?"],idioms:["adopt","handful","puppyeyes","lovefirst","sleepon"],
  keys:[["a puppy","un cachorro"],["a shelter","un refugio"],["I had a dog when I was a kid.","Tuve un perro de niño."],["house-trained","que ya hace sus necesidades afuera"],["Does he get along with cats?","¿Se lleva bien con gatos?"],["Let's sleep on it.","Pensémoslo con calma."]],
- make(c){return{task:["You and "+PART+" want a dog. Ask Owen about adoption day, listen to Dr. Shaw's advice, meet the dogs on Saturday, and decide what to do.",PART+" y tú quieren un perro. Pregúntale a Owen por el día de adopción, escucha los consejos de la Dra. Shaw, conoce a los perros el sábado y decide qué hacer."],turns:[
+ make(c){return{task:["You and your partner want a dog. Ask Owen about adoption day, listen to Dr. Shaw's advice, meet the dogs on Saturday, and decide what to do.","Tu pareja y tú quieren un perro. Pregúntale a Owen por el día de adopción, escucha los consejos de la Dra. Shaw, conoce a los perros el sábado y decide qué hacer."],turns:[
   {easy:[["Hello. Are you interested in a pet?","Hola. ¿Le interesa una mascota?"],["Hi. You looking at the puppy poster?","Hola. ¿Estás mirando el póster de los cachorros?"]],ask:["shelter","A place that takes care of animals with no home.","Un refugio para animales sin hogar."],
    nt:"Owen está nervioso, pero ama a los animales. Adoption day = día de adopción. Shelter = refugio de animales.",
    npc:[c.g[0]+" Are you, um, looking at the poster? It's for adoption day. With the animal shelter.",c.g[1]+" ¿Estás, eh, mirando el póster? Es del día de adopción. Con el refugio de animales."],opts:[
-   O("Yes. My "+SPOUSE+" and I want a dog.","Sí. Mi "+(PHE?"esposo":"esposa")+" y yo queremos un perro.","ok",{go:"had"}),
+   O("Yes. My partner and I want a dog.","Sí. Mi pareja y yo queremos un perro.","ok",{go:"had"}),
    O("Maybe. When is adoption day?","Quizás. ¿Cuándo es el día de adopción?","ok",{go:"when"}),
    O("Yes, I want to adopt a perro.","Sí, quiero adoptar un perro.","bad",{fb:["Dog! Perro is Spanish. In English: I want to adopt a dog.","¡Dog! Perro es español. En inglés: I want to adopt a dog."]})]},
   {id:"when",nt:"This Saturday = este sábado. From ten to four = de diez a cuatro. Older dogs = perros mayores.",
-   npc:["This Saturday, from ten to four. They're bringing twelve dogs. Puppies and older dogs.","Este sábado, de diez a cuatro. Van a traer doce perros. Cachorros y perros mayores."],go:"had",opts:[O("Great. My "+SPOUSE+" and I want a dog.","Genial. Mi "+(PHE?"esposo":"esposa")+" y yo queremos un perro.")]},
+   npc:["This Saturday, from ten to four. They're bringing twelve dogs. Puppies and older dogs.","Este sábado, de diez a cuatro. Van a traer doce perros. Cachorros y perros mayores."],go:"had",opts:[O("Great. My partner and I want a dog.","Genial. Mi pareja y yo queremos un perro.")]},
   {id:"had",easy:[["Have you had a dog before? Do you have a yard?","¿Ha tenido perro antes? ¿Tiene patio?"],["Did you ever have a dog? Got a yard?","¿Alguna vez tuviste perro? ¿Tienes patio?"]],ask:["yard","The land with grass around a house.","El patio, el terreno con pasto alrededor de la casa."],
    nt:"Have you ever had...? = ¿alguna vez has tenido...? Pero con un tiempo terminado (when I was a kid) usa pasado simple: I had. Backyard = patio de atrás.",
    npc:["That's, um, really cool. Have you ever had a dog? And do you have a yard?","Eso es, eh, muy bacán. ¿Alguna vez han tenido perro? ¿Y tienen patio?"],opts:[
@@ -402,9 +402,9 @@ const SH_PET=[
    nt:"Wanna meet? = ¿quieres conocerlo? Play area = área de juego. On my way = viene en camino. Meet him too = conocerlo también.",
    npc:["Wanna meet? There's a play area in the back.","¿Quieres conocerlo? Hay un área de juego atrás."],opts:[
    O("Yes, please!","¡Sí, por favor!","ok",{go:"play"}),
-   O("Yes! Can "+PART+" meet the dog too? "+PSHE+"'s on the way.","¡Sí! ¿"+PART+" lo puede conocer también? Viene en camino.","ok",{go:"partner"})]},
+   O("Yes! Can my partner meet the dog too? We can wait a few minutes.","¡Sí! ¿Mi pareja puede conocer al perro también? Podemos esperar unos minutos.","ok",{go:"partner"})]},
   {id:"partner",nt:"Of course = claro. Both of you = los dos. Very important = muy importante. Whole family = toda la familia.",
-   npc:["Of course! Actually, it's very important. The whole family should meet the dog.","¡Claro! En realidad, es muy importante. Toda la familia debe conocer al perro."],go:"play",opts:[O(PSHE+"'s here! Let's go.","¡Llegó! Vamos.")]},
+   npc:["Of course! Actually, it's very important. The whole family should meet the dog.","¡Claro! En realidad, es muy importante. Toda la familia debe conocer al perro."],go:"play",opts:[O("My partner is here! Let's go.","¡Llegó mi pareja! Vamos.")]},
   {id:"play",by:"emily",easy:[["Let the dog smell your hand first. Then you can touch him.","Deje que el perro le huela la mano primero. Después lo puede tocar."],["Let 'em sniff you first. Slow and easy.","Deja que te huela primero. Despacio y con calma."]],ask:["sniff","Smell something quickly, like a dog does.","Olfatear, oler rápido como un perro."],
    nt:"Sniff = olfatear. Kneel down = arrodillarse. Pick up = tomar en brazos. Slow and easy = despacio y con calma.",
    npc:["(Dr. Shaw is volunteering in the play area.) Hi again! Tip: let the dog sniff you first. Slow and easy.","(La Dra. Shaw es voluntaria en el área de juego.) ¡Hola de nuevo! Consejo: deja que el perro te huela primero. Despacio y con calma."],opts:[
@@ -692,7 +692,7 @@ const SH_PET=[
 {id:"p_sitter",lv:2,who:["owen"],cast:["owen"],help:1,title:["Owen, the cat-sitter","Owen cuida gatos"],
  sum:["You're going away for five days. You ask Owen to take care of your two cats, but he's very nervous: food, litter box, keys, emergencies... and what if something goes wrong?","Te vas cinco días. Le pides a Owen que cuide a tus dos gatos, pero él está muy nervioso: comida, caja de arena, llaves, emergencias... ¿y si algo sale mal?"],idioms:["whatif","cake","cuddle","holdfort","goodhands"],
  keys:[["Could you take care of my cats?","¿Podrías cuidar a mis gatos?"],["We're leaving on Monday.","Nos vamos el lunes."],["Here's a spare key.","Aquí tienes una llave de repuesto."],["If there's a problem, call me.","Si hay un problema, llámame."],["We'll pay you.","Te vamos a pagar."],["They're in good hands.","Están en buenas manos."]],
- make(c){return{task:["Next week you and "+PART+" are going to visit family for five days. Ask Owen to take care of your two cats, explain everything he needs to know, and help him feel calm.","La próxima semana "+PART+" y tú van a visitar a la familia por cinco días. Pídele a Owen que cuide a tus dos gatos, explícale todo lo que necesita saber y ayúdalo a calmarse."],turns:[
+ make(c){return{task:["Next week you and your partner are going to visit family for five days. Ask Owen to take care of your two cats, explain everything he needs to know, and help him feel calm.","La próxima semana tu pareja y tú van a visitar a la familia por cinco días. Pídele a Owen que cuide a tus dos gatos, explícale todo lo que necesita saber y ayúdalo a calmarse."],turns:[
   {easy:[["Hello. How can I help you today?","Hola. ¿En qué le puedo ayudar hoy?"],["Hey! Um, what's up?","¡Hola! Eh, ¿qué tal?"]],ask:["take care of","Take care of = look after, give what someone needs.","Take care of = cuidar."],
    nt:"Take care of = cuidar (no “care” solo). Can I ask you a favor? = ¿te puedo pedir un favor? Cat-sitter = persona que cuida gatos.",
    npc:[c.g[0]+" Um, what's up?",c.g[1]+" Eh, ¿qué tal?"],opts:[
@@ -932,7 +932,7 @@ const SH_PET=[
    nt:"String = hilo, cuerda. Rubber band = goma elástica. Drawer = cajón. Keep away from = mantener lejos de.",
    npc:["From now on, keep hair ties, string and rubber bands away from him. In a drawer, not on the table.","De ahora en adelante, mantén los elásticos, hilos y gomas lejos de él. En un cajón, no en la mesa."],opts:[
    O("I'll keep them in a drawer from now on.","De ahora en adelante los guardo en un cajón.","ok",{go:"bill"}),
-   O("Hair ties? I'll tell "+PART+". They're "+(PHE?"his":"hers")+"!","¿Elásticos? Le voy a decir a "+PART+". ¡Son "+(PHE?"suyos":"suyos")+"!","ok",{go:"bill"})]},
+   O("Hair ties? I'll tell my partner. We have too many!","¿Elásticos? Le voy a decir a mi pareja. ¡Tenemos demasiados!","ok",{go:"bill"})]},
   {id:"bill",easy:[["Here is the bill. The total is three hundred eighty dollars.","Aquí está la cuenta. El total es trescientos ochenta dólares."],["Okay, here's the bill. It comes to three-eighty.","Bueno, aquí está la cuenta. Son trescientos ochenta."]],ask:["three-eighty","A short way to say $380 (not $3.80!).","Forma corta de decir $380 (¡no $3,80!)."],
    nt:"Three-eighty = 380 (no 3,80). Cost an arm and a leg = costar un ojo de la cara. Charges = cobros.",
    npc:["Okay, here's the bill. The total is three-eighty.","Bueno, aquí está la cuenta. El total es trescientos ochenta."],opts:[
@@ -1020,7 +1020,7 @@ const SH_PET=[
   {id:"pot",easy:[["It is a potluck. Every guest brings food. Friday at six, here. What will you bring?","Es un potluck. Cada invitado trae comida. El viernes a las seis, aquí. ¿Qué traerá?"],["It's a potluck. Friday at six, after we close. What can you bring?","Es un potluck. El viernes a las seis, después de cerrar. ¿Qué puedes traer?"]],ask:["potluck","A party where every guest brings a dish to share.","Una fiesta donde cada invitado lleva un plato para compartir."],
    nt:"Potluck = fiesta donde cada uno lleva comida. After we close = después de cerrar. I'll bring = voy a llevar.",
    npc:["It's a potluck. Everybody brings something to eat. Here, Friday at six, after we close. What can you bring?","Es un potluck. Cada uno trae algo para comer. Aquí, el viernes a las seis, después de cerrar. ¿Qué puedes traer?"],opts:[
-   O("I'll bring empanadas. "+PART+" makes the best ones.","Voy a llevar empanadas. "+PART+" hace las mejores.","ok",{go:"empan"}),
+   O("I'll bring empanadas. My partner makes the best ones.","Voy a llevar empanadas. Mi pareja hace las mejores.","ok",{go:"empan"}),
    O("Sorry, what's a potluck?","Perdón, ¿qué es un potluck?","ok",{go:"potexp"}),
    O("I'll bring a cake for him!","¡Le voy a llevar una torta!","ok",{go:"cake"})]},
   {id:"potexp",nt:"Each guest = cada invitado. Dish = plato. Share = compartir. Church = iglesia.",
