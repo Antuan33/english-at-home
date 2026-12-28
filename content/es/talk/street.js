@@ -15,7 +15,7 @@ Object.assign(SH_GREET,{
  mia:{happy:["Hey! You stopped! Thank you for stopping!","¡Hola! ¡Te paraste! ¡Gracias por pararte!"],busy:["Hey! One second, I broke a string.","¡Hola! Un segundo, se me rompió una cuerda."],tired:["Hey. Eleven songs, two dollars and a button. That's my day.","Hola. Once canciones, dos dólares y un botón. Ese es mi día."]},
  ray:{happy:["Good morning. The sun came out for us.","Buenos días. Salió el sol para nosotros."],busy:["Morning. I'm feeding the pigeons. They're very strict about time.","Buenas. Les doy de comer a las palomas. Son muy estrictas con la hora."],tired:["Morning. It was a cold night.","Buenas. Fue una noche fría."]}});
 Object.assign(SH_RUDE,{
- henry:["Forty years in a classroom, and I still don't like that tone.","Cuarenta años en un salón de clases y ese tono sigue sin gustarme."],
+ henry:["Thirty-five years in a classroom, and I still don't like that tone.","Treinta y cinco años en un salón de clases y ese tono sigue sin gustarme."],
  gladys:["Excuse me? On MY bus, we say it nicely.","¿Perdón? En MI autobús se dice con educación."],
  ahmed:["My friend, that word is heavy. Let's leave it outside the car.","Esa palabra pesa mucho. Dejémosla fuera del carro."],
  lupe:["Ay! With that mouth you eat my tacos?","¡Ay! ¿Con esa boca te comes mis tacos?"],
