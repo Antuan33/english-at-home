@@ -414,11 +414,11 @@ const SH_HOSPITAL=[
 {id:"h_gift",lv:2,who:["peggy"],cast:["peggy"],help:1,title:["Balloons, bears and Peggy","Globos, osos y Peggy"],
  sum:["Buy a gift to cheer up a friend in the hospital. Peggy is 86, sweet, and forgets things sometimes. Be patient.","Compra un regalo para animar a alguien en el hospital. Peggy tiene 86, es dulce y a veces se le olvidan las cosas. Ten paciencia."],idioms:["cheerup","ringbell"],
  keys:[["I'm looking for a gift.","Busco un regalo."],["She broke her leg.","Se rompió la pierna."],["Get well soon!","¡Que te mejores!"],["Are flowers allowed?","¿Se permiten flores?"],["Could you wrap it, please?","¿Lo puede envolver, por favor?"],["Take your time.","Tómese su tiempo."]],
- make(c){return{task:["Your friend Rosa broke her leg, and she's bored and sad in room 214. Find something to cheer her up. You have $25.","Tu amiga Rosa se rompió la pierna y está aburrida y triste en la habitación 214. Busca algo para animarla. Tienes $25."],turns:[
+ make(c){return{task:["Your friend Carolina broke her leg, and she's bored and sad in room 214. Find something to cheer her up. You have $25.","Tu amiga Carolina se rompió la pierna y está aburrida y triste en la habitación 214. Busca algo para animarla. Tienes $25."],turns:[
   {easy:[["Who is the gift for?","¿Para quién es el regalo?"],["Who's the lucky one?","¿Para quién es?"]],ask:["gift","A gift is something you give to a person. Also: present.","Gift = regalo."],
    nt:"Gift = present = regalo. Get well soon = que te mejores pronto. Room = habitación (y también espacio).",
    npc:[c.g[0]+" Who are we shopping for?",c.g[1]+" ¿Para quién compramos hoy?"],opts:[
-   O("For my friend Rosa. She broke her leg.","Para mi amiga Rosa. Se rompió la pierna.","ok",{go:"leg"}),
+   O("For my friend Carolina. She broke her leg.","Para mi amiga Carolina. Se rompió la pierna.","ok",{go:"leg"}),
    O("I'm looking for a gift for a sad friend.","Busco un regalo para una amiga triste.","ok",{go:"leg"}),
    O("I search a gift for my friend.","Busco un regalo para mi amiga.","bad",{fb:["We say look for: I'm looking for a gift for my friend.","Se dice look for: I'm looking for a gift for my friend."]})]},
   {id:"leg",nt:"Break, broke, broken = romper. En inglés: she broke HER leg (con posesivo). How did it happen? = ¿cómo pasó?",
@@ -441,16 +441,16 @@ const SH_HOSPITAL=[
   {id:"forget",easy:[["I am sorry. I forgot. Who is the gift for?","Perdón. Se me olvidó. ¿Para quién es el regalo?"],["Oh dear. Remind me, who's it for?","Ay, corazón. Recuérdeme, ¿para quién es?"]],ask:["remind","Remind me = help me remember.","Remind = recordarle algo a alguien."],
    nt:"Remember = acordarse. Remind = recordarle a alguien. Remind me = recuérdeme. Con Peggy: paciencia y una sonrisa.",
    npc:["Wonderful! Now... oh dear. Remind me, who is it for?","¡Maravilloso! Ahora... ay, corazón. Recuérdeme, ¿para quién es?"],opts:[
-   O("For my friend Rosa, in room 214. Take your time, Peggy.","Para mi amiga Rosa, en la 214. Tómese su tiempo, Peggy.","ok",{go:"bell"}),
-   O("For Rosa. She's the one who broke her leg.","Para Rosa. La que se rompió la pierna.","ok",{go:"bell"}),
-   O("I told you already! Rosa!","¡Ya se lo dije! ¡Rosa!","rude",{go:"bell"})]},
-  {id:"bell",easy:[["Rosa? I think I know that name.","¿Rosa? Creo que conozco ese nombre."],["Rosa... rings a bell!","Rosa... ¡me suena!"]],ask:["ring a bell","It rings a bell = I think I heard it before.","Ring a bell = sonar conocido."],
+   O("For my friend Carolina, in room 214. Take your time, Peggy.","Para mi amiga Carolina, en la 214. Tómese su tiempo, Peggy.","ok",{go:"bell"}),
+   O("For Carolina. She's the one who broke her leg.","Para Carolina. La que se rompió la pierna.","ok",{go:"bell"}),
+   O("I told you already! Carolina!","¡Ya se lo dije! ¡Carolina!","rude",{go:"bell"})]},
+  {id:"bell",easy:[["Carolina? I think I know that name.","¿Carolina? Creo que conozco ese nombre."],["Carolina... rings a bell!","Carolina... ¡me suena!"]],ask:["ring a bell","It rings a bell = I think I heard it before.","Ring a bell = sonar conocido."],
    nt:"Ring a bell = sonar conocido (no hay ninguna campana). It rings a bell = me suena.",
-   npc:["Rosa, Rosa... It rings a bell! Is she the girl who sings at night?","Rosa, Rosa... ¡Me suena! ¿Es la muchacha que canta en las noches?"],opts:[
-   O("Yes! That's Rosa. She sings when she's bored.","¡Sí! Esa es Rosa. Canta cuando se aburre.","ok",{go:"card"}),
+   npc:["Carolina, Carolina... It rings a bell! Is she the girl who sings at night?","Carolina, Carolina... ¡Me suena! ¿Es la muchacha que canta en las noches?"],opts:[
+   O("Yes! That's Carolina. She sings when she's bored.","¡Sí! Esa es Carolina. Canta cuando se aburre.","ok",{go:"card"}),
    O("I don't hear any bell...","No oigo ninguna campana...","ok",{go:"nobell"})]},
   {id:"nobell",nt:"It means I know the name = quiere decir que conozco el nombre. (Se oye el teléfono: ¡riiing!)",
-   npc:["Ha! It means I know the name! (The phone rings.) Well... now there is a bell.","¡Ja! ¡Quiere decir que conozco el nombre! (Suena el teléfono.) Bueno... ahora sí hay campana."],go:"card",opts:[O("Ha! Perfect timing. Yes, Rosa is the singer.","¡Ja! Justo a tiempo. Sí, Rosa es la cantante.")]},
+   npc:["Ha! It means I know the name! (The phone rings.) Well... now there is a bell.","¡Ja! ¡Quiere decir que conozco el nombre! (Suena el teléfono.) Bueno... ahora sí hay campana."],go:"card",opts:[O("Ha! Perfect timing. Yes, Carolina is the singer.","¡Ja! Justo a tiempo. Sí, Carolina es la cantante.")]},
   {id:"card",easy:[["You need a card. What do you want to write?","Necesita una tarjeta. ¿Qué quiere escribir?"],["Card's free. What's it gonna say?","La tarjeta es gratis. ¿Qué va a decir?"]],ask:["card","A card has a short message inside.","Card = tarjeta."],
    nt:"Get well soon! = ¡que te mejores pronto! Wish = desear. Con cariño al final: Love, + tu nombre.",
    npc:["The card is free. What will you write, dear?","La tarjeta es gratis. ¿Qué va a escribir, corazón?"],opts:[
@@ -467,22 +467,22 @@ const SH_HOSPITAL=[
    nt:"Visiting hours = horario de visitas. Give her a kiss from me = dele un beso de mi parte.",
    npc:["All done! And I put in a chocolate, from me. Now, who is it for...? I'm joking, dear! Room two-fourteen.","¡Listo! Y le puse un chocolate de mi parte. A ver, ¿para quién era...? ¡Es broma, corazón! La dos catorce."],opts:[
    O("Ha! You got me! Thank you, Peggy. You cheered me up too.","¡Ja! ¡Caí! Gracias, Peggy. A mí también me animó.","ok",{out:"good",re:["That's why I come every day, sweetheart. This is my second home.","Por eso vengo todos los días, corazón. Esta es mi segunda casa."]}),
-   O("Thank you! Come up and sing with us later!","¡Gracias! ¡Suba luego a cantar con Rosa y conmigo!","ok",{out:"good",re:["Oh, I will! I know all of Elvis!","¡Ay, claro que sí! ¡Me sé todo Elvis!"]}),
+   O("Thank you! Come up and sing with us later!","¡Gracias! ¡Suba luego a cantar con Carolina y conmigo!","ok",{out:"good",re:["Oh, I will! I know all of Elvis!","¡Ay, claro que sí! ¡Me sé todo Elvis!"]}),
    O("Thanks. I'm in a hurry.","Gracias. Tengo prisa.","ok",{out:"fair",re:["Go, go! Everybody's in a hurry. I was too, for sixty years.","¡Vaya, vaya! Todo el mundo tiene prisa. Yo también la tuve, sesenta años."]})]}]}}},
 
 /* 8 ---------- the visitor ---------- */
 {id:"h_visit",lv:2,who:["sam"],cast:["sam"],help:1,title:["Visiting hours","Horario de visitas"],
  sum:["Get a visitor pass, find the right elevator... and convince a very serious guard to give you five more minutes.","Consigue un pase de visita, encuentra el ascensor correcto... y convence a un guardia muy serio de darte cinco minutos más."],idioms:["goosechase","bendrules"],
  keys:[["I'm here to visit a friend.","Vengo a visitar a una amiga."],["Which floor is she on?","¿En qué piso está?"],["Where is the elevator?","¿Dónde está el ascensor?"],["go down the hall","siga por el pasillo"],["on your left / on your right","a su izquierda / a su derecha"],["Could you make an exception?","¿Podría hacer una excepción?"]],
- make(c){return{task:["It's 7:40 in the evening. Visiting hours end at eight. Rosa is in room 214, and you have a gift for her.","Son las 7:40 de la noche. Las visitas terminan a las ocho. Rosa está en la habitación 214 y le llevas un regalo."],turns:[
+ make(c){return{task:["It's 7:40 in the evening. Visiting hours end at eight. Carolina is in room 214, and you have a gift for her.","Son las 7:40 de la noche. Las visitas terminan a las ocho. Carolina está en la habitación 214 y le llevas un regalo."],turns:[
   {easy:[["Are you a patient or a visitor?","¿Es paciente o viene de visita?"],["Who are you here to see?","¿A quién viene a ver?"]],ask:["visitor","A visitor comes to see a person for a short time.","Visitor = visitante, visita."],
    nt:"Visitor = visita. Patient = paciente. I'm here to + verbo: I'm here to visit a friend.",
    npc:[c.g[0]+" Are you visiting somebody?",c.g[1]+" ¿Viene de visita?"],opts:[
-   O("Yes, I'm here to visit a friend. Rosa, room 214.","Sí, vengo a visitar a una amiga. Rosa, habitación 214.","ok",{go:"id"}),
+   O("Yes, I'm here to visit a friend. Carolina, room 214.","Sí, vengo a visitar a una amiga. Carolina, habitación 214.","ok",{go:"id"}),
    O("Yes. I hope I'm not too late!","Sí. ¡Espero que no sea muy tarde!","ok",{go:"late"}),
    O("Yes, I'm here for visit a friend.","Sí, estoy aquí para visitar a una amiga.","bad",{fb:["Use TO + verb: I'm here TO visit a friend.","Usa TO + verbo: I'm here TO visit a friend."]})]},
   {id:"late",nt:"Until eight sharp = hasta las ocho en punto. Sharp = en punto (otro uso de “afilado”). Quarter to eight = 7:45.",
-   npc:["Visiting hours are until eight sharp. You have twenty minutes.","Las visitas son hasta las ocho en punto. Tiene veinte minutos."],go:"id",opts:[O("Twenty minutes is enough. It's Rosa, in room 214.","Veinte minutos alcanzan. Es Rosa, en la habitación 214.")]},
+   npc:["Visiting hours are until eight sharp. You have twenty minutes.","Las visitas son hasta las ocho en punto. Tiene veinte minutos."],go:"id",opts:[O("Twenty minutes is enough. It's Carolina, in room 214.","Veinte minutos alcanzan. Es Carolina, en la habitación 214.")]},
   {id:"id",easy:[["I need to see your ID, and I will give you a pass.","Necesito ver su identificación y le doy un pase."],["ID, please. Then you get a sticker.","Identificación, por favor. Y le doy una etiqueta."]],ask:["pass","A pass is a paper that says you can go in.","Pass = pase."],
    nt:"Visitor pass = pase de visita, casi siempre una etiqueta adhesiva. Where I can see it = donde yo la vea.",
    npc:["ID, please. Good. Wear this pass where people can see it. And what's in the bag?","Identificación, por favor. Bien. Póngase este pase donde se vea. ¿Y qué hay en la bolsa?"],opts:[
@@ -498,8 +498,8 @@ const SH_HOSPITAL=[
    O("Down? To the basement?","¿Abajo? ¿Al sótano?","bad",{fb:["Down the hall = along the hall. You don't go to the basement! Repeat: Down the hall, left, blue elevator.","Down the hall = por el pasillo. ¡No vas al sótano! Repite: Down the hall, left, blue elevator."]})]},
   {id:"green",nt:"Laundry = lavandería. Wild goose chase = búsqueda inútil (literal: perseguir gansos salvajes).",
    npc:["You arrive in the laundry. Last week a man looked for his wife for an hour. A wild goose chase. He came back with clean towels.","Llega a la lavandería. La semana pasada un señor buscó a su esposa una hora. Una búsqueda inútil. Volvió con toallas limpias."],go:"upst",opts:[O("Blue. Definitely the blue one.","El azul. Definitivamente el azul.")]},
-  {id:"upst",nt:"(Llegas, Rosa se ríe, cantan bajito... y de pronto son las 8:01. Sam aparece en la puerta.) Time's up = se acabó el tiempo.",
-   npc:["(You find Rosa. She laughs, she sings... Suddenly it's 8:01, and Sam is at the door.) Visiting hours are over.","(Encuentras a Rosa. Se ríe, canta... De pronto son las 8:01 y Sam está en la puerta.) Se terminó la hora de visita."],opts:[
+  {id:"upst",nt:"(Llegas, Carolina se ríe, cantan bajito... y de pronto son las 8:01. Sam aparece en la puerta.) Time's up = se acabó el tiempo.",
+   npc:["(You find Carolina. She laughs, she sings... Suddenly it's 8:01, and Sam is at the door.) Visiting hours are over.","(Encuentras a Carolina. Se ríe, canta... De pronto son las 8:01 y Sam está en la puerta.) Se terminó la hora de visita."],opts:[
    O("Already? Could we have five more minutes, please?","¿Ya? ¿Nos da cinco minutos más, por favor?","ok",{go:"rules"}),
    O("I'm sorry, we lost track of time!","Perdón, ¡se nos fue la hora!","ok",{go:"rules"}),
    O("Go away! We're singing!","¡Váyase! ¡Estamos cantando!","rude",{go:"rules"})]},
@@ -517,7 +517,7 @@ const SH_HOSPITAL=[
   {id:"song",easy:[["What song were you singing?","¿Qué canción cantaban?"],["What was that song, anyway?","¿Y qué canción era esa?"]],ask:["softly","Softly = not loud.","Softly = bajito, con suavidad."],
    nt:"(Sam no se va.) Lullaby = canción de cuna. Low voice = voz grave. Los gigantes también cantan.",
    npc:["(He doesn't leave.) ...What song was that? My twins like that one.","(No se va.) ...¿Qué canción era esa? A mis gemelos les gusta."],opts:[
-   O("“Happy Birthday.” We need a low voice. Join us!","“Feliz cumpleaños”. Necesitamos una voz grave. ¡Cante con Rosa y conmigo!","ok",{go:"end"}),
+   O("“Happy Birthday.” We need a low voice. Join us!","“Feliz cumpleaños”. Necesitamos una voz grave. ¡Cante con Carolina y conmigo!","ok",{go:"end"}),
    O("“You Are My Sunshine.” Do you know the words?","“You Are My Sunshine”. ¿Se sabe la letra?","ok",{go:"end"})]},
   {id:"end",nt:"(Sam canta. Con voz de contrabajo. Una enfermera aplaude en el pasillo.) Nobody saw this = nadie vio esto.",
    npc:["(Sam sings. He has a voice like a cello. A nurse claps in the hall.) ...Nobody saw this.","(Sam canta. Tiene voz de violonchelo. Una enfermera aplaude en el pasillo.) ...Nadie vio esto."],opts:[

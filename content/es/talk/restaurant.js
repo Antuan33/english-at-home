@@ -273,7 +273,7 @@ const SH_RESTAURANT=[
 {id:"r_check",lv:2,who:["megan"],cast:["megan"],help:1,title:["The check, please","La cuenta, por favor"],
  sum:["Ask for the check, split it with a friend, and leave the right tip. How much is twenty percent?","Pide la cuenta, divídela con alguien y deja la propina correcta. ¿Cuánto es el veinte por ciento?"],idioms:["godutch","mytreat"],
  keys:[["Can we get the check, please?","¿Nos trae la cuenta, por favor?"],["Could you split it?","¿La puede dividir?"],["Is the tip included?","¿La propina está incluida?"],["Can I get this to go?","¿Me lo pone para llevar?"],["Keep the change.","Quédese con el cambio."],["It's on me.","Yo invito."]],
- make(c){return{task:["Dinner is over. You ate with your friend Rosa. The food was $50. You want to split it, and there's half a pizza left.","Terminó la cena. Comiste con tu amiga Rosa. La comida costó $50. Quieres dividir la cuenta, y sobró media pizza."],turns:[
+ make(c){return{task:["Dinner is over. You ate with your friend Carolina. The food was $50. You want to split it, and there's half a pizza left.","Terminó la cena. Comiste con tu amiga Carolina. La comida costó $50. Quieres dividir la cuenta, y sobró media pizza."],turns:[
   {easy:[["Did you finish? Would you like dessert?","¿Terminaron? ¿Quieren postre?"],["You still working on that?","¿Todavía van a seguir con eso?"]],ask:["working on that","Are you still working on that? = are you still eating?","Still working on that? = ¿todavía está comiendo?"],
    nt:"Are you still working on that? = ¿todavía está comiendo? (no pregunta por tu trabajo). Leftovers = sobras.",
    npc:["How was everything? Are you still working on that?","¿Qué tal todo? ¿Todavía va a seguir con eso?"],opts:[
@@ -291,15 +291,15 @@ const SH_RESTAURANT=[
   {id:"dutch",easy:[["Each person pays half. No problem.","Cada persona paga la mitad. No hay problema."],["Going Dutch! Got it.","¡Cada quien lo suyo! Entendido."]],ask:["go Dutch","Go Dutch = each person pays for their own food.","Go Dutch = cada quien paga lo suyo."],
    nt:"Go Dutch = pagar cada quien lo suyo (literal: a la holandesa). $50 entre dos = $25 cada una.",
    npc:["Going Dutch! That's twenty-five each. Kevin and I did that on our first date.","¡Cada quien lo suyo! Son veinticinco cada parte. Kevin y yo hicimos eso en nuestra primera cita."],go:"tipq",opts:[O("And the second date?","¿Y en la segunda?"),O("How romantic! And now you're engaged!","¡Qué romántico! ¡Y ahora se van a casar!")]},
-  {id:"treat",nt:"It's my treat = it's on me = yo invito. (Rosa dice: “No, no, no!” y las dos pelean por la cuenta. Universal.)",
-   npc:["(Rosa says: “No way! You paid last time!” You both pull the check.) Ladies and gentlemen... the fight begins!","(Rosa dice: “¡Ni hablar! ¡La última vez pagaste tú!”. Las dos jalan la cuenta.) Señoras y señores... ¡empieza la pelea!"],opts:[
-   O("Rosa, please! You can pay next time.","¡Rosa, por favor! La próxima pagas tú.","ok",{go:"tipq"}),
+  {id:"treat",nt:"It's my treat = it's on me = yo invito. (Carolina dice: “No, no, no!” y las dos pelean por la cuenta. Universal.)",
+   npc:["(Carolina says: “No way! You paid last time!” You both pull the check.) Ladies and gentlemen... the fight begins!","(Carolina dice: “¡Ni hablar! ¡La última vez pagaste tú!”. Las dos jalan la cuenta.) Señoras y señores... ¡empieza la pelea!"],opts:[
+   O("Carolina, please! You can pay next time.","¡Carolina, por favor! La próxima pagas tú.","ok",{go:"tipq"}),
    O("Okay, okay! Megan, split it in two!","¡Bueno, bueno! Megan, ¡divídala en dos!","ok",{go:"tipq"})]},
   {id:"tipq",easy:[["Here is the check. Do you have any questions?","Aquí está la cuenta. ¿Tiene alguna pregunta?"],["Here ya go. No rush!","Aquí tiene. ¡Sin prisa!"]],ask:["tip","A tip is extra money for the server.","Tip = propina (también “consejo”)."],
    nt:"En EE. UU. la propina normal es 18–20 %. Los meseros ganan poco sueldo: la propina ES su sueldo. En grupos grandes a veces ya viene incluida.",
    npc:["Ha! Here you are. No rush.","¡Ja! Aquí tiene. Sin prisa."],opts:[
    O("Excuse me, is the tip included?","Disculpe, ¿la propina está incluida?","ok",{go:"notinc"}),
-   O("(To Rosa) How much is twenty percent of fifty?","(A Rosa) ¿Cuánto es el veinte por ciento de cincuenta?","ok",{go:"math"})]},
+   O("(To Carolina) How much is twenty percent of fifty?","(A Carolina) ¿Cuánto es el veinte por ciento de cincuenta?","ok",{go:"math"})]},
   {id:"notinc",nt:"Only for groups of six or more = solo para grupos de seis o más. Included = incluida. ¡Mira siempre la cuenta!",
    npc:["No, only for groups of six or more. It's good to ask. Some people pay it twice!","No, solo para grupos de seis o más. Hace bien en preguntar. ¡Hay gente que la paga dos veces!"],go:"math",opts:[O("Thank you. So, twenty percent of fifty is...","Gracias. Entonces, el veinte por ciento de cincuenta es...")]},
   {id:"math",easy:[["The easy way: ten percent is five dollars. Two times five.","La forma fácil: el diez por ciento son cinco dólares. Dos veces cinco."],["Move the dot, then double it!","¡Corra el punto y duplique!"]],ask:["percent","Percent = of each hundred.","Percent = por ciento."],
@@ -319,7 +319,7 @@ const SH_RESTAURANT=[
   {id:"end",nt:"Drive safe = maneje con cuidado. Don't forget your box = no olvide su cajita. Come back soon = vuelva pronto.",
    npc:["Thank you so much! Every tip goes in my wedding shoes jar. Good night, and come back soon!","¡Muchísimas gracias! Cada propina va al frasco de mis zapatos de novia. ¡Buenas noches y vuelva pronto!"],opts:[
    O("Good night, Megan! I want to see those shoes.","¡Buenas noches, Megan! Quiero ver esos zapatos.","ok",{out:"good",re:["You will! They're white, with little stars. ...Wait! Your pizza!","¡Los verá! Son blancos, con estrellitas. ...¡Espere! ¡Su pizza!"]}),
-   O("Thank you! Everything was perfect, even the math.","¡Gracias! Todo perfecto, hasta la matemática.","ok",{out:"good",re:["You two made my night! Good night, Rosa! Next time YOU pay!","¡Me alegraron la noche! ¡Buenas noches, Rosa! ¡La próxima paga USTED!"]}),
+   O("Thank you! Everything was perfect, even the math.","¡Gracias! Todo perfecto, hasta la matemática.","ok",{out:"good",re:["You two made my night! Good night, Carolina! Next time YOU pay!","¡Me alegraron la noche! ¡Buenas noches, Carolina! ¡La próxima paga USTED!"]}),
    O("Bye.","Chao.","ok",{out:"fair",re:["Bye! ...Hey! You forgot your box! (She eats one slice. Just one.)","¡Chao! ...¡Oiga! ¡Olvidó su cajita! (Se come una rebanada. Solo una.)"]})]}]}}},
 /* 6 ---------- the job interview ---------- */
 {id:"r_job",lv:2,who:["claire"],cast:["claire","antoine"],help:1,title:["The job interview","La entrevista de trabajo"],

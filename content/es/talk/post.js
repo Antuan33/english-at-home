@@ -187,9 +187,9 @@ const SH_POST=[
 
 /* 4 ---------- change of address ---------- */
 {id:"o_move",lv:2,who:["dennis"],cast:["dennis"],help:1,title:["A new address","Una nueva dirección"],
- sum:["Your friend Rosa is moving, and she asked you for help. Find out how her mail can follow her to the new house.","Tu amiga Rosa se muda y te pidió ayuda. Averigua cómo su correo puede seguirla a la casa nueva."],idioms:["freshstart","homeheart"],
+ sum:["Your friend Carolina is moving, and she asked you for help. Find out how her mail can follow her to the new house.","Tu amiga Carolina se muda y te pidió ayuda. Averigua cómo su correo puede seguirla a la casa nueva."],idioms:["freshstart","homeheart"],
  keys:[["My friend is moving.","Mi amiga se muda."],["a change of address","un cambio de dirección"],["the old address","la dirección anterior"],["starting on June first","a partir del primero de junio"],["Is it permanent?","¿Es permanente?"],["forward my mail","reenviar mi correo"]],
- make(c){return{task:["Rosa moves on June first, from an apartment to a small house. She's working today. Ask Dennis what she must do.","Rosa se muda el primero de junio, de un apartamento a una casita. Hoy trabaja. Pregúntale a Dennis qué tiene que hacer."],turns:[
+ make(c){return{task:["Carolina moves on June first, from an apartment to a small house. She's working today. Ask Dennis what she must do.","Carolina se muda el primero de junio, de un apartamento a una casita. Hoy trabaja. Pregúntale a Dennis qué tiene que hacer."],turns:[
   {easy:[["How may I help you?","¿En qué puedo ayudarle?"],["What can I do for you today?","¿Qué hago por usted hoy?"]],ask:["move","Move = change your home. Also: change position.","Move = mudarse; también “mover”."],
    nt:"Move = mudarse: She's moving = se muda. “Mudarse de ropa” es distinto: change clothes.",
    npc:[c.g[0]+" How may I help you?",c.g[1]+" ¿En qué puedo ayudarle?"],opts:[
