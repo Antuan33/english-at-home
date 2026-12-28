@@ -12,6 +12,8 @@ content/es/  = contenido para quien recibe ayuda en español
   house/          un archivo por cuarto de la casa (kitchen.js, garage.js...)
   town/           un archivo por lugar del pueblo (bank.js, hospital.js...)
   mall/           un archivo por tienda del centro comercial; common.js tiene lo que comparten las seis
+  talk/           "Talk to the people" en los lugares del pueblo (desde la versión 3.86), un archivo por lugar;
+                  usa lo que está en mall/common.js. Los lugares que ya lo tienen están en TALK_IDS, en index.html.
   audiomode.js    el modo audio (desde la versión 3.80): las 60 conversaciones grabadas, con el texto en inglés
                   y en español y el segundo en que empieza cada frase. Los MP3 están en ../audio_mode/.
   casino.js       el casino: objetos, preguntas de "Who am I?" y "Peggy's Lost Diamond"

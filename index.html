@@ -484,10 +484,13 @@ const CLANG=HL||"es";
 const ROOM_IDS=["kitchen","livingroom","garage","bedroom","gym","office","bathroom","closet","laundry","gameroom","dining","entry","pantry"];
 const SHOP_IDS=["electronics","hair","pet","clothing","dry","hardware"];
 const PL23_IDS=["store","hospital","bank","police","warehouse","restaurant","post","gym","sue","bet","cordova","christina","street"];
+/* Town places with "Talk to the people" (v3.86): content/es/talk/<place>.js. All 13 places have it since v3.89. */
+const TALK_IDS=["store","bank","hospital","restaurant","police","post","warehouse","gym","street","sue","bet","cordova","christina"];
+const talkPack=id=>(SHOP_IDS.includes(id)?"mall/":"talk/")+id;
 const CASINO_SCREENS=["casino","casinoL1","casinoL2","hangman","memory","whoami","diamond"];
 /* Files in the order they had inside the old single file: when two files define the same entry, the later one wins, as before. */
-const PACK_ORDER=["world","people","dictionary","grammar","mall/common",...SHOP_IDS.map(x=>"mall/"+x),...ROOM_IDS.map(x=>"house/"+x),...PL23_IDS.map(x=>"town/"+x),"casino"];
-const PACK_DEPS=n=>n==="casino"?["dictionary",...ROOM_IDS.map(x=>"house/"+x)]:/^(house|town)\//.test(n)?["dictionary","grammar"]:/^mall\/(?!common)/.test(n)?["dictionary","mall/common"]:[];
+const PACK_ORDER=["world","people","dictionary","grammar","mall/common",...SHOP_IDS.map(x=>"mall/"+x),...ROOM_IDS.map(x=>"house/"+x),...PL23_IDS.map(x=>"town/"+x),...TALK_IDS.map(x=>"talk/"+x),"casino"];
+const PACK_DEPS=n=>n==="casino"?["dictionary",...ROOM_IDS.map(x=>"house/"+x)]:/^(house|town)\//.test(n)?["dictionary","grammar"]:/^(mall\/(?!common)|talk\/)/.test(n)?["dictionary","mall/common"]:[];
 const PACK_OK={},PACK_P={},PACK_DEF={};
 let goTok=0,packQ=Promise.resolve();
 /* Shared tables that several files fill in (SCENES, PL1, SH_ID...). Each file's entries are noted, and the table is
@@ -520,8 +523,8 @@ function packsFor(s){if(s==="memory"&&MM_AT)return[(MM_AT.house?"house/":SHOP_ID
   if(s==="memory"||s==="hangman")return["casino",...PL23_IDS.map(x=>"town/"+x),...SHOP_IDS.map(x=>"mall/"+x)];
   if(CASINO_SCREENS.includes(s))return["casino"];
   if(s==="placeL1"||s==="placeMenu"||s==="l4")return[(SHOP_IDS.includes(PL)?"mall/":"town/")+PL];
-  if(s==="shop"||s==="talk"||s==="speak")return["mall/"+SHOP];
-  if(s==="shbook")return SHOP_IDS.map(x=>"mall/"+x);
+  if(s==="shop"||s==="talk"||s==="speak")return[talkPack(SHOP)];
+  if(s==="shbook")return[...SHOP_IDS,...TALK_IDS].map(talkPack);
   if(s==="audiomode")return["audiomode"];
   return[]}
 /* run fn when the files are here; the screen changes only if the player did not go somewhere else meanwhile */
@@ -558,7 +561,7 @@ const REC_BASES=["content/audio/mp3/","https://raw.githubusercontent.com/Antuan3
 let recNow=null,REC_BI=0,recOk=false,recTok=0,recDown=0;
 function hush(){recTok++;if(recNow){const r=recNow;recNow=null;r.stop()}try{speechSynthesis.cancel()}catch(e){}}
 /* the list never blocks the game: without it the browser voice is used */
-function loadAudio(n){if(!/^(common$|casino$|house\/|town\/|mall\/)/.test(n))return Promise.resolve();return AUDIO_P[n]=AUDIO_P[n]||new Promise(res=>{const s=document.createElement("script");s.src="content/audio/"+n+".js";s.onload=s.onerror=()=>res();document.head.appendChild(s)})}
+function loadAudio(n){if(!/^(common$|casino$|house\/|town\/|mall\/|talk\/)/.test(n))return Promise.resolve();return AUDIO_P[n]=AUDIO_P[n]||new Promise(res=>{const s=document.createElement("script");s.src="content/audio/"+n+".js";s.onload=s.onerror=()=>res();document.head.appendChild(s)})}
 loadAudio("common");
 /* files for a text: the longest recorded pieces, cut only between sentences ("Correct! " + the sentence). null = something is missing */
 function recFiles(t,who){const L=AUDIO[VOX[who||"n"]];if(!L)return null;
@@ -898,7 +901,9 @@ function audiomode(){hush();
   if(au.src&&au.dataset.k===src(e)){const d=au.duration||0;$("#amDur").textContent=amFmt(d);$("#amCur").textContent=amFmt(au.currentTime);$("#amFill").style.width=(d?au.currentTime/d*100:0)+"%";hi()}
   else $("#amDur").textContent=amFmt(AM.ph==="radio"?e.dur.radio:e.dur[AM.mode])}
 function shSeen(st,id){return(SHP.seen[st]||{})[id]||0}
-function shop(){const S=SH_STORES[SHOP];setWhere(S.name,"mall");
+/* a store of the shopping center goes back to the mall; a town place (S.back) goes back to its own menu */
+const shBackTo=()=>TALK_IDS.includes(SHOP)?"placeMenu":"mall";
+function shop(){const S=SH_STORES[SHOP],TP=TALK_IDS.includes(SHOP);if(TP)PL=SHOP;setWhere(S.name,shBackTo());
   const nId=Object.keys(SHP.idioms).length;
   app.innerHTML=`<div class="card"><h2>${esc(S.name)}</h2><p class="big" style="font-size:20px">${esc(S.intro[0])}</p>${tdTx(S.intro[0],S.intro[1],false)}
    <div class="sh-cast">${S.cast.map(id=>`<button class="town-p" data-say="This is ${esc(SH_CAST[id].name)}."><img src="${picSrc({id})}" alt=""><span>${esc(SH_CAST[id].short)}</span><small>${esc(SH_CAST[id].job)}</small></button>`).join("")}</div>
@@ -907,9 +912,9 @@ function shop(){const S=SH_STORES[SHOP];setWhere(S.name,"mall");
      <span class="sh-n">${done?"✓":i+1}</span><span class="sh-faces">${(x.cast||x.who).map(id=>`<img src="${picSrc({id})}" alt="">`).join("")}</span>
      <span class="sh-tx"><b>${esc(x.title[0])}</b><small>${esc(x.sum?x.sum[0]:"")}</small><small class="sh-es" lang="es">${esc(x.title[1])}${x.sum?" · "+esc(x.sum[1]):""}</small></span>
      <span class="sh-st">${done?`Done${r==="good"?" ★":""}<br><u>Play again</u>`:"Start"}</span></button></li>`}).join("")}</ol>
-   <div class="row" style="margin-top:16px"><button class="btn alt" id="shBook">My expressions (${nId})</button><button class="btn alt" id="shSpk">Speaking practice</button><button class="btn alt" id="shMm">Memory ${mmEs()}</button><button class="btn alt" id="shAm">🎧 Audio mode</button></div></div>`;
+   <div class="row" style="margin-top:16px"><button class="btn alt" id="shBook">My expressions (${nId})</button><button class="btn alt" id="shSpk">Speaking practice</button><button class="btn alt" id="shMm">Memory ${mmEs()}</button>${TP?"":`<button class="btn alt" id="shAm">🎧 Audio mode</button>`}</div></div>`;
   app.querySelectorAll("[data-sit]").forEach(b=>b.onclick=()=>{const x=S.list().find(y=>y.id===b.dataset.sit);shStart(x.lv,x)});
-  $("#shBook").onclick=()=>go("shbook");$("#shMm").onclick=()=>memoryOpen(false,SHOP,"shop");$("#shAm").onclick=()=>amOpen(SHOP,"shop");$("#shSpk").onclick=()=>{SPK_BACK="shop";go("speak")};
+  $("#shBook").onclick=()=>go("shbook");$("#shMm").onclick=()=>memoryOpen(false,SHOP,"shop");if(!TP)$("#shAm").onclick=()=>amOpen(SHOP,"shop");$("#shSpk").onclick=()=>{SPK_BACK="shop";go("speak")};
   say("Welcome to "+S.name+". Choose a situation.")}
 /* choose the situation seen least (never the same one twice in a row), then a person, a mood and the details */
 function shStart(lv,force){const S=SH_STORES[SHOP],L=S.sit.filter(s=>s.lv===lv);
@@ -990,7 +995,7 @@ function shEnd(){const V=SHV,S=SH_STORES[SHOP],st=SHOP,R=SH_OUT[V.out]||SH_OUT.g
    <h3>Useful phrases</h3>
    <ul class="sh-keys">${V.sit.keys.map(k=>`<li><button class="spk sm" data-say="${esc(k[0])}">${SPK}</button> <b>${esc(k[0])}</b> <span lang="es">${esc(k[1])}</span></li>`).join("")}</ul>
    <div class="row" style="margin-top:16px"><button class="btn honey" id="shAgainLv">Choose another situation</button>
-    ${V.out!=="good"?`<button class="btn alt" id="shRetry">Play this one again</button>`:""}<button class="btn alt" id="shBack">Back to the store</button></div></div>`;
+    ${V.out!=="good"?`<button class="btn alt" id="shRetry">Play this one again</button>`:""}<button class="btn alt" id="shBack">Back to ${esc(S.place||"the store")}</button></div></div>`;
   $("#shAgainLv").onclick=()=>go("shop");$("#shBack").onclick=()=>go("shop");
   const r=$("#shRetry");if(r)r.onclick=()=>shStart(V.lv,V.sit);
   (V.re?shSay(V.re[0],by,V.lv):Promise.resolve()).then(()=>{if(screen==="talk")say(R[0])})}
@@ -1026,7 +1031,7 @@ function speak(){const S=SH_STORES[SHOP];setWhere(S.name+" · Speaking practice"
    <p class="sh-es" lang="es">Escúchate y compárate. Elige una frase, escúchala, grábate y compara tu pronunciación. No necesitas terminar los diálogos.</p>
    <p id="spkCount" class="sh-tip">Practiced: ${nDone} of ${L.length}</p>
    <div id="spkBox"></div>${groups}
-   <div class="row" style="margin-top:16px"><button class="btn alt" id="spkBack">${SPK_BACK==="shop"?"Back to the store":"Back to the shopping center"}</button><button class="btn alt" id="spkTalk">Talk to the people</button></div></div>`;
+   <div class="row" style="margin-top:16px"><button class="btn alt" id="spkBack">${SPK_BACK==="shop"||SPK_BACK==="placeMenu"?"Back to "+esc(S.place||"the store"):"Back to the shopping center"}</button><button class="btn alt" id="spkTalk">Talk to the people</button></div></div>`;
   const open=i=>{cur=i;const x=L[i],box=$("#spkBox");dropRec();
     app.querySelectorAll(".spk-it").forEach(b=>b.classList.toggle("on",+b.dataset.i===i));
     box.innerHTML=`<div class="say"><p style="margin:0;color:var(--muted)">${i+1} of ${L.length} · ${esc(x.sit.title[0])}</p><p class="big" style="margin:6px 0 4px">${esc(x.en)}</p><p class="sh-es" lang="es" style="margin:0 0 12px">${esc(x.es)}</p>${recorderBox(x.en)}
@@ -1050,8 +1055,8 @@ function speak(){const S=SH_STORES[SHOP];setWhere(S.name+" · Speaking practice"
 #spkBox{position:sticky;top:8px;z-index:5}#spkBox .say{box-shadow:0 6px 20px rgba(0,0,0,.12)}`;document.head.appendChild(st)}
   say("Speaking practice. Choose a sentence.")}
 function shbook(){setWhere("My expressions","shop");const ks=Object.keys(SH_ID).filter(k=>SHP.idioms[k]);
-  app.innerHTML=`<div class="card"><h2>My expressions</h2><p>${ks.length} of ${Object.keys(SH_ID).length} expressions. You win new ones when you talk to people in the stores.</p>
-   ${ks.length?ks.map(k=>shIdiomCard(k)+`<p class="sh-from">Heard at ${esc(SHP.idioms[k].store)} · ${SHP.idioms[k].n} time${SHP.idioms[k].n>1?"s":""}</p>`).join(""):`<p class="sh-tip">No expressions yet. Visit Patel Electronics!</p>`}
+  app.innerHTML=`<div class="card"><h2>My expressions</h2><p>${ks.length} of ${Object.keys(SH_ID).length} expressions. You win new ones when you talk to people in the stores and in town.</p>
+   ${ks.length?ks.map(k=>shIdiomCard(k)+`<p class="sh-from">Heard at ${esc(SHP.idioms[k].store)} · ${SHP.idioms[k].n} time${SHP.idioms[k].n>1?"s":""}</p>`).join(""):`<p class="sh-tip">No expressions yet. Talk to the people of Villa Alta!</p>`}
    <div class="row" style="margin-top:16px"><button class="btn alt" id="shBack">Back to the store</button></div></div>`;
   $("#shBack").onclick=()=>go("shop");say("My expressions.")}
 /* ---------- house ---------- */
@@ -1780,6 +1785,9 @@ const PL23=packReg("PL23");
 function usePlace(id){const c=PL1[id],x=PL23[id];SCMENU="placeMenu";SCID="pl_"+id;SCN=c.name;IMG=c.img;KW=c.W;KH=c.H;K=c.K;SING=c.SING;TB={};
   L2=x.L2;L3=x.L3.map(m=>Object.assign({who:x.who,whoId:x.whoId,g:x.g,about:x.about},m));
   SCX={name:c.name,the:c.the,l3t:"Talk with "+x.who};OBJ={};K.forEach(([n,a,b])=>OBJ[n]={n,a,b});S=initState("pl_"+id)}
+/* v3.86: conversations with the people of the place, like in the stores of the shopping center */
+function talkCard(id){if(!TALK_IDS.includes(id))return"";const n=Object.keys(SHP.seen[id]||{}).length,done=n>=10;
+  return`<div class="lv ${done?"done":""}"><span class="st">${n?n+" of 10 done":"New"}</span><h3>Talk to the people ${HL?`<small lang="es" class="mm-es">Conversar con la gente</small>`:""}</h3><p>Ten real-life conversations. You choose what to say, and the ending changes.</p><button class="btn honey" id="tkOpen">${n?"Continue":"Start"}</button><button class="btn alt" id="tkSpk">Speaking practice</button></div>`}
 function placeMenu(){const c=PL1[PL],x=PL23[PL];usePlace(PL);setWhere(c.name,c.back||"town");
   const st=P.places&&P.places[PL]||{},f=(st.l1found||[]).length,l1d=!!st.l1done||f>=c.K.length;
   const L=[["l1","Level 1: Find the objects",`Find ${c.K.length} objects ${c.prep||"in"} ${c.the}. Listen to their names.`,true,l1d?"Done":f?"Continue":"Start"],
@@ -1790,8 +1798,9 @@ function placeMenu(){const c=PL1[PL],x=PL23[PL];usePlace(PL);setWhere(c.name,c.b
   app.innerHTML=`<div class="hero"><img src="${c.img}" alt=""><div><h2 style="font-size:clamp(30px,4vw,46px);margin:0 0 6px;line-height:1.05">${esc(c.name)}</h2><p class="big" style="margin:0 0 12px">Choose a level.</p>${spkBtn(intro)}
    <div class="l3intro" style="margin-top:14px">${face(picSrc({id:x.whoId}),x.who)}<p style="margin:0;color:var(--muted)">${esc(x.about)}</p></div></div></div>
    <div class="levels">${L.map(([k,t,d,u,s])=>{const done=s==="Done",lab=u?s:"Locked";
-   return `<div class="lv ${done?"done":""} ${u?"":"off"}"><span class="st">${lab}</span><h3>${esc(t)}</h3><p>${esc(d)}</p><button class="btn ${u?"honey":""}" data-lv="${k}" ${u?"":"disabled"}>${u?(done?"Play again":s):"Locked"}</button></div>`}).join("")}${memoryCard(false,PL)}</div>`;
+   return `<div class="lv ${done?"done":""} ${u?"":"off"}"><span class="st">${lab}</span><h3>${esc(t)}</h3><p>${esc(d)}</p><button class="btn ${u?"honey":""}" data-lv="${k}" ${u?"":"disabled"}>${u?(done?"Play again":s):"Locked"}</button></div>`}).join("")}${talkCard(PL)}${memoryCard(false,PL)}</div>`;
   $("#mmOpen").onclick=()=>memoryOpen(false,PL,"placeMenu");
+  const tb=$("#tkOpen");if(tb){tb.onclick=()=>{SHOP=PL;go("shop")};$("#tkSpk").onclick=()=>{SHOP=PL;SPK_BACK="placeMenu";go("speak")}}
   app.querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>{const k=b.dataset.lv;if(k==="l1")return go("placeL1");if(k==="l4")return go("l4");
     if(S[k].done){S[k].i=0;S[k].m=0;S[k].seen=false;save()}go(k)});
   say(intro)}
