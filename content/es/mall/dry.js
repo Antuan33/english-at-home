@@ -135,7 +135,7 @@ const SH_DRY=[
    npc:["Korean-Mexican! Kimchi tacos. They're sick. Like, really good. Come by Saturday... oh wait, you got the wedding. Next week, then!","¡Coreano-mexicana! Tacos de kimchi. Son brutales. O sea, muy buenos. Pasa el sábado... ah, espera, tienes la boda. ¡La próxima semana, entonces!"],opts:[
    O("Sick? Are the tacos okay? I don't want to get sick!","¿Sick? ¿Los tacos están bien? ¡No me quiero enfermar!","ok",{go:"sick"}),
    O("Kimchi tacos sound sick! I'll come next week.","¡Los tacos de kimchi suenan brutales! Voy la próxima semana.","ok",{go:"text"}),
-   O("Next week, for sure. Can I bring my "+SPOUSE+"?","La próxima semana, seguro. ¿Puedo llevar a mi "+(PHE?"esposo":"esposa")+"?","ok",{go:"text"})]},
+   O("Next week, for sure. Can I bring my partner?","La próxima semana, seguro. ¿Puedo llevar a mi pareja?","ok",{go:"text"})]},
   {id:"sick",by:"danny",nt:"Ha! = ¡ja! Slang = jerga. Sick = genial, cuando lo dicen los jóvenes. Nobody gets sick = nadie se enferma. Health inspector = inspector de salud.",
    npc:["Ha! No, no! It's slang. Sick means awesome. Nobody gets sick, I promise. The health inspector loves me.","¡Ja! ¡No, no! Es jerga. Sick significa genial. Nadie se enferma, lo prometo. El inspector de salud me adora."],go:"text",opts:[O("Ha! Okay. Then I'll come next week.","¡Ja! Bueno. Entonces voy la próxima semana.")]},
   {id:"text",by:"danny",easy:[["What is your phone number? I will send you a message when the suit is ready.","¿Cuál es su número? Le mando un mensaje cuando el traje esté listo."],["Cool. Gimme your number. I'll text you when the suit's ready. Friday morning, ten o'clock-ish.","Bacán. Dame tu número. Te escribo cuando el traje esté listo. El viernes como a las diez."]],ask:["gimme / -ish","Gimme = give me. Ten-ish = about ten, more or less.","Gimme = give me (dame). Ten-ish = como a las diez, más o menos."],
@@ -215,7 +215,7 @@ const SH_DRY=[
   {id:"danny",by:"danny",easy:[["Mother, our computer keeps all the information. Let me search for it.","Mamá, la computadora guarda toda la información. Déjame buscarlo."],["Mom, relax, I got this. Everything's in the computer now. Lemme look it up.","Mamá, tranquila, yo me encargo. Ahora todo está en la computadora. Déjame buscarlo."]],ask:["I got this","I got this = I can handle it, let me do it.","I got this = yo me encargo, déjamelo a mí."],
    nt:"Danny, el hijo, viene a ayudar. I got this = yo me encargo. Lemme = let me (déjame). Look it up = buscarlo. Ahora todo está en el sistema: ¡hay esperanza!",
    npc:["(Danny comes from the back.) Mom, relax, I got this. Everything's in the computer now. Lemme look it up. What's your last name?","(Danny viene desde atrás.) Mamá, tranquila, yo me encargo. Ahora todo está en la computadora. Déjame buscarlo. ¿Cuál es tu apellido?"],opts:[
-   O("Thanks, Danny! My last name is "+YOU+"... no, sorry, that's my first name!","¡Gracias, Danny! Mi apellido es "+YOU+"... no, perdón, ¡ese es mi nombre!","ok",{go:"first"}),
+   O("Thanks, Danny! My last name is Player One... no, sorry, that's my first name!","¡Gracias, Danny! Mi apellido es Player One... no, perdón, ¡ese es mi nombre!","ok",{go:"first"}),
    O("Thank you. Can you look it up with my phone number?","Gracias. ¿Lo puedes buscar con mi número de teléfono?","ok",{go:"phone"}),
    O("My name is my last name.","Mi nombre es mi apellido.","bad",{fb:["Last name = apellido. First name = nombre. Say: My last name is... and say your family name.","Last name = apellido. First name = nombre. Di: My last name is... y di tu apellido."]})]},
   {id:"first",by:"danny",nt:"First name = nombre. Last name = apellido (o family name, surname). En EE. UU. el apellido va al final. Happens all the time = pasa todo el tiempo.",
@@ -237,7 +237,7 @@ const SH_DRY=[
    O("October? What did I leave in October?","¿Octubre? ¿Qué dejé en octubre?","ok",{go:"coat"}),
    O("That's not mine. I only brought three shirts.","Eso no es mío. Solo traje tres camisas.","ok",{go:"notmine"})]},
   {id:"notmine",by:"danny",nt:"Are you sure? = ¿seguro? Winter coat = abrigo de invierno. Dropped off by = dejado por. Lo dejó tu pareja, ¡a tu nombre!",
-   npc:["You sure? It says: winter coat, dropped off by "+PART+". Under your name.","¿Seguro? Dice: abrigo de invierno, dejado por "+PART+". A tu nombre."],go:"coat",opts:[O("Oh! "+PART+" brought it? I didn't know.","¡Ah! ¿Lo trajo "+PART+"? No sabía.")]},
+   npc:["You sure? It says: winter coat, dropped off by your partner. Under your name.","¿Seguro? Dice: abrigo de invierno, dejado por tu pareja. A tu nombre."],go:"coat",opts:[O("Oh! My partner brought it? I didn't know.","¡Ah! ¿Lo trajo mi pareja? No sabía.")]},
   {id:"coat",by:"danny",easy:[["It is your winter coat. You left it here two months ago.","Es su abrigo de invierno. Lo dejó aquí hace dos meses."],["Your winter coat! Been here two months. It's freezing out there, man. Didn't you miss it?","¡Tu abrigo de invierno! Lleva aquí dos meses. Afuera hace un frío terrible. ¿No lo echaste de menos?"]],ask:["it slipped my mind","It slipped my mind = I forgot (it went out of my head).","It slipped my mind = se me olvidó (se me escapó de la cabeza)."],
    nt:"Been here two months = (It has) been here two months: lleva aquí dos meses (presente perfecto sin “it has”, muy común al hablar). Freezing = helado. Miss = echar de menos. It slipped my mind = se me olvidó.",
    npc:["Your winter coat! Been here two months. It's freezing out there, man. Didn't you miss it?","¡Tu abrigo de invierno! Lleva aquí dos meses. Afuera hace un frío terrible. ¿No lo echaste de menos?"],opts:[
@@ -289,7 +289,7 @@ const SH_DRY=[
    npc:["Shirt, fifteen. Coat, twenty-two. Thirty-seven. Cash? Card?","Camisa, quince. Abrigo, veintidós. Treinta y siete. ¿Efectivo? ¿Tarjeta?"],opts:[
    O("Cash. Here's forty.","Efectivo. Aquí hay cuarenta.","ok",{go:"cash"}),
    O("Card, please.","Con tarjeta, por favor.","ok",{go:"card"}),
-   O("Did "+PART+" already pay for the coat?","¿"+PART+" ya pagó el abrigo?","ok",{go:"paid"})]},
+   O("Did my partner already pay for the coat?","¿Mi pareja ya pagó el abrigo?","ok",{go:"paid"})]},
   {id:"paid",by:"danny",nt:"Let me check = déjame revisar. Nope = no (informal). Not paid = no pagado. Pay at pick-up = se paga al retirar.",
    npc:["(Danny) Lemme check... Nope. Not paid. Here we pay at pick-up.","(Danny) Déjame revisar... No. No está pagado. Aquí se paga al retirar."],go:"pay2",opts:[O("Okay, no problem.","Bueno, no hay problema.")]},
   {id:"pay2",by:"soonja",nt:"Thirty-seven = treinta y siete. Cash? Card? = ¿efectivo? ¿tarjeta?",
@@ -309,14 +309,14 @@ const SH_DRY=[
 
 /* 3 ---------- a wine stain (long version) ---------- */
 {id:"d_wine",lv:2,who:["soonja"],cast:["soonja","danny"],help:1,title:["No promises","No prometo nada"],
- sum:["Red wine on "+PART+"'s favorite white "+(PHE?"shirt":"blouse")+"... and it was your fault. Can Mrs. Kim save it? Can you get out of the doghouse?","Vino tinto en la "+(PHE?"camisa":"blusa")+" blanca favorita de "+PART+"... y fue tu culpa. ¿La Sra. Kim la puede salvar? ¿Podrás salir del castigo?"],idioms:["nopromise","doghouse","spilledmilk"],
+ sum:["Red wine on your partner's favorite white shirt... and it was your fault. Can Mrs. Kim save it? Can you get out of the doghouse?","Vino tinto en la camisa blanca favorita de tu pareja... y fue tu culpa. ¿La Sra. Kim la puede salvar? ¿Podrás salir del castigo?"],idioms:["nopromise","doghouse","spilledmilk"],
  keys:[["a stain","una mancha"],["red wine","vino tinto"],["It was my fault.","Fue mi culpa."],["I was... when...","Estaba... cuando..."],["Can you get it out?","¿La puede sacar?"],["club soda","agua con gas"]],
- make(c){const g=PHE?"shirt":"blouse",ge=PHE?"camisa":"blusa";return{task:["Last night you spilled red wine on "+PART+"'s favorite white "+g+". Explain what happened, say what you tried, and ask if Mrs. Kim can save it.","Anoche derramaste vino tinto en la "+ge+" blanca favorita de "+PART+". Explica qué pasó, di qué intentaste y pregunta si la Sra. Kim la puede salvar."],turns:[
+ make(c){return{task:["Last night you spilled red wine on your partner's favorite white shirt. Explain what happened, say what you tried, and ask if Mrs. Kim can save it.","Anoche derramaste vino tinto en la camisa blanca favorita de tu pareja. Explica qué pasó, di qué intentaste y pregunta si la Sra. Kim la puede salvar."],turns:[
   {easy:[["Hello. I see a stain. What caused it?","Hola. Veo una mancha. ¿Qué la causó?"],["Hello. Oh. Stain. Big. What is?","Hola. Ay. Mancha. Grande. ¿Qué es?"]],ask:["stain","A stain is a dirty mark that's hard to remove.","Un stain es una mancha difícil de quitar."],
    nt:"Stain = mancha. What is? = What is it? (¿qué es?). Vino tinto en inglés es red wine (¡no “tint wine”!). Spill / spilled = derramar / derramé.",
    npc:[c.g[0]+" Oh. Stain. Big. What is?",c.g[1]+" Ay. Mancha. Grande. ¿Qué es?"],opts:[
    O("It's red wine. I spilled it last night.","Es vino tinto. Lo derramé anoche.","ok",{go:"danny"}),
-   O("Red wine. It's "+PART+"'s favorite "+g+", and it was my fault.","Vino tinto. Es la "+ge+" favorita de "+PART+", y fue mi culpa.","ok",{go:"danny"}),
+   O("Red wine. It's my partner's favorite shirt, and it was my fault.","Vino tinto. Es la camisa favorita de mi pareja, y fue mi culpa.","ok",{go:"danny"}),
    O("It's tint wine.","Es vino tinto.","bad",{fb:["In English, vino tinto is red wine. Say: It's red wine.","En inglés, vino tinto es red wine. Di: It's red wine."]})]},
   {id:"danny",by:"danny",easy:[["Oh no. What happened? Was it a party?","Ay, no. ¿Qué pasó? ¿Fue una fiesta?"],["Ooh, red wine. Rough night? Whaddaya do, man?","Uuh, vino tinto. ¿Noche difícil? ¿Qué hiciste, amigo?"]],ask:["whaddaya","Whaddaya = what do you / what did you, in fast speech.","Whaddaya = what do you / what did you, al hablar rápido."],
    nt:"Rough night? = ¿noche difícil? Whaddaya do? = What did you do? (¿qué hiciste?). Cuenta la historia en pasado continuo: I was dancing when... = estaba bailando cuando...",
@@ -333,9 +333,9 @@ const SH_DRY=[
    npc:["So... you're in the doghouse, huh?","Entonces... estás castigado, ¿eh?"],opts:[
    O("Yes! Big time. That's why I came early.","¡Sí! Totalmente. Por eso vine temprano.","ok",{go:"tried"}),
    O("Doghouse? We don't have a dog.","¿Doghouse? No tenemos perro.","ok",{go:"dogq"}),
-   O("No, "+psh+" laughed. But it's "+PHIS+" favorite.","No, se rió. Pero es su favorita.","ok",{go:"tried"})]},
-  {id:"dogq",by:"danny",nt:"Danny explica: it means = significa. Your "+SPOUSE+" is mad at you = tu "+(PHE?"esposo está enojado":"esposa está enojada")+" contigo. Mad = enojado (informal).",
-   npc:["Ha! It's an expression. It means your "+SPOUSE+" is mad at you. Like, you gotta sleep with the dog tonight.","¡Ja! Es una expresión. Significa que tu "+(PHE?"esposo":"esposa")+" está enojad"+(PHE?"o":"a")+" contigo. O sea, esta noche tienes que dormir con el perro."],go:"tried",opts:[O("Then yes, I'm in the doghouse.","Entonces sí, estoy castigado.")]},
+   O("No, we laughed. But it's my partner's favorite.","No, nos reímos. Pero es la favorita de mi pareja.","ok",{go:"tried"})]},
+  {id:"dogq",by:"danny",nt:"Danny explica: it means = significa. Your partner is mad at you = tu pareja está enojada contigo. Mad = enojado (informal).",
+   npc:["Ha! It's an expression. It means your partner is mad at you. Like, you gotta sleep with the dog tonight.","¡Ja! Es una expresión. Significa que tu pareja está enojada contigo. O sea, esta noche tienes que dormir con el perro."],go:"tried",opts:[O("Then yes, I'm in the doghouse.","Entonces sí, estoy castigado.")]},
   {id:"tried",by:"soonja",easy:[["(Mrs. Kim) Did you try to clean it at home? What did you use?","(Sra. Kim) ¿Intentó limpiarla en casa? ¿Qué usó?"],["(Mrs. Kim) Enough talk. You try something at home? What you use?","(Sra. Kim) Basta de charla. ¿Probó algo en casa? ¿Qué usó?"]],ask:["try / tried","Try = intentar. Tried = intenté (past).","Try = intentar. Tried = intenté (pasado)."],
    nt:"“You try something?” = Did you try something? (ella se salta el “did”). Salt = sal. Hot water = agua caliente. Club soda = agua con gas. Tú responde en pasado: I put, I used, I washed.",
    npc:["(Mrs. Kim) Enough talk. You try something at home? What you use?","(Sra. Kim) Basta de charla. ¿Probó algo en casa? ¿Qué usó?"],opts:[
@@ -363,25 +363,25 @@ const SH_DRY=[
    nt:"Silk = seda. Hard = difícil. I try = lo intento (completo: I'll try). No promises = no prometo nada.",
    npc:["(She touches it.) Silk. Red wine. Hard. I try. But no promises.","(La toca.) Seda. Vino tinto. Difícil. Lo intento. Pero no prometo nada."],opts:[
    O("I understand. Thank you for trying.","Entiendo. Gracias por intentarlo.","ok",{go:"when"}),
-   O("Please, Mrs. Kim. "+PSHE+" bought it in Paris on our honeymoon.","Por favor, Sra. Kim. La compró en París en nuestra luna de miel.","ok",{go:"paris"}),
+   O("Please, Mrs. Kim. We bought it in Paris on our honeymoon.","Por favor, Sra. Kim. La compramos en París en nuestra luna de miel.","ok",{go:"paris"}),
    O("If you can't clean it, will you pay for it?","Si no la puede limpiar, ¿usted la paga?","rude",{go:"when"})]},
   {id:"paris",by:"soonja",nt:"Honeymoon = luna de miel. Paris = París. Special = especial. I try very hard = lo intento con todo. Ahora es personal para ella.",
    npc:["Paris? Honeymoon? (She looks at it again, serious.) Okay. Special. I try very hard.","¿París? ¿Luna de miel? (La vuelve a mirar, seria.) Bien. Especial. Lo intento con todo."],go:"when",opts:[O("Thank you so much.","Muchas gracias.")]},
   {id:"when",by:"soonja",easy:[["When do you need it?","¿Para cuándo la necesita?"],["When you need?","¿Cuándo necesita?"]],ask:["when do you need it","When do you need it? = For what day?","¿Para cuándo la necesitas?"],
    nt:"When you need? = When do you need it? Responde con un día y por qué: for = para. Work party = fiesta del trabajo. Next Friday = el próximo viernes.",
    npc:["When you need?","¿Cuándo necesita?"],opts:[
-   O(PSHE+" wants to wear it to "+PHIS+" work party next Friday.","Quiere usarla en la fiesta de su trabajo el próximo viernes.","ok",{go:"thu"}),
+   O("My partner wants to wear it to a work party next Friday.","Mi pareja quiere usarla en una fiesta del trabajo el próximo viernes.","ok",{go:"thu"}),
    O("No rush. Take your time.","Sin apuro. Tómese su tiempo.","ok",{go:"time"})]},
   {id:"time",by:"soonja",nt:"Take your time = tómese su tiempo. Slow is good for silk = lento es bueno para la seda. Ella aprecia la paciencia.",
    npc:["Good. Slow is good for silk. Come Thursday.","Bien. Lento es bueno para seda. Venga jueves."],go:"flowers",opts:[O("Thursday. Perfect.","El jueves. Perfecto.")]},
   {id:"thu",by:"soonja",nt:"Ready Thursday = lista el jueves. One day before = un día antes. Fine = bien.",
    npc:["Okay. Ready Thursday. One day before. Fine.","Bien. Lista jueves. Un día antes. Bien."],go:"flowers",opts:[O("Thank you, Mrs. Kim.","Gracias, Sra. Kim.")]},
-  {id:"flowers",by:"danny",easy:[["While you wait, maybe you should buy your partner some flowers.","Mientras espera, quizás debería comprarle flores a su pareja."],["Pro tip: while you wait, get "+PHER+" some flowers. Gets you outta the doghouse every time. Trust me.","Consejo de experto: mientras esperas, cómprale flores. Te saca del castigo siempre. Créeme."]],ask:["outta","Outta = out of, in fast speech.","Outta = out of (fuera de), al hablar rápido."],
+  {id:"flowers",by:"danny",easy:[["While you wait, maybe you should buy your partner some flowers.","Mientras espera, quizás debería comprarle flores a su pareja."],["Pro tip: while you wait, buy some flowers for your partner. Gets you outta the doghouse every time. Trust me.","Consejo de experto: mientras esperas, compra flores para tu pareja. Te saca del castigo siempre. Créeme."]],ask:["outta","Outta = out of, in fast speech.","Outta = out of (fuera de), al hablar rápido."],
    nt:"Pro tip = consejo de experto. Outta = out of. Gets you outta the doghouse = te saca del castigo. Trust me = créeme. ¿Danny, el soltero, da consejos de pareja?",
-   npc:["Pro tip: while you wait, get "+PHER+" some flowers. Gets you outta the doghouse every time. Trust me.","Consejo de experto: mientras esperas, cómprale flores. Te saca del castigo siempre. Créeme."],opts:[
+   npc:["Pro tip: while you wait, buy some flowers for your partner. Gets you outta the doghouse every time. Trust me.","Consejo de experto: mientras esperas, compra flores para tu pareja. Te saca del castigo siempre. Créeme."],opts:[
    O("Good idea! What kind of flowers?","¡Buena idea! ¿Qué tipo de flores?","ok",{go:"kind"}),
    O("Trust you? You're single, Danny!","¿Creerte? ¡Si eres soltero, Danny!","ok",{go:"single"}),
-   O("Or maybe I'll cook dinner for "+PHER+".","O quizás le cocino la cena.","ok",{go:"cook"})]},
+   O("Or maybe I'll cook a romantic dinner.","O quizás cocino una cena romántica.","ok",{go:"cook"})]},
   {id:"kind",by:"danny",nt:"Not roses = no rosas. Too obvious = muy obvio. Sunflowers = girasoles. Florist = florería. Next door = al lado.",
    npc:["Not roses. Too obvious. Sunflowers! Happy flowers. There's a florist next to the bank.","Rosas no. Muy obvio. ¡Girasoles! Flores felices. Hay una florería al lado del banco."],go:"thursday",opts:[O("Sunflowers. Got it.","Girasoles. Entendido.")]},
   {id:"single",by:"danny",nt:"Ouch = auch, ay. That hurt = eso dolió. True = es verdad. But I read a lot = pero leo mucho. Danny se ríe de sí mismo.",
@@ -396,7 +396,7 @@ const SH_DRY=[
   {id:"pink",by:"soonja",nt:"Yes, I know = sí, lo sé. One more time = una vez más. Saturday = sábado. Or = o. Take now = llévela ahora. Small = chiquito. Nobody see = nadie ve.",
    npc:["Yes. I know. Wine very strong. I can try one more time. Ready Saturday. Or take now. Small. Nobody see.","Sí. Lo sé. Vino muy fuerte. Puedo intentar una vez más. Lista sábado. O llévela ahora. Chiquito. Nadie ve."],opts:[
    O("The party is Friday. I'll take it now. It's almost perfect.","La fiesta es el viernes. Me la llevo ahora. Está casi perfecta.","ok",{go:"secret"}),
-   O("Please try one more time. "+PSHE+" can wear something else on Friday.","Intente una vez más, por favor. El viernes se puede poner otra cosa.","ok",{go:"again"})]},
+   O("Please try one more time. There's no hurry for Friday.","Intente una vez más, por favor. No hay apuro para el viernes.","ok",{go:"again"})]},
   {id:"again",by:"soonja",nt:"(Saturday = sábado.) Now? = ¿ahora? Perfect = perfecta. Patience = paciencia. Good = bien. La paciencia valió la pena.",
    npc:["(Saturday.) Now? (The stain is completely gone.) Patience. Good.","(Sábado.) ¿Ahora? (La mancha desapareció por completo.) Paciencia. Bien."],go:"secret",opts:[O("It's perfect! You're amazing!","¡Está perfecta! ¡Es increíble!")]},
   {id:"secret",by:"soonja",easy:[["I washed it three times with a special method. It's my secret.","La lavé tres veces con un método especial. Es mi secreto."],["Three time wash. Special soap. My secret. Thirty-five year.","Tres vez lavo. Jabón especial. Mi secreto. Treinta y cinco año."]],ask:["my secret","My secret = something I don't tell other people.","My secret = algo que no le cuento a nadie."],
@@ -419,14 +419,14 @@ const SH_DRY=[
    nt:"Gettin' outta = getting out of. Lemme know = let me know (avísame, cuéntame). How it goes = cómo te va. Respuesta en futuro: I'll tell you = te cuento.",
    npc:["Good luck gettin' outta the doghouse, man! Lemme know how it goes.","¡Suerte saliendo del castigo, amigo! Cuéntame cómo te va."],opts:[
    O("I'll let you know! And next time, I'll hold my glass with two hands.","¡Te cuento! Y la próxima vez, voy a agarrar la copa con las dos manos.","ok",{out:"good",re:["(Mrs. Kim) Next time, white wine! Ha! (Danny) Mom made a joke! Mark the calendar!","(Sra. Kim) ¡Próxima vez, vino blanco! ¡Ja! (Danny) ¡Mi mamá hizo un chiste! ¡Anótalo en el calendario!"]}),
-   O("Thank you both. You saved my marriage!","Gracias a los dos. ¡Salvaron mi matrimonio!","ok",{out:"good",re:["(Mrs. Kim) Not save marriage. Save "+g+". Marriage, you save. With flowers.","(Sra. Kim) No salvo matrimonio. Salvo "+ge+". Matrimonio, usted salva. Con flores."]}),
+   O("Thank you both. You saved my marriage!","Gracias a los dos. ¡Salvaron mi matrimonio!","ok",{out:"good",re:["(Mrs. Kim) Not save marriage. Save shirt. Marriage, you save. With flowers.","(Sra. Kim) No salvo matrimonio. Salvo camisa. Matrimonio, usted salva. Con flores."]}),
    O("Thanks. Bye.","Gracias. Chao.","ok",{out:"fair",re:["(Danny) Okay... don't forget the flowers, man!","(Danny) Bueno... ¡no te olvides de las flores, amigo!"]})]}]}}},
 
 /* 4 ---------- alterations (long version) ---------- */
 {id:"d_alter",lv:2,who:["danny"],cast:["danny","soonja"],help:1,title:["A stitch in time","Más vale prevenir"],
- sum:["You lost weight! Now your pants are too big, your jacket lost a button, and "+PART+"'s zipper is broken. Time for alterations.","¡Bajaste de peso! Ahora el pantalón te queda grande, a tu chaqueta le falta un botón y el cierre de "+PART+" está roto. Hora de arreglos."],idioms:["stitch","zipit","allnighter"],
+ sum:["You lost weight! Now your pants are too big, your jacket lost a button, and your partner's zipper is broken. Time for alterations.","¡Bajaste de peso! Ahora el pantalón te queda grande, a tu chaqueta le falta un botón y el cierre de tu pareja está roto. Hora de arreglos."],idioms:["stitch","zipit","allnighter"],
  keys:[["alterations","arreglos de ropa"],["take in / let out","achicar / agrandar"],["hem","basta, dobladillo"],["a missing button","un botón que falta"],["a broken zipper","un cierre roto"],["I've lost weight.","He bajado de peso."]],
- make(c){return{task:["You've lost fifteen pounds! Ask for alterations: your pants, a jacket button, and the zipper on "+PART+"'s dress. You need everything for a dinner on Friday.","¡Bajaste quince libras! Pide arreglos: tu pantalón, un botón de la chaqueta y el cierre del vestido de "+PART+". Necesitas todo para una cena el viernes."],turns:[
+ make(c){return{task:["You've lost fifteen pounds! Ask for alterations: your pants, a jacket button, and the zipper on your partner's coat. You need everything for a dinner on Friday.","¡Bajaste quince libras! Pide arreglos: tu pantalón, un botón de la chaqueta y el cierre del abrigo de tu pareja. Necesitas todo para una cena el viernes."],turns:[
   {easy:[["Hello. Do you need cleaning or alterations?","Hola. ¿Necesita limpieza o arreglos?"],["Hey! Cleaning or alterations today?","¡Hola! ¿Limpieza o arreglos hoy?"]],ask:["alterations","Alterations = changes to clothes so they fit better: shorter, smaller, bigger.","Alterations = arreglos de ropa para que quede mejor: más corta, más chica, más grande."],
    nt:"Alterations = arreglos de costura. Danny creció aquí y habla como nativo, rápido y con jerga. Take in = achicar. Let out = agrandar.",
    npc:[c.g[0]+" Cleaning or alterations today?",c.g[1]+" ¿Limpieza o arreglos hoy?"],opts:[
@@ -436,7 +436,7 @@ const SH_DRY=[
   {id:"lost",easy:[["Congratulations. How did you lose the weight?","Felicitaciones. ¿Cómo bajó de peso?"],["Whoa, look at you! Congrats! How'd you do it?","¡Epa, mírate! ¡Felicitaciones! ¿Cómo lo hiciste?"]],ask:["how'd","How'd = how did, in fast speech.","How'd = how did, al hablar rápido."],
    nt:"How'd you do it? = How did you do it? (¿cómo lo hiciste?). Lose weight = bajar de peso. Gain weight / put on weight = subir de peso. Responde con pasado o presente perfecto: I've been walking = he estado caminando.",
    npc:["Whoa, look at you! Congrats! How'd you do it?","¡Epa, mírate! ¡Felicitaciones! ¿Cómo lo hiciste?"],opts:[
-   O("I've been walking with "+PART+" every evening. Forty-five minutes.","He estado caminando con "+PART+" todas las tardes. Cuarenta y cinco minutos.","ok",{go:"walk"}),
+   O("I've been walking with my partner every evening. Forty-five minutes.","He estado caminando con mi pareja todas las tardes. Cuarenta y cinco minutos.","ok",{go:"walk"}),
    O("I stopped drinking soda. No more sugar!","Dejé de tomar bebidas. ¡Nada más de azúcar!","ok",{go:"soda"}),
    O("The stress of learning English! Ha!","¡El estrés de aprender inglés! ¡Ja!","ok",{go:"stress"})]},
   {id:"walk",nt:"Respect = respeto (aquí: te admiro). Every evening = todas las tardes. Me = yo. Opposite = lo contrario. Gained = subí (pasado de gain).",
@@ -491,8 +491,8 @@ const SH_DRY=[
   {id:"zip",by:"danny",easy:[["Did you mention something else? A zipper?","¿Mencionó algo más? ¿Un cierre?"],["You said somethin' about a zipper?","¿Dijiste algo de un cierre?"]],ask:["zipper","A zipper is the metal or plastic thing that opens and closes clothes, bags or jackets.","Un zipper es un cierre (cremallera)."],
    nt:"Zipper = cierre, cremallera. Stuck = trabado. Broken = roto. Somethin' = something. Zip = cerrar el cierre.",
    npc:["You said somethin' about a zipper?","¿Dijiste algo de un cierre?"],opts:[
-   O("Yes. "+PART+"'s dress. The zipper is stuck.","Sí. El vestido de "+PART+". El cierre está trabado.","ok",{go:"stuck"}),
-   O("Yes, it's broken. "+PART+" pulled too hard.","Sí, está roto. "+PART+" tiró muy fuerte.","ok",{go:"stuck"}),
+   O("Yes. My partner's coat. The zipper is stuck.","Sí. El abrigo de mi pareja. El cierre está trabado.","ok",{go:"stuck"}),
+   O("Yes, it's broken. My partner pulled too hard.","Sí, está roto. Mi pareja tiró muy fuerte.","ok",{go:"stuck"}),
    O("No, forget it. I'll fix it at home.","No, olvídalo. Lo arreglo en casa.","ok",{go:"home"})]},
   {id:"home",by:"danny",nt:"You sure? = ¿seguro? Zippers are tricky = los cierres son complicados. Last time I tried = la última vez que intenté. Danny te convence.",
    npc:["You sure? Zippers are tricky, man. Last time I tried, I broke three. Mom laughed for a week.","¿Seguro? Los cierres son complicados, amigo. La última vez que intenté, rompí tres. Mi mamá se rió una semana."],go:"stuck",opts:[O("Ha! Okay, you fix it. It's stuck.","¡Ja! Bueno, arréglalo tú. Está trabado.")]},
@@ -537,7 +537,7 @@ const SH_DRY=[
    nt:"(Friday = viernes.) Ta-da = tarán. Try 'em on = pruébatelos. How do they fit? = ¿cómo te quedan?",
    npc:["(Friday, noon.) Ta-da! Try 'em on, man. How do they fit?","(Viernes, mediodía.) ¡Tarán! Pruébatelos, amigo. ¿Cómo te quedan?"],opts:[
    O("They fit perfectly! Like they were made for me.","¡Me quedan perfectos! Como hechos para mí.","ok",{go:"pay"}),
-   O("Perfect. And the zipper works great. "+PART+" will be happy.","Perfecto. Y el cierre funciona genial. "+PART+" va a estar feliz.","ok",{go:"pay"})]},
+   O("Perfect. And the zipper works great. My partner will be happy.","Perfecto. Y el cierre funciona genial. Mi pareja va a estar feliz.","ok",{go:"pay"})]},
   {id:"pay",by:"soonja",nt:"Cash? Card? = ¿efectivo? ¿tarjeta? Ella siempre pregunta igual. Responde completo.",
    npc:["(Mrs. Kim) Good. Cash? Card?","(Sra. Kim) Bien. ¿Efectivo? ¿Tarjeta?"],opts:[
    O("Cash. Here you go.","Efectivo. Aquí tiene.","ok",{go:"bye"}),
@@ -650,9 +650,9 @@ const SH_DRY=[
    npc:["(Mrs. Kim, after a long silence) ...Okay. Go. But I taste every recipe first. Too much salt, no truck!","(Sra. Kim, tras un largo silencio) ...Bueno. Ve. Pero yo pruebo cada receta primero. ¡Mucha sal, no hay camión!"],opts:[
    O("Danny, did you hear that? She said yes!","Danny, ¿escuchaste? ¡Dijo que sí!","ok",{go:"party"}),
    O("Ha! The tacos were a little salty today, Mrs. Kim.","¡Ja! Hoy los tacos estaban un poco salados, Sra. Kim.","ok",{go:"party"})]},
-  {id:"party",by:"danny",easy:[["Thank you so much. Please come to my tasting this Saturday at the restaurant.","Muchas gracias. Por favor, venga a mi degustación este sábado en el restaurante."],["Dude! You helped me so much. Saturday I'm cookin' at Rosa's. Come! Bring "+PART+". I'm gonna cook up a storm!","¡Amigo! Me ayudaste un montón. El sábado cocino en Rosa's. ¡Ven! Trae a "+PART+". ¡Voy a cocinar como loco!"]],ask:["cook up a storm","Cook up a storm = cook a lot of food, with a lot of energy.","Cook up a storm = cocinar muchísimo, con mucha energía."],
+  {id:"party",by:"danny",easy:[["Thank you so much. Please come to my tasting this Saturday at the restaurant.","Muchas gracias. Por favor, venga a mi degustación este sábado en el restaurante."],["Dude! You helped me so much. Saturday I'm cookin' at Rosa's. Come! Bring your partner. I'm gonna cook up a storm!","¡Amigo! Me ayudaste un montón. El sábado cocino en Rosa's. ¡Ven! Trae a tu pareja. ¡Voy a cocinar como loco!"]],ask:["cook up a storm","Cook up a storm = cook a lot of food, with a lot of energy.","Cook up a storm = cocinar muchísimo, con mucha energía."],
    nt:"Cook up a storm = cocinar un montón (una tormenta de comida). Cookin' = cooking. Bring = trae. Saturday = sábado. Responde en futuro: We'll be there = ahí estaremos.",
-   npc:["Dude! You helped me so much. Saturday I'm cookin' at Rosa's. Come! Bring "+PART+". I'm gonna cook up a storm!","¡Amigo! Me ayudaste un montón. El sábado cocino en Rosa's. ¡Ven! Trae a "+PART+". ¡Voy a cocinar como loco!"],opts:[
+   npc:["Dude! You helped me so much. Saturday I'm cookin' at Rosa's. Come! Bring your partner. I'm gonna cook up a storm!","¡Amigo! Me ayudaste un montón. El sábado cocino en Rosa's. ¡Ven! Trae a tu pareja. ¡Voy a cocinar como loco!"],opts:[
    O("We'll be there! And I'll be your first customer at Kimchi Loco.","¡Ahí estaremos! Y voy a ser tu primer cliente en el food truck.","ok",{out:"good",re:["(Danny) First customer eats free! Forever! (Mrs. Kim) Forever? Danny. Business. Zip it.","(Danny) ¡El primer cliente come gratis! ¡Para siempre! (Sra. Kim) ¿Para siempre? Danny. Negocio. Cállate."]}),
    O("Saturday? I'll bring my appetite. And maybe a little lime.","¿El sábado? Llevo el hambre. Y quizás un poco de limón.","ok",{out:"good",re:["Ha! Lime's already in the recipe, thanks to you. See you Saturday!","¡Ja! El limón ya está en la receta, gracias a ti. ¡Nos vemos el sábado!"]}),
    O("Maybe. I'm busy.","Quizás. Estoy ocupado.","ok",{out:"fair",re:["Oh... okay. No worries. The invitation is open, man.","Ah... bueno. No te preocupes. La invitación sigue en pie, amigo."]})]}]}}},
@@ -814,7 +814,7 @@ const SH_DRY=[
    nt:"Press = planchar (en tintorería). Wrinkled = arrugado. Iron = plancha / planchar. Too = también (al final de la frase).",
    npc:["Anything else? We can press your shirt too, if you want. Is it wrinkled?","¿Algo más? También podemos planchar tu camisa, si quieres. ¿Está arrugada?"],opts:[
    O("Oh, good idea! My white shirt is super wrinkled.","¡Ah, buena idea! Mi camisa blanca está súper arrugada.","ok",{go:"shirt"}),
-   O("No, just the suit. "+PART+" is gonna iron my shirt tonight.","No, solo el traje. "+PART+" va a planchar mi camisa esta noche.","ok",{go:"tie"})]},
+   O("No, just the suit. My partner is gonna iron my shirt tonight.","No, solo el traje. Mi pareja va a planchar mi camisa esta noche.","ok",{go:"tie"})]},
   {id:"shirt",nt:"Starch = almidón. Stiff = tieso, duro. Light starch = poco almidón. Three-fifty = $3.50 (los precios se dicen así).",
    npc:["Sure. Shirts are three-fifty. Starch or no starch? Some guys like it stiff.","Claro. Las camisas son tres cincuenta. ¿Con almidón o sin almidón? A algunos les gusta tiesa."],go:"tie",opts:[
    O("Light starch, please.","Poco almidón, por favor."),
@@ -841,7 +841,7 @@ const SH_DRY=[
   {id:"husb",by:"soonja",nt:"He was good man = era buen hombre (lo correcto: a good man). Quiet = callado. He fix everything = él arreglaba todo (lo correcto: he fixed / he used to fix).",
    npc:["(Mrs. Kim) Thank you. He was good man. Quiet. He fix everything in this store. Every machine. (She smiles.)","(Sra. Kim) Gracias. Era buen hombre. Callado. Arreglaba todo en esta tienda. Cada máquina. (Sonríe.)"],go:"fee2",opts:[O("He sounds like a wonderful man.","Suena como un hombre maravilloso.")]},
   {id:"country",by:"soonja",nt:"Food is love = la comida es amor. Same in Korea = igual en Corea. You bring food? = ¿usted lleva comida? Soup = sopa. Pot = olla. Gonna = going to.",
-   npc:["(Mrs. Kim) Yes? Same in Korea. Food is love. You bring food to Tony's family?","(Sra. Kim) ¿Sí? Igual en Corea. La comida es amor. ¿Usted lleva comida a la familia de Tony?"],go:"fee2",opts:[O("Yes. "+PART+"'s gonna make a big pot of soup tonight.","Sí. "+PART+" va a hacer una olla grande de sopa esta noche.")]},
+   npc:["(Mrs. Kim) Yes? Same in Korea. Food is love. You bring food to Tony's family?","(Sra. Kim) ¿Sí? Igual en Corea. La comida es amor. ¿Usted lleva comida a la familia de Tony?"],go:"fee2",opts:[O("Yes. My partner's gonna make a big pot of soup tonight.","Sí. Mi pareja va a hacer una olla grande de sopa esta noche.")]},
   {id:"fee2",by:"soonja",easy:[["(Mrs. Kim) There is no rush fee for a funeral. I will clean it myself.","(Sra. Kim) No hay recargo por urgencia para un funeral. Lo limpio yo misma."],["(Mrs. Kim) Rush fee? No. Funeral, no fee. I clean myself.","(Sra. Kim) ¿Recargo? No. Funeral, sin recargo. Lo limpio yo."]],ask:["myself","I'll do it myself = I'll do it, not another person.","I'll do it myself = lo hago yo misma."],
    nt:"La Sra. Kim tiene un corazón dulce. No fee = sin recargo. Myself = yo misma. That means a lot = significa mucho para mí. ¡Cuidado con abusar de su amabilidad!",
    npc:["(Mrs. Kim) Danny, rush fee? No. Funeral, no fee. I clean myself.","(Sra. Kim) Danny, ¿recargo? No. Funeral, sin recargo. Lo limpio yo."],opts:[
@@ -967,14 +967,14 @@ const SH_DRY=[
 
 /* 9 ---------- the anniversary (long version) ---------- */
 {id:"d_anniv",lv:2,who:["danny"],cast:["danny","soonja"],help:1,title:["Tying the knot again","Casarse otra vez"],
- sum:["You and "+PART+" are renewing your vows. Bring your old wedding suit, tell Danny how you met and proposed... and find out if the suit still fits.",PART+" y tú van a renovar sus votos. Trae tu viejo traje de novio, cuéntale a Danny cómo se conocieron y cómo fue la propuesta... y descubre si el traje todavía te queda."],idioms:["knot","timeflies","popq","headheels"],
+ sum:["You and your partner are renewing your vows. Bring your old wedding suit, tell Danny how you met and proposed... and find out if the suit still fits.","Tu pareja y tú van a renovar sus votos. Trae tu viejo traje de novio, cuéntale a Danny cómo se conocieron y cómo fue la propuesta... y descubre si el traje todavía te queda."],idioms:["knot","timeflies","popq","headheels"],
  keys:[["our wedding anniversary","nuestro aniversario de bodas"],["We've been married for...","Llevamos ... casados."],["How did you meet?","¿Cómo se conocieron?"],["It still fits!","¡Todavía me queda!"],["let it out","agrandarlo"],["a vow renewal","una renovación de votos"]],
- make(c){const d=PHE?"suit":"dress",de=PHE?"traje":"vestido";return{task:["You and "+PART+" are going to renew your vows. Bring your old wedding suit to clean. Tell Danny your love story: use the past (met, got married), the present perfect (have been married) and the future (we're gonna).",PART+" y tú van a renovar sus votos. Trae tu traje de boda para limpiarlo. Cuéntale a Danny su historia de amor: usa el pasado (met, got married), el presente perfecto (have been married) y el futuro (we're gonna)."],turns:[
+ make(c){return{task:["You and your partner are going to renew your vows. Bring your old wedding suit to clean. Tell Danny your love story: use the past (met, got married), the present perfect (have been married) and the future (we're gonna).","Tu pareja y tú van a renovar sus votos. Trae tu traje de boda para limpiarlo. Cuéntale a Danny su historia de amor: usa el pasado (met, got married), el presente perfecto (have been married) y el futuro (we're gonna)."],turns:[
   {easy:[["Hello. That garment bag looks old. What is inside?","Hola. Esa funda se ve antigua. ¿Qué hay adentro?"],["Hey! Whoa, what's in the bag? It looks vintage.","¡Hola! Epa, ¿qué hay en la funda? Se ve antigua."]],ask:["vintage","Vintage = old, but good and stylish.","Vintage = antiguo, pero bonito y con estilo."],
    nt:"Vintage = antiguo con estilo. Garment bag = funda de ropa. Wedding suit = traje de novio. Renew our vows = renovar nuestros votos. Next month = el próximo mes (sin “the”).",
    npc:[c.g[0]+" Whoa, what's in the bag? It looks vintage.",c.g[1]+" Epa, ¿qué hay en la funda? Se ve antigua."],opts:[
    O("It's my wedding suit! Our anniversary is next month.","¡Es mi traje de novio! Nuestro aniversario es el próximo mes.","ok",{go:"wed"}),
-   O("My wedding suit. "+PART+" and I are gonna renew our vows.","Mi traje de novio. "+PART+" y yo vamos a renovar nuestros votos.","ok",{go:"wed"}),
+   O("My wedding suit. My soul mate and I are gonna renew our vows.","Mi traje de novio. Mi alma gemela y yo vamos a renovar nuestros votos.","ok",{go:"wed"}),
    O("It's my wedding suit. Our anniversary is the next month.","Es mi traje de novio. Nuestro aniversario es el próximo mes.","bad",{fb:["Don't use “the” with next/last + time: next month, last year, next Friday.","No uses “the” con next/last + tiempo: next month, last year, next Friday."]})]},
   {id:"wed",easy:[["Congratulations! How many years have you been married?","¡Felicitaciones! ¿Cuántos años llevan casados?"],["No way! Congrats! How long have you guys been married?","¡No puede ser! ¡Felicitaciones! ¿Cuánto llevan casados?"]],ask:["How long have you been married?","Present perfect: from the past until now. Answer: for twenty years / since 2006.","Presente perfecto: desde el pasado hasta ahora. Respuesta: for twenty years / since 2006."],
    nt:"How long have you been married? = ¿cuánto llevan casados? Respuesta: We've been married for twenty years. Tie the knot = casarse. Time flies = el tiempo vuela.",
@@ -996,9 +996,9 @@ const SH_DRY=[
   {id:"meet",easy:[["How did you meet your partner?","¿Cómo conoció a su pareja?"],["Okay, I need the whole story. How'd you two meet?","Bueno, necesito toda la historia. ¿Cómo se conocieron?"]],ask:["How'd you meet?","How'd = How did. How did you meet? = how did you know each other the first time?","How'd = How did. ¿Cómo se conocieron?"],
    nt:"Meet / met = conocer a alguien por primera vez. ¡Ojo! Know / knew = saber, conocer (ya). At a party = en una fiesta (at, no in). Head over heels = perdidamente enamorado.",
    npc:["Okay, I need the whole story. How'd you two meet?","Bueno, necesito toda la historia. ¿Cómo se conocieron?"],opts:[
-   O("At a friend's party. "+PSHE+" stepped on my foot while we were dancing!","En la fiesta de un amigo. ¡Me pisó mientras bailábamos!","ok",{go:"dance"}),
+   O("At a friend's party. My soul mate stepped on my foot while we were dancing!","En la fiesta de un amigo. ¡Mi alma gemela me pisó mientras bailábamos!","ok",{go:"dance"}),
    O("At work. I fell head over heels the first day.","En el trabajo. Me enamoré perdidamente el primer día.","ok",{go:"work"}),
-   O("I knew "+PHER+" in a party.","La conocí en una fiesta.","bad",{fb:["For the first time, use met, not knew: I met "+PHER+" at a party. (at a party, not in)","Para la primera vez, usa met, no knew: I met "+PHER+" at a party. (at a party, no in)"]})]},
+   O("I knew my soul mate in a party.","Conocí a mi alma gemela en una fiesta.","bad",{fb:["For the first time, use met, not knew: I met my soul mate at a party. (at a party, not in)","Para la primera vez, usa met, no knew: I met my soul mate at a party. (at a party, no in)"]})]},
   {id:"dance",nt:"Stepped on = pisó. Were dancing = estábamos bailando (pasado continuo). Meet-cute = encuentro tierno, como en las películas. Adorable = adorable.",
    npc:["Ha! That's adorable. That's a real movie meet-cute!","¡Ja! Qué adorable. ¡Un encuentro de película!"],go:"propose",opts:[O("Ha! Yeah, like a movie. And my foot hurt for a week.","¡Ja! Sí, como una película. Y me dolió el pie una semana.")]},
   {id:"work",nt:"Head over heels = perdidamente enamorado (literalmente, “de cabeza sobre los talones”). Single = soltero. Your day will come = ya te llegará.",
@@ -1007,12 +1007,12 @@ const SH_DRY=[
    nt:"Pop the question = pedir matrimonio. On one knee = con una rodilla en el suelo (on, no in). Propose = proponer matrimonio. Ring = anillo. Sand = arena.",
    npc:["Okay, okay. And how'd you pop the question? Down on one knee?","Bueno, bueno. ¿Y cómo fue la propuesta? ¿Con una rodilla en el suelo?"],opts:[
    O("Yes! At the beach, at sunset. I was so nervous, I dropped the ring in the sand.","¡Sí! En la playa, al atardecer. Estaba tan nervioso que se me cayó el anillo en la arena.","ok",{go:"sand"}),
-   O("Actually, "+psh+" proposed to me!","¡En realidad, me lo propuso "+(PHE?"él":"ella")+"!","ok",{go:"sheprop"}),
+   O("Actually, my soul mate proposed to me!","¡En realidad, mi alma gemela me lo propuso a mí!","ok",{go:"sheprop"}),
    O("Yes, I popped the question in one knee.","Sí, hice la pregunta en una rodilla.","bad",{fb:["The preposition is on: on one knee. Say: Yes, I got down on one knee.","La preposición es on: on one knee. Di: Yes, I got down on one knee."]})]},
   {id:"sand",nt:"You dropped the ring?! = ¿¡se te cayó el anillo!? Dude = amigo, tipo (jerga). Did you find it? = ¿lo encontraste? Half the beach = media playa.",
    npc:["You dropped the ring?! Dude! Did you find it?","¿¡Se te cayó el anillo!? ¡Amigo! ¿Lo encontraste?"],go:"fit",opts:[O("After twenty minutes! Half the beach was helping us.","¡Después de veinte minutos! Media playa nos estaba ayudando.")]},
-  {id:"sheprop",nt:"For real? = ¿en serio? (jerga). Knew what "+psh+" wanted = sabía lo que quería. If I wait for you, I'll be old = si te espero, voy a estar viejo/a (primer condicional).",
-   npc:["For real? That's awesome! "+PSHE+" knew what "+psh+" wanted.","¿En serio? ¡Genial! Sabía lo que quería."],go:"fit",opts:[O("Yep. "+PSHE+" said: “If I wait for you, I'll be old.”","Sí. Me dijo: “Si te espero, voy a estar "+(PHE?"viejo":"vieja")+".”")]},
+  {id:"sheprop",nt:"For real? = ¿en serio? (jerga). True love = amor verdadero. If I wait for you, I'll be old = si te espero, me voy a hacer mayor (primer condicional).",
+   npc:["For real? That's awesome! That's true love.","¿En serio? ¡Genial! Eso es amor verdadero."],go:"fit",opts:[O("Yep. With these words: “If I wait for you, I'll be old.”","Sí. Con estas palabras: “Si te espero, me voy a hacer mayor.”")]},
   {id:"fit",easy:[["Before we clean it, please try it on. Does it still fit?","Antes de limpiarlo, pruébeselo, por favor. ¿Todavía le queda?"],["Real question: does it still fit? Twenty years is a lotta tacos. Go try it on!","Pregunta seria: ¿todavía te queda? Veinte años son muchos tacos. ¡Anda a probártelo!"]],ask:["a lotta","A lotta = a lot of (how people say it fast).","A lotta = a lot of (mucho/s), así se pronuncia rápido."],
    nt:"Does it still fit? = ¿todavía te queda? Still = todavía. A lotta = a lot of. Fitting room = probador. Danny bromea: veinte años de comida.",
    npc:["Real question: does it still fit? Twenty years is a lotta tacos. Go try it on!","Pregunta seria: ¿todavía te queda? Veinte años son muchos tacos. ¡Anda a probártelo!"],opts:[
@@ -1036,13 +1036,13 @@ const SH_DRY=[
    O("Forty? Could you do thirty-five?","¿Cuarenta? ¿Podría dejarlo en treinta y cinco?","ok",{go:"haggle"})]},
   {id:"haggle",by:"soonja",nt:"Don't tell nobody = no le diga a nadie. Es una doble negación muy común al hablar, pero lo correcto es “Don't tell anybody”.",
    npc:["(Mrs. Kim) Thirty-five? Hmm. (She looks at Danny.) For anniversary... okay. Thirty-five. Don't tell nobody.","(Sra. Kim) ¿Treinta y cinco? Mmm. (Mira a Danny.) Por aniversario... bueno. Treinta y cinco. No le diga a nadie."],go:"dress",opts:[O("My lips are sealed. Thank you!","Mis labios están sellados. ¡Gracias!")]},
-  {id:"dress",easy:[["What about "+PART+"? Will "+psh+" wear the same "+d+"?","¿Y "+PART+"? ¿Va a usar el mismo "+de+"?"],["And what about "+PART+"? Is "+psh+" wearin' the same "+d+"?","¿Y "+PART+"? ¿Va a usar el mismo "+de+"?"]],ask:["wearin'","Wearin' = wearing. Americans often drop the g in -ing.","Wearin' = wearing. Al hablar, muchos “se comen” la g del -ing."],
-   nt:"Wearin' = wearing. Is "+psh+" wearing...? = ¿va a usar...? (presente continuo para planes). Bring it in = tráelo. I haven't seen it = no lo he visto.",
-   npc:["And what about "+PART+"? Is "+psh+" wearin' the same "+d+"?","¿Y "+PART+"? ¿Va a usar el mismo "+de+"?"],opts:[
-   O("Yes! "+PSHE+"'s gonna bring it in tomorrow. It needs cleaning too.","¡Sí! Lo va a traer mañana. También necesita limpieza.","ok",{go:"bring"}),
-   O("No. "+PSHE+" bought a new one. It's a surprise, so I haven't seen it.","No. Se compró uno nuevo. Es sorpresa, así que no lo he visto.","ok",{go:"surprise"})]},
+  {id:"dress",easy:[["What about your partner? Will your partner wear the same outfit?","¿Y su pareja? ¿Va a usar el mismo conjunto?"],["And what about your partner? Wearin' the same outfit?","¿Y tu pareja? ¿Va a usar el mismo conjunto?"]],ask:["wearin'","Wearin' = wearing. Americans often drop the g in -ing.","Wearin' = wearing. Al hablar, muchos “se comen” la g del -ing."],
+   nt:"Wearin' = wearing. Will your partner wear...? = ¿tu pareja va a usar...? Outfit = conjunto, ropa. Bring it in = tráelo. I haven't seen it = no lo he visto.",
+   npc:["And what about your partner? Wearin' the same outfit?","¿Y tu pareja? ¿Va a usar el mismo conjunto?"],opts:[
+   O("Yes! We're gonna bring it in tomorrow. It needs cleaning too.","¡Sí! Lo vamos a traer mañana. También necesita limpieza.","ok",{go:"bring"}),
+   O("No, a new one. It's a surprise, so I haven't seen it.","No, uno nuevo. Es sorpresa, así que no lo he visto.","ok",{go:"surprise"})]},
   {id:"bring",nt:"Bring it in = tráelo (a la tienda). Old fabric = tela antigua. Magic = magia. Mom's = Mom is.",
-   npc:["Cool, bring it in. My mom's magic with old fabric. Twenty years? No problem.","Bacán, tráelo. Mi mamá hace magia con telas antiguas. ¿Veinte años? No hay problema."],go:"plan",opts:[O("Great. "+PSHE+"'ll be happy to hear that.","Genial. Se va a alegrar de escuchar eso.")]},
+   npc:["Cool, bring it in. My mom's magic with old fabric. Twenty years? No problem.","Bacán, tráelo. Mi mamá hace magia con telas antiguas. ¿Veinte años? No hay problema."],go:"plan",opts:[O("Great. My soul mate will be happy to hear that.","Genial. Mi alma gemela se va a alegrar de escuchar eso.")]},
   {id:"surprise",nt:"Ooh, a secret = uh, un secreto. Smart move = jugada inteligente. Bad luck = mala suerte (ver el vestido antes de la boda, según la tradición).",
    npc:["Ooh, a secret! Smart move. They say it's bad luck to see it before the big day.","¡Uh, un secreto! Buena jugada. Dicen que trae mala suerte verlo antes del gran día."],go:"plan",opts:[O("Exactly. I'm not gonna peek.","Exacto. No voy a espiar.")]},
   {id:"plan",easy:[["What are your plans for the celebration?","¿Qué planes tienen para la celebración?"],["So what's the plan? Big party?","¿Y cuál es el plan? ¿Gran fiesta?"]],ask:["What's the plan?","What's the plan? = what are you going to do?","What's the plan? = ¿cuál es el plan?, ¿qué van a hacer?"],
@@ -1061,7 +1061,7 @@ const SH_DRY=[
    O("Yes! I wrote them last night. Wanna hear the first line?","¡Sí! Los escribí anoche. ¿Quieres escuchar la primera línea?","ok",{go:"line"}),
    O("Not yet. I will write them yesterday.","Todavía no. Los escribiré ayer.","bad",{fb:["“Will” is future, but yesterday is the past. Say: Not yet. I'm gonna write them tomorrow.","“Will” es futuro, pero yesterday es pasado. Di: Not yet. I'm gonna write them tomorrow."]})]},
   {id:"help",nt:"Danny da una idea genial: pasado (what you loved then), presente (what you love now) y futuro (what you'll do). Boom = ¡listo!",
-   npc:["Easy. Three parts. What you loved about "+PHER+" then. What you love now. And what you're gonna do in the future. Past, present, future. Boom.","Fácil. Tres partes. Lo que te gustaba de "+(PHE?"él":"ella")+" antes. Lo que te gusta ahora. Y lo que vas a hacer en el futuro. Pasado, presente, futuro. Listo."],go:"kim",opts:[O("Danny, that's actually great advice.","Danny, la verdad es un muy buen consejo.")]},
+   npc:["Easy. Three parts. What you loved then. What you love now. And what you're gonna do in the future. Past, present, future. Boom.","Fácil. Tres partes. Lo que te encantaba antes. Lo que te encanta ahora. Y lo que vas a hacer en el futuro. Pasado, presente, futuro. Listo."],go:"kim",opts:[O("Danny, that's actually great advice.","Danny, la verdad es un muy buen consejo.")]},
   {id:"line",nt:"Lemme hear it = déjame escucharlo. “I'd say it again” = lo diría otra vez (condicional). I'm not cryin', you're cryin' = no estoy llorando, tú estás llorando (broma típica).",
    npc:["Yeah! Lemme hear it.","¡Sí! Déjame escucharla."],go:"teary",opts:[O("“Twenty years ago, I said yes. Today, I'd say it again. And tomorrow, I'll say it forever.”","“Hace veinte años dije que sí. Hoy lo diría otra vez. Y mañana lo diré para siempre.”")]},
   {id:"teary",nt:"Danny bromea para esconder que se emocionó. I'm not cryin', you're cryin' = no estoy llorando, tú estás llorando.",
@@ -1157,12 +1157,12 @@ const SH_DRY=[
    nt:"Stop and smell the roses = disfrutar las cosas simples. You could... = podría... (sugerencia suave). What did you like to do...? = ¿qué le gustaba hacer...?",
    npc:["(Mrs. Kim) But... day off... what I do? I don't know how to rest. I forget.","(Sra. Kim) Pero... día libre... ¿qué hago? No sé descansar. Se me olvidó."],opts:[
    O("You should stop and smell the roses. Walk in the park, sit in the sun.","Debería disfrutar las cosas simples. Caminar en el parque, sentarse al sol.","ok",{go:"roses"}),
-   O("You could come to our house for lunch. "+PART+"'s gonna cook.","Podría venir a almorzar a nuestra casa. "+PART+" va a cocinar.","ok",{go:"lunch"}),
+   O("You could come to our house for lunch. My partner's gonna cook.","Podría venir a almorzar a nuestra casa. Mi pareja va a cocinar.","ok",{go:"lunch"}),
    O("What did you like to do when you were young?","¿Qué le gustaba hacer cuando era joven?","ok",{go:"young"})]},
   {id:"roses",by:"soonja",nt:"I have no garden = no tengo jardín. Danny explica: It's an expression = es una expresión. Enjoy life = disfruta la vida.",
    npc:["(Mrs. Kim) Roses? I have no garden. (Danny) It's an expression, Mom! It means enjoy life.","(Sra. Kim) ¿Rosas? No tengo jardín. (Danny) ¡Es una expresión, mamá! Significa disfruta la vida."],go:"final",opts:[O("And the park has lots of roses, too.","Y el parque también tiene muchas rosas.")]},
   {id:"lunch",by:"soonja",nt:"Lunch? = ¿almuerzo? I bring kimchi = llevo kimchi (correcto: I'll bring). Plan B funcionó sin necesidad de llorar.",
-   npc:["(Mrs. Kim) Lunch? Your house? ...Hmm. I bring kimchi. (Danny gives you a thumbs-up.)","(Sra. Kim) ¿Almuerzo? ¿Su casa? ...Mmm. Llevo kimchi. (Danny te levanta el pulgar.)"],go:"final",opts:[O(PART+" will love that.",PART+" va a estar feliz.")]},
+   npc:["(Mrs. Kim) Lunch? Your house? ...Hmm. I bring kimchi. (Danny gives you a thumbs-up.)","(Sra. Kim) ¿Almuerzo? ¿Su casa? ...Mmm. Llevo kimchi. (Danny te levanta el pulgar.)"],go:"final",opts:[O("My partner will love that.","Mi pareja va a estar feliz.")]},
   {id:"young",by:"soonja",nt:"When I was young = cuando era joven. I paint = pintaba (correcto: I used to paint). Watercolor = acuarela. Forty years = cuarenta años.",
    npc:["(Mrs. Kim) When I was young... I paint. Watercolor. In Seoul. Forty year, no paint. (Danny) Mom, I never knew that!","(Sra. Kim) Cuando era joven... pinto. Acuarela. En Seúl. Cuarenta año, sin pintar. (Danny) ¡Mamá, nunca supe eso!"],go:"final",opts:[O("You should start painting again! Sunday is perfect for that.","¡Debería volver a pintar! El domingo es perfecto para eso.")]},
   {id:"final",by:"soonja",easy:[["(Mrs. Kim) All right. One Sunday. Only one. If something goes wrong, it is Danny's fault.","(Sra. Kim) Está bien. Un domingo. Solo uno. Si algo sale mal, es culpa de Danny."],["(Mrs. Kim) ...Okay. One Sunday. Only one! If store burn down, Danny fault. (Danny) Deal!","(Sra. Kim) ...Bueno. Un domingo. ¡Solo uno! Si tienda se quema, culpa de Danny. (Danny) ¡Trato hecho!"]],ask:["Deal!","Deal! = I agree! It's a deal!","Deal! = ¡Trato hecho!"],

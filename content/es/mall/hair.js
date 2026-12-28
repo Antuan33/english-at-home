@@ -48,7 +48,7 @@ const SH_HAIR=[
   {id:"chat",easy:[["So, do you live near here?","¿Y usted vive cerca de aquí?"],["(Snip, snip.) So, what brings you to this neck of the woods? You live around here?","(Tijeretazo.) ¿Y qué te trae por estos lados? ¿Vives por aquí?"]],ask:["this neck of the woods","This neck of the woods = this area, this part of town.","This neck of the woods = por estos lados, este barrio."],
    nt:"Neck of the woods = zona, barrio (literalmente, “cuello del bosque”). Around here = por aquí. I moved here = me mudé aquí.",
    npc:["(Snip, snip.) So, what brings you to this neck of the woods? You live around here?","(Tijeretazo.) ¿Y qué te trae por estos lados? ¿Vives por aquí?"],opts:[
-   O("Yes. I live on Maple Street, with "+PART+".","Sí. Vivo en la calle Maple, con "+PART+".","ok",{go:"maple"}),
+   O("Yes. I live on Maple Street, with my partner.","Sí. Vivo en la calle Maple, con mi pareja.","ok",{go:"maple"}),
    O("I moved here five years ago, from Latin America.","Me mudé aquí hace cinco años, desde Latinoamérica.","ok",{go:"moved"})]},
   {id:"maple",nt:"Gossip queen = reina del chisme. She knows everything = sabe todo. Careful what you say = cuidado con lo que dices.",
    npc:["Maple Street! Nice. Sue lives there, right? The gossip queen! Careful what you say near her. Ha!","¡Calle Maple! Qué bien. Sue vive ahí, ¿no? ¡La reina del chisme! Cuidado con lo que dices cerca de ella. ¡Ja!"],go:"story",opts:[O("Ha! I know. She knows everything.","¡Ja! Lo sé. Sabe todo.")]},
@@ -77,7 +77,7 @@ const SH_HAIR=[
    npc:["Done! Take a look in the mirror. Whaddaya think?","¡Listo! Mírate en el espejo. ¿Qué te parece?"],opts:[
    O("Perfect! I love it.","¡Perfecto! Me encanta.","ok",{go:"hot"}),
    O("It's a little long on the sides. Can you take a little more off?","Está un poco largo a los lados. ¿Puede cortar un poco más?","ok",{go:"more"}),
-   O("Hmm. My "+SPOUSE+" cuts better.","Mmm. Mi "+(PHE?"esposo":"esposa")+" corta mejor.","rude",{go:"more"})]},
+   O("Hmm. My partner cuts better.","Mmm. Mi pareja corta mejor.","rude",{go:"more"})]},
   {id:"more",nt:"No problem = no hay problema. The customer is always right = el cliente siempre tiene la razón. Better? = ¿mejor?",
    npc:["No problem! The customer is always right. Two minutes... There. Better?","¡No hay problema! El cliente siempre tiene la razón. Dos minutos... Listo. ¿Mejor?"],go:"hot",opts:[O("Much better. Thanks, Tony.","Mucho mejor. Gracias, Tony.")]},
   {id:"hot",easy:[["Would you like a hot towel? It is free.","¿Quiere una toalla caliente? Es gratis."],["Wanna finish with a hot towel? It's on the house.","¿Quieres terminar con una toalla caliente? Invita la casa."]],ask:["on the house","On the house = free; the business pays.","On the house = gratis, invita la casa."],
@@ -111,10 +111,10 @@ const SH_HAIR=[
  keys:[["I'd like to make an appointment.","Quisiera pedir una cita."],["Do you have anything on...?","¿Tiene algo el...?"],["fully booked","todo lleno, sin horas"],["Which one works for you?","¿Cuál le acomoda?"],["I get off at five.","Salgo del trabajo a las cinco."],["How do you spell it?","¿Cómo se escribe?"]],
  make(c){return{task:["Call Sue's Hair Studio. You want a haircut this Saturday morning. You work Monday to Friday until five. Find a time that works.","Llama a Sue's Hair Studio. Quieres un corte este sábado en la mañana. Trabajas de lunes a viernes hasta las cinco. Encuentra una hora que te sirva."],turns:[
   {easy:[["Good morning, Sue's Hair Studio. This is Jasmine speaking. How may I help you?","Buenos días, Sue's Hair Studio. Habla Jasmine. ¿En qué le puedo ayudar?"],["Sue's Hair Studio, this is Jasmine! How can I help ya?","¡Sue's Hair Studio, habla Jasmine! ¿En qué te ayudo?"]],ask:["make an appointment","Make an appointment = ask for a time to visit. (make, not do)","Make an appointment = pedir una cita (con make, no do)."],
-   nt:"Make an appointment = pedir una cita (siempre make, nunca do). I'd like = quisiera. Por teléfono: This is "+YOU+" = habla "+YOU+".",
+   nt:"Make an appointment = pedir una cita (siempre make, nunca do). I'd like = quisiera. Por teléfono: This is Player One = habla Player One.",
    npc:["Sue's Hair Studio, this is Jasmine! How can I help ya?","¡Sue's Hair Studio, habla Jasmine! ¿En qué te ayudo?"],opts:[
    O("Hi. I'd like to make an appointment for a haircut.","Hola. Quisiera pedir una cita para un corte.","ok",{go:"when"}),
-   O("Hi, this is "+YOU+". Do you have anything this Saturday morning?","Hola, habla "+YOU+". ¿Tienen algo este sábado en la mañana?","ok",{go:"sat"}),
+   O("Hi, this is Player One. Do you have anything this Saturday morning?","Hola, habla Player One. ¿Tienen algo este sábado en la mañana?","ok",{go:"sat"}),
    O("Hi. I want to do an appointment.","Hola. Quiero hacer una cita.","bad",{fb:["In English, you make an appointment, not do: I'd like to make an appointment.","En inglés se dice make an appointment, no do: I'd like to make an appointment."]})]},
   {id:"when",nt:"Sure thing = claro que sí. Come in = venir (al local). If possible = si es posible.",
    npc:["Sure thing! When do you wanna come in?","¡Claro que sí! ¿Cuándo quieres venir?"],go:"sat",opts:[O("This Saturday morning, if possible.","Este sábado en la mañana, si es posible.")]},
@@ -157,10 +157,10 @@ const SH_HAIR=[
   {id:"name",easy:[["May I have your name, please? How do you spell it?","¿Me da su nombre, por favor? ¿Cómo se escribe?"],["Okay! Can I get your name? And how d'you spell that?","¡Bueno! ¿Me das tu nombre? ¿Y cómo se escribe?"]],ask:["spell","Spell = say the letters one by one.","Spell = deletrear."],
    nt:"Can I get your name? = ¿me das tu nombre? Deletrear en inglés: A = “ei”, E = “i”, I = “ai”, J = “yei”, G = “yi”. Si no entiendes, pide que repita.",
    npc:["Okay! Can I get your name? And how d'you spell that?","¡Bueno! ¿Me das tu nombre? ¿Y cómo se escribe?"],opts:[
-   O("It's "+YOU+". "+YOU.toUpperCase().split("").join("-")+".","Es "+YOU+". "+YOU.toUpperCase().split("").join("-")+".","ok",{go:"phone"}),
+   O("It's Player One. P-L-A-Y-E-R, O-N-E.","Es Player One. P-L-A-Y-E-R, O-N-E.","ok",{go:"phone"}),
    O("Sorry, could you say that again, more slowly?","Perdón, ¿podrías repetirlo, más despacio?","ok",{go:"slow"})]},
   {id:"slow",nt:"Jasmine repite despacio. Letter by letter = letra por letra.",
-   npc:["Sure! Your... name. Letter... by... letter. How... do... you... spell... it?","¡Claro! Tu... nombre. Letra... por... letra. ¿Cómo... se... escribe?"],go:"phone",opts:[O(YOU+". "+YOU.toUpperCase().split("").join("-")+".",YOU+". "+YOU.toUpperCase().split("").join("-")+".")]},
+   npc:["Sure! Your... name. Letter... by... letter. How... do... you... spell... it?","¡Claro! Tu... nombre. Letra... por... letra. ¿Cómo... se... escribe?"],go:"phone",opts:[O("Player One. P-L-A-Y-E-R, O-N-E.","Player One. P-L-A-Y-E-R, O-N-E.")]},
   {id:"phone",nt:"Got it = anotado. Pretty name = nombre bonito. And a number? = ¿y un número? Los números de teléfono se dicen de a uno. El 0 se dice “oh”.",
    npc:["Got it! Pretty name. And a phone number?","¡Anotado! Lindo nombre. ¿Y un número de teléfono?"],go:"rules",opts:[O("Five-five-five, two-one-eight, nine-oh-four-seven.","Cinco-cinco-cinco, dos-uno-ocho, nueve-cero-cuatro-siete.")]},
   {id:"rules",easy:[["We will send you a reminder the day before. If you need to cancel, please call us twenty-four hours before.","Le enviaremos un recordatorio el día antes. Si necesita cancelar, llámenos veinticuatro horas antes, por favor."],["Cool. We'll text you a reminder the day before. And if you need to cancel, give us twenty-four hours' notice, 'kay?","Bacán. Te mandamos un recordatorio el día antes. Y si necesitas cancelar, avísanos con veinticuatro horas de anticipación, ¿ya?"]],ask:["notice","Give notice = tell someone before, so they have time.","Give notice = avisar con anticipación."],
@@ -190,16 +190,16 @@ const SH_HAIR=[
    O("Okay. Bye.","Bueno. Chau.","ok",{out:"fair",re:["Oh, okay... bye! (click)","Ah, bueno... ¡chau! (clic)"]})]}]}}},
 
 /* 3 ---------- a spa day for your partner (long version) ---------- */
-{id:"h_gift",lv:2,who:["sue"],cast:["sue"],help:1,title:["A spa day for "+PART,"Un día de spa para "+PART],
- sum:["Your anniversary is next week. Buy "+PART+" a spa day at Sue's salon. Sue loves romance... and she can't keep a secret.","Tu aniversario es la próxima semana. Cómprale a "+PART+" un día de spa en la peluquería de Sue. A Sue le encanta el romance... y no sabe guardar un secreto."],idioms:["pamper","throwin","brownie","lipssealed"],
- keys:[["I want to buy a gift for...","Quiero comprarle un regalo a..."],["Our anniversary is next week.","Nuestro aniversario es la próxima semana."],["a gift card","una tarjeta de regalo"],["a manicure / a pedicure","manicure / pedicure"],["Please don't tell "+PHER+".","Por favor, no le digas."],["It's a surprise.","Es una sorpresa."]],
- make(c){const sp=PHE?"esposo":"esposa";return{task:["Your anniversary is next week. Buy "+PART+" a spa day at the salon. Choose the services, ask Sue to keep the secret, and tell her about your plans.","Tu aniversario es la próxima semana. Cómprale a "+PART+" un día de spa en la peluquería. Elige los servicios, pídele a Sue que guarde el secreto y cuéntale tus planes."],turns:[
+{id:"h_gift",lv:2,who:["sue"],cast:["sue"],help:1,title:["A spa day for your partner","Un día de spa para tu pareja"],
+ sum:["Your anniversary is next week. Buy your partner a spa day at Sue's salon. Sue loves romance... and she can't keep a secret.","Tu aniversario es la próxima semana. Cómprale a tu pareja un día de spa en la peluquería de Sue. A Sue le encanta el romance... y no sabe guardar un secreto."],idioms:["pamper","throwin","brownie","lipssealed"],
+ keys:[["I want to buy a gift for...","Quiero comprarle un regalo a..."],["Our anniversary is next week.","Nuestro aniversario es la próxima semana."],["a gift card","una tarjeta de regalo"],["a manicure / a pedicure","manicure / pedicure"],["Please don't say anything.","Por favor, no digas nada."],["It's a surprise.","Es una sorpresa."]],
+ make(c){return{task:["Your anniversary is next week. Buy your partner a spa day at the salon. Choose the services, ask Sue to keep the secret, and tell her about your plans.","Tu aniversario es la próxima semana. Cómprale a tu pareja un día de spa en la peluquería. Elige los servicios, pídele a Sue que guarde el secreto y cuéntale tus planes."],turns:[
   {easy:[["Hello. Come in, please. What can I do for you today?","Hola. Pase, por favor. ¿Qué puedo hacer por usted hoy?"],["Oh my gosh, hi, honey! Come in! What can I do for ya?","¡Ay, Dios mío, hola, cariño! ¡Pasa! ¿Qué puedo hacer por ti?"]],ask:["honey","Honey = cariño. Some people (often in the South or older women) call everybody “honey.”","Honey = cariño. Algunas personas le dicen “honey” a todo el mundo."],
    nt:"Buy something for someone = comprarle algo a alguien (con for). Anniversary = aniversario. Spa day = día de spa.",
    npc:[c.g[0]+" What can I do for ya?",c.g[1]+" ¿Qué puedo hacer por ti?"],opts:[
-   O("Hi, Sue! Our anniversary is next week. I wanna buy "+PART+" a spa day.","¡Hola, Sue! Nuestro aniversario es la próxima semana. Le quiero comprar un día de spa a "+PART+".","ok",{go:"sweet"}),
-   O("Hi, Sue. I need a gift idea for "+PART+".","Hola, Sue. Necesito una idea de regalo para "+PART+".","ok",{go:"idea"}),
-   O("I want to buy a spa day to "+PART+".","Quiero comprar un día de spa a "+PART+".","bad",{fb:["Use “for”: I want to buy a spa day for "+PART+". Or: I want to buy "+PART+" a spa day.","Usa “for”: I want to buy a spa day for "+PART+". O: I want to buy "+PART+" a spa day."]})]},
+   O("Hi, Sue! Our anniversary is next week. I wanna buy my honey a spa day.","¡Hola, Sue! Nuestro aniversario es la próxima semana. Le quiero comprar un día de spa a mi amor.","ok",{go:"sweet"}),
+   O("Hi, Sue. I need a gift idea for my sweetheart.","Hola, Sue. Necesito una idea de regalo para mi amor.","ok",{go:"idea"}),
+   O("I want to buy a spa day to my honey.","Quiero comprar un día de spa a mi amor.","bad",{fb:["Use “for”: I want to buy a spa day for my honey. Or: I want to buy my honey a spa day.","Usa “for”: I want to buy a spa day for my honey. O: I want to buy my honey a spa day."]})]},
   {id:"idea",nt:"Ooh = uh. What's the occasion? = ¿cuál es la ocasión? Birthday = cumpleaños. Anniversary = aniversario.",
    npc:["A gift? Ooh, I love gifts! What's the occasion?","¿Un regalo? ¡Uh, me encantan los regalos! ¿Cuál es la ocasión?"],go:"sweet",opts:[O("Our anniversary is next week.","Nuestro aniversario es la próxima semana.")]},
   {id:"sweet",easy:[["That is very sweet. How many years have you been married?","Qué tierno. ¿Cuántos años llevan casados?"],["Oh my gosh, that is so sweet! How many years, honey?","¡Ay, Dios mío, qué tierno! ¿Cuántos años, cariño?"]],ask:["so sweet","So sweet = very kind and lovely (not about sugar here).","So sweet = muy tierno, qué lindo (no es por el azúcar)."],
@@ -207,14 +207,14 @@ const SH_HAIR=[
    npc:["Oh my gosh, that is so sweet! How many years, honey?","¡Ay, Dios mío, qué tierno! ¿Cuántos años, cariño?"],opts:[
    O("Fifteen years.","Quince años.","ok",{go:"pamper"}),
    O("Twenty years next Tuesday. Time flies!","Veinte años el próximo martes. ¡El tiempo vuela!","ok",{go:"pamper"})]},
-  {id:"pamper",easy:[["Wonderful. Let's make "+PHER+" feel special. Would "+psh+" like a massage, a facial, a manicure or a pedicure?","Maravilloso. Hagamos que se sienta especial. ¿Le gustaría un masaje, un tratamiento facial, manicure o pedicure?"],["Aww! Okay, let's pamper "+PHER+"! Massage? Facial? Manicure? Pedicure? The works?","¡Aww! ¡Bueno, consintámosle! ¿Masaje? ¿Facial? ¿Manicure? ¿Pedicure? ¿El paquete completo?"]],ask:["pamper","Pamper = take care of someone with nice, relaxing things.","Pamper = consentir, mimar."],
+  {id:"pamper",easy:[["Wonderful. Let's make your partner feel special. A massage, a facial, a manicure or a pedicure?","Maravilloso. Hagamos que tu pareja se sienta especial. ¿Un masaje, un tratamiento facial, manicure o pedicure?"],["Aww! Okay, let's pamper your honey! Massage? Facial? Manicure? Pedicure? The works?","¡Aww! ¡Bueno, a consentir a tu amor! ¿Masaje? ¿Facial? ¿Manicure? ¿Pedicure? ¿El paquete completo?"]],ask:["pamper","Pamper = take care of someone with nice, relaxing things.","Pamper = consentir, mimar."],
    nt:"Pamper = consentir. The works = el paquete completo (todo). Deserve = merecer. Facial = tratamiento para la cara.",
-   npc:["Aww! Okay, let's pamper "+PHER+"! Massage? Facial? Manicure? Pedicure? The works?","¡Aww! ¡Bueno, consintámosle! ¿Masaje? ¿Facial? ¿Manicure? ¿Pedicure? ¿El paquete completo?"],opts:[
+   npc:["Aww! Okay, let's pamper your honey! Massage? Facial? Manicure? Pedicure? The works?","¡Aww! ¡Bueno, a consentir a tu amor! ¿Masaje? ¿Facial? ¿Manicure? ¿Pedicure? ¿El paquete completo?"],opts:[
    O("What's the difference between a manicure and a pedicure?","¿Cuál es la diferencia entre manicure y pedicure?","ok",{go:"mani"}),
-   O("The works! "+PSHE+" works so hard. "+PSHE+" deserves it.","¡Todo! Trabaja tanto. Se lo merece.","ok",{go:"package"}),
+   O("The works! My honey works so hard and deserves it.","¡Todo! Mi amor trabaja tanto y se lo merece.","ok",{go:"package"}),
    O("Something simple. Maybe a manicure.","Algo simple. Quizás una manicure.","ok",{go:"simple"})]},
   {id:"mani",nt:"Manicure = para las manos. Pedicure = para los pies. Nails = uñas. Paint = pintar. So? = ¿y?",
-   npc:["A manicure is for your hands: we clean the nails and paint them. A pedicure is the same, but for your feet. So? The works, or something simple?","La manicure es para las manos: limpiamos las uñas y las pintamos. La pedicure es igual, pero para los pies. ¿Y? ¿Todo o algo simple?"],go:"package",opts:[O("The works! "+PSHE+" deserves it.","¡Todo! Se lo merece.")]},
+   npc:["A manicure is for your hands: we clean the nails and paint them. A pedicure is the same, but for your feet. So? The works, or something simple?","La manicure es para las manos: limpiamos las uñas y las pintamos. La pedicure es igual, pero para los pies. ¿Y? ¿Todo o algo simple?"],go:"package",opts:[O("The works! My honey deserves it.","¡Todo! Mi amor se lo merece.")]},
   {id:"package",easy:[["The full package usually costs one hundred eighty dollars. For you, one hundred fifty, and I will include a free smoothie.","El paquete completo normalmente cuesta ciento ochenta dólares. Para usted, ciento cincuenta, y le incluyo un batido gratis."],["The whole package! Normally it's one-eighty, but for my favorite neighbors, one-fifty. And I'll throw in a smoothie.","¡El paquete completo! Normalmente son ciento ochenta, pero para mis vecinos favoritos, ciento cincuenta. Y le regalo un batido."]],ask:["throw in","Throw in = add something extra for free.","Throw in = regalar algo extra."],
    nt:"Throw in = regalar algo extra. Pricey = carito. In between = algo intermedio. Smoothie = batido.",
    npc:["The whole package! Normally it's one-eighty, but for my favorite neighbors, one-fifty. And I'll throw in a smoothie.","¡El paquete completo! Normalmente son ciento ochenta, pero para mis vecinos favoritos, ciento cincuenta. Y le regalo un batido."],opts:[
@@ -224,10 +224,10 @@ const SH_HAIR=[
    npc:["Sure, honey. A massage and a manicure. Ninety-five. Still very special.","Claro, cariño. Un masaje y una manicure. Noventa y cinco. Igual de especial."],go:"card",opts:[O("That's perfect.","Eso es perfecto.")]},
   {id:"simple",nt:"Simple and lovely = simple y precioso. Blow-dry = secado y peinado con secador. Sixty = 60.",
    npc:["Simple and lovely. A manicure and a blow-dry. Sixty dollars.","Simple y precioso. Una manicure y un brushing. Sesenta dólares."],go:"card",opts:[O("Sounds good.","Suena bien.")]},
-  {id:"card",easy:[["Would you like a gift card, so "+psh+" can choose the day? Or should I book a day now?","¿Quiere una tarjeta de regalo, para que elija el día? ¿O reservo un día ahora?"],["Do you want a gift card, so "+psh+" can pick the day? Or should I book it now?","¿Quieres una tarjeta de regalo, para que elija el día? ¿O lo reservo ahora?"]],ask:["gift card","Gift card = a card with money for a store; the person chooses when to use it.","Gift card = tarjeta de regalo."],
+  {id:"card",easy:[["Would you like a gift card, so your partner can choose the day? Or should I book a day now?","¿Quiere una tarjeta de regalo, para que su pareja elija el día? ¿O reservo un día ahora?"],["Do you want a gift card, so your honey can pick the day? Or should I book it now?","¿Quieres una tarjeta de regalo, para que tu amor elija el día? ¿O lo reservo ahora?"]],ask:["gift card","Gift card = a card with money for a store; the person chooses when to use it.","Gift card = tarjeta de regalo."],
    nt:"Gift card = tarjeta de regalo. Pick = elegir. Book = reservar. It's a surprise = es una sorpresa.",
-   npc:["Do you want a gift card, so "+psh+" can pick the day? Or should I book it now?","¿Quieres una tarjeta de regalo, para que elija el día? ¿O lo reservo ahora?"],opts:[
-   O("A gift card, please. "+PSHE+" can choose.","Una tarjeta de regalo, por favor. Que elija.","ok",{go:"giftcard"}),
+   npc:["Do you want a gift card, so your honey can pick the day? Or should I book it now?","¿Quieres una tarjeta de regalo, para que tu amor elija el día? ¿O lo reservo ahora?"],opts:[
+   O("A gift card, please. My honey can choose.","Una tarjeta de regalo, por favor. Que elija mi amor.","ok",{go:"giftcard"}),
    O("Could you book Saturday? It's a surprise.","¿Podrías reservar el sábado? Es una sorpresa.","ok",{go:"surprise"})]},
   {id:"giftcard",nt:"Smart = inteligente. Pretty envelope = sobre bonito. Bow = moño, lazo.",
    npc:["Smart! I'll put it in a pretty envelope with a bow.","¡Inteligente! La pongo en un sobre bonito con un moño."],go:"secret",opts:[O("Thank you, Sue.","Gracias, Sue.")]},
@@ -236,7 +236,7 @@ const SH_HAIR=[
   {id:"secret",easy:[["I love surprises.","Me encantan las sorpresas."],["Oh, I love surprises! I'm so excited!","¡Ay, me encantan las sorpresas! ¡Qué emoción!"]],ask:["my lips are sealed","My lips are sealed = I won't tell anyone.","My lips are sealed = no le diré a nadie, mis labios están sellados."],
    nt:"Don't tell = no le digas. The whole neighborhood = todo el barrio. Sue es la reina del chisme... ¡pídeselo con humor!",
    npc:["Oh, I love surprises! I'm so excited!","¡Ay, me encantan las sorpresas! ¡Qué emoción!"],opts:[
-   O("Please don't tell "+PHER+", Sue! It's a secret.","¡Por favor, no le digas, Sue! Es un secreto.","ok",{go:"lips"}),
+   O("Please don't say anything, Sue! It's a secret.","¡Por favor, no digas nada, Sue! Es un secreto.","ok",{go:"lips"}),
    O("And please don't tell the whole neighborhood!","¡Y por favor no le cuentes a todo el barrio!","ok",{go:"lips2"})]},
   {id:"lips",nt:"Me? = ¿yo? Tell a secret = contar un secreto. My lips are sealed = mis labios están sellados. Mostly = casi siempre. Sue se ríe de sí misma.",
    npc:["Me? Tell a secret? Honey, my lips are sealed! Well... mostly.","¿Yo? ¿Contar un secreto? ¡Cariño, mis labios están sellados! Bueno... casi siempre."],go:"plans",opts:[O("Sue!","¡Sue!")]},
@@ -245,7 +245,7 @@ const SH_HAIR=[
   {id:"plans",easy:[["What else will you do for your anniversary?","¿Qué más va a hacer para su aniversario?"],["Just kidding! So, what else are you gonna do for your anniversary?","¡Es broma! ¿Y qué más vas a hacer para tu aniversario?"]],ask:["brownie points","Brownie points = points you win when you do something nice for someone.","Brownie points = puntos extra (por hacer algo bonito)."],
    nt:"Futuro con going to / gonna: I'm gonna cook = voy a cocinar. Like when we were young = como cuando éramos jóvenes. Yet = todavía.",
    npc:["Just kidding! So, what else are you gonna do for your anniversary?","¡Es broma! ¿Y qué más vas a hacer para tu aniversario?"],opts:[
-   O("I'm gonna cook dinner and write "+PHER+" a letter.","Voy a cocinar la cena y escribirle una carta.","ok",{go:"letter"}),
+   O("I'm gonna cook dinner and write a love letter.","Voy a cocinar la cena y escribir una carta de amor.","ok",{go:"letter"}),
    O("We're gonna go dancing, like when we were young.","Vamos a ir a bailar, como cuando éramos jóvenes.","ok",{go:"dance"}),
    O("I haven't planned anything yet.","Todavía no he planeado nada.","ok",{go:"nothing"})]},
   {id:"letter",nt:"Brownie points = puntos extra (por portarse bien). A letter = una carta. Handwritten = escrita a mano.",
@@ -257,8 +257,8 @@ const SH_HAIR=[
   {id:"howmet",easy:[["How did you meet each other?","¿Cómo se conocieron?"],["So how did you two meet, anyway? I need the story!","¿Y cómo se conocieron ustedes dos? ¡Necesito la historia!"]],ask:["anyway","Anyway = by the way; to change the topic a little.","Anyway = en fin, por cierto."],
    nt:"Meet → met = conocer → conocí. Bus stop = paradero. It was raining = estaba lloviendo. Choir = coro. Sang = cantaba (de sing).",
    npc:["So how did you two meet, anyway? I need the story!","¿Y cómo se conocieron ustedes dos? ¡Necesito la historia!"],opts:[
-   O("At a bus stop. It was raining, and I gave "+PHER+" my umbrella.","En un paradero. Estaba lloviendo y le di mi paraguas.","ok",{go:"umbrella"}),
-   O("At church. "+PSHE+" sang in the choir.","En la iglesia. Cantaba en el coro.","ok",{go:"church"})]},
+   O("At a bus stop. It was raining, and I gave my umbrella to my future soul mate.","En un paradero. Estaba lloviendo y le di mi paraguas a mi futura alma gemela.","ok",{go:"umbrella"}),
+   O("At church. My soul mate sang in the choir.","En la iglesia. Mi alma gemela cantaba en el coro.","ok",{go:"church"})]},
   {id:"umbrella",nt:"Like a movie = como una película. Wet = mojado. You got wet = te mojaste. Romantic = romántico.",
    npc:["Your umbrella? And you got wet? Oh, that's like a movie!","¿Tu paraguas? ¿Y tú te mojaste? ¡Ay, es como una película!"],go:"husband",opts:[O("Completely wet! But it was worth it.","¡Completamente mojado! Pero valió la pena.")]},
   {id:"church",nt:"An angel's voice = voz de ángel. Love at first sight = amor a primera vista. Sue suspira.",
@@ -275,7 +275,7 @@ const SH_HAIR=[
   {id:"pay",easy:[["How would you like to pay? Would you like a card to write a message?","¿Cómo desea pagar? ¿Quiere una tarjeta para escribir un mensaje?"],["Okay! Cash or card? And here's a little card. Wanna write a message?","¡Bueno! ¿Efectivo o tarjeta? Y aquí tienes una tarjetita. ¿Quieres escribir un mensaje?"]],ask:["Here's to...","“Here's to many more years!” = a wish, like a toast with drinks.","“Here's to many more years!” = ¡por muchos años más! (como un brindis)."],
    nt:"Here's to many more years = por muchos años más. The love of my life = el amor de mi vida. You deserve it = te lo mereces.",
    npc:["Okay! Cash or card? And here's a little card. Wanna write a message?","¡Bueno! ¿Efectivo o tarjeta? Y aquí tienes una tarjetita. ¿Quieres escribir un mensaje?"],opts:[
-   O("Card. And I'll write: “Happy anniversary, my love. Relax. You deserve it.”","Tarjeta. Y voy a escribir: “Feliz aniversario, mi amor. Relájate. Te lo mereces.”","ok",{out:"good",re:["(Sue reads it and puts a hand on her heart.) Oh, honey. I'm gonna cry. "+PSHE+"'s so lucky!","(Sue lo lee y se pone la mano en el corazón.) Ay, cariño. Voy a llorar. ¡Qué suerte tiene!"]}),
+   O("Card. And I'll write: “Happy anniversary, my love. Relax. You deserve it.”","Tarjeta. Y voy a escribir: “Feliz aniversario, mi amor. Relájate. Te lo mereces.”","ok",{out:"good",re:["(Sue reads it and puts a hand on her heart.) Oh, honey. I'm gonna cry. What a lucky person!","(Sue lo lee y se pone la mano en el corazón.) Ay, cariño. Voy a llorar. ¡Qué persona con tanta suerte!"]}),
    O("Cash. And I'll write: “To the love of my life. Here's to many more years.”","Efectivo. Y voy a escribir: “Al amor de mi vida. Por muchos años más.”","ok",{out:"good",re:["Oh, that's beautiful! Brownie points forever, honey! Happy anniversary!","¡Ay, qué precioso! ¡Puntos extra para siempre, cariño! ¡Feliz aniversario!"]}),
    O("Card. I'll write: “Happy anniversary.” That's it.","Tarjeta. Voy a escribir: “Feliz aniversario.” Nada más.","ok",{out:"fair",re:["That's it? Okay... short and sweet, I guess. (Sue wanted something more romantic.)","¿Nada más? Bueno... corto y simple, supongo. (Sue quería algo más romántico.)"]})]}]}}},
 
@@ -305,7 +305,7 @@ const SH_HAIR=[
   {id:"notice",easy:[["How did you notice the problem?","¿Cómo notó el problema?"],["Oh no. Did somebody say something?","Ay, no. ¿Alguien te dijo algo?"]],ask:["notice","Notice = see or realize something.","Notice = darse cuenta, notar."],
    nt:"Notice → noticed = darse cuenta. Laughed = se rió. I couldn't sleep = no pude dormir. In the mirror = en el espejo.",
    npc:["Oh no. Did somebody say something?","Ay, no. ¿Alguien te dijo algo?"],opts:[
-   O(PART+" noticed first. "+PSHE+" laughed for five minutes!",PART+" se dio cuenta primero. ¡Se rió cinco minutos!","ok",{go:"laughed"}),
+   O("My partner noticed first and laughed for five minutes!","Mi pareja se dio cuenta primero y se rió cinco minutos.","ok",{go:"laughed"}),
    O("No, I saw it in the mirror. I couldn't believe it.","No, lo vi en el espejo. No lo podía creer.","ok",{go:"mirror1"})]},
   {id:"laughed",nt:"Five minutes?! = ¿¡cinco minutos!? That's harsh = qué duro. Partners are honest = las parejas son sinceras.",
    npc:["Five minutes?! Oof. That's harsh. But partners are always honest, right?","¿¡Cinco minutos!? Uf. Qué duro. Pero las parejas siempre son sinceras, ¿no?"],go:"fix",opts:[O("Too honest!","¡Demasiado sinceras!")]},
@@ -407,7 +407,7 @@ const SH_HAIR=[
   {id:"raccoon",easy:[["A raccoon? What happened?","¿Un mapache? ¿Qué pasó?"],["A raccoon?! In your attic?! What happened?","¿¡Un mapache!? ¿¡En tu entretecho!? ¿Qué pasó?"]],ask:["attic","Attic = the space under the roof of a house.","Attic = ático, entretecho."],
    nt:"We heard noises = escuchamos ruidos. Thought = creyó, pensó (de think). Ghost = fantasma. Chimney = chimenea. Came down = bajó.",
    npc:["A raccoon?! In your attic?! What happened?","¿¡Un mapache!? ¿¡En tu entretecho!? ¿Qué pasó?"],opts:[
-   O("We heard noises every night. "+PART+" thought it was a ghost!","Escuchábamos ruidos todas las noches. ¡"+PART+" creyó que era un fantasma!","ok",{go:"ghost"}),
+   O("We heard noises every night. My partner thought it was a ghost!","Escuchábamos ruidos todas las noches. ¡Mi pareja creyó que era un fantasma!","ok",{go:"ghost"}),
    O("It walked on the roof and came down the chimney!","¡Caminó por el techo y bajó por la chimenea!","ok",{go:"roof"})]},
   {id:"ghost",nt:"A ghost! = ¡un fantasma! Who did you call? = ¿a quién llamaron? Animal control = control de animales. Sue está fascinada.",
    npc:["A ghost! Ha! Oh, I love this. And who did you call? Ghostbusters?","¡Un fantasma! ¡Ja! Ay, me encanta. ¿Y a quién llamaron? ¿A los Cazafantasmas?"],go:"share",opts:[O("Ha! No, animal control. They took it to the woods.","¡Ja! No, a control de animales. Se lo llevaron al bosque.")]},
@@ -467,7 +467,7 @@ const SH_HAIR=[
    nt:"Shave it all off = aféitala toda. Keep it = mantenla. Which looks better? = ¿qué se ve mejor? Jaw = mandíbula.",
    npc:["So, we keep the beard and make it nice, or we shave it all off?","Entonces, ¿mantenemos la barba y la dejamos bonita, o la afeitamos toda?"],opts:[
    O("Keep it, but shorter and clean.","Mantenerla, pero más corta y limpia.","ok",{go:"keep"}),
-   O("Shave it all off. "+PART+" wants to see my face!","Aféitela toda. ¡"+PART+" quiere ver mi cara!","ok",{go:"shave"}),
+   O("Shave it all off. My honey wants to see my face!","Aféitela toda. ¡Mi amor quiere ver mi cara!","ok",{go:"shave"}),
    O("What do you think? Which looks better?","¿Qué piensa? ¿Qué se ve mejor?","ok",{go:"opinion"})]},
   {id:"opinion",nt:"Honestly = sinceramente. Strong jaw = mandíbula fuerte. Trust me = créeme.",
    npc:["Honestly? With your face, a short beard. It gives you a strong jaw. Trust me.","¿Sinceramente? Con tu cara, barba corta. Te da una mandíbula fuerte. Créeme."],go:"keep",opts:[O("Okay. A short beard, then.","Bueno. Barba corta, entonces.")]},
@@ -486,7 +486,7 @@ const SH_HAIR=[
   {id:"keep20",nt:"Twenty years! = ¡veinte años! Part of the family = parte de la familia. Movie star = estrella de cine. The fifties = los años cincuenta.",
    npc:["Twenty years! Then it's part of the family. I'll make it look like a movie star from the fifties.","¡Veinte años! Entonces es parte de la familia. Lo voy a dejar como de estrella de cine de los cincuenta."],go:"towel",opts:[O("Ha! Perfect.","¡Ja! Perfecto.")]},
   {id:"lose",nt:"Brave = valiente. New look = estilo nuevo. Surprise = sorpresa. Your wife/husband won't recognize you = no te va a reconocer.",
-   npc:["Brave man! New look for the wedding. "+PART+" won't recognize you!","¡Valiente! Estilo nuevo para la boda. ¡"+PART+" no te va a reconocer!"],go:"towel",opts:[O("Ha! That's the plan.","¡Ja! Ese es el plan.")]},
+   npc:["Brave man! New look for the wedding. Your partner won't recognize you!","¡Valiente! Estilo nuevo para la boda. ¡Tu pareja no te va a reconocer!"],go:"towel",opts:[O("Ha! That's the plan.","¡Ja! Ese es el plan.")]},
   {id:"shave",easy:[["Very well. I will use a traditional razor, like my grandfather did. Please do not move.","Muy bien. Usaré una navaja tradicional, como mi abuelo. Por favor, no se mueva."],["Ah, old-school! I'll use a straight razor, like my grandfather. Just... don't move. Ha!","¡Ah, a la antigua! Voy a usar una navaja, como mi abuelo. Solo... no te muevas. ¡Ja!"]],ask:["straight razor","Straight razor = a long, very sharp blade that opens like a knife.","Straight razor = navaja de barbero."],
    nt:"Old-school = a la antigua. Straight razor = navaja de barbero. Don't move = no te muevas. I trust you = confío en ti. Nervous = nervioso.",
    npc:["Ah, old-school! I'll use a straight razor, like my grandfather. Just... don't move. Ha!","¡Ah, a la antigua! Voy a usar una navaja, como mi abuelo. Solo... no te muevas. ¡Ja!"],opts:[
@@ -616,11 +616,11 @@ const SH_HAIR=[
    nt:"What if I don't like it? = ¿y si no me gusta? Surprised = sorprendido. Excited = emocionado (¡no “excitado”!).",
    npc:["(She mixes the color.) Okay, now we wait thirty minutes. You nervous?","(Mezcla el color.) Bueno, ahora esperamos treinta minutos. ¿Nervioso?"],opts:[
    O("A little. What if I don't like it?","Un poco. ¿Y si no me gusta?","ok",{go:"whatif"}),
-   O("No, I'm excited! "+PART+"'s gonna be so surprised.","¡No, estoy emocionado! "+PART+" se va a sorprender mucho.","ok",{go:"excited"})]},
+   O("No, I'm excited! My honey's gonna be so surprised.","¡No, estoy emocionado! Mi amor se va a sorprender mucho.","ok",{go:"excited"})]},
   {id:"whatif",nt:"Then we fix it = entonces lo arreglamos. For free = gratis. You're gonna love it = te va a encantar.",
    npc:["Then we fix it. For free. But trust me, you're gonna love it.","Entonces lo arreglamos. Gratis. Pero créeme, te va a encantar."],go:"party",opts:[O("Okay. I trust you.","Bueno. Confío en ti.")]},
   {id:"excited",nt:"Surprised = sorprendido. Ooh = uh. A surprise for your partner = una sorpresa para tu pareja.",
-   npc:["Ooh, a surprise for "+PART+"! I love that.","¡Uh, una sorpresa para "+PART+"! Me encanta."],go:"party",opts:[O("Yes. "+PSHE+" has no idea.","Sí. No tiene idea.")]},
+   npc:["Ooh, a surprise for your honey! I love that.","¡Uh, una sorpresa para tu amor! Me encanta."],go:"party",opts:[O("Yes. It's a complete surprise.","Sí. Es una sorpresa total.")]},
   {id:"party",easy:[["Please tell me about the party. Who will be there?","Cuénteme de la fiesta, por favor. ¿Quién va a estar?"],["So tell me about this party! Who's gonna be there?","¡Cuéntame de esta fiesta! ¿Quién va a estar?"]],ask:["fly in","Fly in = come by plane from another place.","Fly in = venir en avión."],
    nt:"Who's gonna be there? = ¿quién va a estar? My whole family = toda mi familia. Fly in = venir en avión. Seventieth = septuagésimo (70 años).",
    npc:["So tell me about this party! Who's gonna be there?","¡Cuéntame de esta fiesta! ¿Quién va a estar?"],opts:[
@@ -707,7 +707,7 @@ const SH_HAIR=[
    nt:"How was your week? = ¿cómo estuvo tu semana? Responde en pasado: It was... / I worked... / We went... Overtime = horas extra.",
    npc:["So, how was your week? Anything fun?","Bueno, ¿qué tal tu semana? ¿Algo divertido?"],opts:[
    O("It was crazy. I worked overtime every day.","Fue una locura. Hice horas extra todos los días.","ok",{go:"work"}),
-   O("Not bad! "+PART+" and I went to the beach on Sunday.","¡Nada mal! "+PART+" y yo fuimos a la playa el domingo.","ok",{go:"beach"}),
+   O("Not bad! My partner and I went to the beach on Sunday.","¡Nada mal! Mi pareja y yo fuimos a la playa el domingo.","ok",{go:"beach"}),
    O("It is very good. I go to the beach.","Es muy buena. Voy a la playa.","bad",{fb:["The week is over, so use the past: It was good. I went to the beach.","La semana ya pasó, así que usa el pasado: It was good. I went to the beach."]})]},
   {id:"work",nt:"Poor thing = pobrecito. You deserve = te mereces. Treat yourself = date un gusto.",
    npc:["Oh, you poor thing! Well, you deserve a little treat today.","¡Ay, pobrecito! Bueno, hoy te mereces un gustito."],go:"phone",opts:[O("That's why I'm here!","¡Por eso estoy aquí!")]},
@@ -751,7 +751,7 @@ const SH_HAIR=[
    nt:"Para planes usa going to (gonna): I'm gonna watch the game. We're going to visit... What're you up to? = ¿qué planes tienes?",
    npc:["So, what're you up to the rest of the weekend?","¿Y qué vas a hacer el resto del fin de semana?"],opts:[
    O("I'm gonna watch the game with my neighbors.","Voy a ver el partido con mis vecinos.","ok",{go:"game"}),
-   O("We're going to visit "+PART+"'s family tomorrow.","Mañana vamos a visitar a la familia de "+PART+".","ok",{go:"family"}),
+   O("We're going to visit my partner's family tomorrow.","Mañana vamos a visitar a la familia de mi pareja.","ok",{go:"family"}),
    O("I will to go to a party.","Yo iré a ir a una fiesta.","bad",{fb:["After will, no “to”: I'll go to a party. Or: I'm going to a party.","Después de will, sin “to”: I'll go to a party. O: I'm going to a party."]})]},
   {id:"game",by:"tony",nt:"Me too = yo también. Grandkids = nietos. Nobody watches = nadie mira. Yelling = gritando.",
    npc:["The game! Me too. Seven grandkids at my house, and nobody watches. They just eat and yell! Ha!","¡El partido! Yo también. Siete nietos en mi casa, y nadie mira. ¡Solo comen y gritan! ¡Ja!"],go:"mirror",opts:[O("Sounds like fun!","¡Suena divertido!")]},
@@ -996,7 +996,7 @@ const SH_HAIR=[
   {id:"practice",easy:[["Good morning. Please tell me about yourself.","Buenos días. Por favor, hábleme de usted."],["(deep voice) Good morning. So... tell me about yourself.","(voz grave) Buenos días. Entonces... cuénteme de usted."]],ask:["tell me about yourself","The first interview question. Talk about your work, skills and goals.","La primera pregunta de una entrevista. Habla de tu trabajo, habilidades y metas."],
    nt:"Tell me about yourself = háblame de ti. Habla de trabajo, no de tu vida privada. Hardworking = trabajador. Para la edad: I'm 35 (no I have 35 years).",
    npc:["(Sue makes a deep voice.) Good morning. I'm Arthur Whitmore. So... tell me about yourself.","(Sue pone voz grave.) Buenos días. Soy Arthur Whitmore. Entonces... cuénteme de usted."],opts:[
-   O("Good morning, Mr. Whitmore. I'm "+YOU+". I'm hardworking, and I really enjoy helping people.","Buenos días, señor Whitmore. Soy "+YOU+". Soy trabajador y me gusta mucho ayudar a la gente.","ok",{go:"great"}),
+   O("Good morning, Mr. Whitmore. I'm Player One. I'm hardworking, and I really enjoy helping people.","Buenos días, señor Whitmore. Soy Player One. Soy trabajador y me gusta mucho ayudar a la gente.","ok",{go:"great"}),
    O("Well... I love soccer, and my favorite food is tacos.","Bueno... me encanta el fútbol, y mi comida favorita son los tacos.","ok",{go:"tacos"}),
    O("I have thirty-five years and I am very responsible.","Tengo treinta y cinco años y soy muy responsable.","bad",{fb:["For age, use be: I'm thirty-five. But in an interview, talk about your work: I'm very responsible and hardworking.","Para la edad se usa be: I'm thirty-five. Pero en una entrevista habla de tu trabajo: I'm very responsible and hardworking."]})]},
   {id:"great",nt:"Nailed it = (informal) lo clavaste, te salió perfecto. Now = ahora. Handshake = apretón de manos.",

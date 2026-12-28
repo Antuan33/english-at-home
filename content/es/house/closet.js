@@ -22,8 +22,8 @@ const CL_L2=[
 {t:"tap",q:"Tap the tuxedo.",a:"tuxedo"},
 {t:"learn",o:["tuxedo","dress shoes"],s:"Wear a tuxedo and dress shoes to a formal party."},
 {t:"mc",q:"What does a man wear to a formal party?",a:"tuxedo",x:["raincoat","shorts"]},
-{t:"learn",o:["evening gowns","high heels"],s:"Rocío wears an evening gown and high heels to a wedding."},
-{t:"mc",q:"What does Rocío wear to a wedding?",a:"evening gowns",x:["sweaters","jeans"],lab:{"evening gowns":"An evening gown",sweaters:"A sweater",jeans:"Jeans"}},
+{t:"learn",o:["evening gowns","high heels"],s:"You can wear an evening gown and high heels to a wedding."},
+{t:"mc",q:"What can you wear to a wedding?",a:"evening gowns",x:["sweaters","jeans"],lab:{"evening gowns":"An evening gown",sweaters:"A sweater",jeans:"Jeans"}},
 {t:"order",s:"Wear a coat and a scarf in winter"},
 {t:"learn",o:["suitcases","duffel bag"],s:"Pack your clothes in a suitcase or a duffel bag."},
 {t:"mc",q:"Where do you pack your clothes for a trip?",a:"suitcases",x:["drawers","boxes"],lab:{suitcases:"In a suitcase",drawers:"In the drawers",boxes:"In the boxes"}},
@@ -47,7 +47,7 @@ const CL_L2=[
 {t:"type",a:"hat"}];
 const INVITE={title:"WEDDING INVITATION",lines:["Ana and Carlos are getting married!","Saturday, January 10","6 p.m., Lima Garden Hotel","Formal clothes, please.","Dinner and dancing"]};
 const CL_L3=[
-{title:"A trip to the beach",intro:"Good news! Next week we are going to the beach. Rocío wants to pack today.",end:"The suitcase is ready. The beach is waiting for us!",steps:[
+{title:"A trip to the beach",intro:"Good news! Next week we are going to the beach. Your partner wants to pack today.",end:"The suitcase is ready. The beach is waiting for us!",steps:[
  {t:"choose",sam:"What are you going to pack for the beach?",q:"What do you answer?",o:[
   C("I'm going to pack my swimsuit, my shorts and my sandals."),
   C("I'm going to packed my swimsuit, my shorts and my sandals.","Almost. After going to, use the base verb: going to pack."),
@@ -57,7 +57,7 @@ const CL_L3=[
   C("You should take your hat."),
   C("You should took your hat.","Almost. After should, use the base verb: You should take."),
   C("You should taking your hat.","Almost. After should, use the base verb: You should take.")]},
- {t:"fill",q:"Rocío wants light clothes for the beach. She packs her ___.",a:"summer dresses",x:{"evening gowns":"No. Evening gowns are for formal parties. She packs her summer dresses.",sweaters:"No. Sweaters are for winter. She packs her summer dresses."}},
+ {t:"fill",q:"Your partner wants light clothes for the beach and packs some ___.",a:"shorts",x:{"evening gowns":"No. Evening gowns are for formal parties. Pack some shorts.",sweaters:"No. Sweaters are for winter. Pack some shorts."}},
  {t:"choose",sam:"Have you packed your sneakers?",q:"What do you answer?",o:[
   C("Yes, I have packed them."),
   C("Yes, I have pack them.","Almost. After have, use the participle: packed."),
@@ -66,7 +66,7 @@ const CL_L3=[
   C("We will take the duffel bag. It's a short trip."),
   C("We took the duffel bag next week.","No. Next week is future: we will take."),
   C("We will taking the duffel bag. It's a short trip.","Almost. After will, use the base verb: We will take.")]}]},
-{title:"Winter is coming",intro:"It's getting cold. Rocío says: Time to put away the summer clothes and take out the winter clothes!",end:"Perfect! The winter clothes are ready, and the summer clothes are in the boxes.",steps:[
+{title:"Winter is coming",intro:"It's getting cold. Your partner says: Time to put away the summer clothes and take out the winter clothes!",end:"Perfect! The winter clothes are ready, and the summer clothes are in the boxes.",steps:[
  {t:"choose",img:true,q:"Where should you put the summer clothes?",o:[
   C("I should put them in the boxes on the top shelf."),
   C("I should putting them in the boxes on the top shelf.","Almost. After should, use the base verb: I should put."),
@@ -74,7 +74,7 @@ const CL_L3=[
  {t:"tap",q:"Tap the boxes.",a:["boxes"]},
  {t:"choose",sam:"What were you doing when I came in?",q:"What do you answer?",o:[
   C("I was folding the summer dresses."),
-  C("I am folding the dresses yesterday.","No. Rocío asks about the past: I was folding."),
+  C("I am folding the dresses yesterday.","No. Your partner asks about the past: I was folding."),
   C("I were folding the dresses.","Almost. With I, use was: I was folding.")]},
  {t:"choose",sam:"Where did you put the sweaters?",q:"What do you answer?",o:[
   C("I put them on the shelf, under the beanie."),
@@ -95,19 +95,19 @@ const CL_L3=[
   C("I should wore formal clothes.","Almost. After should, use the base verb: I should wear."),
   C("I should wearing formal clothes.","Almost. After should, use the base verb: I should wear.")]},
  {t:"tap",q:"Get ready! Tap the tuxedo, then tap the ties.",a:["tuxedo","ties"]},
- {t:"choose",sam:"Which dress should I wear? The purple one or the green one?",q:"What do you answer?",o:[
-  C("Wear the green evening gown. You will look beautiful."),
-  C("Wore the green evening gown. You will look beautiful.","Almost. For advice, use the base verb: Wear the green gown."),
-  C("You looked beautiful tomorrow.","No. Tomorrow is future: you will look beautiful.")]},
+ {t:"choose",sam:"What color should I wear? Purple or green?",q:"What do you answer?",o:[
+  C("Wear green. You will look great."),
+  C("Wore green. You will look great.","Almost. For advice, use the base verb: Wear green."),
+  C("You looked great tomorrow.","No. Tomorrow is future: you will look great.")]},
  {t:"choose",sam:"Are you wearing your dress shoes?",q:"What do you answer?",o:[
   C("Yes, I'm wearing my black dress shoes."),
-  C("Yes, I wear my dress shoes yesterday.","No. Rocío asks about now: I'm wearing."),
-  C("Yes, I wore my black dress shoes yesterday.","Almost. Rocío asks about now: I'm wearing.")]},
+  C("Yes, I wear my dress shoes yesterday.","No. Your partner asks about now: I'm wearing."),
+  C("Yes, I wore my black dress shoes yesterday.","Almost. Your partner asks about now: I'm wearing.")]},
  {t:"choose",sam:"Have you ever danced at a wedding?",q:"What do you answer?",o:[
   C("Yes, I have danced at many weddings."),
   C("Yes, I have dance at many weddings.","Almost. After have, use the participle: danced."),
   C("Yes, I will danced yesterday.","No. Say: Yes, I have danced at many weddings.")]}]},
-{title:"Rocío's perfect closet",intro:"Rocío loves order. Today she wants a perfect closet: everything in its place!",end:"Wow! This is the most organized closet in the world.",steps:[
+{title:"A perfect closet",intro:"Your partner loves order and wants a perfect closet today: everything in its place!",end:"Wow! This is the most organized closet in the world.",steps:[
  {t:"choose",img:true,q:"Where should the belts go?",o:[
   C("They should go in the open drawer, under the ties."),
   C("They should goes in the open drawer, under the ties.","Almost. After should, no -s: They should go."),
@@ -117,18 +117,18 @@ const CL_L3=[
   C("Yes, I always hang them after work."),
   C("Yes, I always hanging them.","Almost. For habits, say: I always hang them."),
   C("Yes, I always hanged them tomorrow.","No. For habits, use the simple present: I always hang them.")]},
- {t:"fill",q:"Rocío looks out the window. It's raining! Put on your ___.",a:"raincoat",x:{swimsuit:"Ha ha! No. A swimsuit is for the beach. Put on your raincoat.",sandals:"No. Your feet will get wet. Put on your raincoat."}},
+ {t:"fill",q:"Your partner looks out the window. It's raining! Put on your ___.",a:"raincoat",x:{swimsuit:"Ha ha! No. A swimsuit is for the beach. Put on your raincoat.",sandals:"No. Your feet will get wet. Put on your raincoat."}},
  {t:"choose",sam:"Have you folded the bedspreads?",q:"What do you answer?",o:[
   C("Yes, I have folded them and put them on the top shelf."),
   C("Yes, I will folded them.","Not correct. Say: Yes, I have folded them."),
-  C("No, but the closet doesn't care.","Rocío loves order! Tell her what you have done.")]},
- {t:"choose",img:true,sam:"Where are my high heels?",q:"Look at the closet. What do you answer?",o:[
+  C("No, but the closet doesn't care.","Your partner loves order! Say what you have done.")]},
+ {t:"choose",img:true,sam:"Where are the high heels?",q:"Look at the closet. What do you answer?",o:[
   C("They are on the shoe shelf, under the dress shoes."),
   C("They were on the shoe shelf, under the dress shoes.","Almost. Where are they now? They are on the shoe shelf."),
   C("They is on the shoe shelf, under the dress shoes.","Almost. They always goes with are.")]}]}];
 const CL_LQ=[
 {s:"The coat is next to the raincoat.",q:"Where is the coat?",o:["Next to the raincoat.","In the suitcase.","Under the bench."],k:"coat"},
-{s:"Rocío has packed the suitcase.",q:"What has Rocío packed?",o:["The suitcase.","The boxes.","The drawers."],k:"suitcases"},
+{s:"My partner has packed the suitcase.",q:"What has your partner packed?",o:["The suitcase.","The boxes.","The drawers."],k:"suitcases"},
 {s:"Next week we will go to the beach.",q:"Where will they go next week?",o:["To the beach.","To the mountains.","To a wedding."],k:"swimsuit"},
 {s:"Please put the summer clothes in the boxes.",q:"Where should the summer clothes go?",o:["In the boxes.","In the suitcase.","On the bench."],k:"boxes"},
 {s:"I left my gloves in the open drawer.",q:"Where did the person leave the gloves?",o:["In the open drawer.","On the bench.","In the coat."],k:"gloves"},
@@ -138,12 +138,12 @@ const CL_LQ=[
 {s:"Wear your beanie and your scarf. It's cold.",q:"What should you wear?",o:["A beanie and a scarf.","A hat and sandals.","A swimsuit."],k:"beanie"},
 {s:"The bedspreads are on the top shelf.",q:"Where are the bedspreads?",o:["On the top shelf.","On the bench.","In the drawers."],k:"bedspreads"},
 {s:"I have already hung the jackets.",q:"Did the person hang the jackets?",o:["Yes, already.","Not yet.","Tomorrow."],k:"jackets"},
-{s:"I was folding the sweaters when Rocío called.",q:"What was the person doing?",o:["Folding the sweaters.","Packing the suitcase.","Dancing."],k:"sweaters"}];
+{s:"I was folding the sweaters when my partner called.",q:"What was the person doing?",o:["Folding the sweaters.","Packing the suitcase.","Dancing."],k:"sweaters"}];
 const CL_SQ=[
 {s:"Wear a coat and a scarf in winter.",k:"coat"},{s:"I'm going to pack my swimsuit.",k:"swimsuit"},{s:"I have packed the suitcase.",k:"suitcases"},
 {s:"Hang the jackets on the hangers.",k:"hangers"},{s:"I will wear my tuxedo to the wedding.",k:"tuxedo"},{s:"Where are my high heels?",k:"high heels"},
 {s:"Put the summer clothes in the boxes.",k:"boxes"},{s:"I was folding the sweaters.",k:"sweaters"},{s:"Take your raincoat. It's raining.",k:"raincoat"},
-{s:"Rocío loves an organized closet.",k:"drawers"},{s:"Sit on the bench and put on your boots.",k:"bench"},{s:"Choose a tie and a belt.",k:"ties"}];
+{s:"My partner loves an organized closet.",k:"drawers"},{s:"Sit on the bench and put on your boots.",k:"bench"},{s:"Choose a tie and a belt.",k:"ties"}];
 
 /* Spanish for the Level 2 sentences (used with "Ayuda en español") */
 Object.assign(ES_S,{"In the drawers":"En los cajones",
@@ -156,8 +156,8 @@ Object.assign(ES_S,{"In the drawers":"En los cajones",
 "Tap the tuxedo.":"Toca el esmoquin.",
 "Wear a tuxedo and dress shoes to a formal party.":"Usa esmoquin y zapatos de vestir para una fiesta formal.",
 "What does a man wear to a formal party?":"¿Qué usa un hombre en una fiesta formal?",
-"Rocío wears an evening gown and high heels to a wedding.":"Rocío usa un vestido de noche y tacones para una boda.",
-"What does Rocío wear to a wedding?":"¿Qué usa Rocío para una boda?",
+"You can wear an evening gown and high heels to a wedding.":"Puedes usar un vestido de noche y tacones para una boda.",
+"What can you wear to a wedding?":"¿Qué puedes usar para una boda?",
 "An evening gown":"Un vestido de noche",
 "A sweater":"Un suéter",
 "Jeans":"Jeans",
@@ -188,7 +188,7 @@ Object.assign(ES_S,{"In the drawers":"En los cajones",
 "Pack your clothes in a suitcase":"Empaca tu ropa en una maleta",
 "On the bench":"En la banca"});
 
-SCENES.closet={name:"Walk-in closet",img:"closet.jpg",W:1448,H:1086,K:CL_K,L2:CL_L2,L3:CL_L3,LQ:CL_LQ,SQ:CL_SQ,TB:CL_TB,SING:CL_SING,l3t:"Clothes and trips with Rocío"};
+SCENES.closet={name:"Walk-in closet",img:"closet.jpg",W:1448,H:1086,K:CL_K,L2:CL_L2,L3:CL_L3,LQ:CL_LQ,SQ:CL_SQ,TB:CL_TB,SING:CL_SING,l3t:"Clothes and trips with your partner"};
 /* ---------- Grammar (Level 3): see content/es/grammar.js ---------- */
 GRAMMAR["closet"]={
 "0.0":[["going_to", "La pregunta usa going to (What are you going to pack?), para planes. Respuesta: I'm going to + pack."], ["error", "Después de going to va la forma base: pack. Packed es pasado."], ["error", "Packed es pasado y next week es futuro. No combinan."]],
@@ -201,7 +201,7 @@ GRAMMAR["closet"]={
 "1.5":[["present_perfect", "\"Have you found...?\" es presente perfecto. Find es irregular: find, found, found. Luego They are next to... dice dónde están ahora."], ["error", "Después de have va el participio: found, no find."], ["error", "Finded no existe. El pasado y el participio de find son found."]],
 "2.0":[["be_present", "\"When is the wedding?\" Respuesta con to be en presente: It is on Saturday... On va con días y fechas, at con horas."], ["be_past", "Was es pasado. La boda todavía no pasa. La pregunta usa is: It is."], ["error", "Being sin is no forma un verbo: It is on Saturday."]],
 "2.1":[["should", "\"What clothes should you wear?\" Respuesta: I should wear + ropa. Should + verbo en forma base."], ["error", "Después de should va la forma base: wear. Wore es pasado."], ["error", "Después de should va la forma base, no -ing: wear."]],
-"2.3":[["imperative", "Das un consejo con imperativo: Wear the green evening gown. Luego You will look beautiful es una predicción con will + verbo en forma base."], ["error", "Wore es pasado. Un consejo va en imperativo, con forma base: Wear."], ["error", "Looked es pasado y tomorrow es futuro. No combinan."]],
+"2.3":[["imperative", "Das un consejo con imperativo: Wear green. Luego You will look great es una predicción con will + verbo en forma base."], ["error", "Wore es pasado. Un consejo va en imperativo, con forma base: Wear."], ["error", "Looked es pasado y tomorrow es futuro. No combinan."]],
 "2.4":[["present_continuous", "\"Are you wearing...?\" es presente continuo: lo que llevas puesto ahora. Respuesta: I'm (I am) + wearing."], ["error", "Yesterday es pasado y la pregunta es sobre ahora. Además, con yesterday el verbo iría en pasado (wore)."], ["past_simple", "Wore y yesterday son pasado. La pregunta usa are you wearing (ahora): I'm wearing."]],
 "2.5":[["present_perfect", "\"Have you ever...?\" pregunta por experiencias: I have + danced (dance es regular)."], ["error", "Después de have va el participio: danced, no dance."], ["error", "Will va con forma base (will dance), nunca con -ed. Y yesterday es pasado."]],
 "3.0":[["should", "\"Where should the belts go?\" Respuesta: They should go + lugar. Should + verbo en forma base."], ["error", "Después de should el verbo no lleva -s: should go."], ["error", "Después de should va la forma base, no -ing: should go."]],

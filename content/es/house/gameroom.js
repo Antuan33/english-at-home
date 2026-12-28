@@ -45,9 +45,9 @@ const GM_L2=[
 {t:"mc",q:"Where do you watch the football game?",a:"television",x:["dartboard","poster"],lab:{television:"On the television",dartboard:"On the dartboard",poster:"On the poster"}},
 {t:"order",s:"Put your glass on a coaster"},
 {t:"type",a:"darts"}];
-const GAME_NIGHT={title:"GAME NIGHT!",lines:["Friday, 8 p.m.","At Luis and Rocío's house","Pool, poker and darts","Bring snacks. We have the drinks!","See you there!"]};
+const GAME_NIGHT={title:"GAME NIGHT!",lines:["Friday, 8 p.m.","At our house","Pool, poker and darts","Bring snacks. We have the drinks!","See you there!"]};
 const GM_L3=[
-{title:"Game night invitation",intro:"Rocío made an invitation for your friends. Let's read it!",end:"The invitations are ready. Friday will be fun!",steps:[
+{title:"Game night invitation",intro:"Your partner made an invitation for your friends. Let's read it!",end:"The invitations are ready. Friday will be fun!",steps:[
  {t:"choose",card:GAME_NIGHT,q:"Read the invitation. When is game night?",o:[
   C("It is on Friday at 8 p.m."),
   C("It was on Friday at 8 p.m.","Almost. Game night is in the future: It is on Friday."),
@@ -68,7 +68,7 @@ const GM_L3=[
  {t:"choose",sam:"Have you cleaned the game room?",q:"What do you answer?",o:[
   C("Yes, I have cleaned it. Everything is in its place."),
   C("Yes, I have clean it.","Almost. After have, use the participle: cleaned."),
-  C("No, but my friends don't care.","Rocío loves order! Tell her you have cleaned it.")]}]},
+  C("No, but my friends don't care.","Your partner loves order! Say you have cleaned it.")]}]},
 {title:"A game of pool",intro:"It's Friday night. Pat wants to play pool with you.",end:"What a great game! Pat says: Next time I will win!",steps:[
  {t:"choose",q:"Pat asks: Can you show me how to start?",o:[
   C("Sure. First, put the pool balls in the triangle."),
@@ -86,9 +86,9 @@ const GM_L3=[
  {t:"fill",q:"The music is too low. Turn up the ___.",a:"jukebox",x:{fridge:"No. The fridge has cold drinks. Turn up the jukebox.",clock:"No. The clock tells the time. Turn up the jukebox."}},
  {t:"choose",sam:"Who is winning?",q:"What do you answer?",o:[
   C("I'm winning! Pat has three balls on the table."),
-  C("I won tomorrow!","No. Rocío asks about now: I'm winning."),
+  C("I won tomorrow!","No. Your partner asks about now: I'm winning."),
   C("I am win.","Almost. Use the -ing form: I'm winning.")]}]},
-{title:"Poker night",intro:"Last Friday, you and your friends played poker. Rocío wants to know everything!",end:"Next Friday is a new game. Good luck!",steps:[
+{title:"Poker night",intro:"Last Friday, you and your friends played poker. Your partner wants to know everything!",end:"Next Friday is a new game. Good luck!",steps:[
  {t:"choose",sam:"Who won the poker game last Friday?",q:"What do you answer?",o:[
   C("Pat won. Pat had a lot of poker chips."),
   C("Pat wins last Friday.","Almost. Last Friday is past: Pat won."),
@@ -96,7 +96,7 @@ const GM_L3=[
  {t:"tap",q:"Find the poker chips.",a:["poker chips"]},
  {t:"choose",sam:"What were you doing when I came in?",q:"What do you answer?",o:[
   C("I was shuffling the cards."),
-  C("I am shuffling the cards yesterday.","No. Rocío asks about the past: I was shuffling."),
+  C("I am shuffling the cards yesterday.","No. Your partner asks about the past: I was shuffling."),
   C("I were shuffling the cards.","Almost. With I, use was: I was shuffling.")]},
  {t:"choose",sam:"Did you play darts too?",q:"What do you answer?",o:[
   C("Yes, we did. I threw the darts very well."),
@@ -107,16 +107,16 @@ const GM_L3=[
   C("Yes, I have won many times."),
   C("Yes, I have win many times.","Almost. After have, use the participle: won."),
   C("Yes, I winned many times.","No. Winned is not a word. Say: I have won.")]}]},
-{title:"Behind the bar",intro:"Your friends are thirsty! Rocío helps you at the bar.",end:"Cheers! Everybody is happy, and the tables are clean.",steps:[
+{title:"Behind the bar",intro:"Your friends are thirsty! Your partner helps you at the bar.",end:"Cheers! Everybody is happy, and the tables are clean.",steps:[
  {t:"choose",q:"Pat says: Can I have a cold drink, please?",o:[
   C("Sure! Here is a cold drink from the fridge."),
   C("Sure! Here was a cold drink from the fridge.","Almost. You give it now: Here is a cold drink."),
   C("Sure! I gave you a drink tomorrow.","No. Say: Sure! Here is a cold drink.")]},
  {t:"tap",q:"Open the bottle. Tap the bottle opener.",a:["bottle opener"]},
- {t:"fill",q:"Rocío wants a cocktail. Use the ___.",a:"shaker",x:{triangle:"No. The triangle is for pool balls. Use the shaker.",darts:"No. Darts are for the dartboard. Use the shaker."}},
+ {t:"fill",q:"Your partner wants a cocktail. Use the ___.",a:"shaker",x:{triangle:"No. The triangle is for pool balls. Use the shaker.",darts:"No. Darts are for the dartboard. Use the shaker."}},
  {t:"choose",sam:"Please don't put the glasses on the table without a coaster!",q:"What do you say?",o:[
-  C("Sorry, Rocío. I'll use the coasters."),
-  C("The table likes the glasses.","Ha ha! Rocío loves order. Say sorry and use the coasters."),
+  C("Sorry, my love. I'll use the coasters."),
+  C("The table likes the glasses.","Ha ha! Your partner loves order. Say sorry and use the coasters."),
   C("I put the glass on the pool table.","No! Never on the pool table. Use a coaster.")]},
  {t:"choose",sam:"Have you put ice in the ice bucket?",q:"What do you answer?",o:[
   C("Yes, I have put ice in it."),
@@ -128,7 +128,7 @@ const GM_L3=[
   C("Cheers! You came tomorrow.","No. Say: Cheers! Thank you for coming.")]}]}];
 const GM_LQ=[
 {s:"The jukebox is next to the sofa.",q:"Where is the jukebox?",o:["Next to the sofa.","Behind the bar.","Under the pool table."],k:"jukebox"},
-{s:"Pat has won the poker game.",q:"Who has won the game?",o:["Pat.","Rocío.","Luis."],k:"poker chips"},
+{s:"Pat has won the poker game.",q:"Who has won the game?",o:["Pat.","Ana.","Nobody."],k:"poker chips"},
 {s:"On Friday we will play pool with our friends.",q:"What will they play on Friday?",o:["Pool.","Tennis.","Soccer."],k:"pool table"},
 {s:"Please put your glass on a coaster.",q:"Where should you put your glass?",o:["On a coaster.","On the pool table.","On the cards."],k:"coasters"},
 {s:"I left the bottle opener on the poker table.",q:"Where did the person leave the bottle opener?",o:["On the poker table.","In the fridge.","On the bar stool."],k:"bottle opener"},
@@ -143,7 +143,7 @@ const GM_SQ=[
 {s:"Let's play pool tonight.",k:"pool table"},{s:"Shuffle the cards, please.",k:"cards"},{s:"I have won the poker game.",k:"poker chips"},
 {s:"Put your glass on a coaster.",k:"coasters"},{s:"I'm going to invite my friends.",k:"poker table"},{s:"Where is the bottle opener?",k:"bottle opener"},
 {s:"Play some music on the jukebox.",k:"jukebox"},{s:"I was shuffling the cards.",k:"cards"},{s:"Take a cold drink from the fridge.",k:"fridge"},
-{s:"We will watch the game on TV.",k:"television"},{s:"Cheers! Thank you for coming.",k:"glasses"},{s:"Rocío loves a clean game room.",k:"bar"}];
+{s:"We will watch the game on TV.",k:"television"},{s:"Cheers! Thank you for coming.",k:"glasses"},{s:"My partner loves a clean game room.",k:"bar"}];
 
 /* Spanish for the Level 2 sentences (used with "Ayuda en español") */
 Object.assign(ES_S,{"Play pool on the pool table with a cue.":"Juega billar en la mesa de billar con un taco.",
@@ -192,7 +192,7 @@ Object.assign(ES_S,{"Play pool on the pool table with a cue.":"Juega billar en l
 "On the dartboard":"En el tablero de dardos",
 "Put your glass on a coaster":"Pon tu vaso sobre un posavasos"});
 
-SCENES.gameroom={name:"Game room",img:"gameroom.jpg",W:1448,H:1086,K:GM_K,L2:GM_L2,L3:GM_L3,LQ:GM_LQ,SQ:GM_SQ,TB:GM_TB,SING:GM_SING,l3t:"Game night with Rocío and friends"};
+SCENES.gameroom={name:"Game room",img:"gameroom.jpg",W:1448,H:1086,K:GM_K,L2:GM_L2,L3:GM_L3,LQ:GM_LQ,SQ:GM_SQ,TB:GM_TB,SING:GM_SING,l3t:"Game night with your partner and friends"};
 /* ---------- Grammar (Level 3): see content/es/grammar.js ---------- */
 GRAMMAR["gameroom"]={
 "0.0":[["be_present", "\"When is game night?\" Respuesta con to be en presente: It is on Friday at 8 p.m. On va con días y at con horas."], ["be_past", "Was es pasado. La noche de juegos todavía no pasa. La pregunta usa is: It is."], ["error", "Being sin is no forma un verbo: It is on Friday."]],

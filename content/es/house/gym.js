@@ -47,7 +47,7 @@ const GY_L2=[
 {t:"type",a:"sofa"}];
 const CONTEST={title:"MARINERA CONTEST",lines:["Saturday, December 13","7 p.m.","Community Center","Bring your handkerchief!","Good luck, dancers!"]};
 const GY_L3=[
-{title:"Morning workout",intro:"Good morning! Rocío is already in the gym. Let's exercise together!",end:"Great workout! You feel strong and happy.",steps:[
+{title:"Morning workout",intro:"Good morning! Your partner is already in the gym. Let's exercise together!",end:"Great workout! You feel strong and happy.",steps:[
  {t:"choose",sam:"What do you usually do first?",q:"What do you answer?",o:[
   C("I usually walk on the treadmill for ten minutes."),
   C("I usually walking on the treadmill.","Almost. For habits, use the simple present: I usually walk."),
@@ -55,7 +55,7 @@ const GY_L3=[
  {t:"tap",q:"Find the treadmill.",a:["treadmill"]},
  {t:"choose",sam:"What are you doing now?",q:"You are on the exercise bike. What do you answer?",o:[
   C("I'm riding the exercise bike."),
-  C("I rode the exercise bike tomorrow.","No. Rocío asks about now: I'm riding."),
+  C("I rode the exercise bike tomorrow.","No. Your partner asks about now: I'm riding."),
   C("I ride the exercise bike yesterday.","No. For now, use the -ing form: I'm riding.")]},
  {t:"fill",q:"You are thirsty. Drink from your ___.",a:"water bottle",x:{kettlebell:"Ha ha! No. A kettlebell is heavy. Drink from your water bottle.",globe:"No. A globe shows the world. Drink from your water bottle."}},
  {t:"choose",sam:"Have you used the rowing machine today?",q:"What do you answer?",o:[
@@ -66,7 +66,7 @@ const GY_L3=[
   C("It's on the wooden bench, next to the yoga mat."),
   C("It was on the wooden bench, next to the yoga mat.","Almost. Where is it now? It's on the wooden bench."),
   C("It being on the wooden bench, next to the yoga mat.","Almost. Say: It's on the wooden bench.")]}]},
-{title:"Marinera practice",intro:"Rocío loves to dance. Today she is practicing marinera, a dance from Peru!",end:"Beautiful! Rocío danced marinera with a lot of joy. Bravo!",steps:[
+{title:"Marinera practice",intro:"Your partner loves to dance and is practicing marinera today, a dance from Peru!",end:"Beautiful! Your partner danced marinera with a lot of joy. Bravo!",steps:[
  {t:"choose",sam:"I need music for my marinera. What should we use?",q:"What do you answer?",o:[
   C("Let's play the music on the speaker."),
   C("Let's played the music on the speaker.","Almost. After let's, use the base verb: Let's play."),
@@ -74,9 +74,9 @@ const GY_L3=[
  {t:"tap",q:"Find the speaker.",a:["speaker"]},
  {t:"choose",sam:"I want to watch a marinera video first.",q:"What do you do?",o:[
   C("I turn on the projector and the video plays on the screen."),
-  C("I turned on the projector and the video played on the screen.","Almost. Rocío asks what you do now: I turn on the projector."),
+  C("I turned on the projector and the video played on the screen.","Almost. Your partner asks what you do now: I turn on the projector."),
   C("I turn on the projector and the video play on the screen.","Almost. With the video (it), add -s: the video plays.")]},
- {t:"choose",img:true,q:"Rocío needs space to dance. Where is the best place?",o:[
+ {t:"choose",img:true,q:"Your partner needs space to dance. Where is the best place?",o:[
   C("The best place is on the rug, in front of the sofa."),
   C("The best place was on the rug, in front of the sofa.","Almost. The question is about now: The best place is."),
   C("The best place are on the rug, in front of the sofa.","Almost. One place: The best place is.")]},
@@ -88,7 +88,7 @@ const GY_L3=[
   C("No, I have never danced marinera, but I want to learn."),
   C("No, I have never dance marinera.","Almost. After have, use the participle: danced."),
   C("No, I never will danced it.","No. Say: I have never danced marinera.")]}]},
-{title:"Clean up the gym",intro:"After the workout, the gym is a mess. Rocío says: Everything goes back in its place!",end:"Perfect! The gym is clean and ready for tomorrow.",steps:[
+{title:"Clean up the gym",intro:"After the workout, the gym is a mess. Your partner says: Everything goes back in its place!",end:"Perfect! The gym is clean and ready for tomorrow.",steps:[
  {t:"choose",img:true,q:"You used the dumbbells. Where should they go?",o:[
   C("They should go back on the dumbbell rack, next to the barbell."),
   C("They should went back on the dumbbell rack.","Almost. After should, use the base verb: They should go."),
@@ -104,7 +104,7 @@ const GY_L3=[
   C("Yes, I have roll it up.","Almost. After have, use the participle: rolled."),
   C("Yes, I am roll it up yesterday.","No. Say: Yes, I have rolled it up.")]},
  {t:"fill",q:"You are sweating a lot. Dry your face with the ___.",a:"towel",x:{globe:"No. A globe shows the world. Use the towel.",headphones:"No. Headphones are for music. Use the towel."}}]},
-{title:"The dance contest",intro:"Look! There is a poster for a marinera contest. Rocío is so excited!",end:"Good luck, Rocío! We will cheer for you on Saturday!",steps:[
+{title:"The dance contest",intro:"Look! There is a poster for a marinera contest. Your partner is so excited!",end:"Your partner is ready. We will cheer on Saturday!",steps:[
  {t:"choose",card:CONTEST,q:"Read the poster. When is the contest?",o:[
   C("It is on Saturday, December 13, at 7 p.m."),
   C("It was on Saturday, December 13, at 7 p.m.","Almost. The contest is in the future: It is on Saturday."),
@@ -120,14 +120,14 @@ const GY_L3=[
  {t:"choose",sam:"I have practiced every day this week. Am I ready?",q:"What do you answer?",o:[
   C("Yes! You have practiced a lot. You are ready."),
   C("Yes! You have practice a lot.","Almost. After have, use the participle: practiced."),
-  C("No, you need the punching bag.","Ha ha! Rocío needs music, not a punching bag. Tell her she is ready.")]},
- {t:"tap",q:"Help Rocío practice. Tap the laptop, then tap the speaker.",a:["laptop","speaker"]},
+  C("No, you need the punching bag.","Ha ha! You need music to dance, not a punching bag. Say: You are ready.")]},
+ {t:"tap",q:"Help your partner practice. Tap the laptop, then tap the speaker.",a:["laptop","speaker"]},
  {t:"choose",sam:"What will you do after the contest?",q:"What do you answer?",o:[
   C("We are going to celebrate with dinner."),
   C("We celebrated with dinner tomorrow.","No. After the contest is the future: we are going to celebrate."),
   C("We are celebrate with dinner.","Almost. Say: we are going to celebrate.")]}]}];
 const GY_LQ=[
-{s:"Rocío is dancing marinera on the rug.",q:"What is Rocío doing?",o:["Dancing marinera.","Running on the treadmill.","Reading a book."],k:"rug"},
+{s:"My partner is dancing marinera on the rug.",q:"What is your partner doing?",o:["Dancing marinera.","Running on the treadmill.","Reading a book."],k:"rug"},
 {s:"I have used the rowing machine today.",q:"What has the person used?",o:["The rowing machine.","The treadmill.","The exercise bike."],k:"rowing machine"},
 {s:"Tomorrow I will run on the treadmill.",q:"What will the person do tomorrow?",o:["Run on the treadmill.","Lift dumbbells.","Dance."],k:"treadmill"},
 {s:"Please put the dumbbells back on the rack.",q:"Where should the dumbbells go?",o:["On the rack.","On the sofa.","Under the rug."],k:"dumbbells"},
@@ -138,12 +138,12 @@ const GY_LQ=[
 {s:"Drink water from your water bottle.",q:"What should you drink from?",o:["The water bottle.","The kettlebell.","The globe."],k:"water bottle"},
 {s:"The laptop is on the bookshelf, next to the headphones.",q:"Where is the laptop?",o:["On the bookshelf.","On the sofa.","On the weight bench."],k:"laptop"},
 {s:"I have already stretched on the yoga mat.",q:"Did the person stretch?",o:["Yes, already.","Not yet.","Tomorrow."],k:"yoga mat"},
-{s:"Rocío was practicing when the phone rang.",q:"What was Rocío doing?",o:["She was practicing.","She was sleeping.","She was cooking."],k:"speaker"}];
+{s:"My partner was practicing when the phone rang.",q:"What was your partner doing?",o:["Practicing.","Sleeping.","Cooking."],k:"speaker"}];
 const GY_SQ=[
-{s:"I usually walk on the treadmill.",k:"treadmill"},{s:"Rocío loves to dance marinera.",k:"rug"},{s:"Play the music on the speaker.",k:"speaker"},
+{s:"I usually walk on the treadmill.",k:"treadmill"},{s:"My partner loves to dance marinera.",k:"rug"},{s:"Play the music on the speaker.",k:"speaker"},
 {s:"Put on the boxing gloves.",k:"boxing gloves"},{s:"I have used the rowing machine.",k:"rowing machine"},{s:"Where is my water bottle?",k:"water bottle"},
 {s:"I'm going to lift the dumbbells.",k:"dumbbells"},{s:"Turn on the projector, please.",k:"projector"},{s:"I will stretch on the yoga mat.",k:"yoga mat"},
-{s:"Rocío was dancing on the rug.",k:"rug"},{s:"Put the towel in the laundry.",k:"towel"},{s:"We will celebrate after the contest.",k:"sofa"}];
+{s:"My partner was dancing on the rug.",k:"rug"},{s:"Put the towel in the laundry.",k:"towel"},{s:"We will celebrate after the contest.",k:"sofa"}];
 
 /* Spanish for the Level 2 sentences (used with "Ayuda en español") */
 Object.assign(ES_S,{"Walk or run on the treadmill.":"Camina o corre en la caminadora.",
@@ -183,7 +183,7 @@ Object.assign(ES_S,{"Walk or run on the treadmill.":"Camina o corre en la camina
 "Drink water from your water bottle":"Toma agua de tu botella",
 "On the rug":"En la alfombra"});
 
-SCENES.gym={name:"Home gym",img:"gym.jpg",W:1448,H:1086,K:GY_K,L2:GY_L2,L3:GY_L3,LQ:GY_LQ,SQ:GY_SQ,TB:GY_TB,SING:GY_SING,l3t:"Exercise and dance with Rocío"};
+SCENES.gym={name:"Home gym",img:"gym.jpg",W:1448,H:1086,K:GY_K,L2:GY_L2,L3:GY_L3,LQ:GY_LQ,SQ:GY_SQ,TB:GY_TB,SING:GY_SING,l3t:"Exercise and dance with your partner"};
 /* ---------- Grammar (Level 3): see content/es/grammar.js ---------- */
 GRAMMAR["gym"]={
 "0.0":[["present_simple", "Usually indica una costumbre: presente simple. I usually walk... Con I el verbo no lleva -s."], ["error", "Usually va con presente simple: I usually walk. Walking sin am no forma ningún tiempo."], ["error", "Walked es pasado y tomorrow es futuro. Para un hábito se dice I usually walk."]],

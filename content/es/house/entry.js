@@ -34,8 +34,8 @@ const EN_L2=[
 {t:"type",a:"hat"},
 {t:"learn",o:["mirror"],s:"Look in the mirror before you go out."},
 {t:"mc",q:"Where do you look before you go out?",a:"mirror",x:["picture frame","alarm"]},
-{t:"learn",o:["backpack","purse"],s:"Take your backpack. Rocío takes her purse."},
-{t:"mc",q:"What does Rocío take when she goes out?",a:"purse",x:["leash","doormat"]},
+{t:"learn",o:["backpack","purse"],s:"Take your backpack or your purse when you go out."},
+{t:"mc",q:"What do you take when you go out?",a:"purse",x:["leash","doormat"]},
 {t:"tap",q:"Tap the leash.",a:"leash"},
 {t:"learn",o:["leash"],s:"Use the leash to walk the dog."},
 {t:"mc",q:"What do you use to walk a dog?",a:"leash",x:["scarf","umbrellas"]},
@@ -47,7 +47,7 @@ const EN_L2=[
 {t:"type",a:"mail"}];
 const DELIVERY={title:"DELIVERY NOTICE",lines:["Sorry we missed you!","Your package is at the neighbor's house.","Neighbor: Pat, house number 12","Pick it up after 5 p.m.","Thank you!"]};
 const EN_L3=[
-{title:"Leaving home",intro:"It's eight in the morning. You and Rocío are going out.",end:"The house is safe. Have a nice day!",steps:[
+{title:"Leaving home",intro:"It's eight in the morning. You and your partner are going out.",end:"The house is safe. Have a nice day!",steps:[
  {t:"choose",sam:"It's raining! What should we take?",q:"What do you answer?",o:[
   C("Let's take the umbrellas."),
   C("Let's took the umbrellas.","Almost. After let's, use the base verb: Let's take."),
@@ -55,7 +55,7 @@ const EN_L3=[
  {t:"tap",q:"Find the umbrellas.",a:["umbrellas"]},
  {t:"choose",sam:"What are you doing?",q:"You are putting on your jacket. What do you answer?",o:[
   C("I'm putting on my jacket."),
-  C("I put on my jacket tomorrow.","No. Rocío asks about now: I'm putting on."),
+  C("I put on my jacket tomorrow.","No. Your partner asks about now: I'm putting on."),
   C("I am put on my jacket.","Almost. Use the -ing form: I'm putting on.")]},
  {t:"choose",sam:"What do you usually do before you leave?",q:"What do you answer?",o:[
   C("I always turn on the alarm and lock the door."),
@@ -66,7 +66,7 @@ const EN_L3=[
   C("Yes, I have taken it. Let's go!"),
   C("Yes, I have take it.","Almost. After have, use the participle: taken."),
   C("Yes, I taked it.","No. Taked is not a word. Say: I have taken it.")]}]},
-{title:"A package for Rocío",intro:"Ding-dong! Somebody rang the doorbell, but nobody was home. There is a notice on the door.",end:"The package is here. Rocío is so happy!",steps:[
+{title:"A package for your partner",intro:"Ding-dong! Somebody rang the doorbell, but nobody was home. There is a notice on the door.",end:"The package is here. Your partner is so happy!",steps:[
  {t:"choose",card:DELIVERY,q:"Read the notice. Where is the package?",o:[
   C("It is at Pat's house, the neighbor's house."),
   C("It was at Pat's house, the neighbor's house.","Almost. It is there now: It is at Pat's house."),
@@ -77,7 +77,7 @@ const EN_L3=[
   C("I can picking it up after 5 p.m.","Almost. After can, use the base verb: I can pick it up.")]},
  {t:"choose",sam:"What were you doing when the delivery man came?",q:"What do you answer?",o:[
   C("I was working at the office."),
-  C("I am working at the office yesterday.","No. Rocío asks about the past: I was working."),
+  C("I am working at the office yesterday.","No. Your partner asks about the past: I was working."),
   C("I were working.","Almost. With I, use was: I was working.")]},
  {t:"choose",sam:"Did you bring my package from Pat's house?",q:"What do you answer?",o:[
   C("Yes, I brought it. It's on the table."),
@@ -88,26 +88,26 @@ const EN_L3=[
   C("It's on the table, next to the picture frame."),
   C("It was on the table, next to the picture frame.","Almost. Where is it now? It's on the table."),
   C("It being on the table, next to the picture frame.","Almost. Say: It's on the table.")]}]},
-{title:"Visitors are coming",intro:"Rocío's parents are coming to visit this afternoon. Let's get the entryway ready!",end:"Welcome! Rocío's parents feel at home.",steps:[
+{title:"Visitors are coming",intro:"Your partner's parents are coming to visit this afternoon. Let's get the entryway ready!",end:"Welcome! Your partner's parents feel at home.",steps:[
  {t:"choose",sam:"What are you going to do before they arrive?",q:"What do you answer?",o:[
   C("I'm going to clean the doormat and the mirror."),
   C("I cleaned the doormat this afternoon later.","No. That is future: I'm going to clean."),
   C("I am clean the doormat.","Almost. Say: I'm going to clean the doormat.")]},
  {t:"choose",sam:"Please put the shoes under the bench, not on the floor!",q:"What do you say?",o:[
-  C("Sure, Rocío. I'll put them under the bench."),
-  C("The shoes like the floor.","Ha ha! Rocío loves order. Put them under the bench."),
+  C("Sure, my love. I'll put them under the bench."),
+  C("The shoes like the floor.","Ha ha! Your partner loves order. Put them under the bench."),
   C("I put them in the umbrella stand.","No! Shoes go under the bench.")]},
  {t:"tap",q:"Tap the shoes, then tap the bench.",a:["shoes","bench"]},
- {t:"choose",q:"Ding-dong! Rocío's parents are here. What do you say?",o:[
+ {t:"choose",q:"Ding-dong! Your partner's parents are here. What do you say?",o:[
   C("Welcome! Please come in. Can I take your jackets?"),
   C("Welcome! Please came in. Can I take your jackets?","Almost. For an invitation, use the base verb: Please come in."),
   C("Welcome! Please coming in. Can I take your jackets?","Almost. Use the base verb: Please come in.")]},
  {t:"fill",q:"Their jackets are wet. Hang them next to the ___.",a:"jackets",x:{mail:"No. The mail is on the table. Hang them next to the other jackets.",flowers:"No. Hang them next to the other jackets."}},
- {t:"choose",q:"Rocío's father asks: Will it rain tonight?",o:[
+ {t:"choose",q:"Your partner's father asks: Will it rain tonight?",o:[
   C("Yes, it will. Take an umbrella when you leave."),
   C("Yes, it rained tonight.","No. Tonight is future: it will rain."),
   C("Yes, it will rains.","Almost. After will, use the base verb: it will rain.")]}]},
-{title:"Welcome home",intro:"You are back home after a trip to Lima. Rocío opens the front door.",end:"It's good to be home!",steps:[
+{title:"Welcome home",intro:"You are back home after a trip to Lima. Your partner opens the front door.",end:"It's good to be home!",steps:[
  {t:"choose",sam:"Welcome home! How was your trip?",q:"What do you answer?",o:[
   C("It was great. I visited my family."),
   C("It is great. I visit my family yesterday.","Almost. The trip was in the past: it was great, I visited."),
@@ -123,7 +123,7 @@ const EN_L3=[
   C("No, I never leaved my keys.","No. Leaved is not a word. Say: I have never left my keys.")]},
  {t:"choose",img:true,sam:"Where did you put your backpack?",q:"Look at the entryway. What do you answer?",o:[
   C("I hung it on the hook, next to the purse."),
-  C("I hang it on the hook, next to the purse.","Almost. Rocío asks about the past (did): I hung it."),
+  C("I hang it on the hook, next to the purse.","Almost. Your partner asks about the past (did): I hung it."),
   C("I am hanging it on the hook, next to the purse.","Almost. It's done. Use the past: I hung it.")]},
  {t:"choose",sam:"Tomorrow we will dance marinera to celebrate. Are you ready?",q:"What do you answer?",o:[
   C("Of course! I will put on my best shoes."),
@@ -131,8 +131,8 @@ const EN_L3=[
   C("Of course! I will wearing my best shoes.","Almost. After will, use the base verb: I will wear.")]}]}];
 const EN_LQ=[
 {s:"The umbrellas are next to the front door.",q:"Where are the umbrellas?",o:["Next to the front door.","Under the bench.","On the table."],k:"umbrellas"},
-{s:"Rocío has turned on the alarm.",q:"What has Rocío done?",o:["She has turned on the alarm.","She has opened the door.","She has cleaned the mirror."],k:"alarm"},
-{s:"Rocío's parents will visit this afternoon.",q:"Who will visit this afternoon?",o:["Rocío's parents.","Pat.","The mail carrier."],k:"front door"},
+{s:"My partner has turned on the alarm.",q:"What has your partner done?",o:["Turned on the alarm.","Opened the door.","Cleaned the mirror."],k:"alarm"},
+{s:"My partner's parents will visit this afternoon.",q:"Who will visit this afternoon?",o:["Your partner's parents.","Pat.","The mail carrier."],k:"front door"},
 {s:"Please put your shoes under the bench.",q:"Where should the shoes go?",o:["Under the bench.","On the table.","On the doormat."],k:"shoes"},
 {s:"I left the package on the table.",q:"Where did the person leave the package?",o:["On the table.","On the stairs.","Under the rug."],k:"package"},
 {s:"The mirror is above the table.",q:"Where is the mirror?",o:["Above the table.","Next to the stairs.","On the door."],k:"mirror"},
@@ -145,8 +145,8 @@ const EN_LQ=[
 const EN_SQ=[
 {s:"Please come in.",k:"front door"},{s:"Take an umbrella. It's raining.",k:"umbrellas"},{s:"I have turned on the alarm.",k:"alarm"},
 {s:"Hang your jacket, please.",k:"jackets"},{s:"I'm going to clean the doormat.",k:"doormat"},{s:"Where is the package?",k:"package"},
-{s:"Put the mail on the table.",k:"mail"},{s:"I was going out when Rocío called.",k:"backpack"},{s:"I will pick up the package after five.",k:"package"},
-{s:"Sit on the bench and take off your shoes.",k:"bench"},{s:"Welcome home!",k:"front door"},{s:"Rocío loves a tidy entryway.",k:"shoes"}];
+{s:"Put the mail on the table.",k:"mail"},{s:"I was going out when my partner called.",k:"backpack"},{s:"I will pick up the package after five.",k:"package"},
+{s:"Sit on the bench and take off your shoes.",k:"bench"},{s:"Welcome home!",k:"front door"},{s:"My partner loves a tidy entryway.",k:"shoes"}];
 
 /* Spanish for the Level 2 sentences (used with "Ayuda en español") */
 Object.assign(ES_S,{"On the rug":"En la alfombra",
@@ -175,8 +175,8 @@ Object.assign(ES_S,{"On the rug":"En la alfombra",
 "On the stairs":"En la escalera",
 "Look in the mirror before you go out.":"Mírate en el espejo antes de salir.",
 "Where do you look before you go out?":"¿Dónde te miras antes de salir?",
-"Take your backpack. Rocío takes her purse.":"Lleva tu mochila. Rocío lleva su cartera.",
-"What does Rocío take when she goes out?":"¿Qué lleva Rocío cuando sale?",
+"Take your backpack or your purse when you go out.":"Lleva tu mochila o tu cartera cuando salgas.",
+"What do you take when you go out?":"¿Qué llevas cuando sales?",
 "Tap the leash.":"Toca la correa.",
 "Use the leash to walk the dog.":"Usa la correa para pasear al perro.",
 "What do you use to walk a dog?":"¿Qué usas para pasear a un perro?",
@@ -186,7 +186,7 @@ Object.assign(ES_S,{"On the rug":"En la alfombra",
 "What do you go up to the bedrooms?":"¿Qué subes para ir a los dormitorios?",
 "Sit on the bench and take off your shoes":"Siéntate en la banca y quítate los zapatos"});
 
-SCENES.entry={name:"Entrance hall",img:"entry.jpg",W:1448,H:1086,K:EN_K,L2:EN_L2,L3:EN_L3,LQ:EN_LQ,SQ:EN_SQ,TB:EN_TB,SING:EN_SING,l3t:"Comings and goings with Rocío"};
+SCENES.entry={name:"Entrance hall",img:"entry.jpg",W:1448,H:1086,K:EN_K,L2:EN_L2,L3:EN_L3,LQ:EN_LQ,SQ:EN_SQ,TB:EN_TB,SING:EN_SING,l3t:"Comings and goings with your partner"};
 /* ---------- Grammar (Level 3): see content/es/grammar.js ---------- */
 GRAMMAR["entry"]={
 "0.0":[["lets", "Para proponer algo juntos: Let's + verbo en forma base. Let's take the umbrellas."], ["error", "Después de let's va la forma base: take. Took es pasado."], ["error", "Después de let's va la forma base, no -ing: take."]],

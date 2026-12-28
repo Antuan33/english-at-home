@@ -18,6 +18,7 @@ Object.assign(SH_GREET,{
   busy:["Hey, neighbor! I've got three TVs on my table, but I'm all yours.","¡Hola, vecino! Tengo tres televisores en la mesa, pero soy todo tuyo."],
   tired:["Hey, neighbor. It's been a long morning.","Hola, vecino. Ha sido una mañana larga."]}});
 Object.assign(SH_RUDE,{raj:["Hmm. No need to be rude, my friend.","Hmm. No hace falta ser descortés, amigo."],
+ bet:["Old? Oh my. That is not a nice thing to say, dear.","¿Vieja? Ay, por favor. Eso no se dice, querido."],
  ethan:["Oh... um, okay. Sure.","Ah... eh, bueno. Claro."],mark:["Easy there, neighbor.","Tranquilo, vecino."]});
 
 /* idioms: what it means in simple English, another example, and Spanish */
@@ -96,7 +97,6 @@ function shPay(tot,by,first){const T="$"+tot.toFixed(2),bill=tot<20?20:tot<50?50
   O("Yes, I have a good one.","Sí, tengo uno bueno.","bad",{fb:["It's not a question. “Have a good one” means “have a good day.” Answer: Thanks, you too!","No es una pregunta. “Have a good one” significa “que tengas un buen día”. Responde: Thanks, you too!"]})]}]}
 const SH_HELPQ=[["rep","Sorry, I didn't catch that. Can you say it again?","Perdón, no te entendí. ¿Lo puedes repetir?"],["slow","Could you speak more slowly, please?","¿Podrías hablar más despacio, por favor?"],["easy","Sorry, I don't understand. Can you say it in other words?","Perdón, no entiendo. ¿Lo puedes decir con otras palabras? (te da una forma formal y otra informal)"],["ask","",""]];
 
-const PHIS=PHE?"his":"her",psh=PSHE.toLowerCase(),PHIS_ES="su";
 Object.assign(SH_ID,{
  noobject:["Money is no object","Price is not important; I can pay any amount.","For my mother's birthday, money is no object.","El dinero no es problema."],
  toast:["Be toast", "Be completely ruined or finished (informal).", "The battery's toast. We need a new one.", "Estar frito, arruinado."],

@@ -196,22 +196,22 @@ const SH_CLOTH=[
    O("Okay. Bye.","Bueno. Chao.","ok",{out:"fair",re:["Bye. (Vanessa goes back to the register.)","Chao. (Vanessa vuelve a la caja.)"]})]}]}}},
 
 /* 3 ---------- a birthday gift with Kayla's slang (long version) ---------- */
-{id:"c_gift",lv:2,who:["kayla"],cast:["kayla"],help:1,title:["A birthday gift for "+PART,"Un regalo de cumpleaños para "+PART],
- sum:["It's "+PART+"'s birthday on Saturday. Kayla helps you choose a present... in Gen-Z English: “I'm obsessed”, “lowkey”, “it's giving”... Size, gift receipt, wrapping and a card.","El sábado es el cumpleaños de "+PART+". Kayla te ayuda a elegir un regalo... en inglés de jóvenes: “I'm obsessed”, “lowkey”, “it's giving”... Talla, recibo de regalo, envoltorio y tarjeta."],idioms:["into","obsessed","lowkey","giving","justincase","giftrec"],
- keys:[["It's my partner's birthday.","Es el cumpleaños de mi pareja."],["What's "+psh+" into?","¿Qué le gusta?"],["It's over my budget.","Se pasa de mi presupuesto."],["a gift receipt","un recibo de regalo"],["Can you gift wrap it?","¿Me lo puede envolver para regalo?"],["just in case","por si acaso"]],
- make(c){return{task:["It's "+PART+"'s birthday on Saturday. Ask Kayla for ideas, choose a present, ask for a gift receipt, and get it wrapped.","El sábado es el cumpleaños de "+PART+". Pídele ideas a Kayla, elige un regalo, pide un recibo de regalo y que te lo envuelvan."],turns:[
+{id:"c_gift",lv:2,who:["kayla"],cast:["kayla"],help:1,title:["A birthday gift for your partner","Un regalo de cumpleaños para tu pareja"],
+ sum:["It's your partner's birthday on Saturday. Kayla helps you choose a present... in Gen-Z English: “I'm obsessed”, “lowkey”, “it's giving”... Size, gift receipt, wrapping and a card.","El sábado es el cumpleaños de tu pareja. Kayla te ayuda a elegir un regalo... en inglés de jóvenes: “I'm obsessed”, “lowkey”, “it's giving”... Talla, recibo de regalo, envoltorio y tarjeta."],idioms:["into","obsessed","lowkey","giving","justincase","giftrec"],
+ keys:[["It's my partner's birthday.","Es el cumpleaños de mi pareja."],["What does your partner like?","¿Qué le gusta a tu pareja?"],["It's over my budget.","Se pasa de mi presupuesto."],["a gift receipt","un recibo de regalo"],["Can you gift wrap it?","¿Me lo puede envolver para regalo?"],["just in case","por si acaso"]],
+ make(c){return{task:["It's your partner's birthday on Saturday. Ask Kayla for ideas, choose a present, ask for a gift receipt, and get it wrapped.","El sábado es el cumpleaños de tu pareja. Pídele ideas a Kayla, elige un regalo, pide un recibo de regalo y que te lo envuelvan."],turns:[
   {easy:[["Welcome. What are you shopping for today?","Bienvenido. ¿Qué busca hoy?"],["Hiii! What are we shopping for today?","¡Holaaa! ¿Qué vamos a comprar hoy?"]],ask:["present","A present = a gift.","Un regalo."],
-   nt:"Present = gift = regalo. It's my "+SPOUSE+"'s birthday = es el cumpleaños de mi "+(PHE?"esposo":"esposa")+" (con 's para la posesión).",
+   nt:"Present = gift = regalo. It's my partner's birthday = es el cumpleaños de mi pareja (con 's para la posesión).",
    npc:[c.g[0]+" What are we shopping for today?",c.g[1]+" ¿Qué vamos a comprar hoy?"],opts:[
-   O("It's my "+SPOUSE+"'s birthday on Saturday. I need a gift.","El sábado es el cumpleaños de mi "+(PHE?"esposo":"esposa")+". Necesito un regalo.","ok",{go:"into"}),
-   O("I need a present for "+PART+". Any ideas?","Necesito un regalo para "+PART+". ¿Alguna idea?","ok",{go:"into"}),
-   O("Is the birthday of my "+SPOUSE+".","Es el cumpleaños de mi "+(PHE?"esposo":"esposa")+".","bad",{fb:["In English, use 's: It's my "+SPOUSE+"'s birthday.","En inglés usa 's: It's my "+SPOUSE+"'s birthday."]})]},
-  {id:"into",easy:[["How nice. What does "+psh+" like?","Qué lindo. ¿Qué le gusta?"],["Omg, love that! What's "+psh+" into?","¡Ay, me encanta! ¿Qué le gusta?"]],ask:["be into","Be into something = like it a lot.","Be into = gustarle mucho algo."],
-   nt:"What's "+psh+" into? = ¿qué le gusta? Be into = gustarle algo. Always cold = siempre con frío.",
-   npc:["Omg, love that! What's "+psh+" into?","¡Ay, me encanta! ¿Qué le gusta?"],opts:[
-   O(PSHE+" loves bright colors.",(PHE?"A él":"A ella")+" le encantan los colores vivos.","ok",{go:"colors"}),
-   O(PSHE+"'s always cold. Even in summer!",(PHE?"Él":"Ella")+" siempre tiene frío. ¡Hasta en verano!","ok",{go:"cold"}),
-   O("I have no idea. "+PSHE+" likes everything.","No tengo idea. Le gusta todo.","ok",{go:"idk"})]},
+   O("It's my partner's birthday on Saturday. I need a gift.","El sábado es el cumpleaños de mi pareja. Necesito un regalo.","ok",{go:"into"}),
+   O("I need a present for my honey. Any ideas?","Necesito un regalo para mi amor. ¿Alguna idea?","ok",{go:"into"}),
+   O("Is the birthday of my partner.","Es el cumpleaños de mi pareja.","bad",{fb:["In English, use 's: It's my partner's birthday.","En inglés usa 's: It's my partner's birthday."]})]},
+  {id:"into",easy:[["How nice. What does your partner like?","Qué lindo. ¿Qué le gusta a su pareja?"],["Omg, love that! What's your partner into?","¡Ay, me encanta! ¿Qué le gusta a tu pareja?"]],ask:["be into","Be into something = like it a lot.","Be into = gustarle mucho algo."],
+   nt:"What's your partner into? = ¿qué le gusta a tu pareja? Be into = gustarle algo. Always cold = siempre con frío.",
+   npc:["Omg, love that! What's your partner into?","¡Ay, me encanta! ¿Qué le gusta a tu pareja?"],opts:[
+   O("My partner loves bright colors.","A mi pareja le encantan los colores vivos.","ok",{go:"colors"}),
+   O("My partner is always cold. Even in summer!","Mi pareja siempre tiene frío. ¡Hasta en verano!","ok",{go:"cold"}),
+   O("I have no idea. My partner likes everything.","No tengo idea. A mi pareja le gusta todo.","ok",{go:"idk"})]},
   {id:"colors",nt:"Say less = (jerga) no digas más. I got you = yo te ayudo. Follow me = sígueme.",
    npc:["Say less. I got you. Follow me!","No digas más. Yo te ayudo. ¡Sígueme!"],go:"show",opts:[O("Okay!","¡Bueno!")]},
   {id:"cold",nt:"Same = igual (yo también). Sweaters = suéteres. Cozy = acogedor, calentito.",
@@ -223,7 +223,7 @@ const SH_CLOTH=[
    npc:["Okay, this jacket? I'm obsessed. It's lowkey the best thing in the store.","Bueno, ¿esta chaqueta? Me obsesiona. Medio que es lo mejor de la tienda."],opts:[
    O("I love it! How much is it?","¡Me encanta! ¿Cuánto cuesta?","ok",{go:"price"}),
    O("Sorry, what does “lowkey” mean?","Perdón, ¿qué significa “lowkey”?","ok",{go:"lowkeyx"}),
-   O("Hmm, it's not really "+PHIS+" style.","Mmm, no es mucho su estilo.","ok",{go:"style"})]},
+   O("Hmm, it's not really the right style.","Mmm, no es mucho el estilo.","ok",{go:"style"})]},
   {id:"lowkeyx",nt:"A little = un poco. Secretly = en secreto. Highkey = (jerga) muy, abiertamente.",
    npc:["Oh! It means, like, a little, or secretly. And highkey means, like, totally. I highkey love this jacket.","¡Ah! Significa, como, un poco, o en secreto. Y highkey significa, como, totalmente. Esta chaqueta me encanta highkey."],go:"price",opts:[O("Ha! Okay. How much is it?","¡Ja! Bueno. ¿Cuánto cuesta?")]},
   {id:"style",easy:[["Then how about this sweater? It is very comfortable.","Entonces, ¿qué tal este suéter? Es muy cómodo."],["Okay, what about this sweater? It's giving cozy.","Bueno, ¿y este suéter? Tiene vibra acogedora."]],ask:["it's giving","(slang) It's giving... = it has the feeling or style of...","(jerga) It's giving... = tiene la vibra de..."],
@@ -239,23 +239,23 @@ const SH_CLOTH=[
    npc:["Um... hold on... (Kayla uses her phone.) Sixty-eight! Not bad, right?","Eh... espera... (Kayla usa su teléfono.) ¡Sesenta y ocho! Nada mal, ¿no?"],go:"size",opts:[O("Not bad at all. I'll take it.","Nada mal. Lo llevo.")]},
   {id:"budget",nt:"No worries = no te preocupes. Similar = parecido. Fifty = cincuenta. Literally = literalmente.",
    npc:["No worries! This one is super similar, and it's fifty. Literally the same vibe.","¡No te preocupes! Este es súper parecido, y cuesta cincuenta. Literal la misma vibra."],go:"size",opts:[O("Great! I'll take that one.","¡Genial! Llevo ese.")]},
-  {id:"size",easy:[["What size does "+psh+" wear?","¿Qué talla usa?"],["What size is "+psh+"?","¿Qué talla es?"]],ask:["wear a size","Wear a medium = your size is medium.","Usar una talla."],
-   nt:"Para tallas: "+PSHE+" wears a medium o "+PSHE+"'s a medium (no “has medium size”). About my height = más o menos de mi altura. Thinner = más delgado.",
-   npc:["What size is "+psh+"?","¿Qué talla es?"],opts:[
+  {id:"size",easy:[["What size does your partner wear?","¿Qué talla usa su pareja?"],["What size do you need?","¿Qué talla necesitas?"]],ask:["wear a size","Wear a medium = your size is medium.","Usar una talla."],
+   nt:"Para tallas: My partner wears a medium o My partner is a medium (no “has medium size”). About my height = más o menos de mi altura. Thinner = con menos peso.",
+   npc:["What size do you need?","¿Qué talla necesitas?"],opts:[
    O("A medium, I think.","Una M, creo.","ok",{go:"med"}),
-   O("I'm not sure. "+PSHE+"'s about my height, but thinner.","No estoy seguro. Es más o menos de mi altura, pero más delgado.","ok",{go:"notsure"}),
-   O(PSHE+" has medium size.","Tiene talla mediana.","bad",{fb:["For sizes, say: "+PSHE+" wears a medium. Or: "+PSHE+"'s a medium.","Para tallas, di: "+PSHE+" wears a medium. O: "+PSHE+"'s a medium."]})]},
+   O("I'm not sure. My partner is about my height, but thinner.","No sé bien. Mi pareja es más o menos de mi altura, pero con menos peso.","ok",{go:"notsure"}),
+   O("My partner has medium size.","Mi pareja tiene talla mediana.","bad",{fb:["For sizes, say: My partner wears a medium. Or: My partner is a medium.","Para tallas, di: My partner wears a medium. O: My partner is a medium."]})]},
   {id:"med",nt:"Perfect = perfecto. Runs big = viene grande. Safe = seguro.",
    npc:["Perfect. This brand runs a little big, so medium is safe.","Perfecto. Esta marca viene un poco grande, así que M es seguro."],go:"rec",opts:[O("Great.","Genial.")]},
   {id:"notsure",nt:"Then = entonces. Small = S. Go with = elegir. Hmm = mmm.",
    npc:["Hmm, then go with a small. This brand runs big.","Mmm, entonces elige una S. Esta marca viene grande."],go:"rec",opts:[O("Okay, a small.","Bueno, una S.")]},
-  {id:"rec",easy:[["Would you like a gift receipt? Then "+psh+" can exchange it.","¿Desea un recibo de regalo? Así puede cambiarlo."],["Want a gift receipt? Just in case.","¿Quieres un recibo de regalo? Por si acaso."]],ask:["just in case","Because something might happen.","Por si acaso."],
+  {id:"rec",easy:[["Would you like a gift receipt? Then your partner can exchange it.","¿Desea un recibo de regalo? Así su pareja puede cambiarlo."],["Want a gift receipt? Just in case.","¿Quieres un recibo de regalo? Por si acaso."]],ask:["just in case","Because something might happen.","Por si acaso."],
    nt:"Gift receipt = recibo de regalo (sin precio). Just in case = por si acaso. Exchange = cambiar.",
    npc:["Want a gift receipt? You know, just in case.","¿Quieres un recibo de regalo? Ya sabes, por si acaso."],opts:[
    O("Yes, please. Just in case.","Sí, por favor. Por si acaso.","ok",{go:"wrap"}),
    O("What's a gift receipt?","¿Qué es un recibo de regalo?","ok",{go:"recx"})]},
   {id:"recx",nt:"Without the price = sin el precio. Exchange = cambiar. Don't see = no ve.",
-   npc:["It's a receipt without the price. So "+psh+" can exchange it, but "+psh+" doesn't see how much you paid.","Es un recibo sin el precio. Así lo puede cambiar, pero no ve cuánto pagaste."],go:"wrap",opts:[O("Smart! Yes, please.","¡Inteligente! Sí, por favor.")]},
+   npc:["It's a receipt without the price. So your partner can exchange it, but can't see how much you paid.","Es un recibo sin el precio. Así tu pareja lo puede cambiar, pero no ve cuánto pagaste."],go:"wrap",opts:[O("Smart! Yes, please.","¡Inteligente! Sí, por favor.")]},
   {id:"wrap",easy:[["Would you like me to wrap it? It is free.","¿Desea que lo envuelva? Es gratis."],["Want me to gift wrap it? It's free!","¿Te lo envuelvo para regalo? ¡Es gratis!"]],ask:["gift wrap","Cover a present with pretty paper.","Envolver para regalo."],
    nt:"Gift wrap = envolver para regalo. Ribbon = cinta. Bow = moño, lazo. Watch = mirar.",
    npc:["Want me to gift wrap it? It's free!","¿Te lo envuelvo para regalo? ¡Es gratis!"],opts:[
@@ -266,11 +266,11 @@ const SH_CLOTH=[
    npc:["Done! Red paper, big bow. Chef's kiss!","¡Listo! Papel rojo, moño grande. ¡Perfecto!"],go:"plans",opts:[O("It's beautiful!","¡Está precioso!")]},
   {id:"watch",nt:"Trick = truco. Fold = doblar. Tape = cinta adhesiva. Corners = esquinas.",
    npc:["Okay, the trick: fold the corners like this, and use only three pieces of tape. Easy!","Bueno, el truco: doblas las esquinas así, y usas solo tres pedazos de cinta. ¡Fácil!"],go:"plans",opts:[O("Wow, you make it look easy!","¡Guau, haces que parezca fácil!")]},
-  {id:"plans",easy:[["What are your plans for the birthday?","¿Qué planes tiene para el cumpleaños?"],["So what are you guys doing for "+PHIS+" birthday?","¿Y qué van a hacer para su cumpleaños?"]],ask:["you guys","(informal) You (plural).","(informal) Ustedes."],
+  {id:"plans",easy:[["What are your plans for the birthday?","¿Qué planes tiene para el cumpleaños?"],["So what are you guys doing for the birthday?","¿Y qué van a hacer para el cumpleaños?"]],ask:["you guys","(informal) You (plural).","(informal) Ustedes."],
    nt:"Para planes: We're going to... / I'm cooking... After will, no to: we'll go dancing.",
-   npc:["So what are you guys doing for "+PHIS+" birthday?","¿Y qué van a hacer para su cumpleaños?"],opts:[
+   npc:["So what are you guys doing for the birthday?","¿Y qué van a hacer para el cumpleaños?"],opts:[
    O("We're going to a nice restaurant downtown.","Vamos a un restaurante lindo en el centro.","ok",{go:"rest"}),
-   O("I'm cooking "+PHIS+" favorite dinner at home.","Voy a cocinar su cena favorita en casa.","ok",{go:"cook"}),
+   O("I'm cooking a special dinner at home.","Voy a cocinar una cena especial en casa.","ok",{go:"cook"}),
    O("We will to go dancing.","Nosotros iremos a ir a bailar.","bad",{fb:["After will, no “to”: We'll go dancing. Or: We're going dancing.","Después de will, sin “to”: We'll go dancing. O: We're going dancing."]})]},
   {id:"rest",nt:"Fancy = elegante. Goals = (jerga) qué envidia, eso quiero yo. Literally = literalmente.",
    npc:["Fancy! You guys are, like, goals.","¡Elegante! Ustedes son, como, la pareja ideal."],go:"card",opts:[O("Ha! Thank you.","¡Ja! Gracias.")]},
@@ -285,22 +285,22 @@ const SH_CLOTH=[
    npc:["Okay, I'm gonna cry. Cheesy, but in a good way.","Bueno, voy a llorar. Cursi, pero en el buen sentido."],go:"end",opts:[O("Ha! Thanks.","¡Ja! Gracias.")]},
   {id:"help",nt:"Easy = fácil. Hope your day is... = espero que tu día sea... As amazing as you = tan increíble como tú.",
    npc:["Easy: “Happy birthday! I hope your day is as amazing as you are.” Classic!","Fácil: “¡Feliz cumpleaños! Espero que tu día sea tan increíble como tú.” ¡Clásico!"],go:"end",opts:[O("I love it. I'll write that.","Me encanta. Voy a escribir eso.")]},
-  {id:"end",easy:[["Thank you. I hope "+psh+" likes the gift.","Gracias. Espero que le guste el regalo."],["You're all set! "+PSHE+"'s gonna love it. Have the best weekend!","¡Listo! Le va a encantar. ¡Que tengan el mejor fin de semana!"]],ask:["all set","Everything is ready.","Todo listo."],
-   nt:"You're all set = todo listo. "+PSHE+"'s gonna love it = le va a encantar. Have the best weekend = que tengas el mejor fin de semana.",
-   npc:["You're all set! "+PSHE+"'s gonna love it. Have the best weekend!","¡Listo! Le va a encantar. ¡Que tengan el mejor fin de semana!"],opts:[
+  {id:"end",easy:[["Thank you. I hope your partner likes the gift.","Gracias. Espero que a su pareja le guste el regalo."],["You're all set! Your partner's gonna love it. Have the best weekend!","¡Listo! A tu pareja le va a encantar. ¡Que tengan el mejor fin de semana!"]],ask:["all set","Everything is ready.","Todo listo."],
+   nt:"You're all set = todo listo. Your partner's gonna love it = a tu pareja le va a encantar. Have the best weekend = que tengas el mejor fin de semana.",
+   npc:["You're all set! Your partner's gonna love it. Have the best weekend!","¡Listo! A tu pareja le va a encantar. ¡Que tengan el mejor fin de semana!"],opts:[
    O("Thanks, Kayla! You're lowkey the best.","¡Gracias, Kayla! Medio que eres la mejor.","ok",{out:"good",re:["Omg, you said lowkey! I'm so proud. Byeee!","¡Ay, dijiste lowkey! Estoy tan orgullosa. ¡Chaooo!"]}),
-   O("Thank you! I'll tell you if "+psh+" liked it.","¡Gracias! Te cuento si le gustó.","ok",{out:"good",re:["Yes, please! I need updates. Byeee!","¡Sí, porfa! Necesito noticias. ¡Chaooo!"]}),
-   O("Okay. Bye.","Bueno. Chao.","ok",{out:"fair",re:["Okaaay... bye! Happy birthday to "+PHER+"! (Kayla shrugs.)","Okeey... ¡chao! ¡Feliz cumpleaños! (Kayla se encoge de hombros.)"]})]}]}}},
+   O("Thank you! I'll tell you how it goes.","¡Gracias! Te cuento cómo me va.","ok",{out:"good",re:["Yes, please! I need updates. Byeee!","¡Sí, porfa! Necesito noticias. ¡Chaooo!"]}),
+   O("Okay. Bye.","Bueno. Chao.","ok",{out:"fair",re:["Okaaay... bye! Happy birthday to your partner! (Kayla shrugs.)","Okeey... ¡chao! ¡Feliz cumpleaños a tu pareja! (Kayla se encoge de hombros.)"]})]}]}}},
 
 /* 4 ---------- the big sale (long version) ---------- */
 {id:"c_sale",lv:2,who:["kayla"],cast:["kayla"],help:1,title:["It's a steal!","¡Es una ganga!"],
- sum:["Black Friday! Coats are buy one, get one free. Kayla explains how the deals work, you choose coats for you and "+PART+", read the fine print on a coupon, and decide about a store credit card.","¡Black Friday! Los abrigos están a 2x1. Kayla te explica cómo funcionan las ofertas, eliges abrigos para ti y para "+PART+", lees la letra chica de un cupón y decides si sacar la tarjeta de la tienda."],idioms:["bogo","steal","fineprint","payoff","earlybird"],
+ sum:["Black Friday! Coats are buy one, get one free. Kayla explains how the deals work, you choose coats for you and your partner, read the fine print on a coupon, and decide about a store credit card.","¡Black Friday! Los abrigos están a 2x1. Kayla te explica cómo funcionan las ofertas, eliges abrigos para ti y para tu pareja, lees la letra chica de un cupón y decides si sacar la tarjeta de la tienda."],idioms:["bogo","steal","fineprint","payoff","earlybird"],
  keys:[["What are the deals today?","¿Qué ofertas hay hoy?"],["Buy one, get one free.","Compra uno y llévate otro gratis."],["Is it warm enough?","¿Es suficientemente abrigado?"],["Can I use this coupon?","¿Puedo usar este cupón?"],["plus tax","más impuestos"],["What's the interest rate?","¿Cuál es la tasa de interés?"]],
- make(c){return{task:["It's Black Friday. Buy winter coats for you and "+PART+". Ask how the deals work, check your total, and be careful with extra offers.","Es Black Friday. Compra abrigos de invierno para ti y para "+PART+". Pregunta cómo funcionan las ofertas, revisa el total y ten cuidado con las ofertas extra."],turns:[
+ make(c){return{task:["It's Black Friday. Buy winter coats for you and your partner. Ask how the deals work, check your total, and be careful with extra offers.","Es Black Friday. Compra abrigos de invierno para ti y para tu pareja. Pregunta cómo funcionan las ofertas, revisa el total y ten cuidado con las ofertas extra."],turns:[
   {easy:[["Good morning. Welcome to our Black Friday sale.","Buenos días. Bienvenido a nuestra venta de Black Friday."],["Happy Black Friday! It's literally insane in here today!","¡Feliz Black Friday! ¡Hoy esto está literal una locura!"]],ask:["Black Friday","The day after Thanksgiving, with big sales in stores.","El día después de Acción de Gracias, con grandes ofertas."],
    nt:"Black Friday = el viernes después de Acción de Gracias, con ofertas enormes. Deals = ofertas. Coats = abrigos (plural con s).",
    npc:[c.g[0]+" Happy Black Friday! It's crazy in here today!",c.g[1]+" ¡Feliz Black Friday! ¡Hoy esto está una locura!"],opts:[
-   O("I need winter coats for me and "+PART+".","Necesito abrigos de invierno para mí y para "+PART+".","ok",{go:"coats"}),
+   O("I need winter coats for me and my partner.","Necesito abrigos de invierno para mí y para mi pareja.","ok",{go:"coats"}),
    O("What are the deals today?","¿Qué ofertas hay hoy?","ok",{go:"deals"}),
    O("I want two coat.","Quiero dos abrigo.","bad",{fb:["With two, add s: two coats. Say: I need two winter coats.","Con two, agrega s: two coats. Di: I need two winter coats."]})]},
   {id:"deals",easy:[["Everything is thirty percent off, and coats are buy one, get one free.","Todo tiene treinta por ciento de descuento, y los abrigos están a 2x1."],["Everything's thirty percent off, and coats are BOGO!","¡Todo con treinta por ciento de descuento, y los abrigos BOGO!"]],ask:["BOGO","Buy One, Get One (free).","Compra uno y llévate otro gratis (2x1)."],
@@ -330,10 +330,10 @@ const SH_CLOTH=[
    npc:["Totally. It's good to minus ten. And it's waterproof.","Totalmente. Aguanta hasta diez bajo cero. Y es impermeable."],go:"forpart",opts:[O("Perfect. I'll take it.","Perfecto. La llevo.")]},
   {id:"stealx",nt:"Normally = normalmente. Two hundred = doscientos. Plus = además. BOGO = 2x1.",
    npc:["Normally it's two hundred! And with BOGO, you get a second coat free. Steal!","¡Normalmente cuesta doscientos! Y con BOGO, te llevas otro abrigo gratis. ¡Ganga!"],go:"forpart",opts:[O("Oh! Then yes, it's a steal.","¡Ah! Entonces sí, es una ganga.")]},
-  {id:"forpart",easy:[["Now a coat for "+PART+". What color does "+psh+" like?","Ahora un abrigo para "+PART+". ¿Qué color le gusta?"],["Now one for "+PART+"! What's "+PHIS+" color?","¡Ahora uno para "+PART+"! ¿Cuál es su color?"]],ask:["neutral","Neutral colors = black, gray, beige, white.","Colores neutros: negro, gris, beige, blanco."],
-   nt:"What's "+PHIS+" color? = ¿cuál es su color favorito? Neutral = neutro. Bright = vivo.",
-   npc:["Now one for "+PART+"! What color does "+psh+" like?","¡Ahora uno para "+PART+"! ¿Qué color le gusta?"],opts:[
-   O("Red. "+PSHE+" loves red.","Rojo. Le encanta el rojo.","ok",{go:"red"}),
+  {id:"forpart",easy:[["Now a coat for your partner. What color does your partner like?","Ahora un abrigo para su pareja. ¿Qué color le gusta a su pareja?"],["Now one for your partner! What's the color?","¡Ahora uno para tu pareja! ¿Cuál es el color?"]],ask:["neutral","Neutral colors = black, gray, beige, white.","Colores neutros: negro, gris, beige, blanco."],
+   nt:"What's the color? = ¿cuál es el color? Neutral = neutro. Bright = vivo.",
+   npc:["Now one for your partner! What color?","¡Ahora uno para tu pareja! ¿De qué color?"],opts:[
+   O("Red. My honey loves red.","Rojo. A mi amor le encanta el rojo.","ok",{go:"red"}),
    O("Something neutral. Black or gray.","Algo neutro. Negro o gris.","ok",{go:"gray"})]},
   {id:"red",nt:"Last one = el último. Ninety-five = 95. Lucky = suerte.",
    npc:["Ooh, last red one! Ninety-five dollars. Lucky!","¡Uy, el último rojo! Noventa y cinco dólares. ¡Qué suerte!"],go:"sizes",opts:[O("Great!","¡Genial!")]},
@@ -342,8 +342,8 @@ const SH_CLOTH=[
   {id:"sizes",easy:[["What sizes do you need?","¿Qué tallas necesitan?"],["Sizes?","¿Tallas?"]],ask:["exchange","Change something for another (a different size).","Cambiar."],
    nt:"Large = L. Medium = M. If it doesn't fit = si no le queda. Exchange = cambiar. Until January = hasta enero.",
    npc:["And sizes?","¿Y tallas?"],opts:[
-   O("Large for me, medium for "+PHER+".","L para mí, M para "+(PHE?"él":"ella")+".","ok",{go:"total"}),
-   O("I'm not sure about "+PHIS+" size. Can we exchange it if it doesn't fit?","No estoy seguro de su talla. ¿Lo podemos cambiar si no le queda?","ok",{go:"exch"})]},
+   O("Large for me, medium for my partner.","L para mí, M para mi pareja.","ok",{go:"total"}),
+   O("I'm not sure about my partner's size. Can we exchange it if it doesn't fit?","No sé bien la talla de mi pareja. ¿Lo podemos cambiar si no le queda?","ok",{go:"exch"})]},
   {id:"exch",nt:"Holiday returns = devoluciones de fiestas. Until January fifteenth = hasta el quince de enero. Gift receipt = recibo de regalo.",
    npc:["Yep! Holiday returns until January fifteenth. I'll add a gift receipt.","¡Sí! Devoluciones de fiestas hasta el quince de enero. Te pongo un recibo de regalo."],go:"total",opts:[O("Perfect.","Perfecto.")]},
   {id:"total",easy:[["Your coat is one hundred twenty. The other is ninety-five, and it is free.","Su abrigo cuesta ciento veinte. El otro, noventa y cinco, y es gratis."],["Okay! Puffer's one-twenty, the other one's ninety-five, so that one's free!","¡Bueno! La parka son ciento veinte, el otro noventa y cinco, ¡así que ese es gratis!"]],ask:["coupon","A paper or code that gives you a discount.","Cupón de descuento."],
@@ -540,7 +540,7 @@ const SH_CLOTH=[
    nt:"Met = conocí (meet, met, met). Brought = llevé (bring, brought). Loved me = me adoró.",
    npc:["Wait, really? What happened?","Espera, ¿en serio? ¿Qué pasó?"],opts:[
    O("I brought flowers, and I said everything wrong!","¡Llevé flores y dije todo mal!","ok",{go:"flowers"}),
-   O(PART+"'s mom loved me. I cooked dinner for everyone.","La mamá de "+PART+" me adoró. Cociné para todos.","ok",{go:"cooked"})]},
+   O("My partner's mom loved me. I cooked dinner for everyone.","La mamá de mi pareja me adoró. Cociné para todos.","ok",{go:"cooked"})]},
   {id:"flowers",nt:"Iconic = icónico. It worked = funcionó. Still = todavía.",
    npc:["Iconic! But it worked, right? You're still together!","¡Icónico! Pero funcionó, ¿no? ¡Siguen juntos!"],go:"tips",opts:[O("Ha! Yes, it worked.","¡Ja! Sí, funcionó.")]},
   {id:"cooked",nt:"Smart = inteligente. The way to the heart = el camino al corazón.",
@@ -649,11 +649,11 @@ const SH_CLOTH=[
   {id:"buy",easy:[["The dress looks perfect now. Would you like to buy it? I will give you twenty percent off.","El vestido se ve perfecto ahora. ¿Quiere comprarlo? Le doy veinte por ciento de descuento."],["You know... it looks perfect now. Want it? Twenty percent off, for your honesty.","¿Sabes?... se ve perfecto ahora. ¿Lo quieres? Veinte por ciento de descuento, por tu honestidad."]],ask:["honesty","Telling the truth.","Honestidad."],
    nt:"Honesty = honestidad. Twenty percent off = veinte por ciento de descuento. Afraid to touch it = miedo de tocarlo.",
    npc:["You know... it looks perfect now. Do you want it? Twenty percent off, for your honesty.","¿Sabes?... se ve perfecto ahora. ¿Lo quieres? Veinte por ciento de descuento, por tu honestidad."],opts:[
-   O("For "+PART+"? Yes! It's beautiful.","¿Para "+PART+"? ¡Sí! Es precioso.","ok",{go:"yes"}),
+   O("For my honey? Yes! It's beautiful.","¿Para mi amor? ¡Sí! Es precioso.","ok",{go:"yes"}),
    O("No, thanks. White isn't really our style.","No, gracias. El blanco no es mucho nuestro estilo.","ok",{go:"no"}),
    O("Ha! I'm afraid to touch it now.","¡Ja! Ahora me da miedo tocarlo.","ok",{go:"afraid"})]},
   {id:"yes",nt:"Lucky = afortunado/a. Story = historia. Tell = contar.",
-   npc:["Lucky "+PART+"! And now the dress has a story.","¡Qué suerte "+PART+"! Y ahora el vestido tiene historia."],go:"end",opts:[O("A coffee story! Ha.","¡Una historia de café! Ja.")]},
+   npc:["Your partner is so lucky! And now the dress has a story.","¡Qué suerte tiene tu pareja! Y ahora el vestido tiene historia."],go:"end",opts:[O("A coffee story! Ha.","¡Una historia de café! Ja.")]},
   {id:"no",nt:"No problem = no hay problema. Anyway = de todos modos.",
    npc:["No problem at all. Thanks anyway.","No hay ningún problema. Gracias de todos modos."],go:"end",opts:[O("Thank you for understanding.","Gracias por entender.")]},
   {id:"afraid",nt:"Ha = ja. Understandable = comprensible. Far away = lejos.",
@@ -859,7 +859,7 @@ const SH_CLOTH=[
    npc:["Okay! Question one. How often do you buy clothes?","¡Bueno! Pregunta uno. ¿Cada cuánto compras ropa?"],opts:[
    O("Once or twice a month.","Una o dos veces al mes.","ok",{go:"often"}),
    O("Hardly ever. Only when something falls apart.","Casi nunca. Solo cuando algo se cae a pedazos.","ok",{go:"rarely"}),
-   O(PART+" buys my clothes! Ha.","¡"+PART+" me compra la ropa! Ja.","ok",{go:"partbuys"})]},
+   O("My partner buys my clothes! Ha.","¡Mi pareja me compra la ropa! Ja.","ok",{go:"partbuys"})]},
   {id:"often",nt:"Regular = cliente habitual. Love that = me encanta.",
    npc:["A regular! Love that.","¡Un cliente habitual! Me encanta."],go:"q2",opts:[O("Ha!","¡Ja!")]},
   {id:"rarely",nt:"Hardly ever = casi nunca. Practical = práctico. Writing it down = lo anoto.",

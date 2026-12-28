@@ -47,7 +47,7 @@ const DN_L2=[
 {t:"type",a:"knife"}];
 const DN_MENU={title:"ANNIVERSARY DINNER MENU",lines:["Salad with fresh tomatoes","Bread and butter","Lomo saltado","Red wine","Dessert: fruit from the fruit bowl"]};
 const DN_L3=[
-{title:"Set the table",intro:"Guests are coming tonight! Rocío wants a perfect table.",end:"The table is beautiful. Rocío says: Perfect, my love!",steps:[
+{title:"Set the table",intro:"Guests are coming tonight! Your partner wants a perfect table.",end:"The table is beautiful. Your partner says: Perfect, my love!",steps:[
  {t:"choose",sam:"Where does the fork go?",q:"What do you answer?",o:[
   C("The fork goes on the left of the plate."),
   C("The fork go on the left of the plate.","Almost. With the fork (it), add -es: The fork goes."),
@@ -55,7 +55,7 @@ const DN_L3=[
  {t:"tap",q:"Put the plate on the placemat. Tap the plate, then tap the placemat.",a:["plate","placemat"]},
  {t:"choose",sam:"What are you doing?",q:"You are folding the napkins now. What do you answer?",o:[
   C("I'm folding the napkins."),
-  C("I folded the napkins tomorrow.","No. Rocío asks about now: I'm folding."),
+  C("I folded the napkins tomorrow.","No. Your partner asks about now: I'm folding."),
   C("I fold the napkins yesterday.","No. For now, use the -ing form: I'm folding.")]},
  {t:"fill",q:"The guests need water. Fill the ___.",a:"pitcher",x:{vase:"No. The vase has flowers. Fill the pitcher.",teapot:"No. The teapot is for tea. Fill the pitcher with water."}},
  {t:"choose",sam:"Have you put the wine glasses on the table?",q:"What do you answer?",o:[
@@ -66,16 +66,16 @@ const DN_L3=[
   C("It's on the table, next to the salad."),
   C("It was on the table, next to the salad.","Almost. Where is it now? It's on the table."),
   C("It are on the table, next to the salad.","Almost. With it, use is: It's.")]}]},
-{title:"Dinner with friends",intro:"Pat and Ana are having dinner with you and Rocío. Everybody is hungry!",end:"What a delicious dinner! Pat says: Thank you for inviting us.",steps:[
+{title:"Dinner with friends",intro:"Pat and Ana are having dinner with you and your partner. Everybody is hungry!",end:"What a delicious dinner! Pat says: Thank you for inviting us.",steps:[
  {t:"choose",q:"You want the salt. What do you say?",o:[
   C("Could you pass the salt and pepper, please?"),
   C("Give me salt now!","That is not polite. Say: Could you pass the salt, please?"),
   C("I passed the salt.","No. Ask politely: Could you pass the salt, please?")]},
  {t:"tap",q:"Find the salt and pepper.",a:["salt and pepper"]},
  {t:"choose",q:"Ana asks: Who made this salad? It's delicious!",o:[
-  C("Rocío made it. She bought the tomatoes this morning."),
-  C("Rocío make it yesterday.","Almost. Use the past: Rocío made it."),
-  C("Rocío will made it.","No. The salad is ready: Rocío made it.")]},
+  C("My partner made it. We bought the tomatoes this morning."),
+  C("My partner make it yesterday.","Almost. Use the past: My partner made it."),
+  C("My partner will made it.","No. The salad is ready: My partner made it.")]},
  {t:"choose",q:"Pat asks: Can I have more bread?",o:[
   C("Of course. Here is the bread basket."),
   C("Of course. Here are the bread basket.","Almost. One basket: Here is the bread basket."),
@@ -83,9 +83,9 @@ const DN_L3=[
  {t:"order",q:"Put the sentences in time order.",lines:["First, we ate the salad.","Then, we ate the main dish.","After that, we had dessert.","Finally, we drank tea in the living room."]},
  {t:"choose",sam:"What were you talking about when I came back?",q:"What do you answer?",o:[
   C("We were talking about our trip to Peru."),
-  C("We are talking about it yesterday.","No. Rocío asks about the past: we were talking."),
+  C("We are talking about it yesterday.","No. Your partner asks about the past: we were talking."),
   C("We was talking about our trip.","Almost. With we, use were: we were talking.")]}]},
-{title:"Sunday tea",intro:"On Sunday afternoon, Rocío wants to have tea with her mother.",end:"A lovely afternoon with tea and good conversation.",steps:[
+{title:"Sunday tea",intro:"On Sunday afternoon, your partner's mother is coming for tea.",end:"A lovely afternoon with tea and good conversation.",steps:[
  {t:"choose",sam:"What are you going to prepare for my mother?",q:"What do you answer?",o:[
   C("I'm going to make tea in the teapot."),
   C("I made tea on Sunday next week.","No. That is future: I'm going to make tea."),
@@ -104,7 +104,7 @@ const DN_L3=[
   C("I usually drink coffee, but today I'm drinking tea."),
   C("I usually drinking coffee.","Almost. For habits, say: I usually drink."),
   C("I usually drank coffee tomorrow.","No. For habits, use the simple present: I usually drink.")]}]},
-{title:"Anniversary dinner",intro:"Today is your anniversary! You are cooking a special dinner for Rocío.",end:"Happy anniversary! Rocío says: This is the best dinner ever!",steps:[
+{title:"Anniversary dinner",intro:"Today is your anniversary! You are cooking a special dinner for your partner.",end:"Happy anniversary! Your partner says: This is the best dinner ever!",steps:[
  {t:"choose",card:DN_MENU,q:"Read the menu. What is the dessert?",o:[
   C("The dessert is fruit from the fruit bowl."),
   C("The dessert was fruit from the fruit bowl.","Almost. You read the menu now: The dessert is fruit."),
@@ -122,14 +122,14 @@ const DN_L3=[
   C("Of course. We ate lomo saltado and we danced marinera."),
   C("Of course. We eat lomo saltado and dance.","Almost. It was in the past: we ate and we danced."),
   C("Of course. We will eat lomo saltado.","No. The first dinner was in the past: we ate.")]},
- {t:"choose",q:"Make a toast to Rocío. What do you say?",o:[
-  C("To you, Rocío! Happy anniversary!"),
-  C("To the knife! Happy anniversary!","Ha ha! No. Make a toast to Rocío."),
-  C("Happy anniversary yesterday!","No. Say: To you, Rocío! Happy anniversary!")]}]}];
+ {t:"choose",q:"Make a toast to your partner. What do you say?",o:[
+  C("To you, my love! Happy anniversary!"),
+  C("To the knife! Happy anniversary!","Ha ha! No. Make a toast to your partner."),
+  C("Happy anniversary yesterday!","No. Say: To you, my love! Happy anniversary!")]}]}];
 const DN_LQ=[
 {s:"The fork goes on the left of the plate.",q:"Where does the fork go?",o:["On the left of the plate.","On the right of the plate.","In the glass."],k:"forks"},
-{s:"Rocío has lit the candles.",q:"What has Rocío done?",o:["She has lit the candles.","She has opened the wine.","She has made tea."],k:"candles"},
-{s:"On Sunday we will drink tea with Rocío's mother.",q:"What will they drink on Sunday?",o:["Tea.","Wine.","Coffee."],k:"teapot"},
+{s:"My partner has lit the candles.",q:"What has your partner done?",o:["Lit the candles.","Opened the wine.","Made tea."],k:"candles"},
+{s:"On Sunday I will drink tea with my partner's mother.",q:"What will the person drink on Sunday?",o:["Tea.","Wine.","Coffee."],k:"teapot"},
 {s:"Could you pass the salt, please?",q:"What does the person want?",o:["The salt.","The bread.","The wine."],k:"salt and pepper"},
 {s:"I put the fruit bowl on the sideboard.",q:"Where did the person put the fruit bowl?",o:["On the sideboard.","On the table.","On the chair."],k:"fruit bowl"},
 {s:"The painting is above the sideboard.",q:"Where is the painting?",o:["Above the sideboard.","Next to the window.","Under the table."],k:"painting"},
@@ -143,7 +143,7 @@ const DN_SQ=[
 {s:"Put the fork on the left.",k:"forks"},{s:"Could you pass the salt, please?",k:"salt and pepper"},{s:"I have set the table.",k:"table"},
 {s:"Pour water into the glass.",k:"water glass"},{s:"I'm going to light the candles.",k:"candles"},{s:"Where is the bread basket?",k:"bread basket"},
 {s:"Put the flowers in the vase.",k:"vase"},{s:"We were eating dinner.",k:"plate"},{s:"I will make tea on Sunday.",k:"teapot"},
-{s:"Clean your mouth with a napkin.",k:"napkin"},{s:"Happy anniversary, Rocío!",k:"wine glasses"},{s:"Rocío loves a beautiful table.",k:"placemat"}];
+{s:"Clean your mouth with a napkin.",k:"napkin"},{s:"Happy anniversary, my love!",k:"wine glasses"},{s:"My partner loves a beautiful table.",k:"placemat"}];
 
 /* Spanish for the Level 2 sentences (used with "Ayuda en español") */
 Object.assign(ES_S,{"In the vase":"En el florero",
@@ -193,7 +193,7 @@ Object.assign(ES_S,{"In the vase":"En el florero",
 "Pour water from the pitcher into the glass":"Sirve agua de la jarra en el vaso",
 "On the table":"En la mesa"});
 
-SCENES.dining={name:"Dining room",img:"dining.jpg",W:1448,H:1086,K:DN_K,L2:DN_L2,L3:DN_L3,LQ:DN_LQ,SQ:DN_SQ,TB:DN_TB,SING:DN_SING,l3t:"Dinner time with Rocío"};
+SCENES.dining={name:"Dining room",img:"dining.jpg",W:1448,H:1086,K:DN_K,L2:DN_L2,L3:DN_L3,LQ:DN_LQ,SQ:DN_SQ,TB:DN_TB,SING:DN_SING,l3t:"Dinner time with your partner"};
 /* ---------- Grammar (Level 3): see content/es/grammar.js ---------- */
 GRAMMAR["dining"]={
 "0.0":[["present_simple", "\"Where does the fork go?\" está en presente simple (does + go). Respuesta: The fork goes... Con una cosa (it) el verbo lleva -es: goes."], ["error", "Con it (the fork) el verbo en presente lleva -s o -es: goes."], ["present_continuous", "Is going es presente continuo: algo que pasa ahora. Para una regla de siempre se usa presente simple: The fork goes."]],

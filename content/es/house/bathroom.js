@@ -45,7 +45,7 @@ const BA_L2=[
 {t:"mc",q:"What do you close before you take a shower?",a:"shower curtain",x:["window","drawers"]},
 {t:"order",s:"Put the dirty towels in the laundry hamper"},
 {t:"type",a:"towels"}];
-const SHOP_LIST={title:"BATHROOM SHOPPING LIST",lines:["toilet paper","toothpaste","shampoo","soap","(Rocío)"]};
+const SHOP_LIST={title:"BATHROOM SHOPPING LIST",lines:["toilet paper","toothpaste","shampoo","soap"]};
 const BA_L3=[
 {title:"Good morning, bathroom!",intro:"It's seven in the morning. Time to get ready for the day!",end:"You look great! You are ready for the day.",steps:[
  {t:"choose",sam:"What do you do first every morning?",q:"What do you answer?",o:[
@@ -55,7 +55,7 @@ const BA_L3=[
  {t:"tap",q:"Find the toothbrushes and the toothpaste.",a:["toothbrushes","toothpaste"]},
  {t:"choose",sam:"What are you doing?",q:"You are shaving right now. What do you answer?",o:[
   C("I'm shaving with my razor."),
-  C("I shaved with my razor tomorrow.","No. Rocío asks about now: I'm shaving."),
+  C("I shaved with my razor tomorrow.","No. Your partner asks about now: I'm shaving."),
   C("I shave with my razor yesterday.","No. For now, use the -ing form: I'm shaving.")]},
  {t:"fill",q:"Before you shave, put on ___.",a:"shaving cream",x:{toothpaste:"No! Toothpaste is for your teeth. Use shaving cream.",lotion:"Almost, but lotion is for your skin after the shower. Use shaving cream."}},
  {t:"choose",sam:"Have you taken a shower?",q:"What do you answer?",o:[
@@ -66,7 +66,7 @@ const BA_L3=[
   C("It's in the medicine cabinet, next to the shaving cream."),
   C("It was in the medicine cabinet, next to the shaving cream.","Almost. Where is it now? It's in the medicine cabinet."),
   C("It are in the medicine cabinet, next to the shaving cream.","Almost. With it, use is: It's.")]}]},
-{title:"Clean the bathroom",intro:"Rocío opened the bathroom door and said: Who left the towels on the floor?",end:"The bathroom is clean and shiny. Rocío is very happy!",steps:[
+{title:"Clean the bathroom",intro:"Your partner opened the bathroom door and said: Who left the towels on the floor?",end:"The bathroom is clean and shiny. Your partner is very happy!",steps:[
  {t:"choose",q:"There are dirty towels on the floor. What should you do?",o:[
   C("Put them in the laundry hamper."),
   C("Put them in the laundry hamper yesterday.","No. Yesterday is past. It's an instruction for now: Put them in the laundry hamper."),
@@ -74,7 +74,7 @@ const BA_L3=[
  {t:"tap",q:"Tap the towels, then tap the laundry hamper.",a:["towels","laundry hamper"]},
  {t:"choose",sam:"What were you doing when I called you?",q:"What do you answer?",o:[
   C("I was cleaning the bathtub."),
-  C("I am cleaning the bathtub yesterday.","No. Rocío asks about the past: I was cleaning."),
+  C("I am cleaning the bathtub yesterday.","No. Your partner asks about the past: I was cleaning."),
   C("I were cleaning the bathtub.","Almost. With I, use was: I was cleaning.")]},
  {t:"choose",sam:"Did you clean the mirror?",q:"What do you answer?",o:[
   C("Yes, I cleaned it this morning."),
@@ -85,7 +85,7 @@ const BA_L3=[
   C("It's next to the toilet."),
   C("It was next to the toilet.","Almost. Where is it now? It's next to the toilet."),
   C("It being next to the toilet.","Almost. Say: It's next to the toilet.")]}]},
-{title:"A relaxing bath",intro:"Rocío practiced marinera for two hours. Now she is tired and wants to relax.",end:"Rocío feels relaxed and happy. Good night!",steps:[
+{title:"A relaxing bath",intro:"Your partner practiced marinera for two hours. Now your partner is tired and wants to relax.",end:"Your partner feels relaxed and happy. Good night!",steps:[
  {t:"choose",sam:"I'm so tired! What should I do?",q:"What do you answer?",o:[
   C("You should take a hot bath in the bathtub."),
   C("You should took a hot bath in the bathtub.","Almost. After should, use the base verb: You should take."),
@@ -95,7 +95,7 @@ const BA_L3=[
   C("I prepared a clean towel tomorrow.","No. That is in the future: I'm going to prepare."),
   C("I am prepare a towel.","Almost. Say: I'm going to prepare a clean towel.")]},
  {t:"tap",q:"Find the sponge.",a:["sponge"]},
- {t:"fill",q:"After the bath, Rocío dries her hair with the ___.",a:"hair dryer",x:{razor:"No! A razor is for shaving. Use the hair dryer.",sponge:"No. A sponge is wet. Use the hair dryer."}},
+ {t:"fill",q:"After the bath, your partner's hair is wet. Use the ___.",a:"hair dryer",x:{razor:"No! A razor is for shaving. Use the hair dryer.",sponge:"No. A sponge is wet. Use the hair dryer."}},
  {t:"choose",sam:"Have you ever taken a bath with flowers?",q:"What do you answer?",o:[
   C("No, I have never taken a bath with flowers."),
   C("No, I have never take a bath with flowers.","Almost. After have, use the participle: taken."),
@@ -104,7 +104,7 @@ const BA_L3=[
   C("Yes, I will dance with you tomorrow."),
   C("Yes, I danced with you tomorrow.","No. Tomorrow is the future: I will dance."),
   C("Yes, I dance with you yesterday.","No. Say: I will dance with you tomorrow.")]}]},
-{title:"The shopping list",intro:"Look! Rocío left a shopping list on the mirror.",end:"Great! The bathroom has everything we need.",steps:[
+{title:"The shopping list",intro:"Look! Your partner left a shopping list on the mirror.",end:"Great! The bathroom has everything we need.",steps:[
  {t:"choose",card:SHOP_LIST,q:"Read the list. What is the first thing to buy?",o:[
   C("The first thing to buy is toilet paper."),
   C("The first thing to buy was toilet paper.","Almost. You read the list now: The first thing is toilet paper."),
@@ -128,7 +128,7 @@ const BA_L3=[
   C("No, we will bought it yesterday.","No. Say: I have already bought it.")]}]}];
 const BA_LQ=[
 {s:"The towels are next to the window.",q:"Where are the towels?",o:["Next to the window.","In the bathtub.","Under the sink."],k:"towels"},
-{s:"Rocío has cleaned the mirror.",q:"What has Rocío cleaned?",o:["The mirror.","The bathtub.","The toilet."],k:"mirror"},
+{s:"My partner has cleaned the mirror.",q:"What has your partner cleaned?",o:["The mirror.","The bathtub.","The toilet."],k:"mirror"},
 {s:"Tomorrow I will buy toilet paper.",q:"What will the person buy tomorrow?",o:["Toilet paper.","Shampoo.","A towel."],k:"toilet paper"},
 {s:"Please put the dirty towels in the laundry hamper.",q:"Where should the dirty towels go?",o:["In the laundry hamper.","In the sink.","In the drawers."],k:"laundry hamper"},
 {s:"I left the hair dryer on the counter.",q:"Where did the person leave the hair dryer?",o:["On the counter.","In the bathtub.","On the scale."],k:"hair dryer"},
@@ -143,7 +143,7 @@ const BA_SQ=[
 {s:"I brush my teeth every morning.",k:"toothbrushes"},{s:"Wash your hands with soap.",k:"soap"},{s:"I have taken a shower.",k:"shower"},
 {s:"Put the dirty towels in the laundry hamper.",k:"laundry hamper"},{s:"I'm going to take a bath.",k:"bathtub"},{s:"Where is my comb?",k:"comb"},
 {s:"Turn off the faucet, please.",k:"faucet"},{s:"I was shaving with my razor.",k:"razor"},{s:"I will buy toilet paper tomorrow.",k:"toilet paper"},
-{s:"Dry your hair with the hair dryer.",k:"hair dryer"},{s:"Close the shower curtain.",k:"shower curtain"},{s:"Rocío loves a clean bathroom.",k:"mirror"}];
+{s:"Dry your hair with the hair dryer.",k:"hair dryer"},{s:"Close the shower curtain.",k:"shower curtain"},{s:"My partner loves a clean bathroom.",k:"mirror"}];
 
 /* Spanish for the Level 2 sentences (used with "Ayuda en español") */
 Object.assign(ES_S,{"in the sink":"en el lavaplatos",
@@ -184,7 +184,7 @@ Object.assign(ES_S,{"in the sink":"en el lavaplatos",
 "What do you close before you take a shower?":"¿Qué cierras antes de ducharte?",
 "Put the dirty towels in the laundry hamper":"Pon las toallas sucias en el cesto de ropa sucia"});
 
-SCENES.bathroom={name:"Bathroom",img:"bathroom.jpg",W:1448,H:1086,K:BA_K,L2:BA_L2,L3:BA_L3,LQ:BA_LQ,SQ:BA_SQ,TB:BA_TB,SING:BA_SING,l3t:"A clean bathroom with Rocío"};
+SCENES.bathroom={name:"Bathroom",img:"bathroom.jpg",W:1448,H:1086,K:BA_K,L2:BA_L2,L3:BA_L3,LQ:BA_LQ,SQ:BA_SQ,TB:BA_TB,SING:BA_SING,l3t:"A clean bathroom with your partner"};
 /* ---------- Grammar (Level 3): see content/es/grammar.js ---------- */
 GRAMMAR["bathroom"]={
 "0.0":[["present_simple", "Every morning indica rutina: presente simple. I brush... and wash... Con I los verbos no llevan -s."], ["error", "Falta am: sería I am brushing. Pero para una rutina se usa presente simple: I brush."], ["error", "Brushed es pasado y tomorrow es futuro. Para una rutina se usa presente simple."]],
