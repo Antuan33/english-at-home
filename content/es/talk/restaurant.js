@@ -27,7 +27,7 @@ SH_GREET.danny=SH_GREET.danny||{happy:["Hey! Welcome to the weekend kitchen!","�
 SH_RUDE.danny=SH_RUDE.danny||["Hey, be nice. I have a big spoon.","Oiga, con cariño. Tengo una cuchara grande."];
 Object.assign(SH_ID,{
  merrier:["The more, the merrier","More people make it more fun.","Bring your cousins to the party. The more, the merrier!","Mientras más, mejor."],
- comefirst:["First come, first served","The person who arrives first gets it first.","There are only ten cupcakes. First come, first served!","Por orden de llegada."],
+ firstcome:["First come, first served","The first person who arrives gets served first.","No appointments. First come, first served.","Por orden de llegada."],
  eyesbig:["Your eyes are bigger than your stomach","You take more food than you can eat.","Four tacos and a burger? Your eyes are bigger than your stomach.","Comer más con los ojos que con la boca."],
  hitspot:["Hit the spot","Be exactly the food or drink you wanted.","That cold lemonade really hit the spot.","Caer de maravilla (una comida o bebida)."],
  thirdcharm:["Third time's the charm","The third try will work.","I failed the driving test twice. Third time's the charm!","La tercera es la vencida."],
@@ -50,7 +50,7 @@ Object.assign(SH_ID,{
 const SH_RESTAURANT=[
 /* 1 ---------- a table for two ---------- */
 {id:"r_table",lv:2,who:["shirley"],cast:["shirley"],help:1,title:["A table for two","Una mesa para dos"],
- sum:["You arrive on a Saturday night without a reservation. Talk to Shirley, put your name on the list, and choose a table.","Llegas un sábado en la noche sin reserva. Habla con Shirley, anótate en la lista y elige una mesa."],idioms:["merrier","comefirst"],
+ sum:["You arrive on a Saturday night without a reservation. Talk to Shirley, put your name on the list, and choose a table.","Llegas un sábado en la noche sin reserva. Habla con Shirley, anótate en la lista y elige una mesa."],idioms:["merrier","firstcome"],
  keys:[["A table for two, please.","Una mesa para dos, por favor."],["We don't have a reservation.","No tenemos reserva."],["How long is the wait?","¿Cuánto hay que esperar?"],["by the window","junto a la ventana"],["Is there a high chair?","¿Hay una silla para niños?"],["There are four of us.","Somos cuatro."]],
  make(c){return{task:["It's Saturday, seven o'clock. You want dinner with a friend, and you forgot to make a reservation.","Es sábado, las siete. Quieres cenar con alguien de confianza y olvidaste hacer la reserva."],turns:[
   {easy:[["Do you have a reservation this evening?","¿Tiene reserva esta noche?"],["Did you book a table?","¿Reservó mesa?"]],ask:["reservation","A reservation is a table that waits for you.","Reservation = reserva."],

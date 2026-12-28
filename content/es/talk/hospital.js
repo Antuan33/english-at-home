@@ -31,7 +31,7 @@ Object.assign(SH_RUDE,{
  sam:["Lower your voice, please. People are resting here.","Baje la voz, por favor. Hay gente descansando."],
  kevin:["Hey, we're on the same team here.","Oiga, estamos en el mismo equipo."]});
 Object.assign(SH_ID,{
- bearwith:["Bear with me","Please be patient. I need a little time.","Bear with me. The computer is slow today.","Téngame paciencia."],
+ bear:["Bear with me","Please be patient. Wait a moment.","Bear with me, I'm looking for your file.","Tenme paciencia, espera un momento."],
  sameboat:["In the same boat","In the same difficult situation.","You don't like needles? We're in the same boat!","Estar en el mismo barco."],
  sickdog:["Sick as a dog","Very sick.","I ate bad fish, and I was sick as a dog all night.","Muy mal, enfermo como un perro."],
  comedown:["Come down with something","Start to get sick.","My throat hurts. I think I'm coming down with something.","Estar por enfermarse."],
@@ -55,7 +55,7 @@ Object.assign(SH_ID,{
 const SH_HOSPITAL=[
 /* 1 ---------- check in ---------- */
 {id:"h_checkin",lv:2,who:["gloria"],cast:["gloria"],help:1,title:["Checking in","En la recepción"],
- sum:["You have an appointment at the hospital. Tell Gloria the time, spell your last name and fill out the forms.","Tienes una cita en el hospital. Dile la hora a Gloria, deletrea tu apellido y llena los formularios."],idioms:["bearwith","sameboat"],
+ sum:["You have an appointment at the hospital. Tell Gloria the time, spell your last name and fill out the forms.","Tienes una cita en el hospital. Dile la hora a Gloria, deletrea tu apellido y llena los formularios."],idioms:["bear","sameboat"],
  keys:[["I have an appointment at ten.","Tengo una cita a las diez."],["Here's my insurance card.","Aquí está mi tarjeta del seguro."],["Could you repeat that, please?","¿Podría repetirlo, por favor?"],["What does this word mean?","¿Qué significa esta palabra?"],["I'm allergic to penicillin.","Tengo alergia a la penicilina."],["How long is the wait?","¿Cuánto hay que esperar?"]],
  make(c){return{task:["Your appointment with Dr. Hale is at ten o'clock. It's nine forty-five. Check in with Gloria.","Tu cita con el doctor Hale es a las diez. Son las nueve y cuarenta y cinco. Anúnciate con Gloria."],turns:[
   {easy:[["Do you have an appointment today?","¿Tiene cita hoy?"],["You here to see somebody?","¿Viene a ver a alguien?"]],ask:["appointment","An appointment is a time to see a doctor.","Appointment = cita con hora (médico, banco, salón)."],
